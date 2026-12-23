@@ -28,3 +28,7 @@ Details: [mandiri/README.md](mandiri/README.md).
     cd alex-pet && git pull
 
 Versi Claude Code: hapus `~/.claude/skills/manul`, salin ulang folder `manul`, lalu `/reload-plugins`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
