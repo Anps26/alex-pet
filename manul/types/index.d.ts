@@ -1,0 +1,43 @@
+// Kegiatan iseng yang dipilih sendiri.
+export type Tingkah = 'gelinding' | 'injak' | 'kepentok' | 'ngulet' | 'bola' | 'joget' | 'ngintip' | 'kupu' | 'kardus' | 'kopi'
+export type Mood = 'santai' | 'kerja' | 'senang'
+export type Gaya = 'jalan' | 'duduk' | 'guling' | 'ekor' | 'makan' | 'tidur' | 'nguap' | 'jilat' | Tingkah
+export type Ngoding = { mulai: number; terakhir: number; berikut: number; sampai: number }
+export type Kondisi = {
+  kesal?: number;
+  spesial?: number
+  selimut?: boolean // tidur larut malam
+  tujuan?: 'sini' | 'sono' | 'sobat' // sedang jalan karena disuruh
+  tengah?: number // kolom tempat dia ngedumel di jalan
+  tampil?: number // sisa tik balonnya kelihatan; kosong = selalu
+  bengong?: boolean // duduk menatap yang punya
+  jedot?: number // tik sisa setelah kejedot
+  aksi: Gaya
+  sisa: number
+  x: number
+  arah: 1 | -1
+  energi: number
+  lapar: number
+  iseng: number
+  kata: string
+  riwayat?: string[] // kalimat terakhir, supaya tidak diulang
+}
+// Ringkasan kebiasaan di $.store. Angkanya sudah disusutkan per hari aktif, paling besar 10.
+export type Kebiasaan = {
+  v: 1
+  jam: number[] // 24 angka: di berapa hari jam itu dipakai
+  hari: number
+  begadang: number
+  panjang: number
+  terakhir: number // waktu prompt terakhir
+  mulai: number // awal sesi yang sedang jalan
+  jamKe: number // penanda supaya jam, begadang, dan sesi panjang dihitung sekali
+  begadangKe: number
+  panjangKe: number
+}
+
+declare module 'claude-code' {
+  interface PluginState {
+    manul: { mood: Mood; tick: number; isHidden: boolean; kucing: Kondisi; ngoding: Ngoding; omelan: { babak: number; kata: string } | null; jawaban: { kata: string; sampai: number } | null; sesaat: { gerak: 'mikir' | 'loncat' | 'kaget' | 'joget' | 'ngetik' | 'selimut' | 'guling' | Exclude<Tingkah, 'gelinding'>; sampai: number } | null }
+  }
+}

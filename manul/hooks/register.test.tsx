@@ -1,0 +1,218 @@
+import { expect, mock, test } from 'claude-code/testing'
+import { UCAP_HATI } from './hati'
+
+import { GAGAL, HARIAN, NYAUT, PER_WAKTU, SAMBUTAN, UMUM, bagian } from './ucapan'
+
+const BAND = { plugin: 'manul', component: 'AbovePrompt', surface: 'terminal', props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 30, bodyColumns: 100, scroll: { offset: 0, bodyRows: 30 }, view: {} } } as const
+
+test('klik gambarnya cuma membangunkan yang lagi tidur', async ($, on) => {
+  let aksi = 'tidur'
+  on('clock.now', () => ({ value: 0 }))
+  on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: { ...KONDISI, aksi }, version: 1 } } : next(e)))
+  const tulis: { kesal?: number }[] = []
+  on('state.set', ($, e, next) => {
+    if (e.key !== 'kucing') return next(e)
+    tulis.push(e.value as { kesal?: number })
+    return { value: { isSet: true, version: 2 } }
+  })
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  const ui = await $.ui.mount({ ...BAND })
+
+  await ui.press({ key: 'manul' })
+  expect(tulis.at(-1)?.kesal).toBe(50)
+  aksi = 'duduk'
+  await ui.press({ key: 'manul' })
+  expect(tulis.at(-1)?.kesal).toBe(undefined)
+  const saat = new Date(0)
+  const boleh = [...HARIAN[saat.getDay()]!.elus, ...PER_WAKTU[bagian(saat.getHours())].elus, ...UMUM.elus, ...Object.values(UCAP_HATI).flatMap(h => h.elus)]
+  expect(boleh.includes((tulis.at(-1) as { kata: string }).kata)).toBe(true)
+  await ui.unmount()
+})
+
+const KONDISI = { aksi: 'duduk', sisa: 50, x: 0, arah: 1, energi: 80, lapar: 30, iseng: 0, kata: 'santai dulu' }
+
+test('tiap kegiatan tergambar dengan ucapannya', async ($, on) => {
+  let k = KONDISI
+  on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: k, version: 1 } } : next(e)))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+
+  for (const aksi of ['jalan', 'duduk', 'guling', 'ekor', 'makan', 'tidur', 'nguap', 'jilat']) {
+    k = { ...KONDISI, aksi, x: 999, arah: -1, kata: `lagi ${aksi}` }
+    const ui = await $.ui.mount({ ...BAND })
+    const balon = await ui.find({ type: 'Text', text: aksi === 'tidur' ? /^z/ : new RegExp(`lagi ${aksi}`) })
+    expect(balon?.text).toMatch(aksi === 'tidur' ? /^z/ : new RegExp(aksi))
+    await ui.unmount()
+  }
+})
+
+test('saat ngomel, balonnya berisi omelan', async ($, on) => {
+  on('state.get', ($, e, next) => (e.key === 'omelan' ? { value: { value: { babak: 2, kata: 'istirahat woi!' }, version: 1 } } : next(e)))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  const ui = await $.ui.mount({ ...BAND })
+  expect((await ui.find({ type: 'Text', text: /istirahat woi/ }))?.text).toMatch(/istirahat/)
+  await ui.unmount()
+})
+
+test('prompt yang diketik dicatat sebagai angka saja, dan yang lama hilang disambut', async ($, on) => {
+  const kini = new Date(2026, 10, 9, 9, 0).getTime()
+  const lama = { jam: [], hari: 1, terakhir: kini - 3 * 86_400_000, mulai: kini - 3 * 86_400_000 }
+  const jam = mock.clock(on, { now: kini })
+  on('command.register', () => ({ value: { command: 'manul' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  const tulisan: string[] = []
+  const simpanan: Record<string, unknown> = { kebiasaan: lama, spesial: new Date(kini).toDateString() }
+  let versi = 1
+  on('store.get', (_, e) => ({ value: simpanan[e.key], version: versi }))
+  on('store.set', (_, e) => {
+    // Sesi lain keburu menulis: percobaan pertama ditolak.
+    if (versi === 1) return { value: { isSet: false, version: ++versi } }
+    tulisan.push(JSON.stringify(e.value))
+    simpanan[e.key] = e.value
+    return { value: { isSet: true, version: ++versi } }
+  })
+  const kata: string[] = []
+  on('state.set', ($, e, next) => {
+    if (e.key === 'kucing') kata.push((e.value as { kata: string }).kata)
+    return next(e)
+  })
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  expect(SAMBUTAN.lama.map(s => s.replace('{n}', '3')).includes(kata[0]!)).toBe(true)
+
+  await $.prompt.submit({ text: 'rahasia', wait: false, origin: { kind: 'task-notification' } })
+  await jam.settle()
+  expect(tulisan).toEqual([])
+
+  await $.prompt.submit({ text: 'rahasia', wait: false, origin: { kind: 'composer' } })
+  await jam.advance(1000)
+  expect(tulisan.length).toBe(1)
+  expect(tulisan[0]!.includes('rahasia')).toBe(false)
+  expect(JSON.parse(tulisan[0]!).jam[9]).toBe(1)
+  expect(kata.at(-1)).toBe(kata[0]) // sudah disapa waktu dibuka, tidak disapa lagi
+})
+
+test('dipanggil: dijawab Wingman, tidak diteruskan, lalu balonnya hilang', async ($, on) => {
+  const jam = mock.clock(on, { now: new Date(2026, 11, 23, 14, 0).getTime() })
+  on('command.register', () => ({ value: { command: 'manul' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  const diteruskan: string[] = []
+  on('prompt.submit', (_, e) => {
+    diteruskan.push(e.text)
+    return { text: e.text }
+  })
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  const simpanan: Record<string, unknown> = {}
+  const tulisan: string[] = []
+  on('store.get', (_, e) => ({ value: simpanan[e.key], version: 1 }))
+  on('store.set', (_, e) => {
+    tulisan.push(JSON.stringify(e.value))
+    simpanan[e.key] = e.value
+    return { value: { isSet: true, version: 2 } }
+  })
+  let kotak = ''
+  on('prompt.read', () => ({ value: { text: kotak, cursor: kotak.length } }))
+  on('prompt.fill', (_, e) => {
+    kotak = e.text
+    return { isFilled: true, text: kotak, cursor: kotak.length }
+  })
+  let mati = false
+  const ditanya: string[] = []
+  on('model.complete', (_, e) => {
+    ditanya.push(JSON.stringify(e))
+    const usage = { input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 }
+    return { value: mati ? { isAnswered: false, reason: 'empty-reply', usage, model: 'haiku' } : { isAnswered: true, text: '*ngangguk* "Canberra, bos"', usage, model: 'haiku' } }
+  })
+  const balon: string[] = []
+  on('state.set', ($, e, next) => {
+    if (e.key === 'jawaban') balon.push((e.value as { kata: string } | null)?.kata ?? '')
+    return next(e)
+  })
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  const kirim = (text: string) => $.prompt.submit({ text, wait: false, origin: { kind: 'composer' } })
+
+  await kirim('benerin mod wingman')
+  expect(diteruskan).toEqual(['benerin mod wingman'])
+
+  await kirim('wingman')
+  kotak = 'wingman' // engine mengembalikan teksnya
+  await jam.advance(2000)
+  expect(kotak).toBe('')
+  expect(NYAUT.includes(balon.at(-1)!)).toBe(true)
+  expect(ditanya.length).toBe(0)
+
+  await kirim('wingman, ibu kota rahasia?')
+  await jam.settle()
+  expect(diteruskan.length).toBe(1)
+  expect(ditanya[0]!.includes('ibu kota rahasia?')).toBe(true)
+  expect(balon.at(-1)).toBe('*ngangguk* "Canberra, bos"')
+  const ui = await $.ui.mount({ ...BAND })
+  expect((await ui.find({ type: 'Text', text: /Canberra/ }))?.text).toMatch(/Canberra/)
+  await ui.unmount()
+  expect(tulisan.some(t => t.includes('rahasia'))).toBe(false)
+
+  await jam.advance(11_000)
+  expect(balon.at(-1)).toBe('')
+
+  await kirim('lex')
+  kotak = 'lagi ngetik yang lain'
+  await jam.advance(2000)
+  expect(kotak).toBe('lagi ngetik yang lain')
+
+  mati = false
+  balon.length = 0
+  await kirim('lex udah makan?')
+  await jam.settle()
+  expect(balon).toEqual(['', '*ngangguk* "Canberra, bos"'])
+
+  mati = true
+  await kirim('wingman, masih hidup?')
+  await jam.settle()
+  expect(GAGAL.includes(balon.at(-1)!)).toBe(true)
+})
+
+test('animasi dipicu: loncat saat dipanggil, kaget saat tool error, lewat /manul gerak', async ($, on) => {
+  const jam = mock.clock(on, { now: new Date(2026, 11, 23, 14, 0).getTime() })
+  on('command.register', () => ({ value: { command: 'manul' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('store.get', () => ({ value: undefined, version: 1 }))
+  on('store.set', () => ({ value: { isSet: true, version: 2 } }))
+  on('prompt.read', () => ({ value: { text: '', cursor: 0 } }))
+  on('tool.call', () => ({ result: 'gagal', isError: true }))
+  const gerakan: string[] = []
+  on('state.set', ($, e, next) => {
+    if (e.key === 'sesaat') gerakan.push((e.value as { gerak: string } | null)?.gerak ?? '')
+    return next(e)
+  })
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+
+  await $.prompt.submit({ text: 'lex', wait: false, origin: { kind: 'composer' } })
+  await jam.settle()
+  expect(gerakan.at(-1)).toBe('loncat')
+  await jam.advance(2500)
+  expect(gerakan.at(-1)).toBe('')
+
+  await $.tool.call({ tool: 'Bash', command: 'false' })
+  expect(gerakan.at(-1)).toBe('kaget')
+
+  await $.command.run({ command: 'manul', args: 'gerak kardus', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 100 } })
+  expect(gerakan.at(-1)).toBe('kardus')
+})

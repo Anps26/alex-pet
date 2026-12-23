@@ -1,0 +1,77 @@
+# Alexander Maximus von Schwartz the 3rd
+
+[Bahasa Indonesia](README.id.md)
+
+A pet manul (a wild cat) who lives above the Claude Code prompt. He wanders around, eats, sleeps, nags you to take breaks, and answers questions. Some answers are right. Some are nonsense.
+
+## Meet him
+
+| | |
+| --- | --- |
+| Full name | Alexander Maximus von Schwartz the 3rd |
+| Nicknames | Alex, Lex, Alexander |
+| Species | manul (Pallas's cat), silver grey |
+| Hobbies | sleeping, rolling around, chasing his own tail |
+| Food | pika (a small mammal, what Pallas's cats eat in the wild) |
+| Talent | a genius who plays dumb |
+| Hates | being woken up mid-nap |
+| Motto | "i knew that, i just can't be bothered" |
+
+He can answer your questions: facts, maths, or just listening to you vent. Try `lex what is the capital of Japan?`.
+
+## Install
+
+1. Put this `manul` folder in `~/.claude/skills/`, so you get `~/.claude/skills/manul`.
+2. Open a new Claude Code session in your terminal.
+
+Needs a recent Claude Code (built on 2.1.354).
+
+## Language
+
+He follows your device. If its language is Indonesian or its region is Indonesia (`en_ID`, for example), he speaks Indonesian. Otherwise he speaks English.
+
+- `/manul lang en` or `/manul lang id`: choose yourself. He remembers it.
+- `/manul lang auto`: follow the device again.
+- `/manul lang`: show the current one.
+
+Questions are still answered in the language you ask them in, and the commands below work in both languages.
+
+## Use
+
+### Talk to him
+
+Say `lex`, `alex`, or `alexander`. He answers the message himself and it is not passed on to Claude.
+
+- At the start: `lex will it rain tomorrow?`
+- In the middle or at the end, if the message is short (8 words at most): `what are you doing lex?`
+
+If a message is for Claude, leave his name out. Messages with work words such as make, change, fix, or error still go to Claude, unless they start with his name. So if you know a human called Alex, don't start a message to Claude with that name.
+
+### Move him around
+
+| You say | He |
+| --- | --- |
+| `come here lex` | walks over to the left |
+| `go away lex` or `lex you're in the way` | moves to the right, then sulks |
+| `go play with pal lex` | plays at the far right and stays there for 2 minutes |
+
+`lex lie down` makes him rest for a minute. `lex stretch` (or `/manul stretch`) plays one animation.
+
+These need his name. Freer sentences work too, such as `lex keep me company` or `lex you're so distracting`.
+
+### Everything else
+
+- `/manul`: hide or show him.
+- `lex gelinding` or `/manul gelinding`: he rolls, bonks the screen edge, complains, and carries on. `/manul tail` and `/manul bonk` are his other mishaps.
+- `/manul mood`: today's mood. It changes daily: normal, lazy, clingy, cheerful, grumpy.
+- `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll.
+- Click him: pet him, or wake him if he is asleep.
+- After about an hour of non-stop coding he tells you to take a break, then repeats every 15 minutes. The count resets when you pause for more than 10 minutes.
+
+## Good to know
+
+- Each question or free-form request uses one Haiku model call from your own account.
+- About 40% of his answers are wrong on purpose. Don't take his word for anything.
+- He records the hours you use Claude Code (numbers only, stored on your computer) so his greetings fit.
+- When a session opens he reads your device's language setting (`AppleLocale` on macOS, `LANG` and friends elsewhere). It is not sent anywhere.
+- Change the owner's name or how often he talks nonsense in `hooks/jawab.ts`.

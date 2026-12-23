@@ -1,0 +1,77 @@
+# Alexander Maximus von Schwartz the 3rd
+
+[English](README.md)
+
+Manul (kucing) peliharaan yang tinggal di atas kotak ketik Claude Code. Dia jalan-jalan, makan, tidur, ngingetin istirahat, dan bisa ditanya. Jawabannya kadang benar, kadang ngaco.
+
+## Kenalan dulu
+
+| | |
+| --- | --- |
+| Nama lengkap | Alexander Maximus von Schwartz the 3rd |
+| Panggilan | Alex, Lex, Alexander |
+| Jenis | manul (kucing Pallas), abu perak |
+| Hobi | tidur, guling-guling, ngejar ekor sendiri |
+| Makanan | pika (mamalia kecil, makanan asli kucing Pallas) |
+| Bakat | jenius, tapi pura-pura bego |
+| Benci | dibangunin pas lagi lelap |
+| Motto | "sebenernya gua tau, cuma males" |
+
+Dia bisa jawab pertanyaanmu: pengetahuan, hitungan, atau sekadar curhat. Coba `lex ibu kota Jepang apa?`.
+
+## Pasang
+
+1. Taruh folder `manul` ini di `~/.claude/skills/`, jadi `~/.claude/skills/manul`.
+2. Buka sesi Claude Code baru di terminal.
+
+Butuh Claude Code versi baru (dibuat di 2.1.354).
+
+## Bahasa
+
+Dia ikut bahasa perangkatmu. Kalau bahasa perangkatnya Indonesia atau wilayahnya Indonesia (misalnya `en_ID`), dia ngomong Indonesia. Selain itu Inggris.
+
+- `/manul lang id` atau `/manul lang en`: pilih sendiri. Pilihannya diingat.
+- `/manul lang auto`: balik ikut perangkat.
+- `/manul lang`: lihat yang sedang dipakai.
+
+Pertanyaanmu tetap dijawab dalam bahasa yang kamu pakai, dan perintah di bawah bisa diketik dalam dua bahasa.
+
+## Pakai
+
+### Ngobrol
+
+Panggil `lex`, `alex`, atau `alexander`. Pesannya dijawab dia dan tidak diteruskan ke Claude.
+
+- Di awal pesan: `lex besok hujan ga?`
+- Di tengah atau belakang juga bisa, asal pesannya pendek (maksimal 8 kata): `lagi apa lu lex?`
+
+Kalau pesanmu buat Claude, jangan sebut namanya. Pesan dengan kata seperti bikin, benerin, ganti, atau error tetap ke Claude, kecuali namanya ditaruh di depan. Jadi kalau ada temanmu yang namanya Alex, jangan mulai pesan ke Claude dengan namanya.
+
+### Nyuruh pindah
+
+| Kamu bilang | Dia |
+| --- | --- |
+| `sini lex` | nyamperin ke kiri |
+| `lex sono lu` | minggir ke kanan, terus bete |
+| `udah sono lex main sama sobat` | main ke ujung kanan, diam 2 menit |
+
+`lex rebahan` bikin dia rebah semenit. `lex coba ngulet` (atau `/manul ngulet`) memperagakan satu animasi.
+
+Kalimat bebas juga bisa, misalnya `lex temenin gua dong` atau `lex ganggu banget sih`.
+
+### Lainnya
+
+- `/manul`: sembunyikan atau tampilkan.
+- `lex gelinding` atau `/manul gelinding`: dia meluncur, kejedot pinggir layar, ngedumel, lalu lanjut. `/manul injak` dan `/manul kepentok` kesialan lainnya.
+- `/manul mood`: lihat moodnya hari ini. Tiap hari beda: biasa, males, caper, ceria, jutek.
+- `/manul gerak joget`: lihat satu animasi. Pilihannya: mikir, loncat, ngulet, bola, ngetik, joget, kaget, ngintip, kupu, kardus, kopi, selimut, guling.
+- Klik gambarnya: elus, atau bangunkan kalau lagi tidur.
+- Setelah sekitar sejam ngoding terus, dia ngomel nyuruh istirahat, lalu mengulang tiap 15 menit. Hitungannya mulai dari nol kalau kamu jeda lebih dari 10 menit.
+
+## Yang perlu tahu
+
+- Tiap pertanyaan dan suruhan kalimat bebas memakai satu panggilan model Haiku dari akunmu sendiri.
+- Sekitar 40% jawabannya sengaja salah. Jangan dipercaya mentah-mentah.
+- Pet ini mencatat jam kamu memakai Claude Code (angka saja, tersimpan di komputermu) supaya sapaannya pas.
+- Waktu sesi dibuka, dia membaca pengaturan bahasa perangkat (`AppleLocale` di macOS, `LANG` dan sejenisnya di tempat lain). Tidak dikirim ke mana-mana.
+- Ubah nama pemilik atau kadar ngaco di `hooks/jawab.ts`.

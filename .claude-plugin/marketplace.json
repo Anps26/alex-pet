@@ -1,0 +1,5 @@
+{
+  "name": "alex-pet",
+  "owner": { "name": "Anps26" },
+  "plugins": [{ "name": "manul", "source": "./manul", "description": "Alex, a pet manul that lives above the Claude Code prompt" }]
+}

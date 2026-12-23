@@ -1,0 +1,30 @@
+# Alex
+
+Alexander Maximus von Schwartz the 3rd, a pet manul for your terminal. Bahasa Indonesia di bawah.
+
+## Claude Code version
+
+    git clone <repo-url> alex-pet
+    cp -R alex-pet/manul ~/.claude/skills/manul
+
+Start a new session. Details: [manul/README.md](manul/README.md).
+
+## Standalone version (no Claude Code, no AI)
+
+Needs Node.js 18+.
+
+    cd alex-pet/mandiri
+    node alex.js
+
+Details: [mandiri/README.md](mandiri/README.md).
+
+## Bahasa Indonesia
+
+- Versi Claude Code: salin folder `manul` ke `~/.claude/skills/manul`, lalu buka sesi baru. Lihat [manul/README.id.md](manul/README.id.md).
+- Versi mandiri: `cd mandiri` lalu `node alex.js`.
+
+## Update
+
+    cd alex-pet && git pull
+
+Versi Claude Code: hapus `~/.claude/skills/manul`, salin ulang folder `manul`, lalu `/reload-plugins`.
