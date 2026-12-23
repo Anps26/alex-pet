@@ -64,6 +64,7 @@ These need his name. Freer sentences work too, such as `lex keep me company` or 
 - `/manul`: hide or show him.
 - `lex gelinding` or `/manul gelinding`: he rolls, bonks the screen edge, complains, and carries on. `/manul tail` and `/manul bonk` are his other mishaps.
 - Hover over him (or `/manul energy`) to see his energy bar. While he sleeps it refills.
+- `/manul news`: he reads headlines (Antara, BBC) and jokes about them, politics included. On by default: every 3 hours while you are active it uses one Haiku call. Topics: `campur`, `lokal`, `bola`, `teknologi`, `sains`; `/manul news off` stops it.
 - `/manul mood`: today's mood. It changes daily: normal, lazy, clingy, cheerful, grumpy.
 - `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll, flip.
 - Click him: pet him, or wake him if he is asleep.

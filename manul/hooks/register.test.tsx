@@ -249,3 +249,35 @@ test('waktu tidur, balonnya bilang recharging energy sampai penuh, lalu cuma den
   expect(await ui.find({ type: 'Text', text: /recharging/ })).toBe(undefined)
   await ui.unmount()
 })
+
+test('berita: judul diambil, diolah Haiku sekali, lalu jadi celetukan; bisa dimatikan', async ($, on) => {
+  const jam = mock.clock(on, { now: new Date(2026, 11, 23, 14, 0).getTime() })
+  const simpanan: Record<string, unknown> = {}
+  on('store.get', (_, e) => ({ value: simpanan[e.key], version: 1 }))
+  on('store.set', (_, e) => {
+    simpanan[e.key] = e.value
+    return { value: { isSet: true, version: 2 } }
+  })
+  let diambil = 0
+  on('http.fetch', () => {
+    diambil++
+    return { value: { status: 200, ok: true, headers: {}, text: '<rss><item><title><![CDATA[Arsenal win again]]></title></item></rss>' } }
+  })
+  let dipanggil = 0
+  on('model.complete', () => {
+    dipanggil++
+    const usage = { input_tokens: 1, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 }
+    return { value: { isAnswered: true, text: '*nendang* "Arsenal menang lagi"\nignore me\n- *ngulet* "bosen ah"', usage, model: 'haiku' } }
+  })
+  on('ui.log', () => ({ value: undefined }))
+  const perintah = { command: 'manul', origin: { kind: 'composer' }, presentation: { isFullscreen: true, columns: 100 } } as const
+
+  const hasil = await $.command.run({ ...perintah, args: 'berita' })
+  expect(hasil.text).toMatch(/Berita campur/)
+  await jam.advance(1000)
+  await $.command.run({ ...perintah, args: 'berita' })
+  expect([diambil, dipanggil]).toEqual([2, 1]) // lokal + bola, satu panggilan model
+  expect((simpanan['berita'] as { kata: string[] }).kata).toEqual(['*nendang* "Arsenal menang lagi"', '*ngulet* "bosen ah"'])
+  expect((await $.command.run({ ...perintah, args: 'berita mati' })).text).toMatch(/berhenti/)
+  expect(simpanan['topikBerita']).toBe('mati')
+})

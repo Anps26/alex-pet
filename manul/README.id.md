@@ -64,6 +64,7 @@ Kalimat bebas juga bisa, misalnya `lex temenin gua dong` atau `lex ganggu banget
 - `/manul`: sembunyikan atau tampilkan.
 - `lex gelinding` atau `/manul gelinding`: dia meluncur, kejedot pinggir layar, ngedumel, lalu lanjut. `/manul injak` dan `/manul kepentok` kesialan lainnya.
 - Arahkan kursor ke dia (atau `/manul energi`) untuk melihat energy bar. Waktu tidur isinya bertambah.
+- `/manul berita`: dia baca judul berita (Antara, BBC) dan menyindirnya, termasuk politik. Sudah nyala dari awal: tiap 3 jam selagi kamu aktif memakai satu panggilan Haiku. Topik: `campur`, `lokal`, `bola`, `teknologi`, `sains`; `/manul berita mati` untuk menghentikan.
 - `/manul mood`: lihat moodnya hari ini. Tiap hari beda: biasa, males, caper, ceria, jutek.
 - `/manul gerak joget`: lihat satu animasi. Pilihannya: mikir, loncat, ngulet, bola, ngetik, joget, kaget, ngintip, kupu, kardus, kopi, selimut, guling, flip.
 - Klik gambarnya: elus, atau bangunkan kalau lagi tidur.

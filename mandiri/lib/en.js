@@ -4,6 +4,12 @@ exports.EN = void 0;
 // Terjemahan Inggris untuk semua kalimat balon. Kuncinya kalimat Indonesia persis seperti di ucapan.ts, hati.ts, dan kucing.ts.
 // Bentuknya tetap *aksi* "ucapan" dan muat dua baris balon (dijaga oleh ucapan.test.ts). {n} dan {m} = angka.
 exports.EN = {
+    // sassy
+    '"gitu doang, bos?"': '"that\'s it, boss?"',
+    '*lirik* "yakin tuh kode?"': '*side-eye* "that code?"',
+    '"gua sih bisa. males"': '"i could. won\'t."',
+    '*hela napas* "dasar manusia"': '*sigh* "humans."',
+    '"wow. terkesan. dikit"': '"wow. impressed. barely"',
     // bola
     '*nendang* "MU juru kunci, wkwk"': '*kick* "MU rock bottom lol"',
     '*ngakak* "natalan di dasar, MU"': '*howls* "MU: xmas in last"',

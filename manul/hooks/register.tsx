@@ -8,6 +8,8 @@ import { berbobot, lamaTampil, omongan, panggilan, perintah, rapikanJawaban, sur
 import type { Arah } from './jawab'
 import { hatiHari } from './hati'
 import type { Hati } from './hati'
+import { JEDA_AMBIL, TOPIK, celetukanBerita, judulRss, konteksBerita, masihHangat, perintahBerita, sumberTopik } from './berita'
+import type { Berita, Topik } from './berita'
 import { GERAK, bingkaiGelinding, gerak, kedutEkor, kibas } from './gerak'
 import type { Gerak } from './gerak'
 import { GERAK_EN, HATI_EN, PILIHAN, TEKS, kenali, pilihBahasa, terjemah } from './bahasa'
@@ -1230,6 +1232,8 @@ function potongan(atas: string, bawah: string): Potongan[] {
 }
 
 let intipEnergi = 0 // tik sampai kapan bar ditampilkan karena diminta
+let berita: Berita | null = null // salinan dari $.store, dipakai bersama semua sesi
+let nomorBerita = 0
 let kebiasaan: Kebiasaan = BELUM_KENAL // salinan dari $.store, dibaca ulang tiap 10 detik karena dipakai semua sesi
 let dibuka = 0
 let hatiPaksa: Hati | undefined // dari `/manul mood <nama>`, untuk mencoba
@@ -1318,6 +1322,38 @@ async function pindah($: EngineInterface, ke: Arah, jauh: number) {
   await update($, kucing, k => disuruh(k, ke, s, Math.random, jauh))
 }
 
+// Ambil berita kalau yang tersimpan sudah lewat JEDA_AMBIL. Topik 'mati' = tidak ambil apa-apa.
+async function ambilBerita($: EngineInterface): Promise<Berita | null> {
+  const kini = await $.clock.now()
+  const topik = ((await $.store.get('topikBerita')) ?? 'campur') as Topik | 'mati'
+  if (topik === 'mati') return (berita = null)
+  const simpanan = (await $.store.get('berita')) as (Berita & { dicoba?: number }) | undefined
+  if (simpanan?.topik === topik && (simpanan.bahasa ?? 'id') === bahasa) {
+    berita = simpanan
+    // `dicoba` mencegah sesi lain (atau percobaan gagal) memanggil model berkali-kali.
+    if (kini - Math.max(simpanan.waktu, simpanan.dicoba ?? 0) < (simpanan.kata.length ? JEDA_AMBIL : JEDA_AMBIL / 6)) return berita
+  }
+  const lama: Berita = simpanan?.topik === topik && (simpanan.bahasa ?? 'id') === bahasa ? simpanan : { topik, waktu: 0, judul: [], kata: [], bahasa }
+  await $.store.set('berita', { ...lama, dicoba: kini })
+  // Sumber yang gagal dilewati; yang lain tetap dipakai.
+  const daftar = await Promise.all(sumberTopik(topik, bahasa).map(u => $.http.fetch(u).then(r => (r.ok ? judulRss(r.text) : [])).catch(() => [] as string[])))
+  const judul = daftar.flat()
+  if (!judul.length) return berita
+  const hasil = await $.model.complete({ model: 'haiku', system: perintahBerita(topik, bahasa), prompt: judul.map(j => `- ${j}`).join('\n'), maxTokens: 300, timeoutMs: 20_000 })
+  const kata = hasil.isAnswered ? celetukanBerita(hasil.text) : []
+  if (!kata.length) return berita
+  berita = { topik, waktu: kini, judul, kata, bahasa }
+  await $.store.set('berita', berita)
+  return berita
+}
+
+// Nyeletuk satu berita, gantian.
+async function nyeletukBerita($: EngineInterface, b: Berita) {
+  const kata = b.kata[nomorBerita++ % b.kata.length]!
+  if (b.topik === 'bola' || /\b(bola|gol|liga|kalah|menang)\b/i.test(kata)) await peragakan($, 'bola', 4000)
+  await ngomong($, kata, 7000)
+}
+
 async function jawab($: EngineInterface, tanya: string, jauh: number) {
   const nomor = ++nomorTanya
   await update($, isHidden, () => false)
@@ -1331,7 +1367,7 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
   await ngomong($, berbobot(tanya) ? sembarang(MIKIR) : '', 20_000)
   const riwayat = obrolan.length ? `Earlier chat:\n${obrolan.join('\n')}\n\n` : ''
   const hasil = await $.model
-    .complete({ model: 'haiku', system: perintah(undi(Math.random), await $.clock.now(), hatiPaksa, bahasa), prompt: `${riwayat}${bahasa === 'en' ? 'Boss' : 'Bos'}: ${tanya}`, maxTokens: 120, timeoutMs: 15_000 })
+    .complete({ model: 'haiku', system: perintah(undi(Math.random), await $.clock.now(), hatiPaksa, bahasa), prompt: `${konteksBerita(berita, await $.clock.now())}${riwayat}${bahasa === 'en' ? 'Boss' : 'Bos'}: ${tanya}`, maxTokens: 120, timeoutMs: 15_000 })
     .catch(() => null) // model diblokir atau ditolak
   if (nomor !== nomorTanya) return
   const ke = hasil?.isAnswered ? tandaPindah(hasil.text) : null
@@ -1372,6 +1408,13 @@ export const register: Register = on => {
       }
       await update($, tick, n => n + 1)
       const kini = await $.clock.now()
+      // Tiap menit, selagi orangnya aktif: segarkan berita (di belakang layar, tidak menahan animasi).
+      const aktif = kini - kebiasaan.terakhir < 20 * 60_000
+      if (hitung % 600 === 50 && aktif && !(await read($, isHidden))) void ambilBerita($).catch(() => null)
+      // Tiap ±5 menit, kalau dia lagi duduk diam: satu celetukan berita.
+      if (hitung % 3000 === 1500 && aktif && masihHangat(berita, kini) && !(await read($, isHidden)) && !(await read($, jawaban))) {
+        if ((await read($, kucing)).aksi === 'duduk') await nyeletukBerita($, berita)
+      }
       const dijawab = await read($, jawaban)
       if (dijawab && kini >= dijawab.sampai) await update($, jawaban, () => null)
       const aksiSesaat = await read($, sesaat)
@@ -1422,6 +1465,24 @@ export const register: Register = on => {
       const penuh = e.presentation.isFullscreen
       if (bahasa === 'en') return { text: penuh ? 'There. You can also hover over him.' : 'There. Hover only works in fullscreen mode (/tui fullscreen).' }
       return { text: penuh ? 'Nih. Bisa juga arahin kursor ke dia.' : 'Nih. Hover kursor cuma jalan di mode fullscreen (/tui fullscreen).' }
+    }
+    // `/manul berita [campur|lokal|bola|teknologi|sains|mati]`: pilih topik, atau minta celetukan berita sekarang.
+    if (perintahnya === 'berita' || perintahnya === 'news') {
+      const en = bahasa === 'en'
+      if (nama === 'mati' || nama === 'off') {
+        await $.store.set('topikBerita', 'mati')
+        berita = null
+        return { text: en ? 'Fine, no more news.' : 'Oke, gua berhenti baca berita.' }
+      }
+      if (nama && !TOPIK.includes(nama as Topik)) return { text: en ? `Pick: /manul news ${TOPIK.join(' | ')} | off` : `Pilih: /manul berita ${TOPIK.join(' | ')} | mati` }
+      if (nama) await $.store.set('topikBerita', nama)
+      else if ((await $.store.get('topikBerita')) === 'mati') await $.store.set('topikBerita', 'campur')
+      await update($, isHidden, () => false)
+      const b = await ambilBerita($).catch(() => null)
+      if (!masihHangat(b, await $.clock.now()) || !b.kata.length) return { text: en ? 'No news yet. Try again in a bit.' : 'Belum dapet berita. Coba lagi bentar.' }
+      await nyeletukBerita($, b)
+      for (const j of b.judul.slice(0, 3)) $.ui.log(j)
+      return { text: en ? `News (${b.topik}) from Antara/BBC.` : `Berita ${b.topik}, sumber Antara/BBC.` }
     }
     // `/manul gelinding`: gelinding sampai kejedot.
     if (perintahnya === 'gelinding') {

@@ -280,7 +280,7 @@ export const SURUHAN = {
 } as const satisfies Record<string, Isi>
 
 // Bengong natap yang punya sambil ngomong sendiri.
-export const BENGONG: Isi = ['*natap* "bos lagi kerja"', '*melongo* "rajin amat"', '"liatin bos ah"', '*bengong* "serius bener"', '*natap lama* "hmm.."', '"ngetik mulu si bos"', '*kedip* "gua diliat ga?"', '*nopang dagu* "oh gitu"', '"bos keren juga ya"', '*melamun* "pika.."']
+export const BENGONG: Isi = ['"gitu doang, bos?"', '*lirik* "yakin tuh kode?"', '"gua sih bisa. males"', '*hela napas* "dasar manusia"', '"wow. terkesan. dikit"', '*natap* "bos lagi kerja"', '*melongo* "rajin amat"', '"liatin bos ah"', '*bengong* "serius bener"', '*natap lama* "hmm.."', '"ngetik mulu si bos"', '*kedip* "gua diliat ga?"', '*nopang dagu* "oh gitu"', '"bos keren juga ya"', '*melamun* "pika.."']
 
 // Cadangan menurut apa yang sedang dikerjakan Claude.
 export const UCAPAN: Record<Mood, string> = { santai: '*selonjoran* "santai~"', kerja: '*sok sibuk* "bentar.."', senang: '*tos* "beres!" \\o/' }

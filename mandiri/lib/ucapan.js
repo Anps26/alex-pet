@@ -269,7 +269,7 @@ exports.SURUHAN = {
     dumel: ['"awas nanti manggil"', '*ngedumel* "dasar.."', '"gua aduin sobat nih"', '*lirik* "nyesel kan lu"', '"gua mogok lucu"', '*gerutu* "bos galak"', '"ga usah elus2 gua"'],
 };
 // Bengong natap yang punya sambil ngomong sendiri.
-exports.BENGONG = ['*natap* "bos lagi kerja"', '*melongo* "rajin amat"', '"liatin bos ah"', '*bengong* "serius bener"', '*natap lama* "hmm.."', '"ngetik mulu si bos"', '*kedip* "gua diliat ga?"', '*nopang dagu* "oh gitu"', '"bos keren juga ya"', '*melamun* "pika.."'];
+exports.BENGONG = ['"gitu doang, bos?"', '*lirik* "yakin tuh kode?"', '"gua sih bisa. males"', '*hela napas* "dasar manusia"', '"wow. terkesan. dikit"', '*natap* "bos lagi kerja"', '*melongo* "rajin amat"', '"liatin bos ah"', '*bengong* "serius bener"', '*natap lama* "hmm.."', '"ngetik mulu si bos"', '*kedip* "gua diliat ga?"', '*nopang dagu* "oh gitu"', '"bos keren juga ya"', '*melamun* "pika.."'];
 // Cadangan menurut apa yang sedang dikerjakan Claude.
 exports.UCAPAN = { santai: '*selonjoran* "santai~"', kerja: '*sok sibuk* "bentar.."', senang: '*tos* "beres!" \\o/' };
 // Gelinding: berangkat, kejedot pinggir layar, lalu puyeng.
