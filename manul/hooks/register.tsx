@@ -15,6 +15,7 @@ import type { Gerak } from './gerak'
 import { GERAK_EN, HATI_EN, PILIHAN, TEKS, kenali, pilihBahasa, terjemah } from './bahasa'
 import type { Bahasa, Pilihan } from './bahasa'
 import { KENALAN } from './kenalan'
+import { ALAMAT_VERSI, KABAR_UPDATE, VERSI, lebihBaru, versiDari } from './versi'
 import { GAGAL, LEBAR_TEKS, MIKIR, NYAUT, UCAPAN, bungkus } from './ucapan'
 
 const mood = atom({ plugin: 'manul', key: 'mood' } as const, 'santai' as Mood)
@@ -1354,6 +1355,16 @@ async function nyeletukBerita($: EngineInterface, b: Berita) {
   await ngomong($, kata, 7000)
 }
 
+// Ada versi lebih baru di GitHub? Kasih tahu sekali tiap sesi dibuka.
+async function cekUpdate($: EngineInterface) {
+  const r = await $.http.fetch(ALAMAT_VERSI)
+  const baru = r.ok ? versiDari(r.text) : null
+  if (!baru || !lebihBaru(baru, VERSI)) return
+  await ngomong($, KABAR_UPDATE, 12_000)
+  $.ui.log(bahasa === 'en' ? `Alex ${baru} is out (you have ${VERSI}). Please update:` : `Alex ${baru} sudah ada (punyamu ${VERSI}). Silakan update:`)
+  $.ui.log(bahasa === 'en' ? 'git pull in the alex-pet folder, copy manul to ~/.claude/skills again, then /reload-plugins' : 'git pull di folder alex-pet, salin ulang manul ke ~/.claude/skills, lalu /reload-plugins')
+}
+
 async function jawab($: EngineInterface, tanya: string, jauh: number) {
   const nomor = ++nomorTanya
   await update($, isHidden, () => false)
@@ -1407,6 +1418,7 @@ export const register: Register = on => {
         }
       }
       await update($, tick, n => n + 1)
+      if (hitung === 30) void cekUpdate($).catch(() => null) // tiga detik setelah dibuka
       const kini = await $.clock.now()
       // Tiap menit, selagi orangnya aktif: segarkan berita (di belakang layar, tidak menahan animasi).
       const aktif = kini - kebiasaan.terakhir < 20 * 60_000

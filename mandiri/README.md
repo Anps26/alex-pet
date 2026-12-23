@@ -1,7 +1,7 @@
 # Alexander Maximus von Schwartz the 3rd (versi mandiri)
 
-Manul peliharaan yang hidup di terminal. Tidak butuh Claude Code, AI, atau internet.
-*A pet manul for your terminal. No Claude Code, AI or internet needed. English below.*
+Manul peliharaan yang hidup di terminal. Tidak butuh Claude Code atau AI. Internet cuma dipakai untuk cek versi baru (opsional).
+*A pet manul for your terminal. No Claude Code or AI needed; internet is only used to check for a new version. English below.*
 
 ## Jalankan
 

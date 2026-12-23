@@ -29,6 +29,8 @@ Details: [mandiri/README.md](mandiri/README.md).
 
 Versi Claude Code: hapus `~/.claude/skills/manul`, salin ulang folder `manul`, lalu `/reload-plugins`.
 
+Alex checks the version number on GitHub when he starts (nothing is sent) and tells you when a new one is out. / Alex ngecek nomor versi di GitHub waktu dibuka (tidak mengirim apa pun) dan memberi tahu kalau ada yang baru.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

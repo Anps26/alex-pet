@@ -1,6 +1,7 @@
 // Terjemahan Inggris untuk semua kalimat balon. Kuncinya kalimat Indonesia persis seperti di ucapan.ts, hati.ts, dan kucing.ts.
 // Bentuknya tetap *aksi* "ucapan" dan muat dua baris balon (dijaga oleh ucapan.test.ts). {n} dan {m} = angka.
 export const EN: Readonly<Record<string, string>> = {
+  '"ada update baru, bos!"': '"new update, boss!"',
   // sassy
   '"gitu doang, bos?"': '"that\'s it, boss?"',
   '*lirik* "yakin tuh kode?"': '*side-eye* "that code?"',

@@ -1,3 +1,4 @@
+import { lebihBaru } from './versi'
 import { expect, mock, test } from 'claude-code/testing'
 import { UCAP_HATI } from './hati'
 
@@ -280,4 +281,26 @@ test('berita: judul diambil, diolah Haiku sekali, lalu jadi celetukan; bisa dima
   expect((simpanan['berita'] as { kata: string[] }).kata).toEqual(['*nendang* "Arsenal menang lagi"', '*ngulet* "bosen ah"'])
   expect((await $.command.run({ ...perintah, args: 'berita mati' })).text).toMatch(/berhenti/)
   expect(simpanan['topikBerita']).toBe('mati')
+})
+
+test('versi baru di GitHub diberitahukan; versi yang sama diam', async ($, on) => {
+  const jam = mock.clock(on, { now: new Date(2026, 11, 23, 14, 0).getTime() })
+  on('command.register', () => ({ value: { command: 'manul' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  const simpanan: Record<string, unknown> = {}
+  on('store.get', (_, e) => ({ value: simpanan[e.key], version: 1 }))
+  on('store.set', (_, e) => {
+    simpanan[e.key] = e.value
+    return { value: { isSet: true, version: 2 } }
+  })
+  on('http.fetch', () => ({ value: { status: 200, ok: true, headers: {}, text: '{ "version": "99.0.0" }' } }))
+  const catatan: string[] = []
+  on('ui.log', (_, e) => {
+    catatan.push(JSON.stringify(e))
+    return { value: undefined }
+  })
+  await $.session.start({ cwd: '/tmp', isInteractive: true } as never)
+  await jam.advance(4000)
+  expect(catatan.some(c => c.includes('99.0.0'))).toBe(true)
+  expect([lebihBaru('0.7.1', '0.7.0'), lebihBaru('0.10.0', '0.9.9'), lebihBaru('0.7.0', '0.7.0'), lebihBaru('0.6.9', '0.7.0')]).toEqual([true, true, false, false])
 })

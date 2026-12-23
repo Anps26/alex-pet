@@ -1,3 +1,4 @@
+import { KABAR_UPDATE } from './versi'
 import { terjemah } from './bahasa'
 import { EN } from './en'
 import { UCAP_HATI } from './hati'
@@ -11,7 +12,7 @@ import { BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, GAGAL, HARIAN, MIKIR, NYAU
 const semua = (x: unknown): string[] => (typeof x === 'string' ? [x] : typeof x === 'object' && x !== null ? Object.values(x).flatMap(semua) : [])
 const dadu = (benih = 7) => () => (benih = (benih * 48271) % 2147483647) / 2147483647
 
-const KALIMAT = semua([BOLA_TERKINI, BOLA_UMUM, HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
+const KALIMAT = semua([KABAR_UPDATE, BOLA_TERKINI, BOLA_UMUM, HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
 
 test('semua kalimat muat di balon dan gayanya sama', () => {
   const kalimat = KALIMAT

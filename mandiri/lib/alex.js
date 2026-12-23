@@ -9,6 +9,7 @@ const ucapan_1 = require("./ucapan");
 const hati_1 = require("./hati");
 const gambar_1 = require("./gambar");
 const jawaban_1 = require("./jawaban");
+const versi_1 = require("./versi");
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -214,4 +215,14 @@ process.stdin.on('data', (d) => {
     }
 });
 process.on('SIGTERM', keluar);
+// Cek versi baru sekali waktu dibuka. Tanpa internet: diam saja.
+setTimeout(async () => {
+    try {
+        const r = await globalThis.fetch(versi_1.ALAMAT_VERSI, { signal: AbortSignal.timeout(5000) });
+        const baru = r.ok ? (0, versi_1.versiDari)(await r.text()) : null;
+        if (baru && (0, versi_1.lebihBaru)(baru, versi_1.VERSI))
+            bicara(bahasa === 'en' ? `"version ${baru} is out, git pull"` : `"ada versi ${baru}, git pull ya"`, 15_000);
+    }
+    catch { }
+}, 2000);
 setInterval(tik, 100);
