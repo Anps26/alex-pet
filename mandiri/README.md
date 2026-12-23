@@ -18,7 +18,7 @@ Ketik lalu Enter. Semua ketikan ditujukan ke dia.
 | --- | --- |
 | `apa kabar`, `ibu kota jepang apa`, `17 x 6` | menjawab dari daftar kalimat |
 | `sini` / `sono` | nyamperin / minggir lalu bete |
-| `rebahan`, `guling`, `joget`, `ngulet`, `injak`, `kepentok` | memperagakan |
+| `rebahan`, `guling`, `joget`, `ngulet`, `injak`, `kepentok`, `flip` | memperagakan |
 | `gelinding` | guling sampai kejedot pinggir layar |
 | `/elus`, `/bangun` | dielus, atau dibangunkan |
 | `/mood` | mood hari ini |

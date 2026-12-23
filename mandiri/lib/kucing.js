@@ -134,7 +134,7 @@ function lanjutGelinding(k, s, acak, jauh) {
 // Tingkah iseng yang pantas saat ini. Joget lebih sering hari Jumat, kopi hanya pagi atau begadang.
 function tingkah(k, s, acak, jauh) {
     const ngopi = s.bagian === 'pagi' || s.situasi.includes('begadang');
-    const daftar = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', ...(jauh > 0 ? ['gelinding'] : []), ...(s.hari === 5 ? ['joget', 'joget'] : []), ...(ngopi ? ['kopi', 'kopi'] : [])];
+    const daftar = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? ['gelinding'] : []), ...(s.hari === 5 ? ['joget', 'joget'] : []), ...(ngopi ? ['kopi', 'kopi'] : [])];
     const t = daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))];
     if (t === 'gelinding')
         return gelinding(k, s, acak, jauh);

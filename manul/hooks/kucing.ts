@@ -139,7 +139,7 @@ function lanjutGelinding(k: Kondisi, s: Suasana, acak: () => number, jauh: numbe
 // Tingkah iseng yang pantas saat ini. Joget lebih sering hari Jumat, kopi hanya pagi atau begadang.
 function tingkah(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kondisi {
   const ngopi = s.bagian === 'pagi' || s.situasi.includes('begadang')
-  const daftar: Tingkah[] = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', ...(jauh > 0 ? (['gelinding'] as const) : []), ...(s.hari === 5 ? (['joget', 'joget'] as const) : []), ...(ngopi ? (['kopi', 'kopi'] as const) : [])]
+  const daftar: Tingkah[] = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? (['gelinding'] as const) : []), ...(s.hari === 5 ? (['joget', 'joget'] as const) : []), ...(ngopi ? (['kopi', 'kopi'] as const) : [])]
   const t = daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))]!
   if (t === 'gelinding') return gelinding(k, s, acak, jauh)
   return mulai(k, t, 9, pilihKata([{ bobot: 1, isi: TINGKAH[t] }], s.bagian, k.riwayat ?? [], acak))

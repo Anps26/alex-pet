@@ -1,6 +1,9 @@
 // Terjemahan Inggris untuk semua kalimat balon. Kuncinya kalimat Indonesia persis seperti di ucapan.ts, hati.ts, dan kucing.ts.
 // Bentuknya tetap *aksi* "ucapan" dan muat dua baris balon (dijaga oleh ucapan.test.ts). {n} dan {m} = angka.
 export const EN: Readonly<Record<string, string>> = {
+  '*hup* "manul flip!"': '*hup* "manul flip!"',
+  '*gedebuk* "10/10, bos"': '*thud* "10/10, boss"',
+  '*telentang* "sengaja itu"': '*belly up* "meant to do that"',
   // gelinding, injak ekor, kepentok
   '*ancang2* "gelinding ah"': '*revs up* "rolling!"',
   '*muter* "wuhuuu~"': '*spins* "wheee~"',

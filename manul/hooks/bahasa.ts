@@ -43,6 +43,7 @@ export function terjemah(kata: string, bahasa: Bahasa): string {
 export const GERAK_EN: Record<Gerak, readonly string[]> = {
   injak: ['tail'],
   kepentok: ['bonk'],
+  flip: ['flip', 'backflip'],
   mikir: ['think', 'thinking'],
   loncat: ['jump', 'hop'],
   ngulet: ['stretch'],

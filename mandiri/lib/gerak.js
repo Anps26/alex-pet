@@ -6,7 +6,7 @@ exports.GERAK = void 0;
 exports.merem = merem;
 exports.bingkaiGelinding = bingkaiGelinding;
 exports.gerak = gerak;
-exports.GERAK = ['mikir', 'loncat', 'ngulet', 'bola', 'ngetik', 'joget', 'kaget', 'ngintip', 'kupu', 'kardus', 'kopi', 'selimut', 'guling', 'injak', 'kepentok'];
+exports.GERAK = ['mikir', 'loncat', 'ngulet', 'bola', 'ngetik', 'joget', 'kaget', 'ngintip', 'kupu', 'kardus', 'kopi', 'selimut', 'guling', 'injak', 'kepentok', 'flip'];
 const KOSONG = '.'.repeat(40);
 function tempel(baris, x, y, pola) {
     return baris.map((r, i) => {
@@ -238,6 +238,23 @@ function gerak(nama, t, d) {
             const i = f(2, 3);
             const pusing = merem(duduk);
             return tempel(tempel(tempel(pusing, 6 + i * 3, 0, BINTANG), 20 - i * 3, 1, BINTANG), 13, 3, ['.pp.', 'pppp']);
+        }
+        case 'flip': {
+          // Dari video "manul flip": rebahan, bangun, nyungsep kepala duluan, jungkir, mendarat telentang.
+          const i = t % 46
+          if (i < 8) return d.rebah[0]
+          if (i < 11) return geser(duduk, 1)
+          if (i < 14) return condong(geser(merem(duduk), 3), 7)
+          if (i < 26) {
+            const n = Math.floor((i - 14) / 2)
+            const putar = bola(13 + n * 2, ((n + 1) * Math.PI) / 3, 1)
+            return geser(putar, [-1, -2, -2, -2, -1, 0][n])
+          }
+          const balik = telentang(i < 38 ? duduk : merem(duduk))
+          // Mendarat: debu di kiri-kanan. Lalu kaki menggapai, lalu pasrah.
+          if (i < 29) return tempel(tempel(geser(balik, 1), 0, 17, ['.ll.', 'llll']), 30, 17, ['.ll.', 'llll'])
+          const y = i < 38 ? f(2, 2) : 1
+          return tempel(tempel(balik, 5, y, PAW), 19, i < 38 ? 1 - y : 1, PAW);
         }
         case 'selimut': {
             const b = d.rebah[f(15, d.rebah.length)];

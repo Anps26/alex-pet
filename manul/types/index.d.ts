@@ -1,5 +1,5 @@
 // Kegiatan iseng yang dipilih sendiri.
-export type Tingkah = 'gelinding' | 'injak' | 'kepentok' | 'ngulet' | 'bola' | 'joget' | 'ngintip' | 'kupu' | 'kardus' | 'kopi'
+export type Tingkah = 'gelinding' | 'injak' | 'kepentok' | 'flip' | 'ngulet' | 'bola' | 'joget' | 'ngintip' | 'kupu' | 'kardus' | 'kopi'
 export type Mood = 'santai' | 'kerja' | 'senang'
 export type Gaya = 'jalan' | 'duduk' | 'guling' | 'ekor' | 'makan' | 'tidur' | 'nguap' | 'jilat' | Tingkah
 export type Ngoding = { mulai: number; terakhir: number; berikut: number; sampai: number }

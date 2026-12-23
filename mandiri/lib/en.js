@@ -4,6 +4,9 @@ exports.EN = void 0;
 // Terjemahan Inggris untuk semua kalimat balon. Kuncinya kalimat Indonesia persis seperti di ucapan.ts, hati.ts, dan kucing.ts.
 // Bentuknya tetap *aksi* "ucapan" dan muat dua baris balon (dijaga oleh ucapan.test.ts). {n} dan {m} = angka.
 exports.EN = {
+    '*hup* "manul flip!"': '*hup* "manul flip!"',
+    '*gedebuk* "10/10, bos"': '*thud* "10/10, boss"',
+    '*telentang* "sengaja itu"': '*belly up* "meant to do that"',
     '*NYIT* "ekor gua!!"': '*SQUISH* "my tail!!"',
     '*nginjek* "aww siapa?!"': '*steps* "ow, who?!"',
     '*niup ekor* "oh, gua"': '*blows* "oh, me"',

@@ -64,7 +64,7 @@ These need his name. Freer sentences work too, such as `lex keep me company` or 
 - `/manul`: hide or show him.
 - `lex gelinding` or `/manul gelinding`: he rolls, bonks the screen edge, complains, and carries on. `/manul tail` and `/manul bonk` are his other mishaps.
 - `/manul mood`: today's mood. It changes daily: normal, lazy, clingy, cheerful, grumpy.
-- `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll.
+- `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll, flip.
 - Click him: pet him, or wake him if he is asleep.
 - After about an hour of non-stop coding he tells you to take a break, then repeats every 15 minutes. The count resets when you pause for more than 10 minutes.
 

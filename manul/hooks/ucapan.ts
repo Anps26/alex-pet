@@ -255,6 +255,7 @@ export const GAGAL: Isi = ['*bengong* "otak gua libur"', '*nguap* "males, ulang 
 export const TINGKAH = {
   injak: ['*NYIT* "ekor gua!!"', '*nginjek* "aww siapa?!"', '*niup ekor* "oh, gua"'],
   kepentok: ['*PLETAK* "apaan sih"', '*TUK* "siapa lempar?!"', '*ngusap* "benjol lagi"'],
+  flip: ['*hup* "manul flip!"', '*gedebuk* "10/10, bos"', '*telentang* "sengaja itu"'],
   ngulet: ['*ngulet* "enak bener"', '*molor* "panjang gua"'],
   bola: ['*tepok bola* "gol!"', '*ngejar* "sini lu, bola"', '*plak* "3-0, bos"'],
   joget: ['*goyang* "asik~"', '*joget* "tarik mang"', '*geol* "jangan liat"'],

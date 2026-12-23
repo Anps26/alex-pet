@@ -43,6 +43,7 @@ function terjemah(kata, bahasa) {
 exports.GERAK_EN = {
     injak: ['tail'],
     kepentok: ['bonk'],
+    flip: ['flip', 'backflip'],
     mikir: ['think', 'thinking'],
     loncat: ['jump', 'hop'],
     ngulet: ['stretch'],
