@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { disuruh, BABAK, BELUM_NGODING, LAHIR, LAMA_NGOMEL, babak, bangunkan, catat, cek, maju, pilih, munculkan, elus, SPESIAL, suasana } from './kucing'
+import { disuruh, BABAK, BELUM_NGODING, LAHIR, LAMA_NGOMEL, babak, bangunkan, catat, cek, maju, pilih, munculkan, elus, SPESIAL, suasana, energiBar } from './kucing'
 import { HARIAN } from './ucapan'
 
 const pas = (jam: number, hari = 1) => suasana(jam, hari)
@@ -157,4 +157,26 @@ test('disuruh ke sobat: jalan ke kanan, tidak bete, diam di sana', () => {
   expect([k.x, k.kesal, k.aksi]).toEqual([60, undefined, 'duduk'])
   for (let i = 0; i < 600; i++) k = maju(k, s, acak, 60)
   expect(k.x).toBe(60)
+})
+
+test('energy bar: isinya ikut energi, tulisan recharging hanya waktu tidur', () => {
+  expect([energiBar(42, false, 0).isi.length, energiBar(42, false, 0).kosong.length, energiBar(42, false, 0).persen]).toEqual([4, 6, '42%'])
+  expect(energiBar(42, false, 0).catatan).toBe('')
+  expect(energiBar(42, true, 10).catatan).toBe('recharging energy..')
+  expect([energiBar(42, true, 10).isi.length, energiBar(42, true, 5).isi.length]).toEqual([4, 5])
+  expect(energiBar(140, false, 0).persen).toBe('100%')
+})
+
+test('seharian dia mangkal di mana saja, bukan cuma di dua ujung', () => {
+  let benih = 11
+  const acak = () => (benih = (benih * 48271) % 2147483647) / 2147483647
+  let k = LAHIR
+  const ember = [0, 0, 0, 0, 0]
+  for (let i = 0; i < 2 * 3600 * 10; i++) {
+    k = maju(k, suasana([9, 14, 18, 22][Math.floor(i / 18000) % 4]!, 3), acak, 140)
+    if (k.aksi !== 'jalan' && k.aksi !== 'gelinding') ember[k.x <= 2 ? 0 : k.x >= 138 ? 4 : k.x < 47 ? 1 : k.x < 93 ? 2 : 3]!++
+  }
+  const total = ember.reduce((a, b) => a + b)
+  for (const n of ember.slice(1, 4)) expect(n / total > 0.03).toBe(true)
+  expect((ember[1]! + ember[2]! + ember[3]!) / total > 0.5).toBe(true)
 })

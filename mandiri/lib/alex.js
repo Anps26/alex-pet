@@ -51,6 +51,7 @@ let ngoding = kucing_1.BELUM_NGODING;
 let sesaat = null;
 let jawaban = null;
 let ketikan = '';
+let intipEnergi = 0;
 let t = 0;
 let jauh = 40;
 const sembarang = (a) => a[Math.floor(Math.random() * a.length)];
@@ -81,6 +82,10 @@ function kirim(teks) {
     if (/^\/?mood$/.test(kecil))
         return bicara(`mood: ${(0, hati_1.hatiHari)(kini)}`, 5000);
     jawaban = null;
+    if (/^\/?(energi|energy)$/.test(kecil)) {
+        intipEnergi = kini + 6000;
+        return;
+    }
     if (/^\/?(elus|pet)$/.test(kecil)) {
         k = (0, kucing_1.elus)(k, s0(), Math.random);
         return;
@@ -149,16 +154,18 @@ function gambar() {
     else if (tambahan)
         bingkai = (0, gerak_1.gerak)(tambahan, t, { duduk: gambar_1.DUDUK, rebah: gambar_1.REBAH });
     else if (k.kesal)
-        bingkai = gambar_1.NGAMBEK[Math.floor(t / 4) % gambar_1.NGAMBEK.length];
+        bingkai = (0, gerak_1.kibas)(gambar_1.NGAMBEK[Math.floor(t / 4) % gambar_1.NGAMBEK.length], t, 2);
     else if (gaya === 'jalan')
         bingkai = gambar_1.JALAN[Math.floor(t / 2) % gambar_1.JALAN.length].map(b => (k.arah === -1 ? [...b].reverse().join('') : b));
     else if (gaya === 'makan')
-        bingkai = gambar_1.MAKAN[Math.floor(t / 3) % gambar_1.MAKAN.length];
+        bingkai = (0, gerak_1.kibas)(gambar_1.MAKAN[Math.floor(t / 3) % gambar_1.MAKAN.length], t, 6);
     else if (gaya === 'tidur')
-        bingkai = gambar_1.REBAH[Math.floor(t / 15) % gambar_1.REBAH.length];
+        bingkai = (0, gerak_1.kedutEkor)(gambar_1.REBAH[Math.floor(t / 15) % gambar_1.REBAH.length], t);
     else
         bingkai = (0, gambar_1.pose)(gaya, m, t, false);
-    const mentah = jawaban ? jawaban.kata : galak ? galak.kata : k.tampil === 0 ? '' : gaya === 'tidur' && !k.kesal ? ['z', 'z Z', 'z Z z'][Math.floor(t / 8) % 3] : k.kata;
+    const tidur = gaya === 'tidur' && !k.kesal;
+    const bar = (0, kucing_1.energiBar)(k.energi, tidur, t);
+    const mentah = jawaban ? jawaban.kata : galak ? galak.kata : k.tampil === 0 ? '' : tidur ? (k.energi < 100 ? `z Z ${bar.catatan}` : ['z', 'z Z', 'z Z z'][Math.floor(t / 8) % 3]) : k.kata;
     const ucap = (0, jawab_1.omongan)((0, bahasa_1.terjemah)(mentah, bahasa));
     // Jawaban panjang dibungkus lebih lebar daripada celetukan.
     const lebar = Math.min(ucap.length > ucapan_1.LEBAR_TEKS * 2 ? 44 : ucapan_1.LEBAR_TEKS, kolom - 4);
@@ -166,7 +173,9 @@ function gambar() {
     const geser = ' '.repeat(Math.max(0, Math.min(x, kolom - lebar - 3)));
     const kepala = Array.from({ length: Math.max(0, 6 - balon.length) }, () => '').concat(balon.slice(0, 6).map(b => geser + b));
     const badan = Array.from({ length: bingkai.length / 2 }, (_, y) => ' '.repeat(x) + (0, gambar_1.potongan)(bingkai[y * 2], bingkai[y * 2 + 1]).map(c => `${c.fg ? sgr(c.fg, false) : ''}${c.bg ? sgr(c.bg, true) : ''}${c.isi}\x1b[0m`).join(''));
-    const bantuan = bahasa === 'en' ? 'type to talk · come here · go away · roll · gelinding · /pet · /mood · /lang · /quit' : 'ketik buat ngobrol · sini · sono · guling · gelinding · /elus · /mood · /lang · /keluar';
+    if (tidur || Date.now() < intipEnergi)
+        badan.unshift(' '.repeat(x + 4) + `${sgr(bar.warna, false)}⚡${bar.isi}${sgr('#565f89', false)}${bar.kosong}${sgr(bar.warna, false)} ${bar.persen}\x1b[0m`);
+    const bantuan = bahasa === 'en' ? 'type to talk · come here · go away · roll · gelinding · /pet · /energy · /mood · /lang · /quit' : 'ketik buat ngobrol · sini · sono · guling · gelinding · /elus · /energi · /mood · /lang · /keluar';
     const bawah = [`> ${ketikan.slice(-(kolom - 4))}\x1b[7m \x1b[0m`, `\x1b[2m${bantuan.slice(0, kolom - 1)}\x1b[0m`];
     const semua = [...kepala, ...badan, ...bawah];
     const atas = Math.max(0, tinggi - semua.length);

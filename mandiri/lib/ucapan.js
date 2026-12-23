@@ -245,8 +245,8 @@ exports.GAGAL = ['*bengong* "otak gua libur"', '*nguap* "males, ulang dong"', '*
 // Celetukan untuk tiap tingkah.
 exports.TINGKAH = {
     injak: ['*NYIT* "ekor gua!!"', '*nginjek* "aww siapa?!"', '*niup ekor* "oh, gua"'],
-    flip: ['*hup* "manul flip!"', '*gedebuk* "10/10, bos"', '*telentang* "sengaja itu"'],
     kepentok: ['*PLETAK* "apaan sih"', '*TUK* "siapa lempar?!"', '*ngusap* "benjol lagi"'],
+    flip: ['*hup* "manul flip!"', '*gedebuk* "10/10, bos"', '*telentang* "sengaja itu"'],
     ngulet: ['*ngulet* "enak bener"', '*molor* "panjang gua"'],
     bola: ['*tepok bola* "gol!"', '*ngejar* "sini lu, bola"', '*plak* "3-0, bos"'],
     joget: ['*goyang* "asik~"', '*joget* "tarik mang"', '*geol* "jangan liat"'],

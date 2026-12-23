@@ -88,7 +88,7 @@ test('elus berkali-kali tidak mengulang kalimat yang sama', () => {
 
 test('pagi lebih sering sarapan, tengah malam jarang guling', () => {
   expect(pilih({ ...LAHIR, lapar: 58 }, suasana(8, 2), () => 0.99, 60).aksi).toBe('makan')
-  expect(pilih({ ...LAHIR, lapar: 58 }, suasana(16, 2), () => 0.99, 60).aksi).toBe('duduk')
+  expect(pilih({ ...LAHIR, lapar: 58 }, suasana(16, 2), () => 0.99, 60).aksi === 'makan').toBe(false) // sore belum lapar: duduk atau pindah tempat
   const hitung = (jam: number) => {
     const acak = dadu(jam + 1)
     return Array.from({ length: 1000 }, () => pilih({ ...LAHIR, iseng: 90 }, suasana(jam, 2), acak, 60).aksi).filter(a => a === 'guling').length

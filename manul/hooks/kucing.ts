@@ -27,7 +27,7 @@ const batas = (n: number) => Math.max(0, Math.min(100, n))
 export const LAMA_CELETUK = 30 // tik: celetukan sehari-hari tampil 3 detik, lalu dia diam
 
 function mulai(k: Kondisi, aksi: Gaya, detik: number, kata: string): Kondisi {
-  return { ...k, aksi, sisa: detik * DETIK, kata, spesial: undefined, tampil: LAMA_CELETUK, bengong: undefined, jedot: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-INGAT) }
+  return { ...k, aksi, sisa: detik * DETIK, kata, spesial: undefined, tampil: LAMA_CELETUK, bengong: undefined, jedot: undefined, target: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-INGAT) }
 }
 
 // Celetukan khas mood hari ini, kalau ada untuk topik itu.
@@ -100,7 +100,7 @@ export function disuruh(k: Kondisi, ke: 'sini' | 'sono' | 'sobat' | 'rebah' | 'g
   // Disuruh rebahan: langsung rebah di tempat, semenit.
   if (ke === 'rebah') return { ...mulai(k, 'tidur', 60, 'z z Z'), kesal: undefined, tujuan: undefined, tengah: undefined, tampil: undefined, selimut: false, spesial: k.spesial }
   const sudah = ke === 'sini' ? k.x <= 0 : k.x >= jauh
-  const awal: Kondisi = { ...k, tujuan: ke, kesal: undefined, x: Math.min(k.x, jauh) }
+  const awal: Kondisi = { ...k, tujuan: ke, target: undefined, kesal: undefined, x: Math.min(k.x, jauh) }
   if (sudah) return sampaiTujuan(awal, s, acak)
   return { ...mulai(awal, 'jalan', 1, kataSuruhan(k, ke, s, acak)), spesial: k.spesial, arah: ke === 'sini' ? -1 : 1, tampil: LAMA_BALON, tengah: Math.round((awal.x + (ke === 'sini' ? 0 : jauh)) / 2) }
 }
@@ -146,6 +146,17 @@ function tingkah(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kond
 }
 
 // Memilih kegiatan berikutnya setelah yang sekarang selesai.
+export const PELUANG_PINDAH = 0.3
+const JARAK_JALAN = 12 // kolom; lebih dekat dari ini tidak kelihatan pindah
+
+export function jalanSantai(k: Kondisi, acak: () => number, jauh: number): Kondisi {
+  const x = Math.min(k.x, jauh)
+  let target = Math.floor(acak() * (jauh + 1))
+  if (Math.abs(target - x) < JARAK_JALAN) target = x < jauh / 2 ? x + JARAK_JALAN * 2 : x - JARAK_JALAN * 2
+  target = Math.max(0, Math.min(jauh, target))
+  return { ...mulai({ ...k, x }, 'jalan', 1, ''), riwayat: k.riwayat, target, arah: target > x ? 1 : -1, tampil: 0 }
+}
+
 export function pilih(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kondisi {
   const selera = SELERA[s.bagian]
   const watak = WATAK[s.hati ?? 'biasa']
@@ -173,7 +184,8 @@ export function pilih(k: Kondisi, s: Suasana, acak: () => number, jauh: number):
   // Baru main kalau iseng, atau memang jamnya aktif.
   if (k.iseng > selera.iseng || (s.waktu === 'aktif' && acak() < 0.5)) {
     const r = acak()
-    if (r < 0.45 && jauh > 0) {
+    if (r >= 0.15 && r < 0.45 && jauh >= JARAK_JALAN * 2) return { ...jalanSantai(k, acak, jauh), iseng: batas(k.iseng - 25) }
+    if (r < 0.15 && jauh > 0) {
       const keKanan = k.x < jauh / 2
       return { ...mulai(k, 'jalan', 1, ucapsobat(k, keKanan ? 'pergi' : 'pulang', s, acak)), arah: keKanan ? 1 : -1, iseng: batas(k.iseng - 25) }
     }
@@ -187,6 +199,7 @@ export function pilih(k: Kondisi, s: Suasana, acak: () => number, jauh: number):
   if (r < selera.bersih) return mulai(k, 'jilat', 10, ucap(k, 'bersih', s, acak))
   // Cuma duduk, lama. Seringnya bengong natap yang punya.
   const d = acak()
+  if (d >= 1 - PELUANG_PINDAH && jauh >= JARAK_JALAN * 2) return jalanSantai(k, acak, jauh)
   const lama = Math.round((25 + Math.floor(d * 30)) * watak.diam)
   if (d < 0.4) return mulai(k, 'duduk', lama, kata('santai'))
   return { ...mulai(k, 'duduk', lama, pilihKata([{ bobot: 50, isi: khas(s, 'bengong') }, { bobot: 50, isi: BENGONG }], s.bagian, k.riwayat ?? [], acak)), bengong: true }
@@ -226,7 +239,8 @@ export function maju(lama: Kondisi, s: Suasana, acak: () => number, jauh: number
   if (baru.aksi === 'jalan') {
     const x = Math.max(0, Math.min(jauh, baru.x + baru.arah))
     baru = { ...baru, x }
-    const sampai = baru.arah === 1 ? x >= jauh : x <= 0
+    const ujung = baru.target === undefined ? (baru.arah === 1 ? jauh : 0) : Math.min(jauh, baru.target)
+    const sampai = baru.arah === 1 ? x >= ujung : x <= ujung
     if (!sampai) {
       if (!baru.tujuan || x !== baru.tengah) return baru
       // Di tengah jalan: satu dumelan lagi.
@@ -234,6 +248,8 @@ export function maju(lama: Kondisi, s: Suasana, acak: () => number, jauh: number
       return { ...baru, kata, tampil: LAMA_BALON, tengah: undefined, riwayat: [...(baru.riwayat ?? []), kata].slice(-INGAT) }
     }
     if (baru.tujuan) return sampaiTujuan(baru, s, acak)
+    // Sampai di tempat pilihannya sendiri: duduk saja, tanpa komentar.
+    if (baru.target !== undefined) return { ...mulai(baru, 'duduk', 8, ''), riwayat: baru.riwayat, tampil: 0 }
     return mulai(baru, 'duduk', 8, ucapsobat(baru, baru.arah === 1 ? 'sampai' : 'nyampe', s, acak))
   }
 
@@ -286,4 +302,20 @@ export function bangunkan(k: Kondisi, s: Suasana, acak: () => number): Kondisi {
   if (k.aksi !== 'tidur' || k.kesal) return k
   const kata = ucap(k, 'gerutu', s, acak)
   return { ...k, kesal: 5 * DETIK, tampil: undefined, kata, riwayat: [...(k.riwayat ?? []), kata].slice(-INGAT) }
+}
+
+// Energy bar di atas kepalanya. Waktu tidur dia mengisi ulang.
+export const KOTAK_ENERGI = 10
+export function energiBar(energi: number, tidur: boolean, t: number) {
+  const persen = Math.round(Math.max(0, Math.min(100, energi)))
+  // Waktu tidur, kotak yang sedang diisi berkedip.
+  const isi = Math.round((persen * KOTAK_ENERGI) / 100)
+  const tampak = Math.min(KOTAK_ENERGI, isi + (tidur && persen < 100 && Math.floor(t / 5) % 2 ? 1 : 0))
+  return {
+    isi: '▰'.repeat(tampak),
+    kosong: '▱'.repeat(KOTAK_ENERGI - tampak),
+    persen: `${persen}%`,
+    warna: tidur ? '#7dcfff' : persen > 50 ? '#9ece6a' : persen > 20 ? '#e0af68' : '#f7768e',
+    catatan: tidur ? `recharging energy${'.'.repeat(Math.floor(t / 5) % 4)}` : '',
+  } as const
 }

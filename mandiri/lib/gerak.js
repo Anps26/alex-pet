@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.GERAK = void 0;
 exports.merem = merem;
 exports.bingkaiGelinding = bingkaiGelinding;
+exports.kibas = kibas;
+exports.kedutEkor = kedutEkor;
 exports.gerak = gerak;
 exports.GERAK = ['mikir', 'loncat', 'ngulet', 'bola', 'ngetik', 'joget', 'kaget', 'ngintip', 'kupu', 'kardus', 'kopi', 'selimut', 'guling', 'injak', 'kepentok', 'flip'];
 const KOSONG = '.'.repeat(40);
@@ -52,6 +54,15 @@ const SAYAP = [
     ['bb...bb', 'bbbobbb', '.bbobb.', '..bob..'],
     ['..b.b..', '..bbb..', '...b...', '.......'],
 ];
+// Badan tanpa ekor, supaya ekornya bisa digambar di tempat lain.
+const tanpaEkor = (baris) => baris.map((r, y) => (y < 6 ? r : y < 14 ? r.slice(0, 29).padEnd(40, '.') : (r.slice(0, 25) + 'o').padEnd(40, '.')));
+const EKOR_LANTAI = ['oooooooooooooo.', 'ggddggddggkkkko', 'llddllddllkkkko', 'oooooooooooooo.'];
+const EKOR_GEPENG = ['...........ooo.', '..........okkko', 'ooooooooookkkko', 'gdgdgdgdgdgoooo'];
+const EKOR_BERDIRI = [
+    '......ooo...', '.....ommmo..', '.....omwmo..', '.....ommmo..', '.....okkko..', '.....oddo...', '....ogggo...', '....oddo....', '...ogggo....', '...oddo.....', '..ogggo.....', '.ogddo......', 'ogggo.......', 'oooo........',
+];
+const KAKI_ANGKAT = ['......ooo.', '.....owwwo', '....ogwwwo', '...ogggoo.', '..ogggo...', '.ogggo....', 'ogggo.....'];
+const KAKI_INJAK = ['oooo......', 'oggggo....', '.oggggo...', '..ogggooo.', '...ogowwwo', '....owwwwo'];
 const PANCI = ['...oooooooooo...', 'oooobbbbbbbboooo', 'owwobbbbbbbboooo', 'oooobbbbbbbboooo', '...obbbbbbbbo...', '...oooooooooo...'];
 const UAP = [['.w..', '..w.', '.w..'], ['..w.', '.w..', '..w.']];
 const MUG = ['ooooooo..', 'oeeeeeooo', 'ommmmmo.o', 'ommmmmooo', 'ommmmmo..', '.ooooo...'];
@@ -139,8 +150,35 @@ function bingkaiGelinding(t, x, jauh, arah, jedot, duduk) {
         gambar = tempel(gambar, belakang(geserNya + (t % 2)), y, ['llll']);
     return tempel(gambar, belakang(t % 3), 18, t % 2 ? ['.ll.', 'l..l'] : ['l...', '..ll']);
 }
+// Ekor duduk mengibas: ujungnya bergeser paling jauh, pangkalnya tetap. `tempo` = tik per langkah, disamakan dengan irama gerakannya.
+function kibas(baris, t, tempo) {
+    const arah = [0, 1, 0, -1][Math.floor(t / tempo) % 4];
+    if (!arah)
+        return baris;
+    return baris.map((r, y) => {
+        const jauh = y < 6 || y > 13 ? 0 : y <= 10 ? 2 * arah : arah;
+        if (!jauh)
+            return r;
+        const hasil = [...r.slice(0, 29).padEnd(40, '.')];
+        for (let x = 29; x < 40; x++) {
+            const c = r[x];
+            if (c !== '.' && x + jauh < 40 && (x + jauh >= 29 || hasil[x + jauh] === '.'))
+                hasil[x + jauh] = c;
+        }
+        return hasil.join('');
+    });
+}
+// Waktu tidur: sesekali ujung ekornya berkedut, naik satu piksel.
+function kedutEkor(baris, t) {
+    if (Math.floor(t / 4) % 8 > 1)
+        return baris;
+    return baris.map((r, y) => (y < 13 || y > 17 ? r : r.slice(0, 12) + [...r.slice(12, 20)].map((c, i) => (baris[y + 1][12 + i] === '.' ? c : baris[y + 1][12 + i])).join('') + r.slice(20)));
+}
+// Irama ekor tiap gerakan (tik per langkah); yang tidak disebut memakai 5.
+const IRAMA = { joget: 3, kaget: 1, loncat: 2, ngetik: 4, bola: 3, kupu: 3, ngulet: 8, selimut: 10, mikir: 6 };
 function gerak(nama, t, d) {
-    const duduk = d.duduk;
+    // injak punya gambar ekornya sendiri.
+    const duduk = nama === 'injak' ? d.duduk : kibas(d.duduk, t, IRAMA[nama] ?? 5);
     const f = (tempo, n) => Math.floor(t / tempo) % n;
     switch (nama) {
         case 'mikir': {
@@ -216,17 +254,19 @@ function gerak(nama, t, d) {
             return [condong(duduk, 4), condong(senang, 9), kaki(0), kaki(1), condong(senang, -3), duduk][f(3, 6)];
         }
         case 'injak': {
-            // Nginjek ekor sendiri: kaki turun, loncat kesakitan, lalu manyun niup ekor.
-            const fase = f(7, 5);
-            if (fase === 0)
-                return tempel(angkatKanan(duduk), 29, 11, CAKAR);
-            if (fase === 1)
-                return tempel(angkatKanan(duduk), 29, 15, CAKAR);
-            if (fase < 4) {
-                const sakit = geser(tempel(duduk, 12, 12, MANGAP), fase === 2 ? -2 : -1);
-                return tempel(tempel(tempel(sakit, 29, 16, CAKAR), 31, 11, ['mmm', 'mmm']), 36, 3, SERU);
+            // Ekor digelar di lantai, kaki diangkat tinggi, BRAK diinjek: loncat, lalu niup ujungnya yang bengkak.
+            const fase = f(5, 10);
+            const badan = tanpaEkor(duduk);
+            if (fase < 2)
+                return tempel(tempel(badan, 24, 15, EKOR_LANTAI), 22, 8 - f(2, 2), KAKI_ANGKAT);
+            if (fase === 2)
+                return tempel(tempel(tempel(badan, 24, 15, EKOR_GEPENG), 23, 12, KAKI_INJAK), 34, 7, SERU);
+            if (fase < 6) {
+                const tinggi = fase === 4 ? -3 : -2;
+                const kaget = tempel(geser(tempel(badan, 12, 12, MANGAP), tinggi), 37, 0, SERU);
+                return tempel(kaget, 26, 4 + f(1, 2), EKOR_BERDIRI);
             }
-            return tempel(merem(duduk), 30, 3 + f(2, 2), UAP[0]);
+            return tempel(tempel(tempel(merem(badan), 26, 6, EKOR_BERDIRI), 7, 10 + f(3, 3), ['b', 'b']), 33, 2 + f(2, 2), UAP[0]);
         }
         case 'kepentok': {
             // Panci jatuh ke kepala, gepeng sebentar, lalu keliling bintang.
@@ -240,21 +280,25 @@ function gerak(nama, t, d) {
             return tempel(tempel(tempel(pusing, 6 + i * 3, 0, BINTANG), 20 - i * 3, 1, BINTANG), 13, 3, ['.pp.', 'pppp']);
         }
         case 'flip': {
-          // Dari video "manul flip": rebahan, bangun, nyungsep kepala duluan, jungkir, mendarat telentang.
-          const i = t % 46
-          if (i < 8) return d.rebah[0]
-          if (i < 11) return geser(duduk, 1)
-          if (i < 14) return condong(geser(merem(duduk), 3), 7)
-          if (i < 26) {
-            const n = Math.floor((i - 14) / 2)
-            const putar = bola(13 + n * 2, ((n + 1) * Math.PI) / 3, 1)
-            return geser(putar, [-1, -2, -2, -2, -1, 0][n])
-          }
-          const balik = telentang(i < 38 ? duduk : merem(duduk))
-          // Mendarat: debu di kiri-kanan. Lalu kaki menggapai, lalu pasrah.
-          if (i < 29) return tempel(tempel(geser(balik, 1), 0, 17, ['.ll.', 'llll']), 30, 17, ['.ll.', 'llll'])
-          const y = i < 38 ? f(2, 2) : 1
-          return tempel(tempel(balik, 5, y, PAW), 19, i < 38 ? 1 - y : 1, PAW);
+            // Dari video "manul flip": rebahan, bangun, nyungsep kepala duluan, jungkir, mendarat telentang.
+            const i = t % 46;
+            if (i < 8)
+                return d.rebah[0];
+            if (i < 11)
+                return geser(duduk, 1);
+            if (i < 14)
+                return condong(geser(merem(duduk), 3), 7);
+            if (i < 26) {
+                const n = Math.floor((i - 14) / 2);
+                const putar = bola(13 + n * 2, ((n + 1) * Math.PI) / 3, 1);
+                return geser(putar, [-1, -2, -2, -2, -1, 0][n]);
+            }
+            const balik = telentang(i < 38 ? duduk : merem(duduk));
+            // Mendarat: debu di kiri-kanan. Lalu kaki menggapai, lalu pasrah.
+            if (i < 29)
+                return tempel(tempel(geser(balik, 1), 0, 17, ['.ll.', 'llll']), 30, 17, ['.ll.', 'llll']);
+            const y = i < 38 ? f(2, 2) : 1;
+            return tempel(tempel(balik, 5, y, PAW), 19, i < 38 ? 1 - y : 1, PAW);
         }
         case 'selimut': {
             const b = d.rebah[f(15, d.rebah.length)];

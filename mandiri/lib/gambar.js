@@ -4,6 +4,7 @@ exports.MANGAP = exports.KAKI = exports.LEBAR = exports.NGAMBEK = exports.TERIAK
 exports.tempel = tempel;
 exports.pose = pose;
 exports.potongan = potongan;
+const gerak_1 = require("./gerak");
 exports.WARNA = { o: '#2f3236', d: '#62676e', g: '#a3a9b0', l: '#c8ccd1', w: '#f2ede2', y: '#f0c040', k: '#17130f', p: '#c4756a', b: '#4aa3d8', r: '#b4543f', m: '#e0443a', c: '#b8854a', e: '#7a5230', n: '#3b5b8c', s: '#7aa2d8' };
 exports.DUDUK = [
     '........................................',
@@ -1155,7 +1156,8 @@ exports.MANGAP = ['.kkkk.', 'kkppkk', '.kkkk.'];
 function pose(gaya, m, t, merem) {
     // Buntut mengibas cepat saat main ekor, pelan saat kamu lagi kerja.
     const dasar = gaya === 'ekor' ? exports.EKOR[Math.floor(t / 2) % exports.EKOR.length] : m === 'kerja' ? exports.EKOR[Math.floor(t / 8) % 2] : exports.DUDUK;
-    const baris = [...dasar];
+    // Yang tidak sedang main ekor tetap mengibas pelan.
+    const baris = [...(dasar === exports.DUDUK ? (0, gerak_1.kibas)(exports.DUDUK, t, 7) : dasar)];
     if (merem || gaya === 'tidur' || gaya === 'nguap' || gaya === 'jilat' || t % 40 < 2) {
         const mata = baris.findIndex(r => r.includes('y'));
         for (let i = mata - 1; i < mata + 4; i++) {

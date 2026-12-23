@@ -216,3 +216,36 @@ test('animasi dipicu: loncat saat dipanggil, kaget saat tool error, lewat /manul
   await $.command.run({ command: 'manul', args: 'gerak kardus', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 100 } })
   expect(gerakan.at(-1)).toBe('kardus')
 })
+
+test('energy bar waktu tidur ikut ke mana pun dia tidur', async ($, on) => {
+  let x = 0
+  on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: { ...KONDISI, aksi: 'tidur', x }, version: 1 } } : next(e)))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  // Layar 100 kolom, gambarnya 40, jadi dia bisa di kolom 0 sampai 60.
+  for (const [posisi, kiriBar] of [[0, 4], [20, 24], [35, 39], [60, 64]] as const) {
+    x = posisi
+    const ui = await $.ui.mount({ ...BAND })
+    const bar = await ui.find({ key: 'energi' })
+    expect([posisi, bar?.props.paddingLeft]).toEqual([posisi, kiriBar])
+    await ui.unmount()
+  }
+})
+
+test('waktu tidur, balonnya bilang recharging energy sampai penuh, lalu cuma dengkur', async ($, on) => {
+  let energi = 40
+  on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: { ...KONDISI, aksi: 'tidur', energi }, version: 1 } } : next(e)))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  let ui = await $.ui.mount({ ...BAND })
+  expect((await ui.find({ type: 'Text', text: /recharging/ }))?.text).toMatch(/z Z recharging/)
+  await ui.unmount()
+  energi = 100
+  ui = await $.ui.mount({ ...BAND })
+  expect(await ui.find({ type: 'Text', text: /recharging/ })).toBe(undefined)
+  await ui.unmount()
+})

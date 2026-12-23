@@ -3,12 +3,12 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { Gaya, Kebiasaan, Kondisi, Mood, Ngoding } from '../types'
 import { BELUM_KENAL, kedatangan, pelajari, rapikan } from './kebiasaan'
-import { BELUM_NGODING, LAHIR, BABAK, LAMA_NGOMEL, babak, catat, cek, maju, ucapanBabak, bangunkan, elus, munculkan, salam, sambut, dipanggil, disuruh, LAMA_CELETUK, SPESIAL, suasanaKini } from './kucing'
+import { BELUM_NGODING, LAHIR, BABAK, LAMA_NGOMEL, babak, energiBar, catat, cek, maju, ucapanBabak, bangunkan, elus, munculkan, salam, sambut, dipanggil, disuruh, LAMA_CELETUK, SPESIAL, suasanaKini } from './kucing'
 import { berbobot, lamaTampil, omongan, panggilan, perintah, rapikanJawaban, suruhan, tandaPindah, peragaan, undi } from './jawab'
 import type { Arah } from './jawab'
 import { hatiHari } from './hati'
 import type { Hati } from './hati'
-import { GERAK, bingkaiGelinding, gerak } from './gerak'
+import { GERAK, bingkaiGelinding, gerak, kedutEkor, kibas } from './gerak'
 import type { Gerak } from './gerak'
 import { GERAK_EN, HATI_EN, PILIHAN, TEKS, kenali, pilihBahasa, terjemah } from './bahasa'
 import type { Bahasa, Pilihan } from './bahasa'
@@ -1192,7 +1192,8 @@ const MANGAP = ['.kkkk.', 'kkppkk', '.kkkk.']
 function pose(gaya: Gaya, m: Mood, t: number, merem: boolean): string[] {
   // Buntut mengibas cepat saat main ekor, pelan saat kamu lagi kerja.
   const dasar = gaya === 'ekor' ? EKOR[Math.floor(t / 2) % EKOR.length]! : m === 'kerja' ? EKOR[Math.floor(t / 8) % 2]! : DUDUK
-  const baris = [...dasar]
+  // Yang tidak sedang main ekor tetap mengibas pelan.
+  const baris = [...(dasar === DUDUK ? kibas(DUDUK, t, 7) : dasar)]
   if (merem || gaya === 'tidur' || gaya === 'nguap' || gaya === 'jilat' || t % 40 < 2) {
     const mata = baris.findIndex(r => r.includes('y'))
     for (let i = mata - 1; i < mata + 4; i++) {
@@ -1228,6 +1229,7 @@ function potongan(atas: string, bawah: string): Potongan[] {
   return hasil
 }
 
+let intipEnergi = 0 // tik sampai kapan bar ditampilkan karena diminta
 let kebiasaan: Kebiasaan = BELUM_KENAL // salinan dari $.store, dibaca ulang tiap 10 detik karena dipakai semua sesi
 let dibuka = 0
 let hatiPaksa: Hati | undefined // dari `/manul mood <nama>`, untuk mencoba
@@ -1413,6 +1415,14 @@ export const register: Register = on => {
       if (pilihan) hatiPaksa = pilihan
       return { text: teks.mood(hatiPaksa ?? hatiHari(await $.clock.now())) }
     }
+    // `/manul energi`: intip energy bar, buat terminal yang tidak bisa hover.
+    if (perintahnya === 'energi' || perintahnya === 'energy') {
+      await update($, isHidden, () => false)
+      intipEnergi = (await read($, tick)) + 60
+      const penuh = e.presentation.isFullscreen
+      if (bahasa === 'en') return { text: penuh ? 'There. You can also hover over him.' : 'There. Hover only works in fullscreen mode (/tui fullscreen).' }
+      return { text: penuh ? 'Nih. Bisa juga arahin kursor ke dia.' : 'Nih. Hover kursor cuma jalan di mode fullscreen (/tui fullscreen).' }
+    }
     // `/manul gelinding`: gelinding sampai kejedot.
     if (perintahnya === 'gelinding') {
       await pindah($, 'gelinding', jauhTerminal)
@@ -1525,13 +1535,13 @@ export const register: Register = on => {
       : drama
       ? frames[Math.floor(t / tempo) % frames.length]!
       : k.kesal
-        ? NGAMBEK[Math.floor(t / 4) % NGAMBEK.length]!
+        ? kibas(NGAMBEK[Math.floor(t / 4) % NGAMBEK.length]!, t, 2)
         : gaya === 'jalan'
           ? JALAN[Math.floor(t / 2) % JALAN.length]!.map(b => (adegan.kiri ? [...b].reverse().join('') : b))
           : gaya === 'makan'
-            ? MAKAN[Math.floor(t / 3) % MAKAN.length]!
+            ? kibas(MAKAN[Math.floor(t / 3) % MAKAN.length]!, t, 6)
           : gaya === 'tidur'
-            ? REBAH[Math.floor(t / 15) % REBAH.length]!
+            ? kedutEkor(REBAH[Math.floor(t / 15) % REBAH.length]!, t)
             : pose(gaya, m, t, false)
     const dengkur = ['z', 'z Z', 'z Z z'][Math.floor(t / 8) % 3]!
     const kata = adegan.ucapan ?? ucapan
@@ -1542,8 +1552,9 @@ export const register: Register = on => {
       posisi >= PAKAI && posisi > jauh / 2 ? 'kiri' : posisi + LEBAR + PAKAI <= e.props.bodyColumns ? 'kanan' : 'bawah'
     const geser = samping === 'kiri' ? posisi - PAKAI : posisi
     // Gayanya sama dengan balon sobat: garis tegak di kiri, teks miring.
+    const bar = energiBar(k.energi, gaya === 'tidur' && !k.kesal, t)
     const balasan = await read($, jawaban)
-    const mentah = balasan ? balasan.kata : galak ? galak.kata : k.tampil === 0 ? '' : gaya === 'tidur' && !k.kesal ? dengkur : kata
+    const mentah = balasan ? balasan.kata : galak ? galak.kata : k.tampil === 0 ? '' : gaya === 'tidur' && !k.kesal ? (k.energi < 100 ? `z Z ${bar.catatan}` : dengkur) : kata
     const ucap = omongan(terjemah(mentah, bahasa))
     const balon = (
       <Box flexDirection="column" width={LEBAR_BALON}>
@@ -1556,6 +1567,16 @@ export const register: Register = on => {
       </Box>
     )
 
+    // Bar-nya cuma tampil waktu tidur (atau diminta); selain itu muncul kalau pointer di atas dia.
+    const tampilBar = (gaya === 'tidur' && !k.kesal) || t < intipEnergi
+    const barisEnergi = (
+      <Box flexDirection="row">
+        <Text color={bar.warna}>⚡{bar.isi}</Text>
+        <Text color="#565f89">{bar.kosong}</Text>
+        <Text color={bar.warna}> {bar.persen}</Text>
+      </Box>
+    )
+
     // Lagi tidur: kebangun dan ngambek. Lagi bangun: dielus.
     const bangunin = async () => {
       const s = kinian(await $.clock.now())
@@ -1565,26 +1586,38 @@ export const register: Register = on => {
     return (
       <Box flexDirection="column">
         {await next(e)}
+        {tampilBar && (
+          <Box key="energi" paddingLeft={posisi + 4}>
+            {barisEnergi}
+          </Box>
+        )}
         <Box flexDirection="row" alignItems="center" paddingLeft={geser}>
           {samping === 'kiri' && balon}
-          {/* Gambarnya sendiri yang jadi tombol: klik untuk membangunkan. */}
-          <Button key="manul" label="Alexander" plain onPress={bangunin}>
-            <Box flexDirection="column">
-              {Array.from({ length: bingkai.length / 2 }, (_, y) => {
-                  const atas = bingkai[y * 2]!
-                  const bawah = bingkai[y * 2 + 1]!
-                  return (
-                    <Text key={String(y)}>
-                      {potongan(atas, bawah).map((c, x) => (
-                        <Text key={String(x)} color={c.fg} backgroundColor={c.bg}>
-                          {c.isi}
-                        </Text>
-                      ))}
-                    </Text>
-                  )
-                })}
-            </Box>
-          </Button>
+          <Box key="badan">
+            {/* Gambarnya sendiri yang jadi tombol: klik untuk membangunkan. */}
+            <Button key="manul" label="Alexander" plain onPress={bangunin}>
+              <Box flexDirection="column">
+                {Array.from({ length: bingkai.length / 2 }, (_, y) => {
+                    const atas = bingkai[y * 2]!
+                    const bawah = bingkai[y * 2 + 1]!
+                    return (
+                      <Text key={String(y)}>
+                        {potongan(atas, bawah).map((c, x) => (
+                          <Text key={String(x)} color={c.fg} backgroundColor={c.bg}>
+                            {c.isi}
+                          </Text>
+                        ))}
+                      </Text>
+                    )
+                  })}
+              </Box>
+            </Button>
+            {!tampilBar && (
+              <Box position="absolute" top={0} left={4} display="none" hover={{ display: 'flex' }}>
+                {barisEnergi}
+              </Box>
+            )}
+          </Box>
           {samping === 'kanan' && balon}
         </Box>
         {samping === 'bawah' && balon}

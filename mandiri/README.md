@@ -21,6 +21,7 @@ Ketik lalu Enter. Semua ketikan ditujukan ke dia.
 | `rebahan`, `guling`, `joget`, `ngulet`, `injak`, `kepentok`, `flip` | memperagakan |
 | `gelinding` | guling sampai kejedot pinggir layar |
 | `/elus`, `/bangun` | dielus, atau dibangunkan |
+| `/energi` | lihat energy bar (selalu tampil waktu tidur) |
 | `/mood` | mood hari ini |
 | `/lang id`, `/lang en`, `/lang auto` | ganti bahasa |
 | `/keluar` atau Ctrl+C | selesai |

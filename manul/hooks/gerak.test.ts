@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { GERAK, gerak } from './gerak'
+import { GERAK, gerak, kibas } from './gerak'
 import { LAHIR, pilih, suasana } from './kucing'
 
 // Sprite tiruan seukuran aslinya.
@@ -26,4 +26,11 @@ test('tingkah iseng muncul sendiri, kopi hanya pagi', () => {
   expect(keluar(8).has('kopi')).toBe(true)
   expect(keluar(14).has('kopi')).toBe(false)
   expect(pilih({ ...LAHIR, aksi: 'nguap' }, suasana(8, 2), () => 0.5, 60).aksi).toBe('ngulet')
+})
+
+test('ekornya ikut bergerak, badannya tidak', () => {
+  const ekor = Array.from({ length: 20 }, (_, y) => (y >= 7 && y <= 13 ? 'g'.repeat(29) + '..ooo......' : 'g'.repeat(29).padEnd(40, '.')))
+  expect(kibas(ekor, 0, 5)).toEqual(ekor)
+  expect([kibas(ekor, 5, 5)[8]!.slice(29), kibas(ekor, 15, 5)[8]!.slice(29)]).toEqual(['....ooo....', 'ooo........'])
+  expect(kibas(ekor, 5, 5)[8]!.slice(0, 29)).toBe(ekor[8]!.slice(0, 29))
 })
