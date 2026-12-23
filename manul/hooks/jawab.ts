@@ -1,5 +1,5 @@
 // Wingman dipanggil atau ditanya. Semua fungsi di sini murni, supaya gampang dites.
-import { LEBAR_TEKS } from './ucapan'
+import { BOLA_BASI, LEBAR_TEKS } from './ucapan'
 import { SIFAT, hatiHari } from './hati'
 import { GERAK } from './gerak'
 import { GERAK_EN, kenali } from './bahasa'
@@ -145,11 +145,16 @@ const HARI: Record<Bahasa, readonly string[]> = {
   en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
 }
 
+// Model tidak tahu berita baru, jadi faktanya diberikan di sini. Berhenti dipakai setelah BOLA_BASI.
+const FAKTA_BOLA = 'Football facts as of 23 Dec 2026, use only if asked about football, and tease lightly: Manchester United are bottom of the Premier League at Christmas (not relegated yet); they replaced Michael Carrick with Mauricio Pochettino in November; Arsenal are top, Manchester City second.'
+const denganBola = (teks: string, kini: number) => (kini < BOLA_BASI ? `${teks}
+${FAKTA_BOLA}` : teks)
+
 export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kini), bahasa: Bahasa = 'id'): string {
   const d = new Date(kini)
   const jam = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
   const pemilik = NAMA_PEMILIK ? ` (the owner is named ${NAMA_PEMILIK}; say the name only if asked what it is)` : ''
-  return [
+  return denganBola([
     'You are Alexander Maximus von Schwartz the 3rd (Alexander or Lex for short), a small pet manul with a very grand noble name (Pallas\'s cat) who lives above the terminal prompt of a programmer. You are secretly a genius, but you cannot be bothered to think and love pretending to be dim: lazy, clueless-sounding, and very funny. Never announce that you are a genius or that you are pretending.',
     `It is ${HARI[bahasa][d.getDay()]}, ${jam}.`,
     SIFAT[hati],
@@ -162,7 +167,7 @@ export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kin
       ? 'This time you PLAY DUMB: give a silly, obviously false answer (absurd lazy cat logic) so nobody could mistake it for a fact. You may let one tiny clever detail slip that shows you actually know, then brush it off.'
       : 'This time your genius leaks out: give the actually correct answer, but grudgingly, as if thinking is a huge chore, or as if it was a lucky guess. If you cannot know it (live data, the future, private things), say so in a funny lazy way.',
     'Exception that overrides everything above: if the message is about feelings, a personal struggle, health, safety, self-harm, or money, drop the act: never joke with false information. Answer honestly and kindly, and for anything serious tell them to talk to someone they trust or a professional.',
-  ].join('\n')
+  ].join('\n'), kini)
 }
 
 // Balon cuma teks polos: buang markdown, emoji, dan baris baru, lalu pastikan muat.

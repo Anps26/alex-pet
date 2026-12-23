@@ -5,13 +5,13 @@ import { BELUM_KENAL, situasi, waktu } from './kebiasaan'
 import type { Bagian, Topik } from './ucapan'
 import { UCAP_HATI, WATAK, hatiHari } from './hati'
 import type { Hati } from './hati'
-import { GELINDING, BENGONG, HARIAN, INGAT, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UMUM, VINYL, VINYL_MALAM, bagian, pilihKata } from './ucapan'
+import { BOLA_BASI, BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, HARIAN, INGAT, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UMUM, VINYL, VINYL_MALAM, bagian, pilihKata } from './ucapan'
 
 export const DETIK = 10
 export const LAHIR: Kondisi = { aksi: 'duduk', sisa: 5 * DETIK, x: 0, arah: 1, energi: 80, lapar: 30, iseng: 40, kata: '*selonjoran* "santai~"' }
 
 // Keadaan sekitar saat ini: jam, hari, dan yang diketahui soal kebiasaan yang punya.
-export type Suasana = { hari: number; bagian: Bagian; waktu: Waktu; situasi: readonly Situasi[]; jam: number; hati?: Hati }
+export type Suasana = { hari: number; bagian: Bagian; waktu: Waktu; situasi: readonly Situasi[]; jam: number; hati?: Hati; bolaHangat?: boolean }
 
 export function suasana(jam: number, hari: number, lain: { waktu?: Waktu; situasi?: readonly Situasi[] } = {}): Suasana {
   return { jam, hari, bagian: bagian(jam), waktu: lain.waktu ?? waktu(jam), situasi: lain.situasi ?? [] }
@@ -19,7 +19,7 @@ export function suasana(jam: number, hari: number, lain: { waktu?: Waktu; situas
 
 export function suasanaKini(kini: number, h: Kebiasaan = BELUM_KENAL, dibuka = 0, hati: Hati = hatiHari(kini)): Suasana {
   const d = new Date(kini)
-  return { ...suasana(d.getHours(), d.getDay(), { waktu: waktu(d.getHours(), h), situasi: situasi(h, kini, dibuka) }), hati }
+  return { bolaHangat: kini < BOLA_BASI, ...suasana(d.getHours(), d.getDay(), { waktu: waktu(d.getHours(), h), situasi: situasi(h, kini, dibuka) }), hati }
 }
 
 const batas = (n: number) => Math.max(0, Math.min(100, n))
@@ -142,7 +142,7 @@ function tingkah(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kond
   const daftar: Tingkah[] = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? (['gelinding'] as const) : []), ...(s.hari === 5 ? (['joget', 'joget'] as const) : []), ...(ngopi ? (['kopi', 'kopi'] as const) : [])]
   const t = daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))]!
   if (t === 'gelinding') return gelinding(k, s, acak, jauh)
-  return mulai(k, t, 9, pilihKata([{ bobot: 1, isi: TINGKAH[t] }], s.bagian, k.riwayat ?? [], acak))
+  return mulai(k, t, 9, pilihKata(t === 'bola' ? [{ bobot: 2, isi: TINGKAH.bola }, { bobot: 3, isi: BOLA_UMUM }, { bobot: 5, isi: s.bolaHangat ? BOLA_TERKINI : undefined }] : [{ bobot: 1, isi: TINGKAH[t] }], s.bagian, k.riwayat ?? [], acak))
 }
 
 // Memilih kegiatan berikutnya setelah yang sekarang selesai.

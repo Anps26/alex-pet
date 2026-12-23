@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.INGAT = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
+exports.INGAT = exports.BOLA_UMUM = exports.BOLA_TERKINI = exports.BOLA_BASI = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
 exports.bungkus = bungkus;
 exports.bagian = bagian;
 exports.pilihKata = pilihKata;
@@ -278,6 +278,23 @@ exports.GELINDING = {
     jedot: ['*DUG* "aduh jidat gua!"', '*BRAK* "tembok sialan"', '*jeduk* "sapa naro ini"', '*DUAK* "sakit woi!"', '"awas lu, tembok"'],
     pusing: ['*puyeng* "kapok gua.."', '*elus jidat* "benjol deh"', '"tembok kurang ajar"'],
 };
+// Celetukan bola. Yang TERKINI menyebut keadaan klasemen, jadi berhenti dipakai setelah BOLA_BASI.
+exports.BOLA_BASI = Date.UTC(2027, 0, 31);
+exports.BOLA_TERKINI = [
+    '*nendang* "MU juru kunci, wkwk"',
+    '*ngakak* "natalan di dasar, MU"',
+    '"MU ngincer degradasi ya?"',
+    '*bisik* "Poch, tolongin MU.."',
+    '"MU 20 dari 20. konsisten"',
+    '*sundul* "Arsenal puncak? wah"',
+];
+exports.BOLA_UMUM = [
+    '*nendang* "GOOOL!! eh, kardus"',
+    '*nyundul* "gua Ronaldo-nya manul"',
+    '"VAR! bolanya ngelawan"',
+    '*ngeles* "offside itu fitnah"',
+    '*selebrasi* "SIUUU~ meong"',
+];
 exports.INGAT = 10; // kalimat terakhir yang tidak boleh keluar lagi dulu
 // Pilih grup menurut bobotnya, lalu satu kalimat yang belum lama ini dipakai.
 function pilihKata(grup, b, riwayat, acak) {

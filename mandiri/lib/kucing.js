@@ -29,7 +29,7 @@ function suasana(jam, hari, lain = {}) {
 }
 function suasanaKini(kini, h = kebiasaan_1.BELUM_KENAL, dibuka = 0, hati = (0, hati_1.hatiHari)(kini)) {
     const d = new Date(kini);
-    return { ...suasana(d.getHours(), d.getDay(), { waktu: (0, kebiasaan_1.waktu)(d.getHours(), h), situasi: (0, kebiasaan_1.situasi)(h, kini, dibuka) }), hati };
+    return { bolaHangat: kini < ucapan_1.BOLA_BASI, ...suasana(d.getHours(), d.getDay(), { waktu: (0, kebiasaan_1.waktu)(d.getHours(), h), situasi: (0, kebiasaan_1.situasi)(h, kini, dibuka) }), hati };
 }
 const batas = (n) => Math.max(0, Math.min(100, n));
 exports.LAMA_CELETUK = 30; // tik: celetukan sehari-hari tampil 3 detik, lalu dia diam
@@ -140,7 +140,7 @@ function tingkah(k, s, acak, jauh) {
     const t = daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))];
     if (t === 'gelinding')
         return gelinding(k, s, acak, jauh);
-    return mulai(k, t, 9, (0, ucapan_1.pilihKata)([{ bobot: 1, isi: ucapan_1.TINGKAH[t] }], s.bagian, k.riwayat ?? [], acak));
+    return mulai(k, t, 9, (0, ucapan_1.pilihKata)(t === 'bola' ? [{ bobot: 2, isi: ucapan_1.TINGKAH.bola }, { bobot: 3, isi: ucapan_1.BOLA_UMUM }, { bobot: 5, isi: s.bolaHangat ? ucapan_1.BOLA_TERKINI : undefined }] : [{ bobot: 1, isi: ucapan_1.TINGKAH[t] }], s.bagian, k.riwayat ?? [], acak));
 }
 // Memilih kegiatan berikutnya setelah yang sekarang selesai.
 exports.PELUANG_PINDAH = 0.3;

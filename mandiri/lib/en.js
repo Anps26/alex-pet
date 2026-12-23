@@ -4,6 +4,18 @@ exports.EN = void 0;
 // Terjemahan Inggris untuk semua kalimat balon. Kuncinya kalimat Indonesia persis seperti di ucapan.ts, hati.ts, dan kucing.ts.
 // Bentuknya tetap *aksi* "ucapan" dan muat dua baris balon (dijaga oleh ucapan.test.ts). {n} dan {m} = angka.
 exports.EN = {
+    // bola
+    '*nendang* "MU juru kunci, wkwk"': '*kick* "MU rock bottom lol"',
+    '*ngakak* "natalan di dasar, MU"': '*howls* "MU: xmas in last"',
+    '"MU ngincer degradasi ya?"': '"MU wants the drop?"',
+    '*bisik* "Poch, tolongin MU.."': '*whisper* "Poch, save MU.."',
+    '"MU 20 dari 20. konsisten"': '"MU: 20th of 20. steady"',
+    '*sundul* "Arsenal puncak? wah"': '*header* "Arsenal top? wow"',
+    '*nendang* "GOOOL!! eh, kardus"': '*kick* "GOAL!! oh, a box"',
+    '*nyundul* "gua Ronaldo-nya manul"': '*header* "i am manul CR7"',
+    '"VAR! bolanya ngelawan"': '"VAR! the ball cheats"',
+    '*ngeles* "offside itu fitnah"': '*dodge* "never offside"',
+    '*selebrasi* "SIUUU~ meong"': '*jumps* "SIUUU~ meow"',
     '*hup* "manul flip!"': '*hup* "manul flip!"',
     '*gedebuk* "10/10, bos"': '*thud* "10/10, boss"',
     '*telentang* "sengaja itu"': '*belly up* "meant to do that"',

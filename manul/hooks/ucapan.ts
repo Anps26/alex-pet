@@ -292,6 +292,24 @@ export const GELINDING = {
   pusing: ['*puyeng* "kapok gua.."', '*elus jidat* "benjol deh"', '"tembok kurang ajar"'],
 } as const satisfies Record<string, Isi>
 
+// Celetukan bola. Yang TERKINI menyebut keadaan klasemen, jadi berhenti dipakai setelah BOLA_BASI.
+export const BOLA_BASI = Date.UTC(2027, 0, 31)
+export const BOLA_TERKINI = [
+  '*nendang* "MU juru kunci, wkwk"',
+  '*ngakak* "natalan di dasar, MU"',
+  '"MU ngincer degradasi ya?"',
+  '*bisik* "Poch, tolongin MU.."',
+  '"MU 20 dari 20. konsisten"',
+  '*sundul* "Arsenal puncak? wah"',
+] as const satisfies Isi
+export const BOLA_UMUM = [
+  '*nendang* "GOOOL!! eh, kardus"',
+  '*nyundul* "gua Ronaldo-nya manul"',
+  '"VAR! bolanya ngelawan"',
+  '*ngeles* "offside itu fitnah"',
+  '*selebrasi* "SIUUU~ meong"',
+] as const satisfies Isi
+
 export type Grup = { bobot: number; isi: Isi | undefined }
 export const INGAT = 10 // kalimat terakhir yang tidak boleh keluar lagi dulu
 
