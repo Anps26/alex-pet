@@ -4,7 +4,7 @@ Alexander Maximus von Schwartz the 3rd, a pet manul for your terminal. Bahasa In
 
 ## Claude Code version
 
-    git clone <repo-url> alex-pet
+    git clone https://github.com/Anps26/alex-pet.git
     cp -R alex-pet/manul ~/.claude/skills/manul
 
 Start a new session. Details: [manul/README.md](manul/README.md).
