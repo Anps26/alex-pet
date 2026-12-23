@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { disuruh, BABAK, BELUM_NGODING, LAHIR, LAMA_NGOMEL, babak, bangunkan, catat, cek, maju, pilih, munculkan, elus, SPESIAL, suasana, energiBar } from './kucing'
+import { disuruh, BABAK, BELUM_NGODING, LAHIR, LAMA_NGOMEL, babak, bangunkan, catat, cek, maju, pilih, munculkan, elus, SPESIAL, suasana, energiBar, suasanaKini } from './kucing'
 import { HARIAN } from './ucapan'
 
 const pas = (jam: number, hari = 1) => suasana(jam, hari)
@@ -179,4 +179,8 @@ test('seharian dia mangkal di mana saja, bukan cuma di dua ujung', () => {
   const total = ember.reduce((a, b) => a + b)
   for (const n of ember.slice(1, 4)) expect(n / total > 0.03).toBe(true)
   expect((ember[1]! + ember[2]! + ember[3]!) / total > 0.5).toBe(true)
+})
+
+test('celetukan klasemen berhenti setelah basi', () => {
+  expect([suasanaKini(Date.UTC(2026, 11, 24)).bolaHangat, suasanaKini(Date.UTC(2027, 1, 2)).bolaHangat]).toEqual([true, false])
 })

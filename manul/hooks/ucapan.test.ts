@@ -6,12 +6,12 @@ import { expect, test } from 'claude-code/testing'
 import type { Kondisi } from '../types'
 import { BABAK, LAHIR, SPESIAL, elus, maju, pilih, suasana } from './kucing'
 import type { Bagian } from './ucapan'
-import { GELINDING, BENGONG, GAGAL, HARIAN, MIKIR, NYAUT, LEBAR_TEKS, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UCAPAN, UMUM, VINYL, VINYL_MALAM, bagian, bungkus } from './ucapan'
+import { BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, GAGAL, HARIAN, MIKIR, NYAUT, LEBAR_TEKS, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UCAPAN, UMUM, VINYL, VINYL_MALAM, bagian, bungkus } from './ucapan'
 
 const semua = (x: unknown): string[] => (typeof x === 'string' ? [x] : typeof x === 'object' && x !== null ? Object.values(x).flatMap(semua) : [])
 const dadu = (benih = 7) => () => (benih = (benih * 48271) % 2147483647) / 2147483647
 
-const KALIMAT = semua([HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
+const KALIMAT = semua([BOLA_TERKINI, BOLA_UMUM, HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
 
 test('semua kalimat muat di balon dan gayanya sama', () => {
   const kalimat = KALIMAT
