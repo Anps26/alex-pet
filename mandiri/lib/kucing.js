@@ -51,6 +51,8 @@ function ucap(k, topik, s, acak) {
     const mood = khas(s, topik);
     return (0, ucapan_1.pilihKata)(mood ? [{ bobot: 60, isi: mood }, ...grup] : grup, s.bagian, k.riwayat ?? [], acak);
 }
+// Tanpa buddy (`buddy === false`), kalimat yang menyebutnya tidak pernah dipilih.
+const tanpaBuddy = (isi, s) => (s.buddy === false ? isi.filter(x => !/sobat/i.test(String(x))) : isi);
 function ucapsobat(k, topik, s, acak) {
     const malam = s.bagian === 'tengahMalam' ? ucapan_1.VINYL_MALAM[topik] : undefined;
     return (0, ucapan_1.pilihKata)([{ bobot: 50, isi: ucapan_1.VINYL[topik] }, { bobot: 50, isi: malam }], s.bagian, k.riwayat ?? [], acak);
@@ -80,7 +82,7 @@ function dipanggil(k) {
     return { ...k, aksi: 'duduk', sisa: 10 * exports.DETIK, kesal: undefined, tujuan: undefined, tampil: undefined };
 }
 function kataSuruhan(k, jenis, s, acak) {
-    return (0, ucapan_1.pilihKata)([{ bobot: 1, isi: ucapan_1.SURUHAN[jenis] }], s.bagian, k.riwayat ?? [], acak);
+    return (0, ucapan_1.pilihKata)([{ bobot: 1, isi: tanpaBuddy(ucapan_1.SURUHAN[jenis], s) }], s.bagian, k.riwayat ?? [], acak);
 }
 exports.LAMA_BALON = 25; // tik: tiap celetukan suruhan tampil 2,5 detik
 // Sampai di tempat yang disuruh: kalau tadi diusir, bete dulu.
@@ -88,6 +90,11 @@ function sampaiTujuan(k, s, acak) {
     const diusir = k.tujuan === 'sono';
     const kesobat = k.tujuan === 'sobat';
     const jenis = kesobat ? 'sampaisobat' : diusir ? (acak() < 0.5 ? 'bete' : 'dumel') : acak() < 0.3 ? 'sampaiSini' : 'penasaran';
+    // Disuruh main ke buddy padahal tidak ada: main sendiri di sana.
+    if (k.tujuan === 'sobat' && s.buddy === false) {
+        const main = acak() < 0.5 ? 'bola' : 'kardus';
+        return { ...mulai(k, main, 30, (0, ucapan_1.pilihKata)([{ bobot: 1, isi: ucapan_1.TINGKAH[main] }], s.bagian, k.riwayat ?? [], acak)), spesial: k.spesial, tujuan: undefined, tengah: undefined, tampil: exports.LAMA_BALON };
+    }
     // Disuruh ke sobat: nongkrong di sana 2 menit, biar yang punya bisa kerja.
     const baru = { ...mulai(k, 'duduk', kesobat ? 120 : 15, kataSuruhan(k, jenis, s, acak)), spesial: k.spesial, tujuan: undefined, tengah: undefined, tampil: exports.LAMA_BALON };
     return diusir ? { ...baru, kesal: hati_1.WATAK[s.hati ?? 'biasa'].bete * exports.DETIK } : baru;
@@ -156,7 +163,7 @@ function jalanSantai(k, acak, jauh) {
 function pilih(k, s, acak, jauh) {
     const selera = SELERA[s.bagian];
     const watak = hati_1.WATAK[s.hati ?? 'biasa'];
-    const disobat = jauh > 0 && k.x >= jauh;
+    const disobat = s.buddy !== false && jauh > 0 && k.x >= jauh;
     const kata = (topik) => (disobat ? ucapsobat(k, topik, s, acak) : ucap(k, topik, s, acak));
     // Kebiasaan: bangun tidur nguap lalu bersih-bersih, habis makan juga bersih-bersih.
     if (k.aksi === 'tidur')
@@ -181,9 +188,9 @@ function pilih(k, s, acak, jauh) {
     // Baru main kalau iseng, atau memang jamnya aktif.
     if (k.iseng > selera.iseng || (s.waktu === 'aktif' && acak() < 0.5)) {
         const r = acak();
-        if (r >= 0.15 && r < 0.45 && jauh >= JARAK_JALAN * 2)
+        if (r >= (s.buddy === false ? 0 : 0.15) && r < 0.45 && jauh >= JARAK_JALAN * 2)
             return { ...jalanSantai(k, acak, jauh), iseng: batas(k.iseng - 25) };
-        if (r < 0.15 && jauh > 0) {
+        if (r < 0.15 && jauh > 0 && s.buddy !== false) {
             const keKanan = k.x < jauh / 2;
             return { ...mulai(k, 'jalan', 1, ucapsobat(k, keKanan ? 'pergi' : 'pulang', s, acak)), arah: keKanan ? 1 : -1, iseng: batas(k.iseng - 25) };
         }
@@ -254,6 +261,8 @@ function maju(lama, s, acak, jauh) {
             return sampaiTujuan(baru, s, acak);
         // Sampai di tempat pilihannya sendiri: duduk saja, tanpa komentar.
         if (baru.target !== undefined)
+            return { ...mulai(baru, 'duduk', 8, ''), riwayat: baru.riwayat, tampil: 0 };
+        if (s.buddy === false)
             return { ...mulai(baru, 'duduk', 8, ''), riwayat: baru.riwayat, tampil: 0 };
         return mulai(baru, 'duduk', 8, ucapsobat(baru, baru.arah === 1 ? 'sampai' : 'nyampe', s, acak));
     }

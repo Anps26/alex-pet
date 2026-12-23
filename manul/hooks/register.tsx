@@ -10,6 +10,8 @@ import { hatiHari } from './hati'
 import type { Hati } from './hati'
 import { JEDA_AMBIL, TOPIK, celetukanBerita, judulRss, konteksBerita, masihHangat, perintahBerita, sumberTopik } from './berita'
 import type { Berita, Topik } from './berita'
+import { BELUM_ADA, adaDiDaftar, bacaBuddy, efektif, namai, samakan } from './buddy'
+import type { Buddy } from './buddy'
 import { GERAK, bingkaiGelinding, gerak, kedutEkor, kibas } from './gerak'
 import type { Gerak } from './gerak'
 import { GERAK_EN, HATI_EN, PILIHAN, TEKS, kenali, pilihBahasa, terjemah } from './bahasa'
@@ -1239,7 +1241,19 @@ let kebiasaan: Kebiasaan = BELUM_KENAL // salinan dari $.store, dibaca ulang tia
 let dibuka = 0
 let hatiPaksa: Hati | undefined // dari `/manul mood <nama>`, untuk mencoba
 
-const kinian = (kini: number) => suasanaKini(kini, kebiasaan, dibuka, hatiPaksa)
+let buddy: Buddy = BELUM_ADA // salinan dari $.store
+const kinian = (kini: number) => ({ ...suasanaKini(kini, kebiasaan, dibuka, hatiPaksa), buddy: efektif(buddy).ada })
+
+async function ubahBuddy($: EngineInterface, baru: Partial<Buddy>) {
+  const lama = { ...BELUM_ADA, ...((await $.store.get('buddy')) as Buddy | undefined) }
+  buddy = { ...lama, ...baru }
+  if (buddy.ada !== lama.ada || buddy.nama !== lama.nama || buddy.paksa !== lama.paksa) await $.store.set('buddy', buddy)
+}
+async function kenaliBuddy($: EngineInterface, baris: readonly string[] | undefined) {
+  const info = bacaBuddy(baris)
+  if (info) await ubahBuddy($, { ada: true, ...(info.nama ? { nama: info.nama } : {}) })
+}
+let dilihat: boolean | null = null // dari daftar sel di samping prompt; disimpan lewat timer
 let sudahDisapa = 0 // jeda yang sudah disambut, supaya tidak disapa dua kali
 
 let bahasa: Bahasa = 'id' // ditentukan waktu sesi dibuka, dipakai saat menggambar dan membalas
@@ -1382,7 +1396,7 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
     .catch(() => null) // model diblokir atau ditolak
   if (nomor !== nomorTanya) return
   const ke = hasil?.isAnswered ? tandaPindah(hasil.text) : null
-  if (ke) return pindah($, ke === 'sono' && /\b(?:sobat|pal)\b/i.test(tanya) ? 'sobat' : ke, jauh)
+  if (ke) return pindah($, ke === 'sono' && /\b(?:sobat|pal)\b/i.test(samakan(tanya, efektif(buddy).nama)) ? 'sobat' : ke, jauh)
   await update($, sesaat, v => (v?.gerak === 'mikir' ? null : v))
   const teks = hasil?.isAnswered ? rapikanJawaban(hasil.text) : ''
   if (teks) obrolan = [...obrolan, `${bahasa === 'en' ? 'Boss' : 'Bos'}: ${tanya}\nAlexander: ${teks}`].slice(-3)
@@ -1401,6 +1415,7 @@ export const register: Register = on => {
       for (const baris of KENALAN[bahasa]) $.ui.log(baris) // satu baris per log: baris baru tidak digambar
     }
     await ingat($, dibuka)
+    await ubahBuddy($, {}).catch(() => {})
     const datang = kedatangan(kebiasaan, dibuka)
     sudahDisapa = kebiasaan.terakhir
     await update($, kucing, k => ({ ...k, kata: salam(k, kinian(dibuka), datang, Math.random), tampil: LAMA_CELETUK }))
@@ -1418,6 +1433,11 @@ export const register: Register = on => {
         }
       }
       await update($, tick, n => n + 1)
+      if (dilihat !== null) {
+        const ada = dilihat
+        dilihat = null
+        await ubahBuddy($, { ada }).catch(() => {})
+      }
       if (hitung === 30) void cekUpdate($).catch(() => null) // tiga detik setelah dibuka
       const kini = await $.clock.now()
       // Tiap menit, selagi orangnya aktif: segarkan berita (di belakang layar, tidak menahan animasi).
@@ -1496,6 +1516,15 @@ export const register: Register = on => {
       for (const j of b.judul.slice(0, 3)) $.ui.log(j)
       return { text: en ? `News (${b.topik}) from Antara/BBC.` : `Berita ${b.topik}, sumber Antara/BBC.` }
     }
+    // `/manul buddy <nama>|mati|auto`: kalau deteksi otomatisnya meleset.
+    if (perintahnya === 'buddy') {
+      const isi = e.args.trim().split(/\s+/)[1]
+      if (isi) await ubahBuddy($, { paksa: /^(mati|off)$/i.test(isi) ? '' : /^auto$/i.test(isi) ? null : isi.replace(/[^\p{L}\p{N}_-]/gu, '').slice(0, 10) || null })
+      else await ubahBuddy($, {})
+      const b = efektif(buddy)
+      if (!b.ada) return { text: bahasa === 'en' ? 'No buddy: Alex keeps to himself.' : 'Ga ada buddy: Alex main sendiri.' }
+      return { text: bahasa === 'en' ? `Buddy: ${b.nama ?? 'name not known yet'}` : `Buddy: ${b.nama ?? 'namanya belum ketahuan'}` }
+    }
     // `/manul gelinding`: gelinding sampai kejedot.
     if (perintahnya === 'gelinding') {
       await pindah($, 'gelinding', jauhTerminal)
@@ -1523,20 +1552,26 @@ export const register: Register = on => {
     return { text: sembunyi ? teks.pergi : teks.datang }
   })
 
+  on('ui.render', { component: 'BesidePromptList' }, async ($, e, next) => {
+    if (adaDiDaftar(e.props.plugins)) dilihat = true // tidak terdaftar belum tentu tidak ada
+    return next(e)
+  })
+
   on('prompt.submit', async ($, e, next) => {
+    await kenaliBuddy($, e.context).catch(() => {})
     const kini = await $.clock.now()
     await update($, ngoding, n => catat(n, kini))
     // Hanya yang benar-benar diketik orangnya, bukan notifikasi atau tugas terjadwal. Tidak ditunggu supaya prompt tidak tertahan.
     const diketik = !e.isMeta && (e.origin.kind === 'composer' || e.origin.kind === 'bridge')
     if (diketik) void hadir($, kini).catch(() => {})
     const polos = diketik && !e.command && !e.attachments
-    const ke = polos ? suruhan(e.text) : null
+    const ke = polos ? suruhan(samakan(e.text, efektif(buddy).nama)) : null
     if (ke) {
       void pindah($, ke, jauhTerminal).catch(() => {})
       void kosongkan($, e.text).catch(() => {})
       return { drop: TEKS[bahasa].nurut }
     }
-    const tingkahnya = polos ? peragaan(e.text) : null
+    const tingkahnya = polos ? peragaan(samakan(e.text, efektif(buddy).nama)) : null
     if (tingkahnya) {
       nomorTanya++
       await update($, isHidden, () => false)
@@ -1545,7 +1580,7 @@ export const register: Register = on => {
       void kosongkan($, e.text).catch(() => {})
       return { drop: TEKS[bahasa].nurut }
     }
-    const tanya = polos ? panggilan(e.text) : null
+    const tanya = polos ? panggilan(samakan(e.text, efektif(buddy).nama)) : null
     if (tanya !== null) {
       // Dijawab Wingman saja, tidak diteruskan ke Claude.
       void jawab($, tanya, jauhTerminal).catch(() => {})
@@ -1553,7 +1588,9 @@ export const register: Register = on => {
       return { drop: TEKS[bahasa].dijawab }
     }
     await update($, mood, () => 'kerja' as Mood)
-    return next(e)
+    const hasil = await next(e)
+    if (hasil.drop === undefined) await kenaliBuddy($, hasil.context).catch(() => {})
+    return hasil
   })
 
   on('turn.complete', async ($, e, next) => {
@@ -1628,7 +1665,7 @@ export const register: Register = on => {
     const bar = energiBar(k.energi, gaya === 'tidur' && !k.kesal, t)
     const balasan = await read($, jawaban)
     const mentah = balasan ? balasan.kata : galak ? galak.kata : k.tampil === 0 ? '' : gaya === 'tidur' && !k.kesal ? (k.energi < 100 ? `z Z ${bar.catatan}` : dengkur) : kata
-    const ucap = omongan(terjemah(mentah, bahasa))
+    const ucap = omongan(namai(terjemah(mentah, bahasa), efektif(buddy).nama))
     const balon = (
       <Box flexDirection="column" width={LEBAR_BALON}>
         {(ucap ? bungkus(ucap, LEBAR_TEKS) : []).map((baris, i) => (

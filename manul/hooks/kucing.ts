@@ -11,7 +11,7 @@ export const DETIK = 10
 export const LAHIR: Kondisi = { aksi: 'duduk', sisa: 5 * DETIK, x: 0, arah: 1, energi: 80, lapar: 30, iseng: 40, kata: '*selonjoran* "santai~"' }
 
 // Keadaan sekitar saat ini: jam, hari, dan yang diketahui soal kebiasaan yang punya.
-export type Suasana = { hari: number; bagian: Bagian; waktu: Waktu; situasi: readonly Situasi[]; jam: number; hati?: Hati; bolaHangat?: boolean }
+export type Suasana = { hari: number; bagian: Bagian; waktu: Waktu; situasi: readonly Situasi[]; jam: number; hati?: Hati; bolaHangat?: boolean; buddy?: boolean }
 
 export function suasana(jam: number, hari: number, lain: { waktu?: Waktu; situasi?: readonly Situasi[] } = {}): Suasana {
   return { jam, hari, bagian: bagian(jam), waktu: lain.waktu ?? waktu(jam), situasi: lain.situasi ?? [] }
@@ -47,6 +47,9 @@ function ucap(k: Kondisi, topik: Topik, s: Suasana, acak: () => number): string 
   return pilihKata(mood ? [{ bobot: 60, isi: mood }, ...grup] : grup, s.bagian, k.riwayat ?? [], acak)
 }
 
+// Tanpa buddy (`buddy === false`), kalimat yang menyebutnya tidak pernah dipilih.
+const tanpaBuddy = <T extends readonly unknown[]>(isi: T, s: Suasana) => (s.buddy === false ? (isi.filter(x => !/sobat/i.test(String(x))) as unknown as T) : isi)
+
 function ucapsobat(k: Kondisi, topik: keyof typeof VINYL, s: Suasana, acak: () => number): string {
   const malam = s.bagian === 'tengahMalam' ? VINYL_MALAM[topik] : undefined
   return pilihKata([{ bobot: 50, isi: VINYL[topik] }, { bobot: 50, isi: malam }], s.bagian, k.riwayat ?? [], acak)
@@ -79,7 +82,7 @@ export function dipanggil(k: Kondisi): Kondisi {
 }
 
 function kataSuruhan(k: Kondisi, jenis: keyof typeof SURUHAN, s: Suasana, acak: () => number): string {
-  return pilihKata([{ bobot: 1, isi: SURUHAN[jenis] }], s.bagian, k.riwayat ?? [], acak)
+  return pilihKata([{ bobot: 1, isi: tanpaBuddy(SURUHAN[jenis], s) }], s.bagian, k.riwayat ?? [], acak)
 }
 
 export const LAMA_BALON = 25 // tik: tiap celetukan suruhan tampil 2,5 detik
@@ -89,6 +92,11 @@ function sampaiTujuan(k: Kondisi, s: Suasana, acak: () => number): Kondisi {
   const diusir = k.tujuan === 'sono'
   const kesobat = k.tujuan === 'sobat'
   const jenis = kesobat ? 'sampaisobat' : diusir ? (acak() < 0.5 ? 'bete' : 'dumel') : acak() < 0.3 ? 'sampaiSini' : 'penasaran'
+  // Disuruh main ke buddy padahal tidak ada: main sendiri di sana.
+  if (k.tujuan === 'sobat' && s.buddy === false) {
+    const main = acak() < 0.5 ? 'bola' : 'kardus'
+    return { ...mulai(k, main, 30, pilihKata([{ bobot: 1, isi: TINGKAH[main] }], s.bagian, k.riwayat ?? [], acak)), spesial: k.spesial, tujuan: undefined, tengah: undefined, tampil: LAMA_BALON }
+  }
   // Disuruh ke sobat: nongkrong di sana 2 menit, biar yang punya bisa kerja.
   const baru = { ...mulai(k, 'duduk', kesobat ? 120 : 15, kataSuruhan(k, jenis, s, acak)), spesial: k.spesial, tujuan: undefined, tengah: undefined, tampil: LAMA_BALON }
   return diusir ? { ...baru, kesal: WATAK[s.hati ?? 'biasa'].bete * DETIK } : baru
@@ -160,7 +168,7 @@ export function jalanSantai(k: Kondisi, acak: () => number, jauh: number): Kondi
 export function pilih(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kondisi {
   const selera = SELERA[s.bagian]
   const watak = WATAK[s.hati ?? 'biasa']
-  const disobat = jauh > 0 && k.x >= jauh
+  const disobat = s.buddy !== false && jauh > 0 && k.x >= jauh
   const kata = (topik: 'santai' | 'makan' | 'ekor') => (disobat ? ucapsobat(k, topik, s, acak) : ucap(k, topik, s, acak))
 
   // Kebiasaan: bangun tidur nguap lalu bersih-bersih, habis makan juga bersih-bersih.
@@ -184,8 +192,8 @@ export function pilih(k: Kondisi, s: Suasana, acak: () => number, jauh: number):
   // Baru main kalau iseng, atau memang jamnya aktif.
   if (k.iseng > selera.iseng || (s.waktu === 'aktif' && acak() < 0.5)) {
     const r = acak()
-    if (r >= 0.15 && r < 0.45 && jauh >= JARAK_JALAN * 2) return { ...jalanSantai(k, acak, jauh), iseng: batas(k.iseng - 25) }
-    if (r < 0.15 && jauh > 0) {
+    if (r >= (s.buddy === false ? 0 : 0.15) && r < 0.45 && jauh >= JARAK_JALAN * 2) return { ...jalanSantai(k, acak, jauh), iseng: batas(k.iseng - 25) }
+    if (r < 0.15 && jauh > 0 && s.buddy !== false) {
       const keKanan = k.x < jauh / 2
       return { ...mulai(k, 'jalan', 1, ucapsobat(k, keKanan ? 'pergi' : 'pulang', s, acak)), arah: keKanan ? 1 : -1, iseng: batas(k.iseng - 25) }
     }
@@ -250,6 +258,7 @@ export function maju(lama: Kondisi, s: Suasana, acak: () => number, jauh: number
     if (baru.tujuan) return sampaiTujuan(baru, s, acak)
     // Sampai di tempat pilihannya sendiri: duduk saja, tanpa komentar.
     if (baru.target !== undefined) return { ...mulai(baru, 'duduk', 8, ''), riwayat: baru.riwayat, tampil: 0 }
+    if (s.buddy === false) return { ...mulai(baru, 'duduk', 8, ''), riwayat: baru.riwayat, tampil: 0 }
     return mulai(baru, 'duduk', 8, ucapsobat(baru, baru.arah === 1 ? 'sampai' : 'nyampe', s, acak))
   }
 

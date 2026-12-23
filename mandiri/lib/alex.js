@@ -46,7 +46,8 @@ function sgr(hex, latar) {
 }
 const dibuka = Date.now();
 let kebiasaan = (0, kebiasaan_1.rapikan)(simpanan.kebiasaan ?? kebiasaan_1.BELUM_KENAL, dibuka);
-const s0 = () => (0, kucing_1.suasanaKini)(Date.now(), kebiasaan, dibuka);
+// Versi mandiri tidak punya buddy Claude Code.
+const s0 = () => ({ ...(0, kucing_1.suasanaKini)(Date.now(), kebiasaan, dibuka), buddy: false });
 let k = { ...kucing_1.LAHIR, kata: (0, kucing_1.salam)(kucing_1.LAHIR, s0(), (0, kebiasaan_1.kedatangan)(kebiasaan, dibuka), Math.random), tampil: kucing_1.LAMA_CELETUK * 2 };
 let ngoding = kucing_1.BELUM_NGODING;
 let sesaat = null;

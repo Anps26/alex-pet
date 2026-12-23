@@ -9,6 +9,8 @@ Alexander Maximus von Schwartz the 3rd, a pet manul for your terminal. Bahasa In
 
 Start a new session. Details: [manul/README.md](manul/README.md).
 
+If you have a Claude Code `/buddy`, Alex picks up its name and hangs out with it; if you don't, he plays by himself. Wrong guess? `/manul buddy <name>`, `/manul buddy off` or `/manul buddy auto`.
+
 ## Standalone version (no Claude Code, no AI)
 
 Needs Node.js 18+.
