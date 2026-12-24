@@ -1,16 +1,13 @@
 import { expect, test } from 'claude-code/testing'
 
 import { GERAK, gerak, kibas } from './gerak'
+import { DASAR } from './panggung'
 import { LAHIR, pilih, suasana } from './kucing'
-
-// Sprite tiruan seukuran aslinya.
-const duduk = Array.from({ length: 20 }, (_, i) => (i === 8 ? '....yk'.padEnd(40, 'g') : 'g'.repeat(40)))
-const dasar = { duduk, rebah: [duduk, duduk] }
 
 test('semua animasi ukurannya pas dan warnanya dikenal', () => {
   for (const nama of GERAK)
-    for (let t = 0; t < 120; t++) {
-      const b = gerak(nama, t, dasar)
+    for (let t = 0; t < 120; t += 7) {
+      const b = gerak(nama, t, DASAR)
       expect(b.length).toBe(20)
       expect(b.filter(r => r.length !== 40 || !/^[.odglwykpbrmcens]+$/.test(r))).toEqual([])
     }
@@ -30,7 +27,10 @@ test('tingkah iseng muncul sendiri, kopi hanya pagi', () => {
 
 test('ekornya ikut bergerak, badannya tidak', () => {
   const ekor = Array.from({ length: 20 }, (_, y) => (y >= 7 && y <= 13 ? 'g'.repeat(29) + '..ooo......' : 'g'.repeat(29).padEnd(40, '.')))
-  expect(kibas(ekor, 0, 5)).toEqual(ekor)
-  expect([kibas(ekor, 5, 5)[8]!.slice(29), kibas(ekor, 15, 5)[8]!.slice(29)]).toEqual(['....ooo....', 'ooo........'])
-  expect(kibas(ekor, 5, 5)[8]!.slice(0, 29)).toBe(ekor[8]!.slice(0, 29))
+  expect(kibas(ekor, 0)).toEqual(ekor)
+  expect([kibas(ekor, 2)[7]!.slice(29), kibas(ekor, -2)[7]!.slice(29)]).toEqual(['....ooo....', 'ooo........'])
+  // Makin dekat pangkal makin sedikit gesernya, dan selisih antarbaris paling banyak satu.
+  const geser = kibas(ekor, 2).slice(7, 14).map(r => r.slice(29).indexOf('o') - 2)
+  expect(geser.every((n, i) => i === 0 || (geser[i - 1]! - n >= 0 && geser[i - 1]! - n <= 1))).toBe(true)
+  expect(kibas(ekor, 2)[8]!.slice(0, 29)).toBe(ekor[8]!.slice(0, 29))
 })

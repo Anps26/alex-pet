@@ -39,6 +39,6 @@ export type Kebiasaan = {
 
 declare module 'claude-code' {
   interface PluginState {
-    manul: { mood: Mood; tick: number; isHidden: boolean; kucing: Kondisi; ngoding: Ngoding; omelan: { babak: number; kata: string } | null; jawaban: { kata: string; sampai: number } | null; sesaat: { gerak: 'mikir' | 'loncat' | 'kaget' | 'joget' | 'ngetik' | 'selimut' | 'guling' | Exclude<Tingkah, 'gelinding'>; sampai: number } | null }
+    manul: { mood: Mood; tick: number; isHidden: boolean; kucing: Kondisi; ngoding: Ngoding; omelan: { babak: number; kata: string } | null; jawaban: { kata: string; sampai: number } | null; sesaat: { gerak: string; sampai: number } | null }
   }
 }

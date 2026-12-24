@@ -78,6 +78,8 @@ test('perangkat Inggris: kartu, menu, balon, dan balasan berbahasa Inggris; /man
 
   const jalankan = async (args: string) => (await $.command.run({ ...PERINTAH, args })).text
   expect(await jalankan('box')).toBe('Here you go: box.')
+  expect(await jalankan('gesture tilt head')).toBe('Here you go: tilt head.')
+  expect(await jalankan('gesture qwerty')).toBe(TEKS.en.pilihGerak)
   expect(await jalankan('mood lazy')).toBe("Alex's mood: lazy.")
   expect(await jalankan('lang')).toBe(TEKS.en.bahasa(true))
   expect(await jalankan('lang fr')).toBe(TEKS.en.pilihBahasa)

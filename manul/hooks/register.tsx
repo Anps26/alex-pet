@@ -12,12 +12,18 @@ import { JEDA_AMBIL, TOPIK, celetukanBerita, judulRss, konteksBerita, masihHanga
 import type { Berita, Topik } from './berita'
 import { BELUM_ADA, adaDiDaftar, bacaBuddy, efektif, namai, samakan } from './buddy'
 import type { Buddy } from './buddy'
-import { GERAK, bingkaiGelinding, gerak, kedutEkor, kibas } from './gerak'
+import { ambilAksi, cocokkan } from './aksi'
+import { DUDUK, LIRIK, TATAPAN, TERIAK, WARNA } from './gambar'
+import { GERAK, bingkaiGelinding } from './gerak'
 import type { Gerak } from './gerak'
 import { GERAK_EN, HATI_EN, PILIHAN, TEKS, kenali, pilihBahasa, terjemah } from './bahasa'
 import type { Bahasa, Pilihan } from './bahasa'
 import { KENALAN } from './kenalan'
 import { ALAMAT_VERSI, KABAR_UPDATE, VERSI, lebihBaru, versiDari } from './versi'
+import { adaLakon } from './lakon'
+import type { NamaLakon } from './lakon'
+import { DASAR, pentas, pilihLakon } from './panggung'
+import type { Peran } from './panggung'
 import { GAGAL, LEBAR_TEKS, MIKIR, NYAUT, UCAPAN, bungkus } from './ucapan'
 
 const mood = atom({ plugin: 'manul', key: 'mood' } as const, 'santai' as Mood)
@@ -32,1191 +38,10 @@ const ngoding = atom({ plugin: 'manul', key: 'ngoding' } as const, BELUM_NGODING
 const marah = atom({ plugin: 'manul', key: 'omelan' } as const, null as { babak: number; kata: string } | null)
 const jawaban = atom({ plugin: 'manul', key: 'jawaban' } as const, null as { kata: string; sampai: number } | null)
 // Animasi yang dipicu kejadian, sebentar saja.
-const sesaat = atom({ plugin: 'manul', key: 'sesaat' } as const, null as { gerak: Gerak; sampai: number } | null)
+const sesaat = atom({ plugin: 'manul', key: 'sesaat' } as const, null as { gerak: string; sampai: number } | null)
 
 
-// Manul (kucing Pallas) abu perak sebagai pixel art: satu huruf = satu piksel, dua baris piksel = satu baris terminal.
-const WARNA: Record<string, `#${string}`> = { o: '#2f3236', d: '#62676e', g: '#a3a9b0', l: '#c8ccd1', w: '#f2ede2', y: '#f0c040', k: '#17130f', p: '#c4756a', b: '#4aa3d8', r: '#b4543f', m: '#e0443a', c: '#b8854a', e: '#7a5230', n: '#3b5b8c', s: '#7aa2d8' }
-const DUDUK = [
-  '........................................',
-  '........................................',
-  '....ooo................ooo..............',
-  '...ogggo..............ogggo.............',
-  '..ogggggoooooooooooooogggggo............',
-  '..ogdddgogggdgddgdgggogdddgo............',
-  '..oggdggggdgdggggdgdggggdggo............',
-  '..oggggoooggggggggggoooggggo....ooo.....',
-  '...oggoyyyoggggggggoyyyoggo....okkko....',
-  '...oggywkyyggggggggywkyyggo....okkkko...',
-  '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-  '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-  'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-  '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-  '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-  '...o.oggggglwwwwwwlgggggo.oddddollllo...',
-  '.....oggggglllllllllgggggollllodddddo...',
-  '.....ogggollllllllllogggooooooollllo....',
-  '.....owwwo.oooooooo.owwwoooooooooo......',
-  '......ooo............ooo................',
-]
-// Empat frame langkah, madep kanan. Kiri = dicerminkan.
-const JALAN = [
-  [
-    '........................................',
-    '........................................',
-    '.........................ooo.......ooo..',
-    '..ooo...................ogggooooooogggo.',
-    '.okkko.................oggdggdggdggdgggo',
-    'okkkkko.....oooooooooooogggggdggdggggggo',
-    'olkkklo...oogdgggdgggdgggggooogggoooggo.',
-    '.olllddo.ogggdgggdgggdgggggyyygggyyygggo',
-    '..odddlloggggggggggggggggggwkygggwkygggo',
-    '...ollldgggggggggggggggggggykkwwwykkgggo',
-    '....odddggggggggggggggggddggwwppwwwgddgo',
-    '.....oollggggggllllllllggggwwwoowwwwggo.',
-    '.......ooogggllllllllllgggggwwwwwwwggo..',
-    '..........ogggglllllllggglodggwwwggoo...',
-    '..........ogggdooooooogggoodddooooo.....',
-    '..........odgggo....ogggo..odddo........',
-    '..........odgggo....ogggo..odddo........',
-    '.........odddgggo..ogggo....odddo.......',
-    '.........olllwwwwo.owwwwo...ollllo......',
-    '..........ooooooo...oooo.....oooo.......',
-  ],
-  [
-    '........................................',
-    '.........................ooo.......ooo..',
-    '........................ogggooooooogggo.',
-    '..ooo..................oggdggdggdggdgggo',
-    '.okkko......oooooooooooogggggdggdggggggo',
-    'okkkkko...oogdgggdgggdgggggooogggoooggo.',
-    'olkkkllo.ogggdgggdgggdgggggyyygggyyygggo',
-    '.olllddloggggggggggggggggggwkygggwkygggo',
-    '..odddldgggggggggggggggggggykkwwwykkgggo',
-    '...oodddggggggggggggggggddggwwppwwwgddgo',
-    '.....oollggggggllllllllllggwwwoowwwwggo.',
-    '.......ooogggllllllllllgggggwwwwwwwggo..',
-    '.........ogggggllllllllgggddggwwwggoo...',
-    '.........ogggdddooooooogggdddoooooo.....',
-    '.........ogggdddo.....ogggdddo..........',
-    '.........ogggllllo....owwwwddo..........',
-    '.........ogggoooo......ooodddo..........',
-    '.........ogggo...........odddo..........',
-    '.........owwwwo..........ollllo.........',
-    '..........oooo............oooo..........',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '.........................ooo.......ooo..',
-    '..ooo...................ogggooooooogggo.',
-    '.okkko.................oggdggdggdggdgggo',
-    'okkkkko.....oooooooooooogggggdggdggggggo',
-    'olkkklo...oogdgggdgggdgggggooogggoooggo.',
-    '.olllddo.ogggdgggdgggdgggggyyygggyyygggo',
-    '..odddlloggggggggggggggggggwkygggwkygggo',
-    '...ollldgggggggggggggggggggykkwwwykkgggo',
-    '....odddggggggggggggggggddggwwppwwwgddgo',
-    '.....oollggggggllllllllggggwwwoowwwwggo.',
-    '.......ooogggllllllllllgggggwwwwwwwggo..',
-    '........ogggggglllllllllgggdggwwwggoo...',
-    '........ogggoodddooooooogggdooooooo.....',
-    '.......ogggo..odddo....odgggo...........',
-    '.......ogggo..odddo....odgggo...........',
-    '......ogggo....odddo..odddgggo..........',
-    '......owwwwo...ollllo.olllwwwwo.........',
-    '.......oooo.....oooo...ooooooo..........',
-  ],
-  [
-    '........................................',
-    '..ooo....................ooo.......ooo..',
-    '.okkko..................ogggooooooogggo.',
-    'okkkkko................oggdggdggdggdgggo',
-    'olkkklo.....oooooooooooogggggdggdggggggo',
-    '.olllddo..oogdgggdgggdgggggooogggoooggo.',
-    '..odddlo.ogggdgggdgggdgggggyyygggyyygggo',
-    '..ollllloggggggggggggggggggwkygggwkygggo',
-    '...ollldgggggggggggggggggggykkwwwykkgggo',
-    '....odddggggggggggggggggddggwwppwwwgddgo',
-    '.....oollggggggllllllllllggwwwoowwwwggo.',
-    '.......ooogggllllllllllgggggwwwwwwwggo..',
-    '.........ogggggllllllllgggddggwwwggoo...',
-    '.........ogggdddooooooogggdddoooooo.....',
-    '.........ogggdddo.....ogggdddo..........',
-    '.........owwwwddo.....ogggllllo.........',
-    '..........ooodddo.....ogggoooo..........',
-    '............odddo.....ogggo.............',
-    '............ollllo....owwwwo............',
-    '.............oooo......oooo.............',
-  ],
-]
-// Rebahan tidur, dua frame napas.
-const REBAH = [
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '..........oooooooooo..............ooo...',
-    '......oooodgggogggogoooo.........ogggo..',
-    '....oogdggdggogggggoooooooooooooogggggo.',
-    '...odggdggdggogdddgogggdgddgdgggogdddgo.',
-    '..ogdggdgggggoggdggggdgdggggdgdggggdggo.',
-    '.oggdggggggggoggggggggggggggggggggggggo.',
-    'ogggggggggggggoggggggggggggggggggggggo..',
-    'ogggggggggggggoggogggoggggggggogggoggo..',
-    'oggggggggggggoggggooogggwwwwgggoooggggo.',
-    'ogggggggggggodddggggggwwwppwwwggggggdddo',
-    '.ooooooooooooooooggggwwwwoowwwwggggggoog',
-    '.olllddlllddlllkkkoggwwoowwoowwggggdddgo',
-    '.olllddlllddlllkkkoggwwwwwwwwwwggggoogol',
-    '..oooooooooooooooowwwolwwwwwwowwwogo.odd',
-    '......ooooggggggggoooooo......ooo.......',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '..........oooooooooo....................',
-    '.......ooodggggoooggooo...........ooo...',
-    '.....oodggdgggogggoggggoo........ogggo..',
-    '...ooggdggdggogggggoooooooooooooogggggo.',
-    '..ogdggdgggggogdddgogggdgddgdgggogdddgo.',
-    '.oggdggggggggoggdggggdgdggggdgdggggdggo.',
-    '.oggdggggggggoggggggggggggggggggggggggo.',
-    'ogggggggggggggoggggggggggggggggggggggo..',
-    'ogggggggggggggoggogggoggggggggogggoggo..',
-    'oggggggggggggoggggooogggwwwwgggoooggggo.',
-    '.oggggggggggodddggggggwwwppwwwggggggdddo',
-    '.ooooooooooooooooggggwwwwoowwwwggggggoog',
-    '.olllddlllddlllkkkoggwwoowwoowwggggdddgo',
-    '.olllddlllddlllkkkoggwwwwwwwwwwggggoogol',
-    '..oooooooooooooooowwwolwwwwwwowwwogo.odd',
-    '.......oooggggggggooooo.......ooo.......',
-  ],
-]
-// Nunduk ke mangkuk, nyaplok, ngunyah; pika makin habis.
-const MAKAN = [
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbbbbkblgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwokkooowwggggdddgoddollllo...',
-    '..ogooggggbbbbbbbkbwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo....ooo.....',
-    '..ogdddgogggdgddgdgggogdddgo...okkko....',
-    '..oggdggggdgdggggdgdggggdggo...okkkko...',
-    '..oggggggggggggggggggggggggo...ollllo...',
-    '...oggggoggggggggggggoggggo.....ollllo..',
-    '...ogggogoggggggggggogogggo..o..oddddo..',
-    '..ogggogggoggwwwwggogggogggo....ollllo..',
-    '.odddggggggwwwppwwwggggggdddollloddddo..',
-    'ogooggggggwwwwoowwwwggggggoogddollllo...',
-    '.ogdddggggbbbbbbbkbwggggdddgolodddddo...',
-    '..ogoogorrrrrrrrrrrrogggoogoloollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwoowwoowwggggdddgoddollllo...',
-    '..ogooggggbbbbbbbkbwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwokkooowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbbbbkblgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbbbbkblgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbbbblllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwokkooowwggggdddgoddollllo...',
-    '..ogooggggbbbbbbbwwwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo....ooo.....',
-    '..ogdddgogggdgddgdgggogdddgo...okkko....',
-    '..oggdggggdgdggggdgdggggdggo...okkkko...',
-    '..oggggggggggggggggggggggggo...ollllo...',
-    '...oggggoggggggggggggoggggo.....ollllo..',
-    '...ogggogoggggggggggogogggo..o..oddddo..',
-    '..ogggogggoggwwwwggogggogggo....ollllo..',
-    '.odddggggggwwwppwwwggggggdddollloddddo..',
-    'ogooggggggwwwwoowwwwggggggoogddollllo...',
-    '.ogdddggggbbbbbbbowwggggdddgolodddddo...',
-    '..ogoogorrrrrrrrrrrrogggoogoloollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwoowwoowwggggdddgoddollllo...',
-    '..ogooggggbbbbbbbwwwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwokkooowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbbbblllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbbbblllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbblllllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwokkooowwggggdddgoddollllo...',
-    '..ogooggggbbbbbwwwwwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo....ooo.....',
-    '..ogdddgogggdgddgdgggogdddgo...okkko....',
-    '..oggdggggdgdggggdgdggggdggo...okkkko...',
-    '..oggggggggggggggggggggggggo...ollllo...',
-    '...oggggoggggggggggggoggggo.....ollllo..',
-    '...ogggogoggggggggggogogggo..o..oddddo..',
-    '..ogggogggoggwwwwggogggogggo....ollllo..',
-    '.odddggggggwwwppwwwggggggdddollloddddo..',
-    'ogooggggggwwwwoowwwwggggggoogddollllo...',
-    '.ogdddggggbbbbbwoowwggggdddgolodddddo...',
-    '..ogoogorrrrrrrrrrrrogggoogoloollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwoowwoowwggggdddgoddollllo...',
-    '..ogooggggbbbbbwwwwwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwokkooowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbblllllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbbbblllllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbblllllllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwokkooowwggggdddgoddollllo...',
-    '..ogooggggbbbwwwwwwwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo....ooo.....',
-    '..ogdddgogggdgddgdgggogdddgo...okkko....',
-    '..oggdggggdgdggggdgdggggdggo...okkkko...',
-    '..oggggggggggggggggggggggggo...ollllo...',
-    '...oggggoggggggggggggoggggo.....ollllo..',
-    '...ogggogoggggggggggogogggo..o..oddddo..',
-    '..ogggogggoggwwwwggogggogggo....ollllo..',
-    '.odddggggggwwwppwwwggggggdddollloddddo..',
-    'ogooggggggwwwwoowwwwggggggoogddollllo...',
-    '.ogdddggggbbbowwoowwggggdddgolodddddo...',
-    '..ogoogorrrrrrrrrrrrogggoogoloollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo....ooo.....',
-    '..oggdggggdgdggggdgdggggdggo...okkko....',
-    '..oggggoooggggggggggoooggggo...okkkko...',
-    '...oggoyyyoggggggggoyyyoggo....ollllo...',
-    '...oggywkyyggggggggywkyyggo.....ollllo..',
-    '..ogggykkkyggwwwwggykkkygggo.o..oddddo..',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogllloddddo..',
-    '.ogdddggggwwoowwoowwggggdddgoddollllo...',
-    '..ogooggggbbbwwwwwwwggggoogollodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwokkooowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbblllllllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo....ooo.....',
-    '...oggoyyyoggggggggoyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwoowwoowwggggdddgo...ollllo..',
-    '..ogooggggwwwwwwwwwwggggoogolllloddddo..',
-    '...o.ogglllllllllllllgggo.oddddollllo...',
-    '.....oggglbbblllllllgggggollllodddddo...',
-    '.....ogorrrrrrrrrrrrogggooooooollllo....',
-    '.....owworrrrrrrrrroowwwoooooooooo......',
-    '......ooooooooooooo..ooo................',
-  ],
-]
-// Buntut mengibas, pangkalnya tetap menempel.
-const EKOR = [
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo......ooo...',
-    '..ogdddgogggdgddgdgggogdddgo.....okkko..',
-    '..oggdggggdgdggggdgdggggdggo.....okkko..',
-    '..oggggoooggggggggggoooggggo.....okkkko.',
-    '...oggoyyyoggggggggoyyyoggo......okkkko.',
-    '...oggywkyyggggggggywkyyggo.......okkko.',
-    '..ogggykkkyggwwwwggykkkygggo......okkko.',
-    '.odddggyyygwwwppwwwgyyyggdddo.....okkko.',
-    'ogooggggggwwwwoowwwwggggggoog.....odddo.',
-    '.ogdddggggwwoowwoowwggggdddgo.....olllo.',
-    '..ogooggggwwwwwwwwwwggggooo....ooodlllo.',
-    '...o.oggggglwwwwwwlgggggollooooldlddddo.',
-    '.....oggggglllllllllgggggodddllddllddo..',
-    '.....ogggollllllllllogggoodddlldddllo...',
-    '.....owwwo.oooooooo.owwwoolddlllddoo....',
-    '......ooo............ooooooooooooo......',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo........ooo.',
-    '..oggggoooggggggggggoooggggo.......okkko',
-    '...oggoyyyoggggggggoyyyoggo........okkko',
-    '...oggywkyyggggggggywkyyggo........okkkk',
-    '..ogggykkkyggwwwwggykkkygggo.......okkkk',
-    '.odddggyyygwwwppwwwgyyyggdddo......okkkk',
-    'ogooggggggwwwwoowwwwggggggoog......okkkk',
-    '.ogdddggggwwoowwoowwggggdddgo......odkkl',
-    '..ogooggggwwwwwwwwwwggggooo.....ooodlllo',
-    '...o.oggggglwwwwwwlgggggolloooooddldlllo',
-    '.....oggggglllllllllgggggodddllddlldddo.',
-    '.....ogggollllllllllogggoodddlldddlllo..',
-    '.....owwwo.oooooooo.owwwoolddllldddoo...',
-    '......ooo............oooooooooooooo.....',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo............',
-    '...oggoyyyoggggggggoyyyoggo.............',
-    '...oggywkyyggggggggywkyyggo.............',
-    '..ogggykkkyggwwwwggykkkygggo........ooo.',
-    '.odddggyyygwwwppwwwgyyyggdddo......okkko',
-    'ogooggggggwwwwoowwwwggggggoog......okkko',
-    '.ogdddggggwwoowwoowwggggdddgo......okkko',
-    '..ogooggggwwwwwwwwwwggggoo........okkkko',
-    '...o.oggggglwwwwwwlgggggoloooooooookkkko',
-    '.....oggggglllllllllgggggodddlldldldkko.',
-    '.....ogggollllllllllogggooddllddlddlllo.',
-    '.....owwwo.oooooooo.owwwooddllddllddoo..',
-    '......ooo............ooooooddllddloo....',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo............',
-    '...oggoyyyoggggggggoyyyoggo.............',
-    '...oggywkyyggggggggywkyyggo.............',
-    '..ogggykkkyggwwwwggykkkygggo............',
-    '.odddggyyygwwwppwwwgyyyggdddo...........',
-    'ogooggggggwwwwoowwwwggggggoog...........',
-    '.ogdddggggwwoowwoowwggggdddgo......ooo..',
-    '..ogooggggwwwwwwwwwwggggoo........okkko.',
-    '...o.oggggglwwwwwwlgggggoooo.....okkkko.',
-    '.....oggggglllllllllgggggoddoooookkkkko.',
-    '.....ogggollllllllllogggoodlddldlkkkko..',
-    '.....owwwo.oooooooo.owwwoolldlldldkko...',
-    '......ooo............ooooddldlldlllo....',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo............',
-    '..oggggoooggggggggggoooggggo............',
-    '...oggoyyyoggggggggoyyyoggo.............',
-    '...oggywkyyggggggggywkyyggo.............',
-    '..ogggykkkyggwwwwggykkkygggo........ooo.',
-    '.odddggyyygwwwppwwwgyyyggdddo......okkko',
-    'ogooggggggwwwwoowwwwggggggoog......okkko',
-    '.ogdddggggwwoowwoowwggggdddgo......okkko',
-    '..ogooggggwwwwwwwwwwggggoo........okkkko',
-    '...o.oggggglwwwwwwlgggggoloooooooookkkko',
-    '.....oggggglllllllllgggggodddlldldldkko.',
-    '.....ogggollllllllllogggooddllddlddlllo.',
-    '.....owwwo.oooooooo.owwwooddllddllddoo..',
-    '......ooo............ooooooddllddloo....',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..ogggggoooooooooooooogggggo............',
-    '..ogdddgogggdgddgdgggogdddgo............',
-    '..oggdggggdgdggggdgdggggdggo........ooo.',
-    '..oggggoooggggggggggoooggggo.......okkko',
-    '...oggoyyyoggggggggoyyyoggo........okkko',
-    '...oggywkyyggggggggywkyyggo........okkkk',
-    '..ogggykkkyggwwwwggykkkygggo.......okkkk',
-    '.odddggyyygwwwppwwwgyyyggdddo......okkkk',
-    'ogooggggggwwwwoowwwwggggggoog......okkkk',
-    '.ogdddggggwwoowwoowwggggdddgo......odkkl',
-    '..ogooggggwwwwwwwwwwggggooo.....ooodlllo',
-    '...o.oggggglwwwwwwlgggggolloooooddldlllo',
-    '.....oggggglllllllllgggggodddllddlldddo.',
-    '.....ogggollllllllllogggoodddlldddlllo..',
-    '.....owwwo.oooooooo.owwwoolddllldddoo...',
-    '......ooo............oooooooooooooo.....',
-  ],
-]
-// Babak omelan: bengong datar, lalu nangis, lalu teriak sambil gemetar.
-const TATAP = [
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggoo....',
-    '....ogggggo....o.ooooooo.....oggggllo...',
-    '...oggdddggoooodoggdgggdoooooggddllllo..',
-    '...oggdddggogggdgggdgggdggggoggddllllo..',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggggo....',
-    '....ooggggggggggggggggggggggggggggoo....',
-    '...oggggggggggggggggggggggggggggggggo...',
-    '...ogggkggggggggggggggggggggggggkgggo...',
-    'ooogggkkkggggggggggggggggggggggkkkgggooo',
-    'dddgggkkkggggggwwwwwwwwwwggggggkkkgggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggoo....',
-    '....ogggggo....o.ooooooo.....oggggllo...',
-    '...oggdddggoooodoggdgggdoooooggddllllo..',
-    '...oggdddggogggdgggdgggdggggoggddllllo..',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggggo....',
-    '....ooggggggggggggggggggggggggggggoo....',
-    '...oggggggggggggggggggggggggggggggggo...',
-    '...ogggkggggggggggggggggggggggggkgggo...',
-    'ooogggkkkggggggggggggggggggggggkkkgggooo',
-    'dddgggkkkggggggwwwwwwwwwwggggggkkkgggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggoo....',
-    '....ogggggo....o.ooooooo.....oggggllo...',
-    '...oggdddggoooodoggdgggdoooooggddllllo..',
-    '...oggdddggogggdgggdgggdggggoggddllllo..',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggggo....',
-    '....ooggggggggggggggggggggggggggggoo....',
-    '...oggggggggggggggggggggggggggggggggo...',
-    '...ogggkggggggggggggggggggggggggkgggo...',
-    'ooogggkkkggggggggggggggggggggggkkkgggooo',
-    'dddgggkkkggggggwwwwwwwwwwggggggkkkgggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggo.....',
-    '....ogggggo....o.ooooooo.....ogggggo....',
-    '...oggdddggoooodoggdgggdoooooggdddggo...',
-    '...oggdddggogggdgggdgggdggggoggdddggo...',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggllll...',
-    '....oogggggggggggggggggggggggggggllll...',
-    '...oggggggggggggggggggggggggggggggllo...',
-    '...ogggkggggggggggggggggggggggggkgggo...',
-    'ooogggkkkggggggggggggggggggggggkkkgggooo',
-    'dddgggkkkggggggwwwwwwwwwwggggggkkkgggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggo.....',
-    '....ogggggo....o.ooooooo.....ogggggo....',
-    '...oggdddggoooodoggdgggdoooooggdddggo...',
-    '...oggdddggogggdgggdgggdggggoggdddggo...',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggllll...',
-    '....oogggggggggggggggggggggggggggllll...',
-    '...oggggggggggggggggggggggggggggggllo...',
-    '...ogggkggggggggggggggggggggggggkgggo...',
-    'ooogggkkkggggggggggggggggggggggkkkgggooo',
-    'dddgggkkkggggggwwwwwwwwwwggggggkkkgggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggo.....',
-    '....ogggggo....o.ooooooo.....ogggggo....',
-    '...oggdddggoooodoggdgggdoooooggdddggo...',
-    '...oggdddggogggdgggdgggdggggoggdddggo...',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggllll...',
-    '....oogggggggggggggggggggggggggggllll...',
-    '...oggggggggggggggggggggggggggggggllo...',
-    '...ogggkggggggggggggggggggggggggkgggo...',
-    'ooogggkkkggggggggggggggggggggggkkkgggooo',
-    'dddgggkkkggggggwwwwwwwwwwggggggkkkgggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggoo....',
-    '....ogggggo....o.ooooooo.....oggggllo...',
-    '...oggdddggoooodoggdgggdoooooggddllllo..',
-    '...oggdddggogggdgggdgggdggggoggddllllo..',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggggo....',
-    '....ooggggggggggggggggggggggggggggoo....',
-    '...oggggggggggggggggggggggggggggggggo...',
-    '...ogggkggggggggggggggggggggggggkgggo...',
-    'ooogggkkkggggggggggggggggggggggkkkgggooo',
-    'dddgggkkkggggggwwwwwwwwwwggggggkkkgggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggoo....',
-    '....ogggggo....o.ooooooo.....oggggllo...',
-    '...oggdddggoooodoggdgggdoooooggddllllo..',
-    '...oggdddggogggdgggdgggdggggoggddllllo..',
-    '...oggdddggggggggggggggggggggggdddllo...',
-    '....oggggggggggggggggggggggggggggggo....',
-    '....ooggggggggggggggggggggggggggggoo....',
-    '...oggggggggggggggggggggggggggggggggo...',
-    '...oggggggggggggggggggggggggggggggggo...',
-    'ooogggoooggggggggggggggggggggggooogggooo',
-    'dddggggggggggggwwwwwwwwwwggggggggggggddd',
-    'oooggggggggggwwwwwppppwwwwwggggggggggooo',
-    '.ooggggggggwwwwwwwwppwwwwwwwwggggggggoo.',
-    'odddggggggwwwwwwwwwwwwwwwwwwwwggggggdddo',
-    '.oooggggggwwwwwwwwwwwwwwwwwwwwggggggooo.',
-    '....ooggggwwoooooooooooooooowwggggoo....',
-    '......oggggwwwwwwwwwwwwwwwwwwggggo......',
-    '.......ooggggwwwwwwwwwwwwwwggggoo.......',
-    '.........ooogggwwwwwwwwwwgggooo.........',
-  ],
-]
-const LIRIK = [
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggo.....',
-    '....ogggggo....o.ooooooo.....ogggggo....',
-    '...oggdddggoooodoggdgggdoooooggdddggo...',
-    '...oggdddooogggdgggdgggdggggooodddggo...',
-    '...oggdoooggggggggggggggggggggooodggo...',
-    '....oggggggggggggggggggggggggggggggo....',
-    '....oogggokkkoggggggggggggokkkogggoo....',
-    '...ogggokwwwkkkoggggggggokwwwkkkogggo...',
-    '...ogggokwwkkkkoggggggggokwwkkkkogggo...',
-    'oooggggkkkkkkkkkggggggggkkkkkkkkkggggooo',
-    'dddggggokkkkwwkoggggggggokkkkwwkoggggddd',
-    'oooggggokkkkkkkowwppppwwokkkkkkkoggggooo',
-    '.ooggggggbwbbbwwwwwppwwwwwbwbbbggggggoo.',
-    'odddgggggbbbbbwwwwwwwwwwwwbbbbbgggggdddo',
-    '.ooogggggbwbbbwwwwoooowwwwbwbbbgggggooo.',
-    '....oogggbbbbbwwwooppoowwwbbbbbgggoo....',
-    '......oggbwbbbwwwoppppowwwbwbbbggo......',
-    '.......oobbbbbwwwwoppowwwwbbbbboo.......',
-    '........obwbbbggwwwwwwwwggbwbbbo........',
-  ],
-  [
-    '......ooo......................ooo......',
-    '.....ogggo....................ogggo.....',
-    '....ogggggo....o.ooooooo.....ogggggo....',
-    '...oggdddggoooodoggdgggdoooooggdddggo...',
-    '...oggdddooogggdgggdgggdggggooodddggo...',
-    '...oggdoooggggggggggggggggggggooodggo...',
-    '....oggggggggggggggggggggggggggggggo....',
-    '....oogggokkkoggggggggggggokkkogggoo....',
-    '...ogggokwwwkkkoggggggggokwwwkkkogggo...',
-    '...ogggokwwkkkkoggggggggokwwkkkkogggo...',
-    'oooggggkkkkkkkkkggggggggkkkkkkkkkggggooo',
-    'dddggggokkkkwwkoggggggggokkkkwwkoggggddd',
-    'oooggggokkkkkkkowwppppwwokkkkkkkoggggooo',
-    '.ooggggggbbbbbwwwwwppwwwwwbbbbbggggggoo.',
-    'odddgggggbwbbbwwwwwwwwwwwwbwbbbgggggdddo',
-    '.ooogggggbbbbbwwwwoooowwwwbbbbbgggggooo.',
-    '....oogggbwbbbwwwooppoowwwbwbbbgggoo....',
-    '......oggbbbbbwwwoppppowwwbbbbbggo......',
-    '.......oobwbbbwwwwoppowwwwbwbbboo.......',
-    '........obbbbbggwwwwwwwwggbbbbbo........',
-  ],
-]
-const TERIAK = [
-  [
-    '.o....ooo......................ooo...o..',
-    'oyo..ogggo....................ogggo.oyo.',
-    '.oyoogggggo....o.ooooooo.....ogggggoyo..',
-    '..ooggdddggoooodoggdgggdoooooggdddggo...',
-    '...oggdddggogggdgggdgggdggggoggdddggo...',
-    '...oggdddggggggggggggggggggggggdddggo...',
-    '....ogggoogggggggggggggggggggggooggo....',
-    'o...oogggoogggggggggggggggggggooggoo...o',
-    'yo.oggggggooggggggoppogggggggoogggggo.oy',
-    'o..ogggggoogggwwokkkkkkowwggggooggggo..o',
-    'ooogggggoogggowkkkkkkkkkwooggggooggggooo',
-    'dddgggggggggokkkkkkkkkkkkkkogggggggggddd',
-    'oooggggggggookkkkkkkkkkkkkkooggggggggooo',
-    '.ooggggggggokkkkkkkkkkkkkkkkoggggggggoo.',
-    'odddgggggggokkkkkkkkkkkkkkkkogggggggdddo',
-    '.ooogggggggokkkkkkkkkkkkkkkkogggggggooo.',
-    '....oogggggookkkppppppppkkkoogggggoo....',
-    '......ogggggokkppppppppppkkogggggo......',
-    '.......ooggggooppppppppppooggggoo.......',
-    '.........ooogggoppppppppogggooo.........',
-  ],
-  [
-    '..o....ooo......................ooo...o.',
-    '.oyo..ogggo....................ogggo.oyo',
-    '..oyoogggggo....o.ooooooo.....ogggggoyo.',
-    '...ooggdddggoooodoggdgggdoooooggdddggo..',
-    '....oggdddggogggdgggdgggdggggoggdddggo..',
-    '....oggdddggggggggggggggggggggggdddggo..',
-    '.....ogggoogggggggggggggggggggggooggo...',
-    '.o...oogggoogggggggggggggggggggooggoo...',
-    '.yo.oggggggooggggggoppogggggggoogggggo.o',
-    '.o..ogggggoogggwwokkkkkkowwggggooggggo..',
-    '.ooogggggoogggowkkkkkkkkkwooggggooggggoo',
-    '.dddgggggggggokkkkkkkkkkkkkkogggggggggdd',
-    '.oooggggggggookkkkkkkkkkkkkkooggggggggoo',
-    '..ooggggggggokkkkkkkkkkkkkkkkoggggggggoo',
-    '.odddgggggggokkkkkkkkkkkkkkkkogggggggddd',
-    '..ooogggggggokkkkkkkkkkkkkkkkogggggggooo',
-    '.....oogggggookkkppppppppkkkoogggggoo...',
-    '.......ogggggokkppppppppppkkogggggo.....',
-    '........ooggggooppppppppppooggggoo......',
-    '..........ooogggoppppppppogggooo........',
-  ],
-]
-// Dibangunkan pas tidur.
-const NGAMBEK = [
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..oggoogoooooooooooooogooggo............',
-    '..ogdoooogggdgddgdgggoooodgo............',
-    '..oggdgoooogdggggdgoooogdggo............',
-    '..oggggoooooggggggoooooggggo....ooo.....',
-    '...oggoyyyooggggggooyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwwoooowwwggggdddgo...ollllo..',
-    '..ogooggggwwowwwwowwggggoogolllloddddo..',
-    '...o.oggggglwwwwwwlgggggo.oddddollllo...',
-    '.....oggggglllllllllgggggollllodddddo...',
-    '.....ogggollllllllllogggooooooollllo....',
-    '.....owwwo.oooooooo.owwwoooooooooo......',
-    '......ooo............ooo................',
-  ],
-  [
-    '........................................',
-    '........................................',
-    '....ooo................ooo..............',
-    '...ogggo..............ogggo.............',
-    '..oggoogoooooooooooooogooggo............',
-    '..ogdoooogggdgddgdgggoooodgo............',
-    '..oggdgoooogdggggdgoooogdggo............',
-    '..oggggoooooggggggoooooggggo....ooo.....',
-    '...oggoyyyooggggggooyyyoggo....okkko....',
-    '...oggywkyyggggggggywkyyggo....okkkko...',
-    '..ogggykkkyggwwwwggykkkygggo...ollllo...',
-    '.odddggyyygwwwppwwwgyyyggdddo...ollllo..',
-    'ogooggggggwwwwoowwwwggggggoogo..oddddo..',
-    '.ogdddggggwwwoooowwwggggdddgo...ollllo..',
-    '..ogooggggwwokkkkowwggggoogolllloddddo..',
-    '...o.oggggglokppkolgggggo.oddddollllo...',
-    '.....oggggglloooolllgggggollllodddddo...',
-    '.....ogggollllllllllogggooooooollllo....',
-    '.....owwwo.oooooooo.owwwoooooooooo......',
-    '......ooo............ooo................',
-  ],
-]
 const LEBAR = DUDUK[0]!.length
-
-// Tempelan kecil di pose duduk: menimpa piksel mulai dari (x, y).
-function tempel(baris: string[], x: number, y: number, pola: string[]): string[] {
-  return baris.map((r, i) => {
-    const p = pola[i - y]
-    return p ? [...r].map((c, j) => (p[j - x] && p[j - x] !== '.' ? p[j - x]! : c)).join('') : r
-  })
-}
-const KAKI = ['....ooo.', '...owwwo', '...owwwo', '..ogggo.', '..ogggo.', '.ogggo..', 'ogggo...']
-const MANGAP = ['.kkkk.', 'kkppkk', '.kkkk.']
-
-// Saat duduk: berkedip sesekali, ujung buntut goyang kalau lagi kerja.
-function pose(gaya: Gaya, m: Mood, t: number, merem: boolean): string[] {
-  // Buntut mengibas cepat saat main ekor, pelan saat kamu lagi kerja.
-  const dasar = gaya === 'ekor' ? EKOR[Math.floor(t / 2) % EKOR.length]! : m === 'kerja' ? EKOR[Math.floor(t / 8) % 2]! : DUDUK
-  // Yang tidak sedang main ekor tetap mengibas pelan.
-  const baris = [...(dasar === DUDUK ? kibas(DUDUK, t, 7) : dasar)]
-  if (merem || gaya === 'tidur' || gaya === 'nguap' || gaya === 'jilat' || t % 40 < 2) {
-    const mata = baris.findIndex(r => r.includes('y'))
-    for (let i = mata - 1; i < mata + 4; i++) {
-      const tutup = (s: string) => s.replace(/[oywk]/g, i === mata + 2 ? 'o' : 'g')
-      const isi = baris[i]!
-      baris[i] = isi.slice(0, 6) + tutup(isi.slice(6, 11)) + isi.slice(11, 19) + tutup(isi.slice(19, 24)) + isi.slice(24)
-    }
-  }
-  const mulut = baris.findIndex(r => r.includes('p'))
-  if (gaya === 'jilat') {
-    // Kaki yang diangkat itu kaki kiri, jadi yang di bawah dihilangkan supaya tidak jadi tiga.
-    baris[18] = baris[18]!.slice(0, 6) + 'ooooo' + baris[18]!.slice(11)
-    baris[19] = baris[19]!.slice(0, 6) + '...' + baris[19]!.slice(9)
-    return tempel(baris, 9, mulut + 2 - (Math.floor(t / 4) % 2), KAKI)
-  }
-  if (gaya === 'nguap') return tempel(baris, 12, mulut + 1, MANGAP)
-  return baris
-}
 
 type Potongan = { isi: string; fg?: `#${string}`; bg?: `#${string}` }
 
@@ -1233,7 +58,17 @@ function potongan(atas: string, bawah: string): Potongan[] {
   }
   return hasil
 }
+// Bingkai yang sama tidak dipotong dua kali.
+const terpotong = new WeakMap<readonly string[], Potongan[][]>()
+function barisGambar(b: readonly string[]): Potongan[][] {
+  const ada = terpotong.get(b)
+  if (ada) return ada
+  const baru = Array.from({ length: b.length / 2 }, (_, y) => potongan(b[y * 2]!, b[y * 2 + 1]!))
+  terpotong.set(b, baru)
+  return baru
+}
 
+let peran: Peran | null = null // lakon yang sedang main, termasuk peralihannya
 let intipEnergi = 0 // tik sampai kapan bar ditampilkan karena diminta
 let berita: Berita | null = null // salinan dari $.store, dipakai bersama semua sesi
 let nomorBerita = 0
@@ -1322,7 +157,7 @@ async function ngomong($: EngineInterface, kata: string, lama = lamaTampil(kata)
   await update($, jawaban, () => ({ kata, sampai }))
 }
 
-async function peragakan($: EngineInterface, nama: Gerak, lama: number) {
+async function peragakan($: EngineInterface, nama: NamaLakon, lama: number) {
   const sampai = (await $.clock.now()) + lama
   await update($, sesaat, () => ({ gerak: nama, sampai }))
 }
@@ -1365,7 +200,8 @@ async function ambilBerita($: EngineInterface): Promise<Berita | null> {
 // Nyeletuk satu berita, gantian.
 async function nyeletukBerita($: EngineInterface, b: Berita) {
   const kata = b.kata[nomorBerita++ % b.kata.length]!
-  if (b.topik === 'bola' || /\b(bola|gol|liga|kalah|menang)\b/i.test(kata)) await peragakan($, 'bola', 4000)
+  // Yang punya *aksi* diperagakan menurut aksinya.
+  if (!ambilAksi(kata).some(cocokkan) && (b.topik === 'bola' || /\b(bola|gol|liga|kalah|menang)\b/i.test(kata))) await peragakan($, 'bola', 4000)
   await ngomong($, kata, 7000)
 }
 
@@ -1387,8 +223,8 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
     await peragakan($, 'loncat', 1800)
     return ngomong($, sembarang(NYAUT))
   }
-  if (berbobot(tanya)) await peragakan($, 'mikir', 20_000)
-  // Obrolan biasa: balonnya kosong dulu, jawabannya langsung muncul.
+  await update($, sesaat, () => null) // gerakan sebelumnya berhenti supaya tidak menutupi *aksi* di balonnya
+  // Selagi mikir, gerakannya ikut *aksi* di balonnya. Obrolan biasa: balonnya kosong dulu, jawabannya langsung muncul.
   await ngomong($, berbobot(tanya) ? sembarang(MIKIR) : '', 20_000)
   const riwayat = obrolan.length ? `Earlier chat:\n${obrolan.join('\n')}\n\n` : ''
   const hasil = await $.model
@@ -1397,7 +233,6 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
   if (nomor !== nomorTanya) return
   const ke = hasil?.isAnswered ? tandaPindah(hasil.text) : null
   if (ke) return pindah($, ke === 'sono' && /\b(?:sobat|pal)\b/i.test(samakan(tanya, efektif(buddy).nama)) ? 'sobat' : ke, jauh)
-  await update($, sesaat, v => (v?.gerak === 'mikir' ? null : v))
   const teks = hasil?.isAnswered ? rapikanJawaban(hasil.text) : ''
   if (teks) obrolan = [...obrolan, `${bahasa === 'en' ? 'Boss' : 'Bos'}: ${tanya}\nAlexander: ${teks}`].slice(-3)
   await ngomong($, teks || sembarang(GAGAL))
@@ -1530,20 +365,23 @@ export const register: Register = on => {
       await pindah($, 'gelinding', jauhTerminal)
       return { text: 'Awas, lewat! / Watch out!' }
     }
-    // `/manul gerak kardus`: lihat satu animasi sekarang.
+    // `/manul gerak kardus`: lihat satu animasi sekarang. Boleh juga aksi bebas seperti di balon: `/manul gerak kucek mata`, `/manul gesture tilt head`.
     // `/manul ngulet` sama dengan `/manul gerak ngulet`, supaya tidak malah menyembunyikan dia.
     const lewatGerak = perintahnya === 'gerak' || perintahnya === 'gesture'
-    const gerakan = kenali(GERAK_EN, lewatGerak ? nama : perintahnya)
-    if (gerakan) {
+    const aksi = lewatGerak ? e.args.trim().replace(/^\S+\s*/, '') : perintahnya
+    const gerakan = kenali(GERAK_EN, aksi)
+    const lakon = gerakan ?? (lewatGerak ? cocokkan(aksi) : null)
+    if (lakon) {
       await update($, isHidden, () => false)
-      await peragakan($, gerakan, 8000)
-      return { text: teks.gerak(gerakan) }
+      await peragakan($, lakon, 8000)
+      return { text: gerakan ? teks.gerak(gerakan) : bahasa === 'en' ? `Here you go: ${aksi}.` : `Nih, ${aksi}.` }
     }
     if (lewatGerak) return { text: teks.pilihGerak }
     // `/manul spesial`: lihat kejadian spesialnya sekarang.
     if (perintahnya === 'spesial' || perintahnya === 'special') {
       const tanggal = new Date(await $.clock.now()).getDate()
       await update($, isHidden, () => false)
+      await update($, sesaat, () => null) // gerakan yang masih main menyembunyikan balonnya
       await update($, kucing, k => munculkan(k, tanggal % SPESIAL.length))
       return { text: teks.spesial }
     }
@@ -1626,33 +464,8 @@ export const register: Register = on => {
     const galak = await read($, marah)
     const drama = galak ? BABAK[galak.babak]!.gambar : null
     // [frame, berapa tik per frame]
-    const [frames, tempo] = drama === 'tatap' ? [TATAP, 4] : drama === 'lirik' ? [LIRIK, 2] : [TERIAK, 1]
+    const [frames, tempo] = drama === 'tatap' ? [TATAPAN, 1] : drama === 'lirik' ? [LIRIK, 2] : [TERIAK, 1]
     const kilat = await read($, sesaat)
-    // Animasi tambahan: yang dipicu kejadian dulu, lalu kebiasaan saat itu.
-    const tambahan: Gerak | undefined =
-      kilat?.gerak ??
-      (k.kesal
-        ? undefined
-        : gaya === 'tidur' && k.selimut
-          ? 'selimut'
-          : m === 'kerja' && gaya === 'duduk' && !k.bengong
-            ? 'ngetik'
-            : GERAK.find(g => g === gaya))
-    const bingkai = gaya === 'gelinding' && !drama && !kilat
-      ? bingkaiGelinding(t, k.x, jauh, k.arah, k.jedot, DUDUK)
-      : tambahan && !drama
-      ? gerak(tambahan, t, { duduk: DUDUK, rebah: REBAH })
-      : drama
-      ? frames[Math.floor(t / tempo) % frames.length]!
-      : k.kesal
-        ? kibas(NGAMBEK[Math.floor(t / 4) % NGAMBEK.length]!, t, 2)
-        : gaya === 'jalan'
-          ? JALAN[Math.floor(t / 2) % JALAN.length]!.map(b => (adegan.kiri ? [...b].reverse().join('') : b))
-          : gaya === 'makan'
-            ? kibas(MAKAN[Math.floor(t / 3) % MAKAN.length]!, t, 6)
-          : gaya === 'tidur'
-            ? kedutEkor(REBAH[Math.floor(t / 15) % REBAH.length]!, t)
-            : pose(gaya, m, t, false)
     const dengkur = ['z', 'z Z', 'z Z z'][Math.floor(t / 8) % 3]!
     const kata = adegan.ucapan ?? ucapan
     // Balon chat di samping manul, di sisi yang lapang. Terminal sempit: di bawahnya.
@@ -1664,8 +477,17 @@ export const register: Register = on => {
     // Gayanya sama dengan balon sobat: garis tegak di kiri, teks miring.
     const bar = energiBar(k.energi, gaya === 'tidur' && !k.kesal, t)
     const balasan = await read($, jawaban)
-    const mentah = balasan ? balasan.kata : galak ? galak.kata : k.tampil === 0 ? '' : gaya === 'tidur' && !k.kesal ? (k.energi < 100 ? `z Z ${bar.catatan}` : dengkur) : kata
+    // Selagi memperagakan sesuatu, celetukan biasa disembunyikan supaya gerak dan kalimatnya tidak bertabrakan.
+    const mentah = balasan ? balasan.kata : galak ? galak.kata : k.tampil === 0 || kilat ? '' : gaya === 'tidur' && !k.kesal ? (k.energi < 100 ? `z Z ${bar.catatan}` : dengkur) : kata
     const ucap = omongan(namai(terjemah(mentah, bahasa), efektif(buddy).nama))
+    let bingkai: readonly string[]
+    if (drama || (gaya === 'gelinding' && !kilat)) {
+      peran = null
+      bingkai = drama ? frames[Math.floor(t / tempo) % frames.length]! : bingkaiGelinding(t, k.x, jauh, k.arah, k.jedot, DASAR)
+    } else {
+      const lakon = pilihLakon({ gaya, mood: m, kata: mentah, kesal: !!k.kesal, selimut: !!k.selimut, bengong: !!k.bengong, menjawab: !!balasan, kilat: kilat && adaLakon(kilat.gerak) ? kilat.gerak : undefined })
+      ;({ peran, gambar: bingkai } = pentas(peran, lakon, adegan.kiri, t))
+    }
     const balon = (
       <Box flexDirection="column" width={LEBAR_BALON}>
         {(ucap ? bungkus(ucap, LEBAR_TEKS) : []).map((baris, i) => (
@@ -1707,19 +529,15 @@ export const register: Register = on => {
             {/* Gambarnya sendiri yang jadi tombol: klik untuk membangunkan. */}
             <Button key="manul" label="Alexander" plain onPress={bangunin}>
               <Box flexDirection="column">
-                {Array.from({ length: bingkai.length / 2 }, (_, y) => {
-                    const atas = bingkai[y * 2]!
-                    const bawah = bingkai[y * 2 + 1]!
-                    return (
-                      <Text key={String(y)}>
-                        {potongan(atas, bawah).map((c, x) => (
-                          <Text key={String(x)} color={c.fg} backgroundColor={c.bg}>
-                            {c.isi}
-                          </Text>
-                        ))}
+                {barisGambar(bingkai).map((baris, y) => (
+                  <Text key={String(y)}>
+                    {baris.map((c, x) => (
+                      <Text key={String(x)} color={c.fg} backgroundColor={c.bg}>
+                        {c.isi}
                       </Text>
-                    )
-                  })}
+                    ))}
+                  </Text>
+                ))}
               </Box>
             </Button>
             {!tampilBar && (

@@ -304,3 +304,31 @@ test('versi baru di GitHub diberitahukan; versi yang sama diam', async ($, on) =
   expect(catatan.some(c => c.includes('99.0.0'))).toBe(true)
   expect([lebihBaru('0.7.1', '0.7.0'), lebihBaru('0.10.0', '0.9.9'), lebihBaru('0.7.0', '0.7.0'), lebihBaru('0.6.9', '0.7.0')]).toEqual([true, true, false, false])
 })
+
+test('selama balonnya tampil, badannya memperagakan *aksi*-nya, lalu kembali biasa', async ($, on) => {
+  let k: Record<string, unknown> = KONDISI
+  let tik = 0
+  on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: k, version: 1 } } : e.key === 'tick' ? { value: { value: tik, version: 1 } } : next(e)))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  const gambar = async () => {
+    const ui = await $.ui.mount({ ...BAND })
+    const badan = await ui.find({ key: 'manul' })
+    await ui.unmount()
+    return JSON.stringify(badan)
+  }
+  const main = async (tampil: number) => {
+    k = { ...KONDISI, kata: '*nyender* "matahari enak"', tampil }
+    let akhir = ''
+    for (let i = 0; i < 10; i++, tik++) akhir = await gambar()
+    return akhir
+  }
+  const biasa = await main(0)
+  const nyender = await main(20)
+  expect(biasa.length).toBeGreaterThan(200)
+  expect(nyender === biasa).toBe(false)
+  tik = 64 // ayunan ekornya kembali ke titik yang sama
+  expect((await main(0)) === biasa).toBe(true)
+})
