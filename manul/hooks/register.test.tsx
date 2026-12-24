@@ -7,6 +7,7 @@ import { GAGAL, HARIAN, NYAUT, PER_WAKTU, SAMBUTAN, UMUM, bagian } from './ucapa
 const BAND = { plugin: 'manul', component: 'AbovePrompt', surface: 'terminal', props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 30, bodyColumns: 100, scroll: { offset: 0, bodyRows: 30 }, view: {} } } as const
 
 test('klik gambarnya cuma membangunkan yang lagi tidur', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   let aksi = 'tidur'
   on('clock.now', () => ({ value: 0 }))
   on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: { ...KONDISI, aksi }, version: 1 } } : next(e)))
@@ -23,7 +24,7 @@ test('klik gambarnya cuma membangunkan yang lagi tidur', async ($, on) => {
   const ui = await $.ui.mount({ ...BAND })
 
   await ui.press({ key: 'manul' })
-  expect(tulis.at(-1)?.kesal).toBe(50)
+  expect(tulis.at(-1)!.kesal! >= 50).toBe(true)
   aksi = 'duduk'
   await ui.press({ key: 'manul' })
   expect(tulis.at(-1)?.kesal).toBe(undefined)
@@ -36,6 +37,7 @@ test('klik gambarnya cuma membangunkan yang lagi tidur', async ($, on) => {
 const KONDISI = { aksi: 'duduk', sisa: 50, x: 0, arah: 1, energi: 80, lapar: 30, iseng: 0, kata: 'santai dulu' }
 
 test('tiap kegiatan tergambar dengan ucapannya', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   let k = KONDISI
   on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: k, version: 1 } } : next(e)))
   on('ui.render', ($, e) => {
@@ -46,13 +48,14 @@ test('tiap kegiatan tergambar dengan ucapannya', async ($, on) => {
   for (const aksi of ['jalan', 'duduk', 'guling', 'ekor', 'makan', 'tidur', 'nguap', 'jilat']) {
     k = { ...KONDISI, aksi, x: 999, arah: -1, kata: `lagi ${aksi}` }
     const ui = await $.ui.mount({ ...BAND })
-    const balon = await ui.find({ type: 'Text', text: aksi === 'tidur' ? /^z/ : new RegExp(`lagi ${aksi}`) })
-    expect(balon?.text).toMatch(aksi === 'tidur' ? /^z/ : new RegExp(aksi))
+    const balon = await ui.find({ type: 'Text', text: aksi === 'tidur' ? /^ *z/ : new RegExp(`lagi ${aksi}`) })
+    expect(balon?.text).toMatch(aksi === 'tidur' ? /^ *z/ : new RegExp(aksi))
     await ui.unmount()
   }
 })
 
 test('saat ngomel, balonnya berisi omelan', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   on('state.get', ($, e, next) => (e.key === 'omelan' ? { value: { value: { babak: 2, kata: 'istirahat woi!' }, version: 1 } } : next(e)))
   on('ui.render', ($, e) => {
     const { Box } = $.ui.resolve(e)
@@ -70,18 +73,22 @@ test('prompt yang diketik dicatat sebagai angka saja, dan yang lama hilang disam
   on('command.register', () => ({ value: { command: 'manul' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('ui.log', () => ({ value: undefined }))
   on('ui.render', ($, e) => {
     const { Box } = $.ui.resolve(e)
     return <Box />
   })
   const tulisan: string[] = []
-  const simpanan: Record<string, unknown> = { kebiasaan: lama, spesial: new Date(kini).toDateString() }
+  const simpanan: Record<string, unknown> = { kebiasaan: lama, spesial: new Date(kini).toDateString(), pemilik: { nama: '', panggil: '' } }
   let versi = 1
+  let ditolak = 0
+  const semua: string[] = []
   on('store.get', (_, e) => ({ value: simpanan[e.key], version: versi }))
   on('store.set', (_, e) => {
     // Sesi lain keburu menulis: percobaan pertama ditolak.
-    if (versi === 1) return { value: { isSet: false, version: ++versi } }
-    tulisan.push(JSON.stringify(e.value))
+    if (e.key === 'kebiasaan' && ditolak++ === 0) return { value: { isSet: false, version: ++versi } }
+    semua.push(JSON.stringify(e.value))
+    if (e.key === 'kebiasaan') tulisan.push(JSON.stringify(e.value))
     simpanan[e.key] = e.value
     return { value: { isSet: true, version: ++versi } }
   })
@@ -92,7 +99,12 @@ test('prompt yang diketik dicatat sebagai angka saja, dan yang lama hilang disam
   })
 
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
-  expect(SAMBUTAN.lama.map(s => s.replace('{n}', '3')).includes(kata[0]!)).toBe(true)
+  // Tersembunyi: belum menyapa. Sapaannya menunggu dia dimunculkan dan sampai di tempatnya.
+  await jam.advance(5000)
+  expect(kata).toEqual([])
+  await $.command.run({ command: 'manul', args: '', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 100 } })
+  await jam.advance(4000)
+  expect(kata.filter(k => SAMBUTAN.lama.map(s => s.replace('{n}', '3')).includes(k)).length > 0).toBe(true)
 
   await $.prompt.submit({ text: 'rahasia', wait: false, origin: { kind: 'task-notification' } })
   await jam.settle()
@@ -101,12 +113,13 @@ test('prompt yang diketik dicatat sebagai angka saja, dan yang lama hilang disam
   await $.prompt.submit({ text: 'rahasia', wait: false, origin: { kind: 'composer' } })
   await jam.advance(1000)
   expect(tulisan.length).toBe(1)
-  expect(tulisan[0]!.includes('rahasia')).toBe(false)
+  expect(semua.some(x => x.includes('rahasia'))).toBe(false)
   expect(JSON.parse(tulisan[0]!).jam[9]).toBe(1)
-  expect(kata.at(-1)).toBe(kata[0]) // sudah disapa waktu dibuka, tidak disapa lagi
+  expect(new Set(kata.filter(k => SAMBUTAN.lama.map(s => s.replace('{n}', '3')).includes(k))).size).toBe(1) // tidak disapa lagi
 })
 
 test('dipanggil: dijawab Wingman, tidak diteruskan, lalu balonnya hilang', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   const jam = mock.clock(on, { now: new Date(2026, 11, 23, 14, 0).getTime() })
   on('command.register', () => ({ value: { command: 'manul' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -189,7 +202,8 @@ test('dipanggil: dijawab Wingman, tidak diteruskan, lalu balonnya hilang', async
   expect(GAGAL.includes(balon.at(-1)!)).toBe(true)
 })
 
-test('animasi dipicu: loncat saat dipanggil, kaget saat tool error, lewat /manul gerak', async ($, on) => {
+test('animasi dipicu: loncat saat dipanggil, lewat /manul gerak', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   const jam = mock.clock(on, { now: new Date(2026, 11, 23, 14, 0).getTime() })
   on('command.register', () => ({ value: { command: 'manul' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -197,7 +211,6 @@ test('animasi dipicu: loncat saat dipanggil, kaget saat tool error, lewat /manul
   on('store.get', () => ({ value: undefined, version: 1 }))
   on('store.set', () => ({ value: { isSet: true, version: 2 } }))
   on('prompt.read', () => ({ value: { text: '', cursor: 0 } }))
-  on('tool.call', () => ({ result: 'gagal', isError: true }))
   const gerakan: string[] = []
   on('state.set', ($, e, next) => {
     if (e.key === 'sesaat') gerakan.push((e.value as { gerak: string } | null)?.gerak ?? '')
@@ -208,47 +221,50 @@ test('animasi dipicu: loncat saat dipanggil, kaget saat tool error, lewat /manul
   await $.prompt.submit({ text: 'lex', wait: false, origin: { kind: 'composer' } })
   await jam.settle()
   expect(gerakan.at(-1)).toBe('loncat')
-  await jam.advance(2500)
+  await jam.advance(4500)
   expect(gerakan.at(-1)).toBe('')
-
-  await $.tool.call({ tool: 'Bash', command: 'false' })
-  expect(gerakan.at(-1)).toBe('kaget')
 
   await $.command.run({ command: 'manul', args: 'gerak kardus', origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 100 } })
   expect(gerakan.at(-1)).toBe('kardus')
 })
 
 test('energy bar waktu tidur ikut ke mana pun dia tidur', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   let x = 0
   on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: { ...KONDISI, aksi: 'tidur', x }, version: 1 } } : next(e)))
   on('ui.render', ($, e) => {
     const { Box } = $.ui.resolve(e)
     return <Box />
   })
+  // Dengkurnya menempel di sebelahnya: di kanan dia, atau di kiri kalau dia di sisi kanan.
   // Layar 100 kolom, gambarnya 40, jadi dia bisa di kolom 0 sampai 60.
   for (const [posisi, kiriBar] of [[0, 4], [20, 24], [35, 39], [60, 64]] as const) {
     x = posisi
     const ui = await $.ui.mount({ ...BAND })
     const bar = await ui.find({ key: 'energi' })
     expect([posisi, bar?.props.paddingLeft]).toEqual([posisi, kiriBar])
+    const kotak = (await ui.findAll({ type: 'Box' })).map(b => b.props)
+    expect([posisi, kotak.map(b => b.width).filter(w => typeof w === 'number')]).toEqual([posisi, [7]])
+    expect([posisi, kotak.find(b => b.alignItems === 'center')?.paddingLeft]).toEqual([posisi, posisi > 30 ? posisi - 7 - 1 : posisi])
     await ui.unmount()
   }
 })
 
-test('waktu tidur, balonnya bilang recharging energy sampai penuh, lalu cuma dengkur', async ($, on) => {
+test('waktu tidur balonnya cuma dengkur, berapa pun tenaganya', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   let energi = 40
   on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: { ...KONDISI, aksi: 'tidur', energi }, version: 1 } } : next(e)))
   on('ui.render', ($, e) => {
     const { Box } = $.ui.resolve(e)
     return <Box />
   })
-  let ui = await $.ui.mount({ ...BAND })
-  expect((await ui.find({ type: 'Text', text: /recharging/ }))?.text).toMatch(/z Z recharging/)
-  await ui.unmount()
-  energi = 100
-  ui = await $.ui.mount({ ...BAND })
-  expect(await ui.find({ type: 'Text', text: /recharging/ })).toBe(undefined)
-  await ui.unmount()
+  for (energi of [0, 40, 100]) {
+    const ui = await $.ui.mount({ ...BAND })
+    const teks = (await ui.findAll({ type: 'Text' })).map(x => x.text.trim()).filter(x => /[a-z]/i.test(x))
+    expect(teks.length).toBe(1)
+    expect(teks[0]).toMatch(/^z( Z( z)?)?$/)
+    await ui.unmount()
+  }
 })
 
 test('berita: judul diambil, diolah Haiku sekali, lalu jadi celetukan; bisa dimatikan', async ($, on) => {
@@ -306,6 +322,7 @@ test('versi baru di GitHub diberitahukan; versi yang sama diam', async ($, on) =
 })
 
 test('selama balonnya tampil, badannya memperagakan *aksi*-nya, lalu kembali biasa', async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
   let k: Record<string, unknown> = KONDISI
   let tik = 0
   on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: k, version: 1 } } : e.key === 'tick' ? { value: { value: tik, version: 1 } } : next(e)))
@@ -331,4 +348,35 @@ test('selama balonnya tampil, badannya memperagakan *aksi*-nya, lalu kembali bia
   expect(nyender === biasa).toBe(false)
   tik = 64 // ayunan ekornya kembali ke titik yang sama
   expect((await main(0)) === biasa).toBe(true)
+})
+
+test('bersandar di layar: temboknya pinggir yang asli di lebar berapa pun, juga kalau lebarnya berubah selagi bersandar', { timeoutMs: 30_000 }, async ($, on) => {
+  on('state.get', { key: 'isHidden' }, () => ({ value: { value: false, version: 1 } })) // sudah tampil
+  let k: Record<string, unknown> = KONDISI
+  let tik = 0
+  on('state.get', ($, e, next) => (e.key === 'kucing' ? { value: { value: k, version: 1 } } : e.key === 'tick' ? { value: { value: tik, version: 1 } } : next(e)))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+    return <Box />
+  })
+  // Kolom layar tempat batanya tergambar, dihitung dari gambarnya sendiri.
+  const tembok = async (x: number, kolom: number) => {
+    k = { ...KONDISI, x, tampil: 0, pose: 'nyender', sisaPose: 100 }
+    const band = { ...BAND, props: { ...BAND.props, bodyColumns: kolom } }
+    for (let i = 0; i < 6; i++, tik++) await (await $.ui.mount(band)).unmount()
+    const ui = await $.ui.mount(band)
+    const baris = await ui.findAll({ type: 'Text' })
+    const bata = baris.filter(t => t.props.color === '#b8854a' || t.props.color === '#7a5230').length > 5
+    const kiri = ((await ui.findAll({ type: 'Box' })).find(b => b.props.alignItems === 'center')?.props.paddingLeft as number) ?? 0
+    await ui.unmount()
+    return bata ? (kiri === 0 ? 'kiri' : kiri + 40 === kolom ? 'kanan' : `melayang di ${kiri}`) : 'tidak ada'
+  }
+  for (const kolom of [50, 60, 75, 100, 155, 240]) {
+    const jauh = kolom - 40
+    expect([kolom, await tembok(0, kolom), await tembok(1, kolom), await tembok(jauh >> 1, kolom), await tembok(jauh - 1, kolom), await tembok(jauh, kolom)]).toEqual([kolom, 'kiri', 'tidak ada', 'tidak ada', 'tidak ada', 'kanan'])
+  }
+  // Sama lebar dengan badannya: menempel di kiri. Lebih sempit: tinggal kepalanya, tanpa tembok.
+  expect([await tembok(0, 40), await tembok(60, 32)]).toEqual(['kiri', 'tidak ada'])
+  // Bersandar di kanan, lalu layarnya melebar, menyempit, dan kembali.
+  expect([await tembok(60, 100), await tembok(60, 140), await tembok(60, 80), await tembok(60, 100)]).toEqual(['kanan', 'tidak ada', 'kanan', 'kanan'])
 })

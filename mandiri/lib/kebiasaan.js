@@ -91,21 +91,11 @@ function jamBiasa(h) {
     });
     return jeda >= 4 ? { mulai, akhir } : null;
 }
-// Manul paling aktif saat fajar dan senja. Kalau sudah kenal orangnya, "fajar"-nya ikut jam dia mulai dan "senja"-nya ikut jam dia selesai.
-function waktu(jam, h = exports.BELUM_KENAL) {
-    const biasa = jamBiasa(h);
-    if (!biasa) {
-        if ((jam >= 5 && jam < 9) || (jam >= 17 && jam < 21))
-            return 'aktif';
-        return jam >= 9 && jam < 17 ? 'santai' : 'lelap';
-    }
-    const posisi = (jam - biasa.mulai + 24) % 24;
-    const panjang = (biasa.akhir - biasa.mulai + 24) % 24;
-    if (posisi === 23)
-        return 'aktif'; // sejam sebelumnya sudah nungguin
-    if (posisi > panjang)
-        return 'lelap';
-    return posisi < 3 || posisi > panjang - 3 ? 'aktif' : 'santai';
+// Irama manul asli, bukan jam kerja orangnya: paling aktif saat fajar dan senja, tiduran siang hari, malamnya di sarang dan sesekali keluar.
+function waktu(jam) {
+    if ((jam >= 5 && jam < 9) || (jam >= 17 && jam < 21))
+        return 'aktif';
+    return jam >= 9 && jam < 17 ? 'santai' : 'lelap';
 }
 // Hal yang pantas dikomentari sekarang. `dibuka` = kapan sesi ini dibuka, supaya tidak dikira sepi padahal baru datang.
 function situasi(h, kini, dibuka = 0) {

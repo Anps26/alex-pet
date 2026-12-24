@@ -2,8 +2,9 @@ import { expect, test } from 'claude-code/testing'
 
 import { LAKON } from './lakon'
 import type { NamaLakon } from './lakon'
+import { satuPutaran } from './durasi'
 import { DUDUK } from './gambar'
-import { DASAR, bingkai, pentas, pilihLakon } from './panggung'
+import { DASAR, bingkai, pentas, pilihLakon, sesuaiTempat } from './panggung'
 import type { Adegan, Peran } from './panggung'
 import type { Lakon } from './rangka'
 
@@ -73,4 +74,15 @@ test('balon menentukan gerakan; jalan dan lelucon tetap didahulukan', () => {
   expect(pilih({ gaya: 'tidur', kesal: true, kata: '*tarik selimut* nanti!' })).toBe('selimutan')
   expect(pilih({ gaya: 'tidur', kesal: true, kata: '' })).toBe('ngambek')
   expect(pilih({ kata: '*nguap* males', kilat: 'loncat' })).toBe('loncat')
+})
+
+test('bersandar hanya di pinggir layar: tembok kiri di ujung kiri, tembok kanan di ujung kanan, di tengah tanpa tembok', () => {
+  expect([0, 1, 30, 59, 60].map(x => sesuaiTempat('nyender', x, 60))).toEqual(['nyender', 'nyantai', 'nyantai', 'nyantai', 'nyenderKanan'])
+  expect(sesuaiTempat('lambai', 60, 60)).toBe('lambai')
+  // Lamanya sama, jadi tidak ada yang terpotong di tengah putaran.
+  expect([satuPutaran('nyenderKanan'), satuPutaran('nyantai')]).toEqual([satuPutaran('nyender'), satuPutaran('nyender')])
+  const bata = (nama: NamaLakon, dari: number) => Array.from({ length: 36 }, (_, i) => bingkai(nama, i, 1, 0, false)).every(b => b.every(r => /^[ceo]{4}$/.test(r.slice(dari, dari + 4))))
+  expect([bata('nyender', 0), bata('nyender', 36)]).toEqual([true, false])
+  expect([bata('nyenderKanan', 0), bata('nyenderKanan', 36)]).toEqual([false, true])
+  expect([bata('nyantai', 0), bata('nyantai', 36)]).toEqual([false, false])
 })

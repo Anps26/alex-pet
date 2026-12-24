@@ -310,6 +310,52 @@ export const BOLA_UMUM = [
   '*selebrasi* "SIUUU~ meong"',
 ] as const satisfies Isi
 
+// Paling banyak satu kalimat pendek per cerita; pose-nya di cerita.ts.
+export const CERITA_KATA = {
+  bola: '*ngos-ngosan* "udahan ah"',
+  kupu: '*buang muka* "ga niat kok"',
+  gelas: '*siul* "bukan gua"',
+  kopi: '*pemanasan* "oke, gas"',
+  gaya: '*pose* "cakep kan"',
+  silat: '*gedebuk* "jurus baru"',
+} as const satisfies Record<string, string>
+
+// Menanggapi kerjaan. `temani` untuk tes yang gagal terus: menyemangati, tidak pernah mengejek.
+export const KERJA = {
+  lulus: ['*selebrasi* "ijo juga!"', '*tepuk tangan* "akhirnya!"'],
+  temani: ['*nemenin* "gua temenin, bos"', '*nempel* "pelan aja, bisa kok"', '*nyodorin minum* "jeda bentar?"'],
+  push: ['*melambai* "dadah, kode"', '*melambai* "jalan jauh ya"'],
+  tunggu: ['*liat jam* "lama juga ya"'],
+} as const satisfies Record<string, Isi>
+
+// Hari yang ada rasanya sendiri: Senin mager, Jumat sore semangat, akhir bulan soal gajian.
+export type Khusus = 'senin' | 'jumatSore' | 'gajian'
+export const HARI_KHUSUS: Record<Khusus, { sapa: Isi; santai: Isi }> = {
+  senin: { sapa: ['*nguap* "senin. santai dulu"'], santai: ['*gepeng* "senin itu berat"', '*nyender* "besok aja, bos"'] },
+  jumatSore: { sapa: ['*selebrasi* "jumat sore!"'], santai: ['*goyang* "dikit lagi weekend"', '*siul* "beres-beres yuk"'] },
+  gajian: { sapa: ['*ngendus* "bau gajian nih"'], santai: ['"gajian? pika dong"', '*ngintip* "dompet lu aman?"', '*ngitung jari* "dikit lagi cair"'] },
+}
+// Tanggal yang didaftarkan. {l} = namanya, diisi waktu digambar.
+export const ACARA = {
+  rayakan: ['*selebrasi* "{l}!"', '*selebrasi* "hari ini {l}!"'],
+  santai: ['*siul* "{l} nih"', '*tepuk tangan* "{l}!"'],
+} as const satisfies Record<string, Isi>
+
+// Baru dimunculkan: habis masuk layar dia menyapa sekali. Waktu disembunyikan, kadang pamit.
+export const MASUK = [
+  '*nengok* "lu manggil gua, bos?"', '*melambai* "hadir, bos!"', '*nguap* "iya iya, ini dateng"', '*nyengir* "kangen ya?"', '*ngendus* "ada pika ga?"',
+  '*celingukan* "mana kerjaannya?"', '*ngos-ngosan* "sampe juga"', '*angkat paw* "absen dulu"', '*kucek mata* "lagi tidur padahal"',
+] as const
+// Kenalan pertama kali (lihat kenal.ts).
+export const KENAL = {
+  halo: ['*melambai* "gua alex, manul lu"', '*nengok* "gua alex. manul."'],
+  nama: ['*ngendus* "nama lu siapa?"', '*natap* "lu siapa namanya?"'],
+  panggil: ['*garuk* "gua panggil lu apa?"', '*natap* "mau dipanggil apa?"'],
+  beres: ['*angguk* "oke, bos. gua inget"', '*nyengir* "sip, bos. dicatet"', '*angkat paw* "salam kenal, bos"'],
+  lewat: ['*angguk* "yaudah, bos aja"'],
+} as const
+export const PAMIT = ['*melambai* "cabut dulu"', '"dadah, bos"', '"gua ngumpet ya"'] as const
+
 export type Grup = { bobot: number; isi: Isi | undefined }
 export const INGAT = 10 // kalimat terakhir yang tidak boleh keluar lagi dulu
 

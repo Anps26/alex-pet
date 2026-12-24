@@ -61,19 +61,28 @@ Kalimat bebas juga bisa, misalnya `lex temenin gua dong` atau `lex ganggu banget
 
 ### Lainnya
 
-- `/manul`: sembunyikan atau tampilkan.
+- `/manul`: panggil atau suruh pergi. Tiap sesi dibuka tanpa dia, jadi tidak makan tempat sebelum dipanggil. Dia berjalan masuk dari pinggir layar, dan keluarnya juga begitu.
+- `/manul nama Sam` dan `/manul panggil kapten`: kasih tahu namamu dan mau dipanggil apa. Waktu pertama kali dipanggil dia bertanya sendiri; boleh dijawab `skip`. `/manul kenalan` mengulang dari awal.
+- `/manul tanggal 12-31 tahun baru`: hari yang mau dirayakan. `/manul tanggal` melihat daftarnya, `/manul tanggal hapus 12-31` menghapus.
+- `/manul cerita`: lihat satu rangkaian sekarang, misalnya main bola, minum, lalu selonjoran.
 - `lex gelinding` atau `/manul gelinding`: dia meluncur, kejedot pinggir layar, ngedumel, lalu lanjut. `/manul injak` dan `/manul kepentok` kesialan lainnya.
 - Arahkan kursor ke dia (atau `/manul energi`) untuk melihat energy bar. Waktu tidur isinya bertambah.
 - `/manul berita`: dia baca judul berita (Antara, BBC) dan menyindirnya, termasuk politik. Sudah nyala dari awal: tiap 3 jam selagi kamu aktif memakai satu panggilan Haiku. Topik: `campur`, `lokal`, `bola`, `teknologi`, `sains`; `/manul berita mati` untuk menghentikan.
 - `/manul mood`: lihat moodnya hari ini. Tiap hari beda: biasa, males, caper, ceria, jutek.
 - `/manul gerak joget`: lihat satu animasi. Pilihannya: mikir, loncat, ngulet, bola, ngetik, joget, kaget, ngintip, kupu, kardus, kopi, selimut, guling, flip.
+- Dia ikut memantau kerjaanmu: tes lulus dirayakan, tiga kali gagal ditemani, commit dicap. Kalau Claude lama, dia ngecek jam lalu ketiduran.
 - Klik gambarnya: elus, atau bangunkan kalau lagi tidur.
 - Setelah sekitar sejam ngoding terus, dia ngomel nyuruh istirahat, lalu mengulang tiap 15 menit. Hitungannya mulai dari nol kalau kamu jeda lebih dari 10 menit.
 
 ## Yang perlu tahu
 
+- Alex cuma satu untuk semua sesi. Ditampilkan di dua jendela, kelakuannya sama.
+- Ukurannya ikut tempat yang ada. Di terminal pendek atau sempit tinggal kepalanya, lalu satu baris muka.
+- Tidurnya seperti manul asli, kebanyakan siang dan malam, tapi dia tetap melek selagi kamu kerja. Tidak ada kejadian otomatis yang membangunkannya.
+- Supaya bisa menanggapi kerjaan, dia melihat perintahnya berhasil atau gagal. Perintah dan hasilnya tidak pernah disimpan.
+- Nama dan panggilanmu tersimpan di komputermu, dan ikut terkirim ke Haiku bersama pesan obrolanmu. Kalau keberatan, tidak usah diisi.
 - Tiap pertanyaan dan suruhan kalimat bebas memakai satu panggilan model Haiku dari akunmu sendiri.
 - Sekitar 40% jawabannya sengaja salah. Jangan dipercaya mentah-mentah.
 - Pet ini mencatat jam kamu memakai Claude Code (angka saja, tersimpan di komputermu) supaya sapaannya pas.
 - Waktu sesi dibuka, dia membaca pengaturan bahasa perangkat (`AppleLocale` di macOS, `LANG` dan sejenisnya di tempat lain). Tidak dikirim ke mana-mana.
-- Ubah nama pemilik atau kadar ngaco di `hooks/jawab.ts`.
+- Ubah kadar ngaco di `hooks/jawab.ts`.

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.adaLakon = exports.LAKON = void 0;
+exports.adaLakon = exports.SEKALI = exports.LAKON = void 0;
 exports.langkahGaya = langkahGaya;
 // Lakon untuk *aksi* di balon: tiap petunjuk gerak punya animasinya sendiri. Pemetaannya ada di aksi.ts.
 // Aturannya: bingkai terakhir menyambung ke yang pertama, dan bagian yang bergerak pindah sedikit demi sedikit.
@@ -33,6 +33,7 @@ const KULKAS_BUKA = ['oooooooooooo', 'olyyyyyyyylo', 'olywwyyyyylo', 'olywwymmyy
 const GELOMBANG = [['.b', 'b.', 'b.', 'b.', '.b'], ['..b', '.b.', 'b..', 'b..', 'b..', '.b.', '..b']];
 const DEBU_KECIL = ['.ll.', 'llll'];
 const TEMBOK = Array.from({ length: 20 }, (_, y) => (y % 4 === 3 ? 'eeeo' : y % 8 < 4 ? 'cceo' : 'ecco'));
+const TEMBOK_KANAN = (0, rangka_1.cermin)(TEMBOK);
 const lakon = (n, tempo, gambar) => ({ n, tempo, gambar });
 // 0 -> 1 -> 0 yang halus; q = lamanya bertahan di ujung.
 const naikTurun = (i, n, mulai = 0, q = 1) => Math.min(1, Math.max(0, q * (0.5 - 0.5 * Math.cos((2 * Math.PI * (i + mulai)) / n))));
@@ -41,6 +42,12 @@ const fase = (i, a, b, c, d) => (i <= a || i >= d ? 0 : i < b ? (i - a) / (b - a
 const antara = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 const hati = (i, n, x = 31) => [x + (0, gerak_1.ayun)(i, n, 1), 5 - Math.floor((6 * (i % n)) / n), HATI];
 // ---------- pola yang dipakai beberapa lakon ----------
+// Santai sambil napas pelan, dengan atau tanpa tembok di sampingnya.
+const bersantai = (sikap, tembok) => lakon(36, 2, (i, s) => {
+    const napas = (0, gerak_1.di)([0, 0, 1, 1, 1, 0], Math.floor(i / 6));
+    const b = (0, rangka_1.rakit)({ ...sikap, hy: (sikap.hy ?? 0) + napas, mata: i === 20 ? 'tutup' : 'setengah', mulut: 'senyum' }, s);
+    return tembok ? (0, rangka_1.tambah)(b, tembok(s)) : b;
+});
 // Menyodorkan sesuatu: tangan kanan terulur membawa bendanya, matanya melihat benda lalu ke depan.
 const sodor = (benda) => lakon(24, 2, (i, s) => {
     const u = 0.35 + 0.65 * naikTurun(i, 24, 4, 1.4);
@@ -185,10 +192,11 @@ exports.LAKON = {
     angkatPaw: lakon(20, 2, (i, s) => (0, rangka_1.rakit)({ kanan: [28, 6 + (0, gerak_1.ayun)(i, 20, 1)], mulut: i > 8 ? 'senyum' : 'bicara', mata: i === 14 ? 'tutup' : i === 13 || i === 15 ? 'setengah' : 'biasa', kuping: i < 6 ? -1 : 0 }, s)),
     lambai: lakon(12, 1, (i, s) => (0, rangka_1.rakit)({ kanan: [28.5 + 2 * Math.sin((2 * Math.PI * i) / 12), 6 - 0.6 * Math.cos((4 * Math.PI * i) / 12)], miring: 1, mulut: 'senyum', mata: 'biasa' }, s)),
     // ---------- bersandar dan rebahan ----------
-    nyender: lakon(36, 2, (i, s) => {
-        const napas = (0, gerak_1.di)([0, 0, 1, 1, 1, 0], Math.floor(i / 6));
-        return (0, rangka_1.tambah)((0, rangka_1.rakit)({ condong: -6, bx: 5, hy: napas, miring: -1, mata: i === 20 ? 'tutup' : 'setengah', mulut: 'senyum' }, s), [-(0, gerak_1.masuk)(s, 4), 0, TEMBOK]);
-    }),
+    // Temboknya pinggir layar yang asli: `nyender` di ujung kiri, `nyenderKanan` di ujung kanan, `nyantai` di tempat lain (dipilih di panggung.ts).
+    // Lamanya sama, supaya jadwalnya tidak perlu tahu mana yang dipakai.
+    nyender: bersantai({ condong: -6, bx: 5, miring: -1 }, s => [-(0, gerak_1.masuk)(s, 4), 0, TEMBOK]),
+    nyenderKanan: bersantai({ condong: 6, bx: 5, miring: 1 }, s => [36 + (0, gerak_1.masuk)(s, 4), 0, TEMBOK_KANAN]),
+    nyantai: bersantai({ hy: 1, miring: -1 }),
     selonjor: { n: 48, tempo: 1, gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, gerak_1.rebahan)(s, (0, gerak_1.di)([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: i > 30 && i < 34 ? 'tutup' : 'setengah', mulut: 'senyum' }, i > 38 && i % 4 < 2 ? 1 : 0)) },
     gepeng: lakon(36, 2, (i, s) => {
         const k = s.e < 0.5 ? 1 : 3;
@@ -463,5 +471,7 @@ exports.LAKON = {
         return (0, gerak_1.geser)((0, rangka_1.rakit)({ kiri: atas ? [3, 7] : undefined, kanan: atas ? [27, 7] : undefined, mata: atas ? 'bulat' : 'biasa', mulut: atas ? 'lebar' : 'senyum', kuping: atas ? -1 : 0 }, s), turun);
     }),
 };
+// Kejadian sekali jadi: dimainkan satu putaran, lalu dia duduk biasa walau masih ada sisa waktu (diatur di panggung.ts).
+exports.SEKALI = new Set(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi']);
 const adaLakon = (n) => Object.hasOwn(exports.LAKON, n);
 exports.adaLakon = adaLakon;

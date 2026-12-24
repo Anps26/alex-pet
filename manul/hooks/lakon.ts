@@ -31,6 +31,7 @@ const KULKAS_BUKA = ['oooooooooooo', 'olyyyyyyyylo', 'olywwyyyyylo', 'olywwymmyy
 const GELOMBANG = [['.b', 'b.', 'b.', 'b.', '.b'], ['..b', '.b.', 'b..', 'b..', 'b..', '.b.', '..b']]
 const DEBU_KECIL = ['.ll.', 'llll']
 const TEMBOK = Array.from({ length: 20 }, (_, y) => (y % 4 === 3 ? 'eeeo' : y % 8 < 4 ? 'cceo' : 'ecco'))
+const TEMBOK_KANAN = cermin(TEMBOK)
 
 // ---------- alat ----------
 type Buat = (i: number, s: Suasana) => Bingkai
@@ -43,6 +44,14 @@ const antara = (a: Titik, b: Titik, u: number): Titik => [a[0] + (b[0] - a[0]) *
 const hati = (i: number, n: number, x = 31): Benda => [x + ayun(i, n, 1), 5 - Math.floor((6 * (i % n)) / n), HATI]
 
 // ---------- pola yang dipakai beberapa lakon ----------
+
+// Santai sambil napas pelan, dengan atau tanpa tembok di sampingnya.
+const bersantai = (sikap: Pose, tembok?: (s: Suasana) => Benda): Lakon =>
+  lakon(36, 2, (i, s) => {
+    const napas = di([0, 0, 1, 1, 1, 0], Math.floor(i / 6))
+    const b = rakit({ ...sikap, hy: (sikap.hy ?? 0) + napas, mata: i === 20 ? 'tutup' : 'setengah', mulut: 'senyum' }, s)
+    return tembok ? tambah(b, tembok(s)) : b
+  })
 
 // Menyodorkan sesuatu: tangan kanan terulur membawa bendanya, matanya melihat benda lalu ke depan.
 const sodor = (benda: readonly string[]): Lakon =>
@@ -197,10 +206,11 @@ export const LAKON = {
   lambai: lakon(12, 1, (i, s) => rakit({ kanan: [28.5 + 2 * Math.sin((2 * Math.PI * i) / 12), 6 - 0.6 * Math.cos((4 * Math.PI * i) / 12)], miring: 1, mulut: 'senyum', mata: 'biasa' }, s)),
 
   // ---------- bersandar dan rebahan ----------
-  nyender: lakon(36, 2, (i, s) => {
-    const napas = di([0, 0, 1, 1, 1, 0], Math.floor(i / 6))
-    return tambah(rakit({ condong: -6, bx: 5, hy: napas, miring: -1, mata: i === 20 ? 'tutup' : 'setengah', mulut: 'senyum' }, s), [-masuk(s, 4), 0, TEMBOK])
-  }),
+  // Temboknya pinggir layar yang asli: `nyender` di ujung kiri, `nyenderKanan` di ujung kanan, `nyantai` di tempat lain (dipilih di panggung.ts).
+  // Lamanya sama, supaya jadwalnya tidak perlu tahu mana yang dipakai.
+  nyender: bersantai({ condong: -6, bx: 5, miring: -1 }, s => [-masuk(s, 4), 0, TEMBOK]),
+  nyenderKanan: bersantai({ condong: 6, bx: 5, miring: 1 }, s => [36 + masuk(s, 4), 0, TEMBOK_KANAN]),
+  nyantai: bersantai({ hy: 1, miring: -1 }),
   selonjor: { n: 48, tempo: 1, gambar: (i, s) => (s.e < 1 ? jongkok(s) : rebahan(s, di([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: i > 30 && i < 34 ? 'tutup' : 'setengah', mulut: 'senyum' }, i > 38 && i % 4 < 2 ? 1 : 0)) },
   gepeng: lakon(36, 2, (i, s) => {
     const k = s.e < 0.5 ? 1 : 3
@@ -477,4 +487,6 @@ export const LAKON = {
 } satisfies Record<string, Lakon>
 
 export type NamaLakon = keyof typeof LAKON
+// Kejadian sekali jadi: dimainkan satu putaran, lalu dia duduk biasa walau masih ada sisa waktu (diatur di panggung.ts).
+export const SEKALI: ReadonlySet<NamaLakon> = new Set<NamaLakon>(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi'])
 export const adaLakon = (n: string): n is NamaLakon => Object.hasOwn(LAKON, n)

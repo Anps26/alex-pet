@@ -4,6 +4,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import { GERAK_EN, HATI_EN, TEKS, bahasaDari, kenali, pilihBahasa } from './bahasa'
 import { GERAK } from './gerak'
 import { KENALAN } from './kenalan'
+import { KABAR_UPDATE } from './versi'
 
 test('bahasa ditebak dari locale: bahasanya id atau wilayahnya ID', () => {
   for (const l of ['en_ID', 'id_ID', 'id', 'in', 'in_ID', 'id-ID', 'en-ID', 'id_ID.UTF-8', 'en_ID@currency=USD', 'jv_ID', 'su-Latn-ID', 'en_US@rg=idzzzz']) expect([l, bahasaDari(l)]).toEqual([l, 'id'])
@@ -69,7 +70,7 @@ function perangkat(on: On, apple: string | undefined, lang: string | undefined, 
   return catatan
 }
 
-test('perangkat Inggris: kartu, menu, balon, dan balasan berbahasa Inggris; /manul lang mengganti dan diingat', async ($, on) => {
+test('perangkat Inggris: kartu, menu, balon, dan balasan berbahasa Inggris; /manul lang mengganti dan diingat', { timeoutMs: 30_000 }, async ($, on) => {
   const p = perangkat(on, 'en_US', 'id_ID.UTF-8')
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
   expect(p.menu).toEqual([TEKS.en.perintah])
@@ -85,6 +86,7 @@ test('perangkat Inggris: kartu, menu, balon, dan balasan berbahasa Inggris; /man
   expect(await jalankan('lang fr')).toBe(TEKS.en.pilihBahasa)
 
   // Kalimat di state tetap Indonesia, yang digambar sudah diterjemahkan.
+  await p.jam.advance(60_000) // masuk dulu, lalu peragaannya selesai
   await jalankan('special')
   const balon = async () => {
     const ui = await $.ui.mount({ ...BAND })
@@ -125,4 +127,32 @@ test('pilihan tersimpan menang atas perangkat', async ($, on) => {
   const p = perangkat(on, 'id_ID', undefined, { bahasa: 'en' })
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
   expect(p.menu).toEqual([TEKS.en.perintah])
+})
+
+test('tanggal dan cerita dalam bahasa Inggris; kabar update menunggu dia bangun', async ($, on) => {
+  let k: Record<string, unknown> = { aksi: 'tidur', sisa: 100_000, x: 0, arah: 1, energi: 10, lapar: 0, iseng: 0, kata: 'z z Z', riwayat: [] }
+  const kata: string[] = []
+  on('state.get', (_, e, next) => (e.key === 'kucing' ? { value: { value: k, version: 1 } } : next(e)))
+  on('state.set', (_, e, next) => {
+    if (e.key === 'jawaban' && e.value) kata.push((e.value as { kata: string }).kata)
+    if (e.key !== 'kucing') return next(e)
+    k = e.value as Record<string, unknown>
+    return { value: { isSet: true, version: 2 } }
+  })
+  on('http.fetch', () => ({ value: { status: 200, ok: true, headers: {}, text: '{ "version": "99.0.0" }' } }))
+  const p = perangkat(on, 'en_US', undefined, { topikBerita: 'mati', pemilik: { nama: '', panggil: '' }, spesial: new Date(2026, 11, 23).toDateString() })
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  const jalankan = async (args: string) => (await $.command.run({ ...PERINTAH, args })).text
+  expect(await jalankan('date 12-31 New Year')).toBe('Noted: December 31, New Year.')
+  expect(p.simpanan.tanggal).toEqual([{ tgl: '12-31', label: 'New Year' }])
+  expect(await jalankan('date remove 12-31')).toBe('Removed: December 31.')
+  expect(await jalankan('story nope')).toMatch(/^Pick one: \/manul story/)
+  await jalankan('')
+  await p.jam.advance(200)
+  k = { ...k, aksi: 'tidur', kata: 'z z Z', tampil: undefined }
+  await p.jam.advance(6000)
+  expect([k.aksi, kata]).toEqual(['tidur', []])
+  k = { ...k, aksi: 'duduk', tampil: 0, kata: '' }
+  await p.jam.advance(300)
+  expect(kata).toEqual([KABAR_UPDATE])
 })

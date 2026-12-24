@@ -90,18 +90,10 @@ export function jamBiasa(h: Kebiasaan): { mulai: number; akhir: number } | null 
 
 export type Waktu = 'aktif' | 'santai' | 'lelap'
 
-// Manul paling aktif saat fajar dan senja. Kalau sudah kenal orangnya, "fajar"-nya ikut jam dia mulai dan "senja"-nya ikut jam dia selesai.
-export function waktu(jam: number, h: Kebiasaan = BELUM_KENAL): Waktu {
-  const biasa = jamBiasa(h)
-  if (!biasa) {
-    if ((jam >= 5 && jam < 9) || (jam >= 17 && jam < 21)) return 'aktif'
-    return jam >= 9 && jam < 17 ? 'santai' : 'lelap'
-  }
-  const posisi = (jam - biasa.mulai + 24) % 24
-  const panjang = (biasa.akhir - biasa.mulai + 24) % 24
-  if (posisi === 23) return 'aktif' // sejam sebelumnya sudah nungguin
-  if (posisi > panjang) return 'lelap'
-  return posisi < 3 || posisi > panjang - 3 ? 'aktif' : 'santai'
+// Irama manul asli, bukan jam kerja orangnya: paling aktif saat fajar dan senja, tiduran siang hari, malamnya di sarang dan sesekali keluar.
+export function waktu(jam: number): Waktu {
+  if ((jam >= 5 && jam < 9) || (jam >= 17 && jam < 21)) return 'aktif'
+  return jam >= 9 && jam < 17 ? 'santai' : 'lelap'
 }
 
 export type Situasi = 'sepi' | 'maraton' | 'begadang' | 'tumben' | 'awal' | 'penghujung' | 'jamnya'

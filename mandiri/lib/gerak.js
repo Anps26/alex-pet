@@ -318,7 +318,7 @@ exports.KEGIATAN = {
     injak: { n: 50, tempo: 1, gambar: (i, s) => keinjak(i, s) },
     // Panci jatuh ke kepala, mental ke samping, lalu pening dan mengusap benjol.
     kepentok: {
-        n: 48, tempo: 1,
+        n: 32, tempo: 1,
         gambar: (i, s) => {
             if (i < 6)
                 return (0, rangka_1.tambah)((0, rangka_1.rakit)({ mata: i > 1 ? 'atas' : 'biasa', kuping: i > 2 ? 1 : 0 }, s), [7, -6 + i, PANCI]);
@@ -329,9 +329,9 @@ exports.KEGIATAN = {
                 return (0, rangka_1.tambah)((0, rangka_1.rakit)({ hy, mata: 'rapat', mulut: 'gigi', kuping: 2 }, s), panci, ...(j < 3 ? [[2, 0, exports.BINTANG], [25, 0, exports.BINTANG]] : []));
             }
             const j = i - 12;
-            const usap = Math.min(1, j / 4, (35 - j) / 4);
-            const b = (0, rangka_1.rakit)({ hx: (0, exports.ayun)(j, 18, 1), hy: 1, mata: j < 18 ? 'pusing' : 'rapat', mulut: 'manyun', kanan: usap > 0.2 ? [22 - 4 * usap + (0, exports.ayun)(j, 6, 1), 17 - 12 * usap] : undefined }, s);
-            return keliling(s, (0, rangka_1.tambah)(b, [13 + (0, exports.ayun)(j, 18, 1), 3, ['.pp.', 'pppp']]), j, 18);
+            const usap = Math.min(1, j / 3, (19 - j) / 3);
+            const b = (0, rangka_1.rakit)({ hx: (0, exports.ayun)(j, 20, 1), hy: 1, mata: j < 9 ? 'pusing' : 'rapat', mulut: 'manyun', kanan: usap > 0.2 ? [22 - 4 * usap + (0, exports.ayun)(j, 6, 1), 17 - 12 * usap] : undefined }, s);
+            return keliling(s, (0, rangka_1.tambah)(b, [13 + (0, exports.ayun)(j, 20, 1), 3, ['.pp.', 'pppp']]), j, 20);
         },
     },
     // Dari video "manul flip": rebahan, bangun, nyungsep kepala duluan, jungkir, mendarat telentang.

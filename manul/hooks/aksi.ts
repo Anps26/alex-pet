@@ -191,7 +191,17 @@ function semuaAturan(): Aturan[] {
 const kena = (kata: string, pola: string) => kata === pola || (pola.length >= 4 && kata.startsWith(pola))
 
 // Lakon untuk satu petunjuk, atau null kalau katanya belum dikenal.
+// Kalimatnya itu-itu saja, jadi hasilnya diingat.
+const ingatan = new Map<string, NamaLakon | null>()
 export function cocokkan(aksi: string): NamaLakon | null {
+  const ada = ingatan.get(aksi)
+  if (ada !== undefined) return ada
+  if (ingatan.size >= 500) ingatan.clear()
+  const hasil = cari(aksi)
+  ingatan.set(aksi, hasil)
+  return hasil
+}
+function cari(aksi: string): NamaLakon | null {
   const kata = pecah(aksi).map(ragam)
   return semuaAturan().find(a => a.kata.every(p => kata.some(r => r.some(k => kena(k, p)))))?.nama ?? null
 }

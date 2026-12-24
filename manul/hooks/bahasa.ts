@@ -95,7 +95,7 @@ type Teks = {
 export const TEKS: Record<Bahasa, Teks> = {
   id: {
     perintah: 'Tampilkan atau sembunyikan Alexander',
-    petunjuk: '[mood | lang id|en|auto | gerak <nama>]',
+    petunjuk: '[mood | lang id|en|auto | gerak <nama> | cerita | tanggal 12-31 <nama>]',
     marah: 'Siap-siap diomelin.',
     pilihMood: `Pilih salah satu: /manul mood ${semua(HATI_EN, 'id')}`,
     mood: h => `Mood Alex: ${h}.`,
@@ -111,7 +111,7 @@ export const TEKS: Record<Bahasa, Teks> = {
   },
   en: {
     perintah: 'Show or hide Alexander',
-    petunjuk: '[mood | lang id|en|auto | gesture <name>]',
+    petunjuk: '[mood | lang id|en|auto | gesture <name> | story | date 12-31 <name>]',
     marah: 'Brace yourself, a scolding is coming.',
     pilihMood: `Pick one: /manul mood ${semua(HATI_EN, 'en')}`,
     mood: h => `Alex's mood: ${sebut(HATI_EN, h, 'en')}.`,

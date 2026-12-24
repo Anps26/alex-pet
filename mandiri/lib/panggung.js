@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DASAR = void 0;
+exports.sesuaiTempat = exports.DASAR = void 0;
 exports.pilihLakon = pilihLakon;
 exports.bingkai = bingkai;
 exports.pentas = pentas;
@@ -18,9 +18,11 @@ function pilihLakon(a) {
         return a.kilat;
     const aksi = (0, aksi_1.lakonUntuk)(a.kata, a.gaya);
     if (a.gaya === 'jalan' && !a.menjawab)
-        return !aksi ? 'jalan' : aksi_1.LOKOMOSI.includes(aksi) ? aksi : (SAMBIL[aksi] ?? 'jalan');
+        return !aksi ? (a.pose ?? 'jalan') : aksi_1.LOKOMOSI.includes(aksi) ? aksi : (SAMBIL[aksi] ?? 'jalan');
     if (aksi && !UTUH.includes(a.gaya))
         return aksi;
+    if (a.pose && !UTUH.includes(a.gaya))
+        return a.pose;
     if (a.kesal)
         return 'ngambek';
     if (a.gaya === 'tidur')
@@ -29,6 +31,9 @@ function pilihLakon(a) {
         return a.mood === 'kerja' && !a.bengong ? 'ngetik' : 'diam';
     return a.gaya;
 }
+// Bersandar hanya di tembok yang benar-benar ada: pinggir layar. Di tengah dia santai saja, tanpa tembok.
+const sesuaiTempat = (nama, x, jauh) => (nama !== 'nyender' ? nama : x <= 0 ? nama : x >= jauh ? 'nyenderKanan' : 'nyantai');
+exports.sesuaiTempat = sesuaiTempat;
 // ---------- simpanan bingkai ----------
 const BATAS_SIMPAN = 400;
 const simpanan = new Map();
@@ -55,16 +60,27 @@ const saat = (p, t) => {
     const l = lakon_1.LAKON[p.nama];
     const u = t - p.mulai;
     const e = p.nama === 'diam' ? 1 : (TAHAP[Math.max(0, u)] ?? 1);
-    return { i: l.serempak ? Math.floor(t / l.tempo) % l.n : Math.floor(Math.max(0, p.nama === 'diam' ? u : u - TAHAP.length) / l.tempo) % l.n, e };
+    return { i: l.serempak ? Math.floor(t / l.tempo) % l.n : Math.floor((Math.max(0, p.nama === 'diam' ? u : u - TAHAP.length) + (p.lewat ?? 0)) / l.tempo) % l.n, e };
 };
-function pentas(lama, nama, kiri, t) {
+// `tamat` = lakon sekali jadi yang sudah selesai: selama masih diminta, dia duduk biasa dan tidak mengulangnya.
+function pentas(lama, diminta, kiri, t, lewat = 0) {
+    if (lama && t < lama.mulai - TAHAP.length)
+        lama = null; // detaknya mulai lagi dari awal
+    const l = lakon_1.LAKON[diminta];
+    const tamat = lama?.tamat === diminta || (lakon_1.SEKALI.has(diminta) && lama?.nama === diminta && t - lama.mulai - TAHAP.length + (lama.lewat ?? 0) >= l.n * l.tempo);
+    const hasil = mainkan(lama, tamat ? 'diam' : diminta, kiri, t);
+    const { tamat: _, ...awal } = hasil.peran;
+    const peran = lewat > 0 && awal.nama !== lama?.nama && awal.nama !== 'diam' ? { ...awal, lewat } : awal;
+    return { peran: tamat ? { ...peran, tamat: diminta } : peran, gambar: hasil.gambar };
+}
+function mainkan(lama, nama, kiri, t) {
     let p = lama;
     const arah = kiri && BERJALAN.has(nama);
     if (!p || t < (p.lama?.sejak ?? p.mulai))
         p = { nama, kiri: arah, mulai: t - TAHAP.length };
     else if (p.nama !== nama || p.kiri !== arah) {
         if (p.lama && t < p.mulai)
-            p = { ...p, nama, kiri: arah };
+            p = { nama, kiri: arah, mulai: p.mulai, lama: p.lama };
         else {
             const { i, e } = saat(p, t - 1);
             const lepas = p.nama === 'diam' ? 0 : TAHAP.filter(n => n < e).length;

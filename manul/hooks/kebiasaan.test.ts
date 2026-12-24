@@ -32,9 +32,9 @@ test('jam kerja dipelajari, termasuk yang lewat tengah malam', () => {
   expect(kalong.begadang).toBe(kalong.hari)
 })
 
-test('jam aktif manul bergeser mengikuti orangnya', () => {
-  expect([8, 9, 12, 16, 18, 1].map(j => waktu(j, kantoran))).toEqual(['aktif', 'aktif', 'santai', 'aktif', 'lelap', 'lelap'])
-  expect([19, 20, 23, 1, 9, 13].map(j => waktu(j, kalong))).toEqual(['aktif', 'aktif', 'santai', 'aktif', 'lelap', 'lelap'])
+test('irama manul: aktif saat fajar dan senja, tidak ikut jam kerja orangnya', () => {
+  expect([4, 5, 8, 9, 16, 17, 20, 21, 0].map(j => waktu(j))).toEqual(['lelap', 'aktif', 'aktif', 'santai', 'santai', 'aktif', 'aktif', 'lelap', 'lelap'])
+  for (const h of [kantoran, kalong]) for (const j of [1, 7, 12, 19]) expect(suasanaKini(pada(9, j), h).waktu).toBe(waktu(j))
 })
 
 test('pindah jadwal ikut dipelajari ulang', () => {
@@ -71,13 +71,11 @@ test('kedatangan: jeda, istirahat, hari baru, berhari-hari', () => {
   expect(jenis(kalong, pada(6, 26, 50))).toBe(undefined)
 })
 
-test('sambutan: yang tidur bangun untuk hari baru saja, dan berapa hari disebut', () => {
+test('sambutan: yang tidur tidak dibangunkan, dan berapa hari disebut', () => {
   const s = suasana(9, 1)
   const tidur = { ...LAHIR, aksi: 'tidur' as const, sisa: 1000 }
-  expect(sambut(tidur, s, { jenis: 'balik', hari: 0 }, nol)).toBe(tidur)
-  const bangun = sambut(tidur, s, { jenis: 'lama', hari: 3 }, nol)
-  expect(bangun.aksi).toBe('nguap')
-  expect(bangun.kata).toBe('*lari* "3 hari ke mana aja!"')
+  expect(sambut(tidur, s, { jenis: 'lama', hari: 3 }, nol)).toBe(tidur)
+  expect(sambut(LAHIR, s, { jenis: 'lama', hari: 3 }, nol).kata).toBe('*lari* "3 hari ke mana aja!"')
   expect(sambut(LAHIR, s, { jenis: 'balik', hari: 0 }, nol).aksi).toBe('duduk')
   expect(salam(LAHIR, s, null, nol)).toMatch(/pagi/)
   const spesial = { ...LAHIR, spesial: 1 }

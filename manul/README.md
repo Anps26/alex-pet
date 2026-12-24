@@ -61,19 +61,28 @@ These need his name. Freer sentences work too, such as `lex keep me company` or 
 
 ### Everything else
 
-- `/manul`: hide or show him.
+- `/manul`: call him or send him away. Every session starts without him, so he takes no space until you call. He walks in from the edge of the screen and walks out the same way.
+- `/manul name Sam` and `/manul call captain`: tell him your name and what to call you. He asks both the first time you call him; `skip` is fine. `/manul meet` asks again.
+- `/manul date 12-31 new year`: a day he should celebrate. `/manul date` lists them, `/manul date remove 12-31` removes one.
+- `/manul story`: play a short routine now, such as football, a drink, then a lie-down.
 - `lex gelinding` or `/manul gelinding`: he rolls, bonks the screen edge, complains, and carries on. `/manul tail` and `/manul bonk` are his other mishaps.
 - Hover over him (or `/manul energy`) to see his energy bar. While he sleeps it refills.
 - `/manul news`: he reads headlines (Antara, BBC) and jokes about them, politics included. On by default: every 3 hours while you are active it uses one Haiku call. Topics: `campur`, `lokal`, `bola`, `teknologi`, `sains`; `/manul news off` stops it.
 - `/manul mood`: today's mood. It changes daily: normal, lazy, clingy, cheerful, grumpy.
 - `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll, flip.
+- He watches how work goes: passing tests get a dance, three failures in a row get some company, commits get a stamp. Long turns make him check the clock and doze off.
 - Click him: pet him, or wake him if he is asleep.
 - After about an hour of non-stop coding he tells you to take a break, then repeats every 15 minutes. The count resets when you pause for more than 10 minutes.
 
 ## Good to know
 
+- All your sessions share one Alex. Show him in two windows and he does the same thing in both.
+- He fits the room he has. Short or narrow terminals get just his head, then a one-line face.
+- He sleeps like a real Pallas's cat, mostly at midday and at night, but stays awake while you are working. Nothing automatic wakes him up.
+- To react to work he looks at whether a command passed or failed. Commands and their output are never saved.
+- Your name and what he calls you are stored on your computer. They are sent along with your chat messages to Haiku, so leave them out if you mind.
 - Each question or free-form request uses one Haiku model call from your own account.
 - About 40% of his answers are wrong on purpose. Don't take his word for anything.
 - He records the hours you use Claude Code (numbers only, stored on your computer) so his greetings fit.
 - When a session opens he reads your device's language setting (`AppleLocale` on macOS, `LANG` and friends elsewhere). It is not sent anywhere.
-- Change the owner's name or how often he talks nonsense in `hooks/jawab.ts`.
+- Change how often he talks nonsense in `hooks/jawab.ts`.

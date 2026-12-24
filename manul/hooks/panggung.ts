@@ -3,7 +3,7 @@
 import type { Gaya, Mood } from '../types'
 import { LOKOMOSI, lakonUntuk } from './aksi'
 import { DUDUK, JALAN, REBAH } from './gambar'
-import { LAKON } from './lakon'
+import { LAKON, SEKALI } from './lakon'
 import type { NamaLakon } from './lakon'
 import { ayunan, cermin } from './rangka'
 import type { Bingkai, Dasar, Lakon } from './rangka'
@@ -20,7 +20,8 @@ export type Adegan = {
   selimut?: boolean
   bengong?: boolean
   menjawab?: boolean // dia berhenti di tempat selama jawabannya tampil
-  kilat?: NamaLakon | undefined // animasi yang dipicu kejadian
+  kilat?: NamaLakon | undefined // animasi yang diminta orangnya
+  pose?: NamaLakon | undefined // momen, babak cerita, atau gerakan dari kalimat yang balonnya sudah hilang
 }
 // Lelucon yang ceritanya sudah lengkap sendiri, tidak dipotong oleh kalimatnya.
 const UTUH: readonly Gaya[] = ['injak', 'kepentok', 'flip', 'gelinding']
@@ -30,13 +31,17 @@ const SAMBIL: Partial<Record<NamaLakon, NamaLakon>> = { ngos: 'jalanNgos', dumel
 export function pilihLakon(a: Adegan): NamaLakon {
   if (a.kilat) return a.kilat
   const aksi = lakonUntuk(a.kata, a.gaya)
-  if (a.gaya === 'jalan' && !a.menjawab) return !aksi ? 'jalan' : LOKOMOSI.includes(aksi) ? aksi : (SAMBIL[aksi] ?? 'jalan')
+  if (a.gaya === 'jalan' && !a.menjawab) return !aksi ? (a.pose ?? 'jalan') : LOKOMOSI.includes(aksi) ? aksi : (SAMBIL[aksi] ?? 'jalan')
   if (aksi && !UTUH.includes(a.gaya)) return aksi
+  if (a.pose && !UTUH.includes(a.gaya)) return a.pose
   if (a.kesal) return 'ngambek'
   if (a.gaya === 'tidur') return a.selimut ? 'selimut' : 'tidur'
   if (a.gaya === 'duduk' || a.gaya === 'jalan') return a.mood === 'kerja' && !a.bengong ? 'ngetik' : 'diam'
   return a.gaya
 }
+
+// Bersandar hanya di tembok yang benar-benar ada: pinggir layar. Di tengah dia santai saja, tanpa tembok.
+export const sesuaiTempat = (nama: NamaLakon, x: number, jauh: number): NamaLakon => (nama !== 'nyender' ? nama : x <= 0 ? nama : x >= jauh ? 'nyenderKanan' : 'nyantai')
 
 // ---------- simpanan bingkai ----------
 const BATAS_SIMPAN = 400
@@ -60,21 +65,33 @@ export function bingkai(nama: NamaLakon, i: number, e: number, ekor: number, kir
 // ---------- peralihan ----------
 // Tiap lakon dibentuk dalam dua tik dan dilepas dalam dua tik, jadi tidak pernah meloncat dari satu pose ke pose lain.
 const TAHAP = [0.34, 0.67] as const
-export type Peran = { nama: NamaLakon; kiri: boolean; mulai: number; lama?: { nama: NamaLakon; kiri: boolean; i: number; e: number; sejak: number } }
+// `lewat` = tik yang sudah dimainkan sesi lain waktu lakon ini mulai di sini.
+export type Peran = { nama: NamaLakon; kiri: boolean; mulai: number; lewat?: number; tamat?: NamaLakon; lama?: { nama: NamaLakon; kiri: boolean; i: number; e: number; sejak: number } }
 
 const saat = (p: Peran, t: number) => {
   const l: Lakon = LAKON[p.nama]
   const u = t - p.mulai
   const e = p.nama === 'diam' ? 1 : (TAHAP[Math.max(0, u)] ?? 1)
-  return { i: l.serempak ? Math.floor(t / l.tempo) % l.n : Math.floor(Math.max(0, p.nama === 'diam' ? u : u - TAHAP.length) / l.tempo) % l.n, e }
+  return { i: l.serempak ? Math.floor(t / l.tempo) % l.n : Math.floor((Math.max(0, p.nama === 'diam' ? u : u - TAHAP.length) + (p.lewat ?? 0)) / l.tempo) % l.n, e }
 }
 
-export function pentas(lama: Peran | null, nama: NamaLakon, kiri: boolean, t: number): { peran: Peran; gambar: Bingkai } {
+// `tamat` = lakon sekali jadi yang sudah selesai: selama masih diminta, dia duduk biasa dan tidak mengulangnya.
+export function pentas(lama: Peran | null, diminta: NamaLakon, kiri: boolean, t: number, lewat = 0): { peran: Peran; gambar: Bingkai } {
+  if (lama && t < lama.mulai - TAHAP.length) lama = null // detaknya mulai lagi dari awal
+  const l: Lakon = LAKON[diminta]
+  const tamat = lama?.tamat === diminta || (SEKALI.has(diminta) && lama?.nama === diminta && t - lama.mulai - TAHAP.length + (lama.lewat ?? 0) >= l.n * l.tempo)
+  const hasil = mainkan(lama, tamat ? 'diam' : diminta, kiri, t)
+  const { tamat: _, ...awal } = hasil.peran
+  const peran = lewat > 0 && awal.nama !== lama?.nama && awal.nama !== 'diam' ? { ...awal, lewat } : awal
+  return { peran: tamat ? { ...peran, tamat: diminta } : peran, gambar: hasil.gambar }
+}
+
+function mainkan(lama: Peran | null, nama: NamaLakon, kiri: boolean, t: number): { peran: Peran; gambar: Bingkai } {
   let p = lama
   const arah = kiri && BERJALAN.has(nama)
   if (!p || t < (p.lama?.sejak ?? p.mulai)) p = { nama, kiri: arah, mulai: t - TAHAP.length }
   else if (p.nama !== nama || p.kiri !== arah) {
-    if (p.lama && t < p.mulai) p = { ...p, nama, kiri: arah }
+    if (p.lama && t < p.mulai) p = { nama, kiri: arah, mulai: p.mulai, lama: p.lama }
     else {
       const { i, e } = saat(p, t - 1)
       const lepas = p.nama === 'diam' ? 0 : TAHAP.filter(n => n < e).length

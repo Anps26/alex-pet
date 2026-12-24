@@ -1,5 +1,6 @@
 // Kartu perkenalan, tampil sekali saat pertama kali dipasang.
 import type { Bahasa } from './bahasa'
+import type { Pemilik } from './kenal'
 
 export const KENALAN: Record<Bahasa, readonly string[]> = {
   id: [
@@ -13,7 +14,8 @@ export const KENALAN: Record<Bahasa, readonly string[]> = {
     'Benci        : dibangunin pas lagi lelap',
     'Motto        : "sebenernya gua tau, cuma males"',
     'Bisa ditanya: pengetahuan, hitungan, curhat. Coba: "lex ibu kota Jepang apa?"',
-    'Ketik "lex halo" buat nyapa. /manul buat sembunyiin atau munculin. English: /manul lang en',
+    'Ketik "lex halo" buat nyapa. /manul buat munculin atau sembunyiin. English: /manul lang en',
+    'Mau dipanggil lain selain bos? /manul panggil <nama>',
   ],
   en: [
     'Hello! Meet your new pet:',
@@ -26,6 +28,10 @@ export const KENALAN: Record<Bahasa, readonly string[]> = {
     'Hates     : being woken up mid-nap',
     'Motto     : "i knew that, i just can\'t be bothered"',
     'Ask him things: facts, maths, or just vent. Try: "lex what is the capital of Japan?"',
-    'Type "lex hello" to say hi. /manul hides or shows him. Bahasa Indonesia: /manul lang id',
+    'Type "lex hello" to say hi. /manul shows or hides him. Bahasa Indonesia: /manul lang id',
+    'Want to be called something other than boss? /manul call <name>',
   ],
 }
+
+// Belum tahu siapa yang punya: dia bertanya sekali, waktu pertama kali dimunculkan.
+export const BAWAAN: Pemilik | null = null

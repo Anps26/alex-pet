@@ -7,7 +7,7 @@ Alexander Maximus von Schwartz the 3rd, a pet manul for your terminal. Bahasa In
     git clone https://github.com/Anps26/alex-pet.git
     cp -R alex-pet/manul ~/.claude/skills/manul
 
-Start a new session. Details: [manul/README.md](manul/README.md).
+Start a new session and type `/manul` to call him. Details: [manul/README.md](manul/README.md).
 
 If you have a Claude Code `/buddy`, Alex picks up its name and hangs out with it; if you don't, he plays by himself. Wrong guess? `/manul buddy <name>`, `/manul buddy off` or `/manul buddy auto`.
 
@@ -24,7 +24,7 @@ Details: [mandiri/README.md](mandiri/README.md).
 
 ## Bahasa Indonesia
 
-- Versi Claude Code: salin folder `manul` ke `~/.claude/skills/manul`, lalu buka sesi baru. Lihat [manul/README.id.md](manul/README.id.md).
+- Versi Claude Code: salin folder `manul` ke `~/.claude/skills/manul`, buka sesi baru, lalu ketik `/manul` untuk memanggilnya. Lihat [manul/README.id.md](manul/README.id.md).
 - Versi mandiri: `cd mandiri` lalu `node alex.js`.
 
 ## Update

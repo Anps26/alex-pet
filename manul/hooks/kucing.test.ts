@@ -50,6 +50,31 @@ test('sehari penuh: siang lebih banyak tidur daripada senja, semua kegiatan munc
   expect(muncul.size >= 13).toBe(true)
 })
 
+test('irama manul: melek saat fajar dan senja, selain itu lebih banyak tidur; ditemani orangnya dia ikut melek', { timeoutMs: 30_000 }, () => {
+  const porsi = (jam: number, ditemani: boolean) => {
+    let benih = 5
+    const acak = () => (benih = (benih * 48271) % 2147483647) / 2147483647
+    let [k, tidur] = [LAHIR, 0]
+    const s = { ...suasana(jam, 3), ditemani }
+    for (let i = 0; i < 6 * 36000; i++) {
+      k = maju(k, s, acak, 100)
+      if (k.aksi === 'tidur') tidur++
+    }
+    return tidur / (6 * 36000)
+  }
+  for (const jam of [6, 19]) expect([jam, porsi(jam, false) < 0.25]).toEqual([jam, true])
+  for (const jam of [12, 1]) {
+    expect([jam, porsi(jam, false) > 0.45]).toEqual([jam, true])
+    expect([jam, porsi(jam, true) < 0.2]).toEqual([jam, true])
+  }
+  // Dianggap menemani sampai 20 menit sejak prompt terakhir.
+  const kini = new Date(2026, 11, 23, 1, 0).getTime()
+  const h = (menit: number) => ({ jam: [], hari: 1, begadang: 0, panjang: 0, terakhir: kini - menit * 60_000, mulai: 0, jamKe: 0, begadangKe: 0, panjangKe: 0, v: 1 as const })
+  expect([suasanaKini(kini, h(5)).ditemani, suasanaKini(kini, h(25)).ditemani]).toEqual([true, false])
+  // Yang tenaganya benar-benar habis tetap tidur.
+  expect(pilih({ ...LAHIR, tampil: 0, energi: 5, lapar: 0 }, { ...suasana(1, 3), ditemani: true }, () => 0.5, 60).aksi).toBe('tidur')
+})
+
 test('ngomel setelah sejam ngoding terus, bukan kalau sudah jeda', async () => {
   const m = (n: number) => 1_000_000 + n * 60_000
   let s = catat(BELUM_NGODING, m(0))
@@ -74,12 +99,13 @@ test('babak omelan jalan berurutan lalu selesai', async () => {
   expect(babak(n, LAMA_NGOMEL)).toBe(-1)
 })
 
-test('dibangunkan: marah 5 detik lalu tidur lagi', async () => {
+test('dibangunkan: marah lima detik lebih sedikit (gerakannya selesai dulu) lalu tidur lagi', async () => {
   const tidur = { ...LAHIR, aksi: 'tidur' as const, sisa: 1000 }
   let k = bangunkan(tidur, pas(12), nol)
-  expect(k.kesal).toBe(50)
+  const marah = k.kesal!
+  expect([marah >= 50, marah <= 130]).toEqual([true, true])
   expect(bangunkan(k, pas(12), hampir)).toBe(k)
-  for (let i = 0; i < 50; i++) k = maju(k, pas(12), () => 0.5, 40)
+  for (let i = 0; i < marah; i++) k = maju(k, pas(12), () => 0.5, 40)
   expect(k.kesal).toBe(0)
   expect(k.aksi).toBe('tidur')
   expect(k.sisa).toBe(1000)
@@ -130,7 +156,7 @@ test('disuruh: tiga kalimat (berangkat, di jalan, sampai), masing-masing hilang 
 })
 
 test('tidak cerewet: ada jeda diam, sering bengong, dan balonnya lebih sering kosong', () => {
-  const s = suasana(14, 3)
+  const s = suasana(18, 3)
   let benih = 7
   const acak = () => (benih = (benih * 48271) % 2147483647) / 2147483647
   expect(pilih({ ...LAHIR, aksi: 'guling' }, s, acak, 60).tampil).toBe(0)
@@ -138,7 +164,7 @@ test('tidak cerewet: ada jeda diam, sering bengong, dan balonnya lebih sering ko
   let k = LAHIR
   let bicara = 0
   let bengong = 0
-  const total = 60 * 600 // satu jam
+  const total = 5 * 60 * 600 // lima jam
   for (let i = 0; i < total; i++) {
     k = maju(k, s, acak, 60)
     if (k.aksi !== 'tidur' && k.tampil !== 0) bicara++
@@ -159,10 +185,36 @@ test('disuruh ke sobat: jalan ke kanan, tidak bete, diam di sana', () => {
   expect(k.x).toBe(60)
 })
 
-test('energy bar: isinya ikut energi, tulisan recharging hanya waktu tidur', () => {
+test('gelinding satu arah sampai kejedot, lalu lanjut; lain kali ke arah sebaliknya; jalan tetap ada', () => {
+  const s = suasana(14, 3)
+  let benih = 7
+  const acak = () => (benih = (benih * 48271) % 2147483647) / 2147483647
+  const sekali = (awal: typeof LAHIR) => {
+    let k = disuruh(awal, 'gelinding', s, acak, 60)
+    const jedotan: number[] = []
+    for (let i = 0; i < 100 && k.aksi === 'gelinding'; i++) {
+      const lama = k.jedot
+      k = maju(k, s, acak, 60)
+      if (!lama && k.jedot) jedotan.push(k.x)
+    }
+    return { k, jedotan }
+  }
+  const kanan = sekali({ ...LAHIR, x: 10 })
+  expect([kanan.jedotan, kanan.k.aksi, kanan.k.x]).toEqual([[60], 'duduk', 60])
+  const kiri = sekali(kanan.k)
+  expect([kiri.jedotan, kiri.k.aksi, kiri.k.x]).toEqual([[0], 'duduk', 0])
+
+  let k = LAHIR
+  const muncul = new Set<string>()
+  for (let i = 0; i < 12 * 60 * 600; i++) {
+    k = maju(k, suasana(18, 3), acak, 60)
+    muncul.add(k.aksi)
+  }
+  expect([muncul.has('jalan'), muncul.has('gelinding')]).toEqual([true, true])
+})
+
+test('energy bar: isinya ikut energi, dan bergerak waktu tidur', () => {
   expect([energiBar(42, false, 0).isi.length, energiBar(42, false, 0).kosong.length, energiBar(42, false, 0).persen]).toEqual([4, 6, '42%'])
-  expect(energiBar(42, false, 0).catatan).toBe('')
-  expect(energiBar(42, true, 10).catatan).toBe('recharging energy..')
   expect([energiBar(42, true, 10).isi.length, energiBar(42, true, 5).isi.length]).toEqual([4, 5])
   expect(energiBar(140, false, 0).persen).toBe('100%')
 })
@@ -172,7 +224,7 @@ test('seharian dia mangkal di mana saja, bukan cuma di dua ujung', () => {
   const acak = () => (benih = (benih * 48271) % 2147483647) / 2147483647
   let k = LAHIR
   const ember = [0, 0, 0, 0, 0]
-  for (let i = 0; i < 2 * 3600 * 10; i++) {
+  for (let i = 0; i < 8 * 3600 * 10; i++) {
     k = maju(k, suasana([9, 14, 18, 22][Math.floor(i / 18000) % 4]!, 3), acak, 140)
     if (k.aksi !== 'jalan' && k.aksi !== 'gelinding') ember[k.x <= 2 ? 0 : k.x >= 138 ? 4 : k.x < 47 ? 1 : k.x < 93 ? 2 : 3]!++
   }

@@ -112,7 +112,7 @@ Kata pemicu: `jam berapa|what time`
 - Ngaco (ID): jam tidur, selalu jam tidur
 - Ngaco (EN): nap time. always nap time
 
-## Celetukan (535 kalimat)
+## Celetukan (706 kalimat)
 
 | Indonesia | English |
 | --- | --- |
@@ -651,3 +651,174 @@ Kata pemicu: `jam berapa|what time`
 | *garuk kuping* "apa ya.." | *scratch ear* "what was it.." |
 | *merem* "ribet amat.." | *eyes closed* "so complex.." |
 | *ngitung kumis* "hmm" | *counts whiskers* "hmm" |
+| "ada update baru, bos!" | "new update, boss!" |
+| "gitu doang, bos?" | "that's it, boss?" |
+| *lirik* "yakin tuh kode?" | *side-eye* "that code?" |
+| "gua sih bisa. males" | "i could. won't." |
+| *hela napas* "dasar manusia" | *sigh* "humans." |
+| "wow. terkesan. dikit" | "wow. impressed. barely" |
+| *nendang* "MU juru kunci, wkwk" | *kick* "MU rock bottom lol" |
+| *ngakak* "natalan di dasar, MU" | *howls* "MU: xmas in last" |
+| "MU ngincer degradasi ya?" | "MU wants the drop?" |
+| *bisik* "Poch, tolongin MU.." | *whisper* "Poch, save MU.." |
+| "MU 20 dari 20. konsisten" | "MU: 20th of 20. steady" |
+| *sundul* "Arsenal puncak? wah" | *header* "Arsenal top? wow" |
+| *nendang* "GOOOL!! eh, kardus" | *kick* "GOAL!! oh, a box" |
+| *nyundul* "gua Ronaldo-nya manul" | *header* "i am manul CR7" |
+| "VAR! bolanya ngelawan" | "VAR! the ball cheats" |
+| *ngeles* "offside itu fitnah" | *dodge* "never offside" |
+| *selebrasi* "SIUUU~ meong" | *celebrates* "SIUUU~ meow" |
+| *hup* "manul flip!" | *hup* "manul flip!" |
+| *gedebuk* "10/10, bos" | *thud* "10/10, boss" |
+| *telentang* "sengaja itu" | *belly up* "meant to do that" |
+| *ancang2* "gelinding ah" | *revs up* "rolling!" |
+| *muter* "wuhuuu~" | *spins* "wheee~" |
+| "liat jurus bola gua" | "behold, ball mode" |
+| *DUG* "aduh jidat gua!" | *BONK* "my forehead!" |
+| *BRAK* "tembok sialan" | *WHAM* "stupid wall" |
+| *jeduk* "sapa naro ini" | *bonk* "who put that" |
+| *DUAK* "sakit woi!" | *CRASH* "ouch, hey!" |
+| "awas lu, tembok" | "watch it, wall" |
+| *puyeng* "kapok gua.." | *dizzy* "never again" |
+| *elus jidat* "benjol deh" | *rubs head* "a bump" |
+| "tembok kurang ajar" | "rude wall" |
+| *nyolek* "sobat, woi" | *poke* "psst, pal" |
+| *bisik* "sobat, gosip dong" | *whisper* "pal, any gossip?" |
+| *nyender* "sobat asik ya" | *lean* "you're cool, pal" |
+| *nengok* "sobat, lagu apa?" | *look* "pal, what song?" |
+| *nyodorin pika* "mau, sobat?" | *offers pika* "want some, pal?" |
+| *nyam* "sobat, bagi dua" | *nom* "let's split it, pal" |
+| *nyam* "ini punya gua, sobat" | *nom* "this one's mine, pal" |
+| *pamer* "ekor gua nih" | *show off* "my tail, see" |
+| *HAP* "sobat, liat ga?" | *POUNCE* "pal, see that?" |
+| *muter* "sobat, itungin" | *spin* "count for me, pal" |
+| *endap-endap* "sobat~" | *sneak* "paaal~" |
+| *jalan santai* "main ah" | *stroll* "off to play" |
+| *lari kecil* "sobat, tunggu" | *trot* "pal, wait up" |
+| *patroli* "cek sebelah sana" | *patrol* "checking over there" |
+| *balik badan* "cabut ah" | *turns around* "i'm off" |
+| *melambai* "dah, sobat" | *wave* "bye, pal" |
+| *jalan pulang* "capek juga" | *walks home* "kinda tired" |
+| *patroli* "balik ke pos" | *patrol* "back to my post" |
+| "sobat! main yuk" *lompat* | "pal! let's play" *jump* |
+| *nyundul* "halo, sobat" | *headbutt* "hello, pal" |
+| *duduk* "geser dong, sobat" | *sit* "scoot over, pal" |
+| *ngos-ngosan* "sobat, minum" | *panting* "pal, water" |
+| *ngos-ngosan* "nyampe.." | *panting* "made it.." |
+| *duduk* "home sweet home" | *sit* "home sweet home" |
+| *selonjor* "pos gua aman" | *lounge* "my post is safe" |
+| *ngelap jidat* "jauh juga" | *wipes brow* "that was far" |
+| *bisik* "sobat, begadang?" | *whisper* "up late, pal?" |
+| *nyolek* "sobat, tidur yuk" | *poke* "let's sleep, pal" |
+| *bisik* "sobat, ngemil?" | *whisper* "snacking, pal?" |
+| *nyam* "rahasia ya, sobat" | *nom* "our secret, pal" |
+| *jinjit* "ssst, ronda" | *tiptoe* "shh, night patrol" |
+| *ngendap* "sobat bobo ga ya" | *sneak* "is pal asleep?" |
+| *jinjit* "sobat ngantuk" | *tiptoe* "pal is sleepy" |
+| *nguap* "balik, mau bobo" | *yawn* "heading back to bed" |
+| *bengong* "otak gua libur" | *blank stare* "my brain's off" |
+| *nguap* "males, ulang dong" | *yawn* "meh, ask again" |
+| *garuk* "lupa, tanya lagi" | *scratch* "forgot, ask again" |
+| *bawain pika* "buat lu, klik gua" | *brings pika* "for you, click me" |
+| *nyengir* "dimakan ya!" | *grin* "eat up!" |
+| *bawa surat* "ada pesan, klik" | *brings letter* "a note, click" |
+| "lu udah keren hari ini" | "you're awesome today" |
+| *ngulurin paw* "tos dulu, klik" | *holds out paw* "high five, click" |
+| *PLAK* "mantap, gas!" | *SMACK* "nice, let's go!" |
+| *nahan sesuatu* "tebak, klik" | *hides something* "guess, click" |
+| *nunjukin batu* "harta gua" | *shows rock* "my treasure" |
+| *guling manja* "perut gua, klik" | *cute roll* "my tummy, click" |
+| *HAP* "kena jebakan~" | *POUNCE* "it's a trap~" |
+| *bawa gelas* "minum dulu, klik" | *brings glass* "drink up, click" |
+| *glek* "air putih ya, bos" | *glug* "just water, boss" |
+| *melotot* "udah {m} menit" | *glare* "{m} min already" |
+| *mewek* "mata lu ga capek?" | *whimper* "aren't your eyes sore?" |
+| "ISTIRAHAT WOIII!!" *HISSS* | "TAKE A BREAK!!" *HISSS* |
+| *nguap* "males gua hari ni" | *yawn* "feeling lazy today" |
+| *melek 1 mata* "oh, lu" | *one eye open* "oh, you" |
+| "mager parah" | "peak laziness" |
+| *gepeng* "jangan ajak gua" | *flat* "leave me out of it" |
+| "gerak dikit capek" | "moving = exhausting" |
+| *pasrah* "serah lu" | *gives in* "whatever" |
+| *merem* "lanjut aja" | *eyes closed* "carry on" |
+| *melongo* "males mikir" | *gawk* "too lazy to think" |
+| *natap* "lu aja yg kerja" | *stare* "you do the work" |
+| *lompat* "liat gua dong!" | *jump* "look at me!" |
+| *nyundul* "kangen gaa?" | *headbutt* "miss meee?" |
+| "bos.. bos.. bos.." | "boss.. boss.. boss.." |
+| *pose* "gua lucu kan" | *pose* "aren't i cute" |
+| "elus gua napa" | "why no pets?" |
+| *purr kenceng* "lagiii" | *loud purr* "moreee" |
+| *guling* "perut juga!" | *roll* "tummy too!" |
+| *natap* "notice gua" | *stare* "notice me" |
+| *kedip2* "halooo" | *blink blink* "hellooo" |
+| *joget* "hari yang cerah!" | *dance* "what a lovely day!" |
+| *melambai* "haii bos!" | *wave* "hiii boss!" |
+| "mood gua bagus nih" | "i'm in a great mood" |
+| *siul* "lalala~" | *whistle* "lalala~" |
+| "semangat, bos!" | "you got this, boss!" |
+| *purr* "enak bangett" | *purr* "sooo nice" |
+| *nyengir* "sayang bos" | *grin* "love you, boss" |
+| *senyum* "bos keren" | *smile* "boss is cool" |
+| *natap* "gua bangga" | *stare* "so proud" |
+| *lirik* "oh. lu." | *glance* "oh. you." |
+| *buang muka* "hm." | *turns away* "hm." |
+| "jangan ganggu" | "do not disturb" |
+| *dengus* "apaan" | *snort* "what" |
+| "lagi ga mood" | "not in the mood" |
+| *tepis* "ih, apaan" | *swats* "ew, what" |
+| "ya udah, 1x aja" | "fine, just once" |
+| *natap sinis* "hmm" | *cold stare* "hmm" |
+| "gitu doang kerjaan?" | "that's your job?" |
+| *sok sibuk* "bentar.." | *acts busy* "one sec.." |
+| *tos* "beres!" \o/ | *high five* "done!" \o/ |
+| *ngos-ngosan* "udahan ah" | *pants* "okay, i'm done" |
+| *buang muka* "ga niat kok" | *turns away* "didn't want it" |
+| *siul* "bukan gua" | *whistles* "wasn't me" |
+| *pemanasan* "oke, gas" | *warms up* "okay, let's go" |
+| *pose* "cakep kan" | *poses* "handsome, huh" |
+| *gedebuk* "jurus baru" | *thud* "new move" |
+| *selebrasi* "ijo juga!" | *celebrates* "all green!" |
+| *tepuk tangan* "akhirnya!" | *claps* "finally!" |
+| *nemenin* "gua temenin, bos" | *sits by you* "i'm here, boss" |
+| *nempel* "pelan aja, bisa kok" | *snuggles* "slow is fine" |
+| *nyodorin minum* "jeda bentar?" | *brings water* "short break?" |
+| *melambai* "dadah, kode" | *waves* "bye, code" |
+| *melambai* "jalan jauh ya" | *waves* "safe travels" |
+| *liat jam* "lama juga ya" | *checks watch* "still going?" |
+| *nguap* "senin. santai dulu" | *yawns* "monday. easy now" |
+| *gepeng* "senin itu berat" | *flat* "mondays are heavy" |
+| *nyender* "besok aja, bos" | *leans* "tomorrow, boss" |
+| *selebrasi* "jumat sore!" | *celebrates* "almost weekend!" |
+| *goyang* "dikit lagi weekend" | *dances* "weekend soon" |
+| *siul* "beres-beres yuk" | *whistles* "let's wrap up" |
+| *ngendus* "bau gajian nih" | *sniffs* "smells like payday" |
+| "gajian? pika dong" | "payday? pika please" |
+| *ngintip* "dompet lu aman?" | *peeks* "wallet okay?" |
+| *ngitung jari* "dikit lagi cair" | *counts* "almost payday" |
+| *selebrasi* "{l}!" | *celebrates* "{l}!" |
+| *selebrasi* "hari ini {l}!" | *celebrates* "it's {l}!" |
+| *siul* "{l} nih" | *whistles* "{l} today" |
+| *tepuk tangan* "{l}!" | *claps* "{l}!" |
+| *nengok* "lu manggil gua, bos?" | *look* "you called, boss?" |
+| *melambai* "hadir, bos!" | *waves* "present, boss!" |
+| *nguap* "iya iya, ini dateng" | *yawns* "yeah yeah, coming" |
+| *nyengir* "kangen ya?" | *grins* "missed me?" |
+| *ngendus* "ada pika ga?" | *sniffs* "got any pika?" |
+| *celingukan* "mana kerjaannya?" | *looks around* "what's the job?" |
+| *ngos-ngosan* "sampe juga" | *pants* "made it" |
+| *angkat paw* "absen dulu" | *raises paw* "reporting in" |
+| *kucek mata* "lagi tidur padahal" | *rubs eyes* "i was asleep" |
+| *melambai* "gua alex, manul lu" | *waves* "i'm alex, your manul" |
+| *nengok* "gua alex. manul." | *look* "i'm alex. a manul." |
+| *ngendus* "nama lu siapa?" | *sniffs* "what's your name?" |
+| *natap* "lu siapa namanya?" | *stares* "and you are?" |
+| *garuk* "gua panggil lu apa?" | *scratches* "what do i call you?" |
+| *natap* "mau dipanggil apa?" | *stares* "call you what?" |
+| *angguk* "oke, bos. gua inget" | *nods* "okay, boss. noted" |
+| *nyengir* "sip, bos. dicatet" | *grins* "got it, boss" |
+| *angkat paw* "salam kenal, bos" | *raises paw* "hi there, boss" |
+| *angguk* "yaudah, bos aja" | *nods* "fine, just boss" |
+| *melambai* "cabut dulu" | *waves* "i'm off" |
+| "dadah, bos" | "bye, boss" |
+| "gua ngumpet ya" | "going into hiding" |

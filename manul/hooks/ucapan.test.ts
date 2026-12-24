@@ -7,18 +7,18 @@ import { expect, test } from 'claude-code/testing'
 import type { Kondisi } from '../types'
 import { BABAK, LAHIR, SPESIAL, elus, maju, pilih, suasana } from './kucing'
 import type { Bagian } from './ucapan'
-import { BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, GAGAL, HARIAN, MIKIR, NYAUT, LEBAR_TEKS, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UCAPAN, UMUM, VINYL, VINYL_MALAM, bagian, bungkus } from './ucapan'
+import { ACARA, MASUK, KENAL, PAMIT, CERITA_KATA, HARI_KHUSUS, KERJA, BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, GAGAL, HARIAN, MIKIR, NYAUT, LEBAR_TEKS, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UCAPAN, UMUM, VINYL, VINYL_MALAM, bagian, bungkus } from './ucapan'
 
 const semua = (x: unknown): string[] => (typeof x === 'string' ? [x] : typeof x === 'object' && x !== null ? Object.values(x).flatMap(semua) : [])
 const dadu = (benih = 7) => () => (benih = (benih * 48271) % 2147483647) / 2147483647
 
-const KALIMAT = semua([KABAR_UPDATE, BOLA_TERKINI, BOLA_UMUM, HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
+const KALIMAT = semua([ACARA, MASUK, KENAL, PAMIT, CERITA_KATA, HARI_KHUSUS, KERJA, KABAR_UPDATE, BOLA_TERKINI, BOLA_UMUM, HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
 
 test('semua kalimat muat di balon dan gayanya sama', () => {
   const kalimat = KALIMAT
   expect(kalimat.length > 400).toBe(true)
   const salah = kalimat.filter(s => {
-    const baris = bungkus(s.replace('{n}', '365').replace('{m}', '120'), LEBAR_TEKS)
+    const baris = bungkus(s.replace('{l}', 'tahun baru').replace('{n}', '365').replace('{m}', '120'), LEBAR_TEKS)
     return baris.length > 2 || baris.some(b => b.length > LEBAR_TEKS) || !/"[^"]+"/.test(s) || !/^[\x20-\x7e]+$/.test(s)
   })
   expect(salah).toEqual([])
@@ -27,9 +27,9 @@ test('semua kalimat muat di balon dan gayanya sama', () => {
 test('semua kalimat punya terjemahan Inggris yang muat dan bentuknya sama', () => {
   expect(KALIMAT.filter(s => !Object.hasOwn(EN, s))).toEqual([])
   expect(Object.keys(EN).filter(s => !KALIMAT.includes(s))).toEqual([]) // tidak ada terjemahan yatim
-  const tanda = (s: string) => (s.match(/\{[nm]\}/g) ?? []).join()
+  const tanda = (s: string) => (s.match(/\{[nml]\}/g) ?? []).join()
   const salah = Object.entries(EN).filter(([asal, s]) => {
-    const baris = bungkus(s.replace('{n}', '365').replace('{m}', '120'), LEBAR_TEKS)
+    const baris = bungkus(s.replace('{l}', 'tahun baru').replace('{n}', '365').replace('{m}', '120'), LEBAR_TEKS)
     return baris.length > 2 || baris.some(b => b.length > LEBAR_TEKS) || !/^(?:\*[^*]+\* )?"[^"]+"(?: \*[^*]+\*| \\o\/)?$/.test(s) || !/^[\x20-\x7e]+$/.test(s) || tanda(asal) !== tanda(s)
   })
   expect(salah).toEqual([])

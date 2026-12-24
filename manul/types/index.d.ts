@@ -22,6 +22,13 @@ export type Kondisi = {
   iseng: number
   kata: string
   riwayat?: string[] // kalimat terakhir, supaya tidak diulang
+  pose?: string // gerakan tanpa kata yang sedang main (nama lakon)
+  sisaPose?: number // tik sisa momen; kosong kalau posenya bagian dari cerita
+  jedaPose?: number // tik sampai momen berikutnya
+  poseLalu?: string[]
+  cerita?: { nama: string; ke: number } // rangkaian yang sedang main dan babaknya
+  jedaCerita?: number // tik sampai boleh bercerita lagi
+  ceritaLalu?: string
 }
 // Ringkasan kebiasaan di $.store. Angkanya sudah disusutkan per hari aktif, paling besar 10.
 export type Kebiasaan = {
@@ -39,6 +46,6 @@ export type Kebiasaan = {
 
 declare module 'claude-code' {
   interface PluginState {
-    manul: { mood: Mood; tick: number; isHidden: boolean; kucing: Kondisi; ngoding: Ngoding; omelan: { babak: number; kata: string } | null; jawaban: { kata: string; sampai: number } | null; ngobrolTerus: boolean; sesaat: { gerak: string; sampai: number } | null }
+    manul: { mood: Mood; tick: number; isHidden: boolean; kucing: Kondisi; ngoding: Ngoding; omelan: { babak: number; kata: string } | null; jawaban: { kata: string; sampai: number } | null; ngobrolTerus: boolean; sesaat: { gerak: string; sampai: number } | null; sesi: string }
   }
 }
