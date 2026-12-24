@@ -45,7 +45,7 @@ function perangkat(on: On, apple: string | undefined, lang: string | undefined, 
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('prompt.submit', (_, e) => ({ text: e.text }))
   on('command.register', (_, e) => {
-    catatan.menu.push(e.description)
+    if (e.name === 'manul') catatan.menu.push(e.description)
     return { value: { command: 'manul' } }
   })
   on('ui.log', (_, e) => {

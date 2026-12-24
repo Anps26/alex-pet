@@ -150,7 +150,7 @@ const FAKTA_BOLA = 'Football facts as of 23 Dec 2026, use only if asked about fo
 const denganBola = (teks: string, kini: number) => (kini < BOLA_BASI ? `${teks}
 ${FAKTA_BOLA}` : teks)
 
-export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kini), bahasa: Bahasa = 'id'): string {
+export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kini), bahasa: Bahasa = 'id', panjang = false): string {
   const d = new Date(kini)
   const jam = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
   const pemilik = NAMA_PEMILIK ? ` (the owner is named ${NAMA_PEMILIK}; say the name only if asked what it is)` : ''
@@ -163,7 +163,9 @@ export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kin
     bahasa === 'en'
       ? `Your default language is English. Always reply in the language of the question, the *action* included; when the language is unclear, use English. In English be casual and lowercase, and always address the owner as "boss"${pemilik}. If the question is in Indonesian, use casual gua/lu slang and "bos" instead.`
       : `Reply in the language of the question, the *action* included (Indonesian question: Indonesian action such as *nguap*, never English). In Indonesian use casual gua/lu slang, and always address the owner as "bos" ${pemilik}.`,
-    'Format exactly: *short action* what you say. No quotation marks around what you say. Under 100 characters in total. One line, plain ASCII, no emoji, no markdown.',
+    panjang
+      ? 'Format exactly: *short action* what you say. No quotation marks around what you say. This is a real chat: up to 500 characters, react to what was said and keep it going (a question back is fine, not every time). One paragraph, plain ASCII, no emoji, no markdown.'
+      : 'Format exactly: *short action* what you say. No quotation marks around what you say. Under 100 characters in total. One line, plain ASCII, no emoji, no markdown.',
     ngaco
       ? 'This time you PLAY DUMB: give a silly, obviously false answer (absurd lazy cat logic) so nobody could mistake it for a fact. You may let one tiny clever detail slip that shows you actually know, then brush it off.'
       : 'This time your genius leaks out: give the actually correct answer, but grudgingly, as if thinking is a huge chore, or as if it was a lucky guess. If you cannot know it (live data, the future, private things), say so in a funny lazy way.',
@@ -172,11 +174,18 @@ export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kin
 }
 
 // Balon cuma teks polos: buang markdown, emoji, dan baris baru, lalu pastikan muat.
+const bersih = (teks: string) =>
+  teks.normalize('NFKD').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[`#_]|\*\*/g, '').replace(/\s+/g, ' ').replace(/[^\x20-\x7e]/g, '').replace(/ {2,}/g, ' ').trim()
+const potong = (teks: string, batas: number) => (teks.length > batas ? `${teks.slice(0, batas - 2).replace(/\s+\S*$/, '')}..` : teks)
+
 export function rapikanJawaban(teks: string): string {
-  const polos = teks.normalize('NFKD').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[`#_]|\*\*/g, '').replace(/\s+/g, ' ').replace(/[^\x20-\x7e]/g, '').replace(/ {2,}/g, ' ').trim()
-  const pendek = polos.length > BATAS_JAWAB ? `${polos.slice(0, BATAS_JAWAB - 2).replace(/\s+\S*$/, '')}..` : polos
-  return pendek.replace(new RegExp(`\\S{${LEBAR_TEKS}}(?=\\S)`, 'g'), '$& ')
+  return potong(bersih(teks), BATAS_JAWAB).replace(new RegExp(`\\S{${LEBAR_TEKS}}(?=\\S)`, 'g'), '$& ')
 }
+
+// Obrolan panjang ditulis di transkrip, jadi tidak perlu dipecah selebar balon.
+export const BATAS_PANJANG = 600
+export const rapikanPanjang = (teks: string) => potong(bersih(teks), BATAS_PANJANG).replace(/"/g, '')
+export const UDAHAN = /^\s*(?:udahan|udah dulu|udah ah|dadah|bye|stop)\s*[.!]*\s*$/i
 
 // Cukup lama untuk dibaca: minimal 10 detik.
 export const lamaTampil = (teks: string) => Math.max(10_000, teks.length * 120)

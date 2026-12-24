@@ -4,7 +4,7 @@ import type { EngineInterface, Register } from 'claude-code'
 import type { Gaya, Kebiasaan, Kondisi, Mood, Ngoding } from '../types'
 import { BELUM_KENAL, kedatangan, pelajari, rapikan } from './kebiasaan'
 import { BELUM_NGODING, LAHIR, BABAK, LAMA_NGOMEL, babak, energiBar, catat, cek, maju, ucapanBabak, bangunkan, elus, munculkan, salam, sambut, dipanggil, disuruh, LAMA_CELETUK, SPESIAL, suasanaKini } from './kucing'
-import { berbobot, lamaTampil, omongan, panggilan, perintah, rapikanJawaban, suruhan, tandaPindah, peragaan, undi } from './jawab'
+import { berbobot, lamaTampil, omongan, panggilan, perintah, rapikanJawaban, rapikanPanjang, UDAHAN, suruhan, tandaPindah, peragaan, undi } from './jawab'
 import type { Arah } from './jawab'
 import { hatiHari } from './hati'
 import type { Hati } from './hati'
@@ -39,6 +39,7 @@ const marah = atom({ plugin: 'manul', key: 'omelan' } as const, null as { babak:
 const jawaban = atom({ plugin: 'manul', key: 'jawaban' } as const, null as { kata: string; sampai: number } | null)
 // Animasi yang dipicu kejadian, sebentar saja.
 const sesaat = atom({ plugin: 'manul', key: 'sesaat' } as const, null as { gerak: string; sampai: number } | null)
+const ngobrolTerus = atom({ plugin: 'manul', key: 'ngobrolTerus' } as const, false) // mode ngobrol: semua ketikan buat Alex
 
 
 const LEBAR = DUDUK[0]!.length
@@ -115,6 +116,8 @@ async function aturBahasa($: EngineInterface): Promise<boolean> {
 
 async function daftarkan($: EngineInterface) {
   await $.command.register({ name: 'manul', description: TEKS[bahasa].perintah, argumentHint: TEKS[bahasa].petunjuk })
+  await $.command.register({ name: 'lex', description: bahasa === 'en' ? 'Chat with Alex (no message: chat mode)' : 'Ngobrol sama Alex (tanpa pesan: mode ngobrol)', argumentHint: bahasa === 'en' ? 'message' : 'pesan' })
+  await $.command.register({ name: 'alex', description: bahasa === 'en' ? 'Chat with Alex (no message: chat mode)' : 'Ngobrol sama Alex (tanpa pesan: mode ngobrol)', argumentHint: bahasa === 'en' ? 'message' : 'pesan' })
 }
 
 async function ingat($: EngineInterface, kini: number) {
@@ -238,6 +241,38 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
   await ngomong($, teks || sembarang(GAGAL))
 }
 
+// Obrolan panjang (`/lex`, `/alex`): jawaban lengkap untuk transkrip, balon dan badannya ikut versi pendeknya.
+async function ngobrol($: EngineInterface, pesan: string, jauh: number): Promise<string> {
+  const nomor = ++nomorTanya
+  await update($, isHidden, () => false)
+  await update($, kucing, dipanggil)
+  await update($, sesaat, () => null)
+  await ngomong($, sembarang(MIKIR), 30_000)
+  const riwayat = obrolan.length ? `Earlier chat:\n${obrolan.join('\n')}\n\n` : ''
+  const kini = await $.clock.now()
+  const hasil = await $.model
+    .complete({ model: 'haiku', system: perintah(undi(Math.random), kini, hatiPaksa, bahasa, true), prompt: `${konteksBerita(berita, kini)}${riwayat}${bahasa === 'en' ? 'Boss' : 'Bos'}: ${pesan}`, maxTokens: 350, timeoutMs: 20_000 })
+    .catch(() => null)
+  const ke = hasil?.isAnswered ? tandaPindah(hasil.text) : null
+  if (ke) {
+    await pindah($, ke === 'sono' && /\b(?:sobat|pal)\b/i.test(samakan(pesan, efektif(buddy).nama)) ? 'sobat' : ke, jauh)
+    return bahasa === 'en' ? 'Alex is on the move.' : 'Alex jalan dulu.'
+  }
+  const teks = hasil?.isAnswered ? rapikanPanjang(hasil.text) : ''
+  if (teks) obrolan = [...obrolan, `${bahasa === 'en' ? 'Boss' : 'Bos'}: ${pesan}\nAlexander: ${teks}`].slice(-10)
+  const balasan = teks || sembarang(GAGAL)
+  if (nomor === nomorTanya) await ngomong($, hasil?.isAnswered && teks ? rapikanJawaban(hasil.text) : balasan)
+  return `Alex: ${balasan.replace(/"/g, '')}`
+}
+
+// `/lex` tanpa pesan: nyalakan atau matikan mode ngobrol.
+async function modeNgobrol($: EngineInterface, nyala: boolean): Promise<string> {
+  await update($, ngobrolTerus, () => nyala)
+  return nyala
+    ? bahasa === 'en' ? 'Chat mode on: everything you type goes to Alex, not Claude. Type /lex or bye to stop.' : 'Mode ngobrol nyala: semua yang lu ketik ke Alex, bukan ke Claude. Ketik /lex atau udahan buat berhenti.'
+    : bahasa === 'en' ? 'Chat mode off. Back to Claude.' : 'Mode ngobrol mati. Balik ke Claude.'
+}
+
 export const register: Register = on => {
   let jauhTerminal = 40 // diisi saat menggambar, sesuai lebar terminal
 
@@ -298,6 +333,20 @@ export const register: Register = on => {
       await update($, kucing, k => maju(k, s, Math.random, jauhTerminal))
     })
     return next(e)
+  })
+
+  on('command.run', { command: 'lex' }, async ($, e) => {
+    const pesan = e.args.trim()
+    if (!pesan) return { text: await modeNgobrol($, !(await read($, ngobrolTerus))) }
+    if (UDAHAN.test(pesan)) return { text: await modeNgobrol($, false) }
+    return { text: await ngobrol($, pesan, jauhTerminal) }
+  })
+
+  on('command.run', { command: 'alex' }, async ($, e) => {
+    const pesan = e.args.trim()
+    if (!pesan) return { text: await modeNgobrol($, !(await read($, ngobrolTerus))) }
+    if (UDAHAN.test(pesan)) return { text: await modeNgobrol($, false) }
+    return { text: await ngobrol($, pesan, jauhTerminal) }
   })
 
   on('command.run', { command: 'manul' }, async ($, e) => {
@@ -417,6 +466,17 @@ export const register: Register = on => {
       void peragakan($, tingkahnya, 8000).catch(() => {})
       void kosongkan($, e.text).catch(() => {})
       return { drop: TEKS[bahasa].nurut }
+    }
+    // Mode ngobrol: ketikan biasa buat Alex, tidak sampai ke Claude.
+    if (polos && (await read($, ngobrolTerus))) {
+      const pesan = e.text
+      if (UDAHAN.test(pesan)) $.ui.log(await modeNgobrol($, false))
+      else {
+        $.ui.log(`${bahasa === 'en' ? 'you' : 'bos'}: ${pesan.replace(/\s+/g, ' ')}`)
+        void ngobrol($, pesan, jauhTerminal).then(balasan => $.ui.log(balasan)).catch(() => {})
+      }
+      void kosongkan($, pesan).catch(() => {})
+      return { drop: bahasa === 'en' ? 'Chatting with Alex (/lex to stop).' : 'Ngobrol sama Alex (/lex buat berhenti).' }
     }
     const tanya = polos ? panggilan(samakan(e.text, efektif(buddy).nama)) : null
     if (tanya !== null) {
