@@ -394,7 +394,7 @@ function gambar() {
         if (samping === 'bawah')
             badan.push(...balon.map(b => ' '.repeat(taruh.balon) + b));
     }
-    const petunjuk = bahasa === 'en' ? '/list · type to talk · come here · go away · roll · /pet · /energy · /story · /date · /name · /mood · /lang · /quit' : '/list · ketik buat ngobrol · sini · sono · guling · /elus · /energi · /cerita · /tanggal · /nama · /mood · /lang · /keluar';
+    const petunjuk = bahasa === 'en' ? 'type /list to see what he can do' : 'ketik /list untuk tau dia bisa ngapain aja';
     const bawah = [`> ${kolom > 4 ? ketikan.slice(-(kolom - 4)) : ''}\x1b[7m \x1b[0m`, ...(bantuan ? [`\x1b[2m${petunjuk.slice(0, kolom - 1)}\x1b[0m`] : [])];
     const semua = [...badan, ...bawah].slice(-tinggi);
     const kosong = Array(tinggi - semua.length).fill('');
