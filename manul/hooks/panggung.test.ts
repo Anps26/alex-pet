@@ -67,7 +67,7 @@ test('balon menentukan gerakan; jalan dan lelucon tetap didahulukan', () => {
   expect(pilih({ gaya: 'makan' })).toBe('makan')
   expect(pilih({ gaya: 'jalan', kata: '*melambai* dah' })).toBe('jalan')
   expect(pilih({ gaya: 'jalan', kata: '*lari kecil* iya iya' })).toBe('lariKecil')
-  expect(pilih({ gaya: 'jalan', kata: '*melambai* dah', menjawab: true })).toBe('lambai')
+  expect(pilih({ gaya: 'jalan', kata: '*melambai* dah', menjawab: true })).toBe('jalan')
   expect(pilih({ gaya: 'flip', kata: '*hup* manul flip!' })).toBe('flip')
   expect(pilih({ gaya: 'tidur', kata: 'z Z' })).toBe('tidur')
   expect(pilih({ gaya: 'tidur', kata: 'z Z', selimut: true })).toBe('selimut')

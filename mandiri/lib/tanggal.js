@@ -71,7 +71,7 @@ function perintahTanggal(isi, daftar, bahasa = 'id') {
     const [satu = '', ...sisa] = isi.trim().split(/\s+/);
     if (!satu) {
         if (!daftar.length)
-            return { teks: en ? 'No dates yet. Add one: 12-31 new year' : 'Belum ada tanggal. Tambah: 12-31 tahun baru' };
+            return { teks: en ? 'No dates yet. Add one: /manul date 12-31 new year' : 'Belum ada tanggal. Tambah: /manul tanggal 12-31 tahun baru' };
         return { teks: en ? `${daftar.length} date(s). Remove one: remove 12-31` : `${daftar.length} tanggal. Menghapus: hapus 12-31`, baris: daftar.map(t => `${sebutTanggal(t.tgl, bahasa)}: ${t.label}`) };
     }
     const hapus = /^(?:hapus|buang|remove|delete)$/i.test(satu);
