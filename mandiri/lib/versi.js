@@ -5,7 +5,7 @@ exports.versiDari = versiDari;
 exports.lebihBaru = lebihBaru;
 // Pemberitahuan versi baru. Cuma membaca plugin.json di GitHub, tidak mengirim data apa pun.
 // VERSI harus sama dengan "version" di package.json.
-exports.VERSI = '1.8.1';
+exports.VERSI = '1.9.0';
 exports.ALAMAT_VERSI = 'https://raw.githubusercontent.com/Anps26/alex-pet/main/mandiri/package.json';
 exports.KABAR_UPDATE = '"ada update baru, bos!"';
 function versiDari(teks) {

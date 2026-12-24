@@ -1,0 +1,56 @@
+CARA MEMELIHARA ALEX DI KOMPUTERMU
+(English: see README.md)
+
+Alex adalah kucing manul yang tinggal di jendela hitam komputer (terminal).
+Gratis, dan tidak perlu akun apa pun.
+
+
+LANGKAH 1: PASANG NODE.JS (cukup sekali)
+
+Node.js adalah program pembantu supaya Alex bisa jalan.
+
+1. Buka https://nodejs.org
+2. Klik tombol unduh yang bertulisan "LTS".
+3. Buka file yang sudah terunduh.
+4. Klik "Next" atau "Lanjutkan" sampai selesai. Tidak perlu mengubah apa pun.
+
+Catatan untuk Mac lama (macOS 12 Monterey atau lebih lama):
+pilih Node.js versi 22, bukan yang paling baru.
+Versi macOS bisa dilihat lewat menu Apel di kiri atas, lalu "Tentang Mac Ini".
+
+
+LANGKAH 2: SIAPKAN FOLDER ALEX
+
+Buka file alex-pet-mandiri.zip yang kamu terima (klik dua kali di Mac;
+di Windows klik kanan lalu "Extract All"). Akan muncul folder bernama "alex".
+
+
+LANGKAH 3: JALANKAN
+
+Windows:
+  Buka folder "alex", lalu klik dua kali "mulai.bat" (atau "mulai").
+  Kalau muncul "Windows protected your PC", klik "More info",
+  lalu "Run anyway".
+
+Mac:
+  Buka folder "alex", lalu klik kanan "mulai.command", pilih "Buka".
+  Kalau Mac menolak membukanya: buka System Settings (Pengaturan Sistem),
+  pilih "Privacy & Security", cari tulisan tentang mulai.command,
+  lalu klik "Open Anyway". Cukup sekali saja.
+
+
+LANGKAH 4: MAIN DENGAN ALEX
+
+Ketik sesuatu, lalu tekan Enter. Contoh:
+
+  /list        melihat semua yang bisa dia lakukan
+  apa kabar    mengajak ngobrol
+  sini         menyuruh dia mendekat
+  guling       menyuruh dia berguling
+  /elus        mengelus dia
+  /keluar      menutup (atau tekan Ctrl dan C bersamaan)
+
+Besarkan jendelanya supaya Alex terlihat utuh.
+
+Jawaban Alex diambil dari daftar kalimat, jadi dia hanya paham sebagian topik
+dan kadang sengaja ngawur.

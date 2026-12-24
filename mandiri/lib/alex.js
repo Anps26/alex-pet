@@ -11,6 +11,7 @@ const kucing_1 = require("./kucing");
 const gerak_1 = require("./gerak");
 const panggung_1 = require("./panggung");
 const jawab_1 = require("./jawab");
+const daftar_1 = require("./daftar");
 const tanggal_1 = require("./tanggal");
 const tirai_1 = require("./tirai");
 const ucapan_1 = require("./ucapan");
@@ -167,10 +168,23 @@ function sampai(ini) {
     simpan();
     k = (0, kucing_1.menyambut)(k, datang || pertama ? (0, kucing_1.salam)(k, s0(), datang, Math.random) : sembarang(ucapan_1.MASUK));
 }
+let daftar = null; // halaman `/list` yang sedang dibuka
 function kirim(teks) {
     const kini = Date.now();
     const polos = teks.trim();
     const kecil = polos.toLowerCase();
+    const lembar = daftar;
+    daftar = null;
+    if (daftar_1.MINTA_DAFTAR.test(kecil))
+        daftar = 0;
+    else if (lembar !== null && !polos) {
+        const { kolom, baris } = ukuran();
+        daftar = lembar + 1 < (0, daftar_1.halamanDaftar)(bahasa, 0, kolom, baris - 1).jumlah ? lembar + 1 : null;
+    }
+    if (lembar !== null || daftar !== null)
+        process.stdout.write('\x1b[2J');
+    if (daftar !== null)
+        return gambar();
     if (!polos)
         return;
     if (/^\/?(quit|exit|keluar|bye|dadah)$/.test(kecil))
@@ -315,6 +329,13 @@ function gambar() {
     const kini = Date.now();
     const { kolom, baris: tinggi } = ukuran();
     const jauh = Math.max(0, kolom - LEBAR);
+    if (daftar !== null) {
+        const hal = (0, daftar_1.halamanDaftar)(bahasa, daftar, kolom, tinggi - 1).baris;
+        const semua = [...hal, `> ${kolom > 4 ? ketikan.slice(-(kolom - 4)) : ''}\x1b[7m \x1b[0m`].slice(-tinggi);
+        const kosong = Array(Math.max(0, tinggi - semua.length)).fill('');
+        process.stdout.write([...kosong, ...semua].map((b, y) => `\x1b[${y + 1};1H${b}\x1b[K`).join(''));
+        return;
+    }
     const layar = tirai && (0, tirai_1.paskan)(tirai, LEBAR, kolom); // sedang masuk atau keluar
     const jalan = layar ? (0, tirai_1.letak)(layar, kini) : null;
     const posisi = jalan?.x ?? Math.min(k.x, jauh);
@@ -373,7 +394,7 @@ function gambar() {
         if (samping === 'bawah')
             badan.push(...balon.map(b => ' '.repeat(taruh.balon) + b));
     }
-    const petunjuk = bahasa === 'en' ? 'type to talk · come here · go away · roll · /pet · /energy · /story · /date · /name · /mood · /lang · /quit' : 'ketik buat ngobrol · sini · sono · guling · /elus · /energi · /cerita · /tanggal · /nama · /mood · /lang · /keluar';
+    const petunjuk = bahasa === 'en' ? '/list · type to talk · come here · go away · roll · /pet · /energy · /story · /date · /name · /mood · /lang · /quit' : '/list · ketik buat ngobrol · sini · sono · guling · /elus · /energi · /cerita · /tanggal · /nama · /mood · /lang · /keluar';
     const bawah = [`> ${kolom > 4 ? ketikan.slice(-(kolom - 4)) : ''}\x1b[7m \x1b[0m`, ...(bantuan ? [`\x1b[2m${petunjuk.slice(0, kolom - 1)}\x1b[0m`] : [])];
     const semua = [...badan, ...bawah].slice(-tinggi);
     const kosong = Array(tinggi - semua.length).fill('');
