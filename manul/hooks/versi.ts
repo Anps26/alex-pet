@@ -1,6 +1,6 @@
 // Pemberitahuan versi baru. Cuma membaca plugin.json di GitHub, tidak mengirim data apa pun.
 // VERSI harus sama dengan "version" di .claude-plugin/plugin.json.
-export const VERSI = '0.11.1'
+export const VERSI = '0.11.2'
 export const ALAMAT_VERSI = 'https://raw.githubusercontent.com/Anps26/alex-pet/main/manul/.claude-plugin/plugin.json'
 export const KABAR_UPDATE = '"ada update baru, bos!"'
 

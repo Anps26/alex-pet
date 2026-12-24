@@ -1,6 +1,6 @@
 {
   "name": "manul",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "description": "A small pet manul named Alexander Maximus von Schwartz the 3rd who lives above the prompt. Speaks English and Indonesian.",
   "types": "./types/index.d.ts",
   "license": "MIT"
