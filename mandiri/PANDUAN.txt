@@ -43,14 +43,41 @@ LANGKAH 4: MAIN DENGAN ALEX
 
 Ketik sesuatu, lalu tekan Enter. Contoh:
 
-  /list        melihat semua yang bisa dia lakukan
-  apa kabar    mengajak ngobrol
-  sini         menyuruh dia mendekat
-  guling       menyuruh dia berguling
-  /elus        mengelus dia
-  /keluar      menutup (atau tekan Ctrl dan C bersamaan)
+  list                melihat semua yang bisa dia lakukan
+  apa kabar           mengajak ngobrol
+  gua mau cerita      dia mendengarkan ceritamu
+  tebak-tebakan       bermain (juga: kuis, suit, tebak angka)
+  nama gua Sam        memberi tahu namamu
+  sini                menyuruh dia mendekat
+  guling              menyuruh dia berguling
+  elus                mengelus dia
+  ke taman            pindah tempat (juga: ke kamar, ke atap, ke meja kerja)
+  latar polos         menghilangkan gambar latar
+  keluar              menutup (atau tekan Ctrl dan C bersamaan)
 
-Besarkan jendelanya supaya Alex terlihat utuh.
+Kalimat biasa juga dia mengerti, misalnya "joget dong lex".
+Tanda garis miring di depan kata (/list) boleh dipakai, tetapi tidak wajib.
+
+Besarkan jendelanya supaya Alex dan latarnya terlihat utuh.
 
 Jawaban Alex diambil dari daftar kalimat, jadi dia hanya paham sebagian topik
 dan kadang sengaja ngawur.
+Kalau ragu, tanyakan "serius?". Alex bukan dokter atau ahli: untuk urusan
+kesehatan, keselamatan, dan uang, hubungi orang yang tepat.
+
+
+YANG DIINGAT ALEX
+
+Alex bisa mengingat potongan pendek dari ceritamu, supaya nanti bisa
+menanyakan kabarnya. Paling banyak 30 cerita, dan hilang sendiri setelah
+60 hari. Nama, tanggal penting, dan pilihan latarmu juga diingat.
+Semuanya hanya disimpan di komputermu, tidak dikirim ke mana pun.
+Cerita yang dikenali sebagai bahaya diri, kekerasan, atau kata sandi
+tidak disimpan. Alex mengenalinya lewat kata kunci, jadi jangan menulis
+rahasia di sini. Alex bukan layanan darurat: kalau sedang dalam bahaya,
+hubungi 112 atau orang yang kamu percaya.
+
+  apa yang lu inget      melihat yang dia ingat
+  lupain itu             menghapus cerita yang barusan
+  lupain semua           menghapus semua cerita
+  jangan simpen cerita   meminta dia berhenti mengingat

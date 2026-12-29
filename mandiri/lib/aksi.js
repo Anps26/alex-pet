@@ -96,7 +96,7 @@ const KAMUS = {
     ngakak: { id: 'ngakak, ketawa, tertawa, cekikikan, wkwk, haha, terkekeh', en: 'laugh, laughs, giggle, giggles, chuckle, chuckles, cackle, howl' },
     senyum: { id: 'senyum, senyum tipis, tersenyum, senyam', en: 'smile, smiles, faint smile' },
     nyengir: { id: 'nyengir, cengir, menyeringai', en: 'grin, grins, smirk, smirks' },
-    manyun: { id: 'manyun, cemberut, ngambek, sedih, melas, murung', en: 'pout, pouts, sulk, sulks, sad, frown' },
+    manyun: { id: 'manyun, cemberut, ngambek, sedih, melas, murung, kuping turun', en: 'ears down, pout, pouts, sulk, sulks, sad, frown' },
     mewek: { id: 'mewek, nangis, menangis, berkaca, terharu', en: 'cry, cries, sob, sobs, tear, tears, weep, whimper' },
     buangMuka: { id: 'buang muka, ngambek dikit, melengos, cuek, jual mahal', en: 'turn away, turns away, look away, looks away, ignore, ignores, sulk bit, sulks bit' },
     geleng: { id: 'geleng, menggeleng, geleng geleng', en: 'shake head, shakes head' },

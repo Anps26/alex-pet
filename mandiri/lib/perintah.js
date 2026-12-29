@@ -1,0 +1,284 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.tanyaNama = exports.bukanNama = void 0;
+exports.bacaPerintah = bacaPerintah;
+exports.bacaNama = bacaNama;
+// Memahami suruhan dengan kata biasa, di awal, tengah, atau akhir kalimat. Garis miring boleh dipakai, tapi tidak pernah wajib.
+// Prinsipnya: yang dijalankan hanya kalimat yang ISINYA memang suruhan itu. Sebelum dan sesudahnya cuma boleh ada basa-basi yang terdaftar,
+// jadi "jangan guling", "apa itu guling", atau "gua lagi keluar kota" tetap dijawab sebagai obrolan. Modul murni.
+const bahasa_1 = require("./bahasa");
+const jawab_1 = require("./jawab");
+const bahaya_1 = require("./bahaya");
+const serius_1 = require("./serius");
+const kata_1 = require("./kata");
+const kenal_1 = require("./kenal");
+// ---------- tabel suruhan: `frasa, frasa` memakai kata baku (lihat kata.ts) ----------
+const TABEL = [
+    [{ jenis: 'keluar' }, 'keluar, exit, quit, bye, dadah, tutup, tutup aplikasi, tutup program, tutup aplikasinya, matiin program, keluar aplikasi, keluar program, close, close app, close the app, exit app, quit app, goodbye, keluar dari aplikasi, keluar dari program, gua mau keluar dari aplikasi, gua mau tutup aplikasi, sampai jumpa, sampe jumpa, sampai jumpa lagi, sampai ketemu lagi, see you, see you later, see ya, bye bye, byebye, byee, byeee, tutup dulu, dadah dulu, gua pamit, pamit dulu, gua cabut dulu, i have to go, gotta go'],
+    [{ jenis: 'daftar' }, 'list, help, daftar, bantuan, menu, daftar perintah, liat daftar, lihat daftar, tampilin daftar, buka daftar, buka menu, liat menu, daftar kemampuan, show list, show menu, show commands, commands, command list, open menu'],
+    [{ jenis: 'mood' }, 'mood, mood lu, mood lu gimana, gimana mood lu, mood lu apa, lagi mood apa, mood lu lagi apa, mood lu hari ini, mood lu hari ini gimana, gimana mood lu hari ini, mood hari ini, cek mood, liat mood, what is your mood, your mood, how is your mood, how is your mood today, mood today, mood check'],
+    [{ jenis: 'kenalan' }, 'kenalan, kenalan lagi, kenalan ulang, ayo kenalan, meet, introduce yourself again, introductions, let us meet'],
+    [{ jenis: 'energi' }, 'energi, energy, energi lu, energi lu berapa, berapa energi lu, energi lu gimana, liat energi, liat energi lu, cek energi, cek energi lu, tenaga lu, tenaga lu berapa, berapa tenaga lu, sisa tenaga lu, sisa energi lu berapa, energy bar, your energy, how much energy, how much energy do you have, how much energy you got, show energy, show your energy, check energy, energy level, what is your energy'],
+    [{ jenis: 'elus' }, 'elus, elus elus, elus lu, gua elus, gua elus lu, sini gua elus, sini elus, mau dielus, mau dielus ga, dielus, pet, pet you, pat, pat pat, pet pet, pet pat, pet the cat, let me pet you, can i pet you, i pet you, head pat, head pats, belai, gua belai, usap usap, puk puk, pukpuk'],
+    [{ jenis: 'bangun' }, 'bangun, bangun bangun, bangun udah siang, bangun udah pagi, wake up, wake, wakey wakey, rise and shine, get up, jangan tidur, jangan tidur mulu, jangan tidur terus, melek'],
+    [{ jenis: 'cerita' }, 'cerita, cerita gua, lu cerita, bikin cerita, bikin adegan, mainin cerita, main cerita, kasih cerita, cerita sesuatu, story, a story, tell a story, tell me a story, tell me story, act a story, act out a story, do a story, show me a story, bikin satu adegan'],
+    [{ jenis: 'bahasa', pilih: 'en' }, 'bahasa inggris, ganti bahasa inggris, ganti ke bahasa inggris, ganti bahasa ke inggris, ganti inggris, ke bahasa inggris, pake bahasa inggris, pake inggris, ngomong inggris, ngomong bahasa inggris, ngomong pake bahasa inggris, bahasa english, ganti bahasa english, ganti bahasa ke english, pake english, english, lang en, language english, speak english, talk in english, talk english, switch to english, change language to english, change to english, use english, in english, ganti ke english, pakai bahasa inggris, pakai inggris, balik ke inggris, balik ke english, english mode, english only, set language to english'],
+    [{ jenis: 'bahasa', pilih: 'id' }, 'bahasa indonesia, ganti bahasa indonesia, ganti ke bahasa indonesia, ganti bahasa ke indonesia, ganti indonesia, ke bahasa indonesia, balik bahasa indonesia, balik ke bahasa indonesia, balik ke indo, balik indo, balik ke indonesia, pakai bahasa indonesia, pakai indo, pake indo, ganti ke indonesia, back to indonesian, pake bahasa indonesia, pake bahasa indo, bahasa indo, ganti bahasa indo, ganti ke indo, ngomong indonesia, ngomong bahasa indonesia, ngomong pake bahasa indonesia, lang id, speak indonesian, talk in indonesian, switch to indonesian, change language to indonesian, change to indonesian, use indonesian, in indonesian, set language to indonesian'],
+    [{ jenis: 'bahasa', pilih: 'auto' }, 'lang auto, bahasa auto, bahasa otomatis, ganti bahasa otomatis, ganti bahasa auto, language auto, auto language'],
+    [{ jenis: 'bahasa', pilih: null }, 'ganti bahasa, bahasa, lang, language, change language, switch language'],
+    [{ jenis: 'pindah', ke: 'sini' }, 'sini, sini sini, kesini, ke sini, deketan, mendekat, deket sini, samperin gua, samperin, ke kiri, geser kiri, geser ke kiri, minggir ke kiri, pindah ke kiri, temenin gua, sini temenin gua, sini deket gua, come here, here kitty, here boy, come sit with me, sit with me, keep me company'],
+    [{ jenis: 'pindah', ke: 'sono' }, 'sono, sana, sana sana, ke sana, ke sono, kesana, kesono, minggir, minggir lu, minggir dikit, minggir dulu, geser, geser dikit, geser dulu, geser sana, geser sono, geser kanan, geser ke kanan, ke kanan, minggir ke kanan, pindah ke kanan, keluar sana, sana keluar, hush, hush hush, awas, awas lu, pergi, pergi sana, pergi sono, pergi lu, pergi dulu, jauhan, jauhan dikit, jauh sana, jauh dikit, sana pergi, sana main, sana dulu, sono main, sono dulu, main sana, main sono, sana jauh, lu ngalangin, ngalangin, ngalangin lu, minggir ngalangin, minggir lu ngalangin, jangan ngalangin, jangan ngehalangin, nutupin layar, lu nutupin layar, jangan nutupin layar, jangan di situ'],
+    [{ jenis: 'pindah', ke: 'sobat' }, 'main sama sobat, main bareng sobat, ke sobat, ke sobat sana, sana ke sobat, sana main sama sobat, sono main sama sobat, sana sama sobat, sono sama sobat, pergi ke sobat, samperin sobat, temenin sobat'],
+    [{ jenis: 'pindah', ke: 'rebah' }, 'rebahan, tiduran, tidur, tidur sana, tidur gih, sana tidur, sono tidur, rebahan sana, rebahan gih, selonjoran, lie down, go to sleep, go sleep, sleep, take a nap, go to bed, nap'],
+    [{ jenis: 'pindah', ke: 'gelinding' }, 'gelinding, gelindingan, gelinding gelinding, guling guling, guling gulingan, roll around, roll away, roll into the wall'],
+    ...([
+        ['mikir', 'mikir, mikir keras, pake otak lu'], ['loncat', 'loncat, lompat, loncat loncat, lompat lompat, melompat'], ['ngulet', 'ngulet, regangin badan, stretching, peregangan'], ['bola', 'bola, main bola, tendang bola, tendang bolanya, play ball, play soccer, play football, kick the ball, play with the ball'],
+        ['ngetik', 'ngetik, main keyboard, sok sibuk'], ['joget', 'joget, joget joget, nari, menari, dansa, goyang, bergoyang, joged, show me your moves, bust a move'], ['kaget', 'kaget, pura pura kaget'], ['ngintip', 'ngintip, ciluk ba, cilukba, peek a boo'], ['kupu', 'kupu, kupu kupu, kejar kupu kupu, tangkep kupu kupu, chase the butterfly, chase a butterfly'],
+        ['kardus', 'kardus, masuk kardus, main kardus, get in the box, go in the box'], ['kopi', 'kopi, ngopi, minum kopi, drink coffee, have a coffee'], ['selimut', 'selimut, selimutan, pake selimut, use a blanket'], ['guling', 'guling, berguling, ngguling, roll over, roll, do a roll'], ['injak', 'injak, injek ekor, injak ekor, injek ekor lu, step on your tail'], ['kepentok', 'kepentok, kejedot, kejatuhan panci, bonk yourself'], ['flip', 'flip, salto, jungkir balik, backflip, do a flip, do a backflip, somersault'],
+    ].map(([gerak, f]) => [{ jenis: 'gerak', gerak }, f])),
+    ...([
+        ['lambai', 'lambai, melambai, lambaikan tangan, wave, wave your paw'], ['kedip', 'kedip, kedipin mata, wink, blink'], ['senyum', 'senyum, smile'], ['garuk', 'garuk garuk, garuk kuping, scratch your ear'], ['siul', 'siul, bersiul, nyanyi, bernyanyi, whistle, sing, sing a song, sing something, nyanyiin lagu, nyanyi lagu, nyanyiin gua lagu, nyanyi satu lagu'], ['muter', 'muter, muter muter, putar badan, berputar, spin, spin around, twirl'],
+        ['kejarEkor', 'kejar ekor, kejar ekor lu, chase your tail'], ['hiss', 'marah, pura pura marah, hiss'], ['ngakak', 'ketawa, laugh'], ['jaga', 'hormat, salute'], ['tos', 'tos, high five, give me five'], ['pose', 'pose, bergaya, strike a pose'], ['tutupMuka', 'tutup muka, hide your face'], ['tepukTangan', 'tepuk tangan, clap, clap your paws'], ['pemanasan', 'pemanasan, senam, warm up, exercise'],
+        ['kudaKuda', 'silat, karate, kuda kuda, jurus, do karate'], ['breakdance', 'breakdance'], ['lari', 'lari, lari lari, run, zoomies, do zoomies'], ['jilat', 'mandi, jilat jilat, groom, take a bath'], ['makan', 'nyemil, makan pika, eat a pika'], ['ngomong', 'meong, ngeong, meow'], ['nguap', 'nguap, yawn'], ['telentang', 'telentang, show your belly, belly up'], ['angguk', 'angguk, ngangguk, nod'], ['geleng', 'geleng, geleng geleng, shake your head'], ['duduk', 'duduk, duduk manis, sit, sit down'],
+    ].map(([lakon, f]) => [{ jenis: 'lakon', lakon }, f])),
+    ...([
+        ['kamar', 'kamar, kamar tidur, kamar lu, bedroom, the bedroom, your room, your bedroom, bed room'], ['taman', 'taman, kebun, halaman, garden, the garden, park, the park, the yard'], ['kerja', 'meja kerja, ruang kerja, tempat kerja, meja, workspace, the workspace, desk, the desk, office, the office, kantor'], ['atap', 'atap, atap rumah, rooftop, the rooftop, the roof, roof'],
+    ].map(([ke, f]) => [{ jenis: 'latar', ke }, f.split(',').flatMap(s => ['ke', 'pindah ke', 'latar', 'latar di', 'ganti latar', 'ganti latar ke', 'ganti latar jadi', 'latarnya', 'ganti background', 'ganti background ke', 'ganti background jadi', 'pulang ke', 'balik ke', 'pindah', 'main ke', 'main di', 'jalan ke', 'pergi ke', 'background', 'scene', 'go to', 'move to', 'let us go to', 'change background to', 'change scene to', 'switch to', 'set background to'].map(a => `${a} ${s.trim()}`)).join(',')])),
+    [{ jenis: 'latar', ke: 'auto' }, 'latar auto, latar otomatis, ganti latar auto, ganti latar otomatis, latarnya otomatis, background auto, auto background, scene auto'],
+    [{ jenis: 'latar', ke: 'polos' }, 'latar polos, latar off, latar mati, latar kosong, tanpa latar, matiin latar, matiin latarnya, hapus latar, ganti latar polos, ga usah pake latar, background off, background none, no background, turn off background, turn off the background, remove background, plain background'],
+    [{ jenis: 'latar', ke: null }, 'latar, ganti latar, latar apa, pilihan latar, background, backgrounds, change background, change the background, scene'],
+];
+const kunci = (s) => (0, kata_1.katakan)(s).join(' ');
+let peta;
+function tabel() {
+    if (peta)
+        return peta;
+    peta = new Map();
+    for (const [p, frasa] of TABEL)
+        for (const f of frasa.split(',')) {
+            const k = kunci(f);
+            if (k && !peta.has(k))
+                peta.set(k, p);
+        }
+    for (const [gerak, nama] of Object.entries(bahasa_1.GERAK_EN))
+        for (const n of [gerak, ...nama])
+            if (!peta.has(kunci(n)))
+                peta.set(kunci(n), { jenis: 'gerak', gerak: gerak });
+    return peta;
+}
+// ---------- basa-basi yang boleh menempel ----------
+const NAMA = 'lex alex alexander wingman manul';
+const AWAL = new Set(`${NAMA} coba ayo yuk tolong please eh oi woi hey hai halo hi ok oke okay nah dong cepet buruan sekarang now just mending gih sana lah and then so terus lu bisa boleh can could would will you try do lets let us show me i want you to go bro cuy bos boss abis itu kali ini gua mau pengen lu minta suruh a some`.split(' '));
+const AKHIR = new Set(`${NAMA} dong deh gih ya yah ga sekarang now dulu bentar sebentar cepet buruan lagi dikit sekali kali aja lah nih tuh sih yuk ayo coba please again for me buat gua bos boss buddy kitty dude bro cuy will you okay ok oke once a bit little then sana sono lu bisa boleh kan banget yang bagus bener cepetan thanks makasih today tonight`.split(' '));
+// Yang membuatnya bukan suruhan ke dia.
+const LARANG = /\b(?:jangan|ga usah|ga boleh|bukan|berhenti|stop|do not|not|never|no more|no|ngapain)\b/;
+const TANYA = /\b(?:apa|kenapa|siapa|kapan|gimana|di mana|berapa|maksud|arti|artinya|what|why|when|who|where|how|which|meaning|mean)\b/;
+const ORANG = /\b(?:gua|kita|dia|mereka|temen|kucing gua|i|my|he|she|they|we|his|her|orang)\b/;
+// Kata kerja yang juga biasa dipakai orangnya soal dirinya sendiri: "tidur dulu ya" berarti dia yang pamit.
+const PAMIT_SENDIRI = /^(?:tidur|makan|kerja|mandi|keluar|main|lari|jalan|ngopi|nap|sleep|rebahan)(?: dulu| bentar| sebentar)+(?: ya| yah| lex| alex)*$/;
+function satuKlausa(asli) {
+    const lengkap = (0, kata_1.katakan)(asli);
+    const tanpa = lengkap.filter(k => !/^(?:lex|alex|alexander|bos|boss|woi|woy|oi|eh)$/.test(k)); // "bangun lex udah siang"
+    const kata = tanpa.length ? tanpa : lengkap;
+    if (!kata.length || kata.length > 14)
+        return null;
+    const cocok = (k) => tabel().get(k.join(' ')) ?? null;
+    const langsung = cocok(kata);
+    if (langsung)
+        return langsung;
+    if (PAMIT_SENDIRI.test(kata.join(' ')))
+        return null;
+    // Buang basa-basi dari depan dan belakang; yang tersisa harus tepat satu frasa di tabel.
+    for (let a = 0; a <= kata.length; a++) {
+        if (a > 0 && !AWAL.has(kata[a - 1]))
+            break;
+        for (let z = kata.length; z > a; z--) {
+            if (z < kata.length && !AKHIR.has(kata[z]))
+                break;
+            const p = cocok(kata.slice(a, z));
+            if (!p)
+                continue;
+            const depan = kata.slice(0, a).join(' ');
+            const belakang = kata.slice(z).join(' ');
+            const semua = `${depan} ${belakang}`;
+            // "gua mau tidur" itu soal orangnya; "gua mau lu joget" suruhan.
+            if (/\b(?:gua|i)\b/.test(depan) && !/\b(?:gua|i) (?:mau|pengen|minta|suruh|want)(?: \w+)? (?:lu|you)(?: to)?$/.test(depan))
+                continue;
+            if (/\b(?:mau|pengen)\b/.test(depan) && !/\blu\b/.test(depan) && !/\bga\b/.test(belakang))
+                continue;
+            if (/^(?:lu|you)$/.test(depan.replace(/\b(?:lex|alex|eh|oi)\b/g, '').trim()) && p.jenis !== 'pindah' && !/\b(?:dong|gih|coba|now|sekarang)\b/.test(belakang))
+                continue; // "lu joget" doang: omongan
+            if (/\bdo you\b/.test(depan))
+                continue; // "do you sleep" itu pertanyaan
+            if (/\bga\b/.test(depan) || (/\bga\b/.test(belakang) && !/\b(?:bisa|mau|boleh)\b/.test(semua)))
+                continue;
+            if (p.jenis === 'lakon' && /\blu\b/.test(belakang))
+                continue; // "marah ya lu"
+            if (p.jenis === 'keluar' && /\b(?:lagi|mau|lu|bisa|can|you|yuk|dulu)\b/.test(semua))
+                continue; // menutup program butuh suruhan yang jelas
+            return p;
+        }
+    }
+    return null;
+}
+const ID_ARAH = /^(?:(?:coba|woi|eh|ah|udah|dah|ih) )*(?:sini|kesini|ke sini|deketan|mendekat|samperin|ke kiri|geser|sono|sana|minggir|hush|awas|pergi|jauh\w*|ke kanan|ke sobat)\b/;
+function bacaPerintah(asli) {
+    const mentah = asli.trim();
+    if (!mentah || mentah.length > 120 || mentah.includes('\n'))
+        return null;
+    const miring = mentah.startsWith('/');
+    const polos = mentah.replace(/^\/+\s*/, '');
+    const kecil = (0, kata_1.dasar)(polos).replace(/\s+/g, ' ').trim();
+    const tgl = bacaTanggalan(polos, kecil, miring);
+    if (tgl)
+        return tgl;
+    // Bentuk lama dengan garis miring: `/cerita kopi`, `/nama Sam`, `/panggil kapten`.
+    if (miring) {
+        const c = /^(?:cerita|story) (\w+)$/.exec(kecil);
+        if (c)
+            return { jenis: 'cerita', nama: c[1] };
+        const m = /^(nama|name|panggil|call)(?: +(.+))?$/i.exec(polos);
+        if (m)
+            return { jenis: /^nam/i.test(m[1]) ? 'nama' : 'panggil', isi: m[2] ?? '' };
+        return tabel().get(kunci(kecil)) ?? null;
+    }
+    if (bacaNama(polos))
+        return null; // perkenalan, ditangani pemanggilnya
+    // "loncat 3 kali": hitungannya diabaikan, gerakannya tetap jalan.
+    const t = kunci(kecil.replace(/\s+(?:\d{1,2}|dua|tiga|empat|lima|sepuluh|two|three|five|ten)\s*(?:kali|x|times)\b/, ''));
+    if (/^(?:abis|habis|after|setelah|sebelum|before)\b/.test(t))
+        return null;
+    if (tabel().has(t))
+        return tabel().get(t);
+    if (TANYA.test(t) && !/^(?:(?:lex|alex|eh|oi) )*(?:(?:lu|you) )?(?:bisa|mau|can|could|will|would)\b/.test(t))
+        return null;
+    const klausa = polos.split(/[,.;!?]+|\b(?:terus|trus|abis itu|lalu|and then|then)\b/i).map(s => s.trim()).filter(Boolean);
+    // Alasan di belakang ("guling dong biar seru") tidak mengubah suruhannya.
+    const rapi = klausa.map(k => k.replace(/\s+(?:biar|supaya|soalnya|karena|krn|gara-gara|so that|because|cause|cuz)\s.+$/i, ''));
+    for (const k of rapi) {
+        const lain = rapi.filter(x => x !== k).map(kunci).join(' ');
+        if (LARANG.test(lain))
+            return null; // "guling, eh jangan"
+        const p = satuKlausa(k);
+        if (p) {
+            if (p.jenis === 'keluar' && lain && !/^(?:(?:lex|alex|oke|ok|udah|sip|makasih|thanks|bos)\s*)*$/.test(lain))
+                return null;
+            return p;
+        }
+        const kk = kunci(k);
+        if (LARANG.test(kk) || TANYA.test(kk) || /\?/.test(asli))
+            continue;
+        // "gua bosen coba guling dong": mulai dari kata suruhannya.
+        const mulai = /^(.+?)\b((?:coba|tolong|ayo|mending lu|please|can you|could you)\b.+)$/i.exec(k);
+        if (mulai && !LARANG.test(kunci(mulai[1]))) {
+            const q = satuKlausa(mulai[2]);
+            if (q && q.jenis !== 'keluar')
+                return q;
+        }
+    }
+    if (LARANG.test(t) || /\?/.test(asli))
+        return null;
+    // Suruhan bahasa Inggris yang lebih bebas ("go away, i'm working") memakai aturan yang sudah ada. Yang Indonesia cukup dari tabel di atas.
+    const isi = kecil.replace(/^(?:lex|alex|alexander)[\s,]+/, '').replace(/[\s,]+(?:lex|alex)$/, '');
+    if (!ID_ARAH.test(isi)) {
+        const ke = (0, jawab_1.suruhan)(`lex ${mentah.toLowerCase().replace(/^(?:lex|alex|alexander)[\s,]+/, '')}`) ?? (/\b(?:lex|alex)\b/.test(isi) ? (0, jawab_1.suruhan)(mentah) : null);
+        if (ke)
+            return { jenis: 'pindah', ke };
+    }
+    else if (!ORANG.test(kunci(isi))) {
+        // "minggir lu ngalangin kerjaan": usiran dengan keterangan, asal bukan soal pergi ke suatu tempat.
+        const kk = kunci(isi);
+        if (/^(?:(?:udah|eh|ah|woi|ih) )*(?:minggir|geser|awas|sono|sana)\b(?!.*\b(?:ke|di|macet|ada|banyak|enak)\b)/.test(kk) && /\b(?:ngalangin|nutupin|kerja|layar|sibuk|main|ganggu)\b/.test(kk) && kk.split(' ').length <= 7)
+            return { jenis: 'pindah', ke: /\bsobat\b/.test(kk) ? 'sobat' : 'sono' };
+    }
+    const g = (0, bahasa_1.kenali)(bahasa_1.GERAK_EN, kecil);
+    return g ? { jenis: 'gerak', gerak: g } : null;
+}
+// ---------- tanggal ----------
+const BULAN = ['jan', 'feb', 'mar', 'apr', 'mei|may', 'jun', 'jul', 'agu|aug|ags', 'sep', 'okt|oct', 'nov', 'des|dec'];
+const nomorBulan = (b) => BULAN.findIndex(x => new RegExp(`^(?:${x})`, 'i').test(b)) + 1;
+const bakuTanggal = (s) => s
+    .replace(/^(\d{1,2})\s+([a-z]{3,9})\b/i, (semua, h, b) => (nomorBulan(b) ? `${nomorBulan(b)}-${h}` : semua))
+    .replace(/^([a-z]{3,9})\s+(\d{1,2})\b/i, (semua, b, h) => (nomorBulan(b) ? `${nomorBulan(b)}-${h}` : semua));
+function bacaTanggalan(polos, kecil, miring) {
+    if (/^(?:tanggal|date|dates|daftar tanggal|(?:liat|lihat|cek|show|list) (?:daftar )?(?:tanggal|tanggalnya|my dates|dates|the dates))$/.test(kecil))
+        return { jenis: 'tanggal', isi: '' };
+    // Menghapus: harus persis `hapus tanggal 12-31`.
+    let m = /^(?:(?:tanggal|date) (?:hapus|buang|remove|delete)|(?:hapus|buang|remove|delete)(?: the)? (?:tanggal|date)) +(.+)$/i.exec(polos);
+    if (m) {
+        const isi = bakuTanggal(m[1].trim()).replace(/(?:\s+(?:ya|dong|deh|aja|please|lex|alex))+$/i, '');
+        return /^\d{1,2}-\d{1,2}\W*$/.test(isi) || miring ? { jenis: 'tanggal', isi: `hapus ${isi.replace(/[^\d-]+$/, '')}` } : null;
+    }
+    m = /^(?:(?:tambah|tambahin|catet|catat|simpen|inget|ingat|add|save|remember)(?: the)? )?(?:tanggal|date) +(.+)$/i.exec(polos);
+    if (!m)
+        return null;
+    const isi = bakuTanggal(m[1].trim()).replace(/^(\d{1,2}-\d{1,2})\s*[:=]?\s*(?:itu |is |as )?/, '$1 ');
+    return miring || (/^\d{1,2}-\d{1,2}\s+\S/.test(isi) && !/\?|\b(?:apa|berapa|what|which)\b/i.test(isi)) ? { jenis: 'tanggal', isi: isi.trim() } : null;
+}
+// ---------- perkenalan kapan saja ----------
+const GUA = String.raw `(?:gua|gue|gw|saya|aku|ane)`;
+const NAMAKU = new RegExp(String.raw `(?:^|[\s,.!])(?:nama\s*(?:lengkap |panggilan )?${GUA}|namaku|my name is|my name's|my names)(?:\s+(?:itu|adalah|tuh|is|sih|ya|:))*[\s:]+(.+)$`, 'i');
+const PANGGIL = new RegExp(String.raw `(?:^|[\s,.!])(?:(?:panggil|sebut)\s+(?:(?:aja|saja|nama)\s+)?${GUA}(?:\s+(?:aja|saja|dengan|pake|pakai))*|panggil\s+(?:aja|saja)|(?:just |you can |please )?call me)\s+(.+)$`, 'i');
+const AKULAH = new RegExp(String.raw `^(?:(?:halo|hai|hi|hey|hello|eh|oi)[\s,!]+(?:(?:lex|alex)[\s,!]+)?)?(kenalin|kenalkan|perkenalkan)?[\s,!]*(?:(?:ya|dulu|nih|dong|lex|alex)[\s,!]+)*(?:${GUA}|i am|i'm|im|this is)\s+(.+)$`, 'i');
+const kasarkah = (s) => /\b(?:anjing|babi|bangsat|kontol|memek|tolol|goblok|bego|kampret|tai|fuck\w*|shit\w*|bitch|dick|ass|asshole|cunt|n[i1]gg\w*|jancok|sialan|monyet|setan)\b/i.test(s);
+const BUKAN = /^(?:siapa|apa|sapa|what|who|kenapa|lupa|susah|sulit|panjang|aneh|jelek|bagus|keren|pasaran|unik|ada|bukan|itu|ini|kayak|sama|mirip|diambil|artinya|not|hard|long|weird|a|an|the|later|maybe|when|if|crazy|kalo|kalau|kl|pas|dong|ya|deh|gimana|nanti|udah|belum|ga|gak|nggak|terserah|bebas|back|stupid|anything|whatever|please|lu|kamu|so|just|really|very|too|here|there|fine|ok|okay|okey|oke|home|lost|done|busy|sure)$/i;
+const POTONG = /\s*(?:[,.!;(]|\s-\s|\b(?:salam kenal|nice to meet|panggil|call me|but|tapi|terus|trus|and you|kalo lu|umur|dari|from|anak|lex|alex|bos)\b).*$/i;
+const EKOR = /(?:\s+(?:aja|saja|deh|dong|ya|yah|sih|nih|loh|lho|btw|please|pls|thanks|makasih|bro|cuy|instead))+$/i;
+// Bukan nama: pekerjaan yang dipanggil waktu darurat, waktu, perasaan, dan jati diri. Jati diri orang tidak pernah dijadikan nama.
+const TOLAK = /^(?:ambulans\w*|ambulance|polisi|police|dokter|doctor|satpam|damkar|pemadam|security|taksi|taxi|gojek|grab|tonight|tomorrow|today|now|soon|besok|nanti|malam|pagi|siang|sore|kristen|katolik|islam|muslim|muslimah|hindu|buddha|budha|konghucu|ateis|atheist|christian|catholic|jewish|jew|hindu|buddhist|mormon|agnostic|batak|jawa|sunda|padang|minang|betawi|bugis|cina|china|chinese|tionghoa|arab|papua|dayak|melayu|asian|black|white|indian|indonesian|indonesia|american|javanese|trans|transgender|gay|lesbi|lesbian|bi|bisexual|queer|straight|homo|depresi|depressed|autistic|autis|adhd|bipolar|disabled|cacat|sick|sakit|fired|dipecat|hamil|pregnant|divorced|single|jomblo|janda|duda|gila|crazy|mad|insane|fat|gendut|gemuk|ugly|jelek|bodoh|stupid|idiot|dumb|bullshit|loser|rahasia|secret|private|mati|dead|sendirian|alone|lonely|kesepian|lelah|capek|tired|takut|scared|afraid|kosong|empty|sedih|sad|laper|hungry|ngantuk|sleepy|bosen|bored|bingung|confused|stres|stressed|angry|marah|happy|senang|awesome|great|nobody|noone|human|manusia|orang|cewek|cowok|laki\S*|perempuan|male|female|girl|boy|man|woman|student|mahasiswa|programmer|developer|guru|teacher|engineer|introvert|extrovert|ekstrovert|ambivert|diabetic|diabetes|bangkrut|broke|yatim|piatu|dicoret|dihapus|tukang)$/i;
+const NAMA_UMUM = new Set('budi siti agus dewi sri bagus joko wati putri putra fajar bayu indah bunga melati cahaya surya bulan bintang rizki rizky dian eka dwi tri adi ayu intan mutiara permata cinta kasih setia jaya mega hari lestari citra gita gilang galih raka rama arif arief ahmad muhammad yusuf fitri nur nurul aisyah rina rini tono toni dimas reza ilham iman satria perdana wahyu yoga yudi yuda angga aldi aldo ari ria rio andi ani ana sari tika wulan mawar kartika mentari guntur langit samudra laut sinta santi rosa rose lily daisy grace hope faith joy mark will bill jack john sam max may june april august summer autumn dawn eve art drew frank grant chase hunter mason carter ruby pearl jade amber iris ivy olive violet jasmine robin ray rich pat bob ben tom tim dan jim joe kim lee sky star angel miles cliff heath glen dean earl duke guy jean sandy penny holly ginger basil'.split(' '));
+const bukanNama = (teks) => { const k = teks.trim().replace(/^(?:nama\s*(?:gua|gue|gw|aku|saya)|namaku|gua|aku|saya|i am|i'm|im|my name is|call me|panggil(?: aja| gua)?)\s+/i, '').split(/[\s,.!]+/).filter(Boolean); return !!k.length && k.length <= 3 && TOLAK.test(k[0]); };
+exports.bukanNama = bukanNama;
+const GELAR = /^(?:si|sang|mas|mbak|mba|bang|abang|kak|kakak|pak|bapak|bu|ibu|om|tante|koh|ko|ci|cici|mang|teh|teteh|aa|neng|cak|gus|bro|sis|mr|mrs|ms|miss|sir|dr|captain|kapten|king|queen|lord|lady|big|little|the|tuan|nyonya|raja|ratu)$/i;
+function bersihNama(s, longgar) {
+    const isi = s.replace(/["']/g, '').replace(/\s+(?:and|dan|yang|yg|soalnya|karena|because|i|gua|gue|gw|aku)\s.*$/i, '').replace(POTONG, '').replace(EKOR, '').trim();
+    const kata = isi.split(/\s+/).filter(Boolean);
+    if (!kata.length || kata.length > 3 || kata.some(k => !/^\p{L}[\p{L}\p{M}.-]*$/u.test(k) || k.length > 16) || (BUKAN.test(kata[0]) && !(/^\p{Lu}/u.test(kata[0]) && NAMA_UMUM.has(kata[0].toLowerCase())) && !(kata.length > 1 && GELAR.test(kata[0]))))
+        return null;
+    if (kata.some(k => TOLAK.test(k)) || (0, bahaya_1.rawan)(isi) || kasarkah(isi) || (0, serius_1.cariSerius)(isi))
+        return null;
+    const besar = kata.every(k => /^\p{Lu}/u.test(k));
+    if (kata.length > 1 && !besar && !GELAR.test(kata[0]) && kata.some(k => (0, kata_1.dikenal)(k.toLowerCase()) || !(0, kenal_1.mirip)(k)))
+        return null;
+    if (!longgar && !besar && !kata.every(k => (0, kenal_1.mirip)(k) || NAMA_UMUM.has(k.toLowerCase())))
+        return null;
+    return isi;
+}
+function bacaNama(asli) {
+    const t = asli.trim();
+    if (!t || t.length > 90 || /[\n?/\\{}<>=@#$%&*;|~]/.test(t))
+        return null;
+    // "mereka panggil gua gila", "they call me fat", "my mom call me": cerita, bukan permintaan.
+    if (/\b(?:mereka|orang\w*|temen\w*|dia|ibu|nyokap|bokap|ayah|bos|guru|kakak|adik|adek|semua\w*|suka|sering|selalu|they|people|everyone|he|she|kids|mom|dad|friends?|always|sometimes|used to|did|didnt|didn't|never|will|tolong)\s+(?:\S+\s+)?(?:panggil|sebut|manggil|call|calls|called)\b/i.test(t))
+        return null;
+    const sama = /^(?:nama\s*(?:gua|gue|gw|aku|saya)|my name is|my name's)(?:\s+(?:juga|also|too))?\s+(alex|alexander|lex)$/i.exec(t);
+    if (sama)
+        return { nama: sama[1][0].toUpperCase() + sama[1].slice(1).toLowerCase() };
+    const n = NAMAKU.exec(t);
+    const p = PANGGIL.exec(t);
+    const hasil = {};
+    if (n) {
+        const isi = bersihNama(n[1], false);
+        if (isi)
+            hasil.nama = isi;
+    }
+    if (p && !/\b(?:jangan|don'?t|do not|never|ga usah)\b[^,.]*$/i.test(t.slice(0, p.index + 1))) {
+        const isi = bersihNama(p[1], true);
+        if (isi)
+            hasil.panggil = isi;
+    }
+    if (!hasil.nama && !hasil.panggil && !n) {
+        const a = AKULAH.exec(t);
+        const isi = a && bersihNama(a[2], false);
+        // Tanpa "kenalin" atau "salam kenal": hanya `gua Budi` dengan huruf besar. Kata yang dikenal ("gua Laper") bukan nama.
+        if (a && isi && isi.split(/\s+/).every(k => NAMA_UMUM.has(k.toLowerCase()) ? /^\p{Lu}/u.test(k) || !!a[1] || /^(?:halo|hai|hi|hello)\b/i.test(t) || /salam kenal|nice to meet/i.test(t) : (0, kenal_1.mirip)(k) && !(0, kata_1.dikenal)(k.toLowerCase())) && (!!a[1] || (/^(?:halo|hai|hi|hello)\b/i.test(t) && NAMA_UMUM.has(isi.toLowerCase())) || /salam kenal|nice to meet/i.test(t) || /^\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)?$/u.test(isi)))
+            hasil.nama = isi;
+    }
+    return hasil.nama || hasil.panggil ? hasil : null;
+}
+// "siapa nama gua": pertanyaan soal namanya sendiri.
+const tanyaNama = (asli) => {
+    const t = (0, kata_1.katakan)(asli).filter(k => !['lex', 'alex', 'bos', 'eh', 'ya', 'sih', 'dong', 'coba', 'masih'].includes(k)).join(' ');
+    return /^(?:lu )?(?:(?:inget|tau|tebak) )?(?:ga )?(?:siapa nama gua|nama gua siapa|nama gua apa|gua siapa|siapa gua|what is my name|who am i|do you (?:know|remember) my name|say my name|nama gua)(?: ga| kan| emang)?$/.test(t) && !/\bnama\s*(?:gua|gue|gw|aku|saya)\s+(?:alex|alexander|lex)\b/i.test(asli);
+};
+exports.tanyaNama = tanyaNama;

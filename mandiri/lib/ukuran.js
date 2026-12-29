@@ -4,6 +4,7 @@ exports.gambarMuka = exports.tinggiTata = exports.pilihBentuk = exports.ruangBar
 exports.tinggiPohon = tinggiPohon;
 exports.kolomBentuk = kolomBentuk;
 exports.tataLetak = tataLetak;
+exports.bagiBalon = bagiBalon;
 exports.gambarKepala = gambarKepala;
 // Ukuran dia di layar: menyesuaikan lebar dan tinggi yang benar-benar ada, jadi tempatnya tidak pernah perlu digulir. Semua batasnya di BENTUK.
 // Kalau tempatnya kurang: baris energi dan balon di bawahnya dulu yang hilang, lalu tinggal kepala, lalu satu baris muka.
@@ -94,13 +95,25 @@ function tataLetak(p) {
     const lebar = exports.BENTUK.muka.kolom;
     const muat = p.kolom - lebar - balon_1.JARAK_BALON;
     let isi = p.teks && muat >= 8 ? susun(p.teks, muat) : [];
-    const paling = Math.min(BARIS_MUKA, p.baris);
+    const paling = p.penting ? p.baris : Math.min(BARIS_MUKA, p.baris); // jawaban boleh memakai semua baris yang ada
     if (isi.length > paling)
         isi = [...isi.slice(0, paling - 1), `${isi[paling - 1].slice(0, muat - 2)}..`];
     const teks = Math.max(0, ...isi.map(b => b.length));
     const x = kolomBentuk(p.x, lebar, p.kolom);
     const geser = isi.length ? Math.max(0, Math.min(x, p.kolom - lebar - balon_1.JARAK_BALON - teks)) : x;
     return { bentuk: 'muka', x: geser, lebar, bar: false, isi, taruh: { samping: 'kanan', lebar: teks, badan: geser, balon: geser + lebar + balon_1.JARAK_BALON } };
+}
+// Jawaban yang tidak muat dalam satu balon dibagi jadi beberapa, bukan dipotong.
+function bagiBalon(teks, kolom, baris) {
+    const tata = tataLetak({ x: 0, kolom, baris, teks, penting: true, bar: false });
+    const muat = kolom - exports.BENTUK.muka.kolom - balon_1.JARAK_BALON;
+    if (tata.bentuk !== 'muka' || muat < 8)
+        return [teks];
+    const semua = susun(teks, muat);
+    const hasil = [];
+    for (let i = 0; i < semua.length; i += baris)
+        hasil.push(semua.slice(i, i + baris).join(' '));
+    return hasil;
 }
 const kedip = (t) => t % 44 < 3;
 // Kepalanya saja, dari telinga sampai dagu: sisanya tersembunyi di balik kotak ketik.

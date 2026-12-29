@@ -306,7 +306,7 @@ test('sesi lain sedang menampilkannya tidur: dipanggil di sini, dia bangun di ma
 })
 
 test('yang ikut tidak memilih apa-apa, tidak menjalankan yang harian, dan mengambil alih kalau diklik', { timeoutMs: 30_000 }, async ($, on) => {
-  const m = mod(on, { spesial: 'kemarin', tanggal: [{ tgl: '12-23', label: 'ultah' }] })
+  const m = mod(on, { pemilik: { nama: '', panggil: '' }, spesial: 'kemarin', tanggal: [{ tgl: '12-23', label: 'ultah' }] })
   await $.session.start(BUKA)
   await $.command.run({ ...PERINTAH, args: '' })
   await m.jam.advance(6000)
@@ -341,7 +341,7 @@ const ketik = { wait: false, origin: { kind: 'composer' } } as const
 async function berkenalan($: Parameters<Extract<Parameters<typeof test>[1], (...a: never[]) => unknown>>[0], m: ReturnType<typeof mod>, args = '/ulang/') {
   await $.session.start(BUKA)
   await $.command.run({ ...PERINTAH, args: args === '/ulang/' ? 'kenalan' : args })
-  await m.jam.advance(9000)
+  await m.jam.advance(13000)
 }
 const balonnya = async ($: Parameters<Extract<Parameters<typeof test>[1], (...a: never[]) => unknown>>[0]) => {
   const ui = await $.ui.mount({ ...BAND })

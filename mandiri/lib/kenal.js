@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sapaDia = exports.bacaPemilik = exports.rapikanNama = exports.LAMA_TUNGGU = exports.BATAS_PANGGIL = exports.BELUM_TAHU = void 0;
+exports.mirip = exports.sapaDia = exports.bacaPemilik = exports.rapikanNama = exports.LAMA_TUNGGU = exports.BATAS_PANGGIL = exports.BELUM_TAHU = void 0;
 exports.rapikanPanggilan = rapikanPanggilan;
 exports.bacaBalasan = bacaBalasan;
 exports.BELUM_TAHU = { nama: '', panggil: '' }; // panggil kosong = "bos"
@@ -47,8 +47,9 @@ const BUKAN_NAMA = new Set(`ok oke okay okey sip siap ya iya yes yep yup y n no 
   execute compact rerun recheck restart reload rollback sync bump squash import export stash checkout fetch rapiin rapihin beresin gaskan jalanin bereskan opus sonnet haiku
   mood energi energy elus pet lang guling gelinding joget dance roll jump sleep stretch sono`.split(/\s+/));
 const mirip = (s) => /^\p{L}[\p{L}\p{M}.-]*$/u.test(s) && s.length >= 2 && s.length <= 16 && !BUKAN_NAMA.has(s.toLowerCase());
+exports.mirip = mirip;
 const kapital = (s) => /^\p{Lu}/u.test(s);
-const polos = (s) => mirip(s) && (kapital(s) || !/(?:.{3}(?:kan|nya|ing|tion|ize|ise)|.{5}in|js|db|sql)$/i.test(s));
+const polos = (s) => (0, exports.mirip)(s) && (kapital(s) || !/(?:.{3}(?:kan|nya|ing|tion|ize|ise)|.{5}in|js|db|sql)$/i.test(s));
 // `ketat`: ada kemungkinan ketikannya buat Claude, jadi hanya kalimat perkenalan yang jelas yang diterima.
 // null = bukan jawaban; diteruskan ke Claude apa adanya.
 function bacaBalasan(teks, tahap, ketat) {
@@ -63,7 +64,7 @@ function bacaBalasan(teks, tahap, ketat) {
         const isi = kuat[2].replace(EKOR, '').replace(/["']/g, '');
         const kata = isi.split(/\s+/);
         const bos = /^boss?$/i.test(isi);
-        if (!bos && (kata.length > 3 || !kata.every(k => mirip(k))))
+        if (!bos && (kata.length > 3 || !kata.every(k => (0, exports.mirip)(k))))
             return null;
         return /nam/i.test(kuat[1]) ? { nama: isi } : { panggil: isi };
     }
@@ -79,8 +80,8 @@ function bacaBalasan(teks, tahap, ketat) {
     const isi = (lemah ? lemah[1] : inti).replace(EKOR, '');
     const kata = isi.split(/\s+/);
     const cocok = kata.length === 1
-        ? lemah ? mirip(isi) && kapital(isi) : polos(isi)
-        : kata.length === 2 && ((HORMAT.test(kata[0]) && mirip(kata[1])) || (tahap === 'nama' && kata.every(k => mirip(k) && kapital(k))));
+        ? lemah ? (0, exports.mirip)(isi) && kapital(isi) : polos(isi)
+        : kata.length === 2 && ((HORMAT.test(kata[0]) && (0, exports.mirip)(kata[1])) || (tahap === 'nama' && kata.every(k => (0, exports.mirip)(k) && kapital(k))));
     if (!cocok)
         return null;
     return tahap === 'nama' ? { nama: isi } : { panggil: isi };

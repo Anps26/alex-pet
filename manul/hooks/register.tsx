@@ -102,7 +102,7 @@ let tanggal: Tanggal[] = [] // hari yang didaftarkan yang punya; salinan dari $.
 // ---------- kenalan (lihat kenal.ts) ----------
 let pemilik: Pemilik = BAWAAN ?? BELUM_TAHU // salinan dari $.store
 // Selama ini ada, dia sedang menunggu jawaban di sesi ini. `ketat`: ketikannya bisa jadi buat Claude.
-let kenalan: { tahap: 'halo' | 'nama' | 'panggil'; tanya: number; sampai: number; ketat: boolean } | null = null
+let kenalan: { tahap: 'halo' | 'halo2' | 'nama' | 'panggil'; tanya: number; sampai: number; ketat: boolean } | null = null
 let claudeBertanya = false // jawaban Claude yang terakhir mengandung pertanyaan
 
 async function kenaliPemilik($: EngineInterface): Promise<boolean> {
@@ -125,6 +125,10 @@ async function mulaiKenalan($: EngineInterface) {
 async function lanjutKenalan($: EngineInterface, ini: NonNullable<typeof kenalan>, kini: number) {
   if (kini >= ini.sampai) kenalan = null
   else if (ini.tahap === 'halo' && kini >= ini.tanya) {
+    // Namanya kepanjangan buat satu balon: disambung di balon kedua.
+    kenalan = { ...ini, tahap: 'halo2', tanya: kini + 4000 }
+    await ngomong($, sembarang(KENAL.halo2), 4000)
+  } else if (ini.tahap === 'halo2' && kini >= ini.tanya) {
     ini.tahap = 'nama'
     await ngomong($, sembarang(KENAL.nama), 20_000)
   }
@@ -948,7 +952,7 @@ export const register: Register = on => {
       return { drop: TEKS[bahasa].nurut }
     }
     // Baru kenalan: hanya balasan pendek yang jelas yang dianggap jawaban. Selain itu diteruskan apa adanya.
-    if (polos && kenalan && kenalan.tahap !== 'halo' && kini < kenalan.sampai && !tirai) {
+    if (polos && kenalan && kenalan.tahap !== 'halo' && kenalan.tahap !== 'halo2' && kini < kenalan.sampai && !tirai) {
       const balasan = bacaBalasan(e.text, kenalan.tahap, kenalan.ketat || giliran !== null || claudeBertanya)
       if (balasan) {
         void terimaBalasan($, balasan).catch(() => {})

@@ -71,21 +71,24 @@ function perintahTanggal(isi, daftar, bahasa = 'id') {
     const [satu = '', ...sisa] = isi.trim().split(/\s+/);
     if (!satu) {
         if (!daftar.length)
-            return { teks: en ? 'No dates yet. Add one: /manul date 12-31 new year' : 'Belum ada tanggal. Tambah: /manul tanggal 12-31 tahun baru' };
-        return { teks: en ? `${daftar.length} date(s). Remove one: remove 12-31` : `${daftar.length} tanggal. Menghapus: hapus 12-31`, baris: daftar.map(t => `${sebutTanggal(t.tgl, bahasa)}: ${t.label}`) };
+            return { teks: en ? 'no dates yet, boss. add one: date 12-31 new year' : 'belum ada tanggal, bos. tambah: tanggal 12-31 tahun baru' };
+        return { teks: en ? `${daftar.length} date(s). to remove: remove date 12-31` : `${daftar.length} tanggal. hapus: hapus tanggal 12-31`, baris: daftar.map(t => `${sebutTanggal(t.tgl, bahasa)}: ${t.label}`) };
     }
     const hapus = /^(?:hapus|buang|remove|delete)$/i.test(satu);
     const tgl = bacaTanggal(hapus ? (sisa[0] ?? '') : satu);
     if (!tgl)
-        return { teks: en ? 'Write the date as month-day: 12-31 new year, or remove 12-31' : 'Tulis bulan-tanggal: 12-31 tahun baru, atau hapus 12-31' };
+        return { teks: en ? 'that date does not exist, boss. month-day, like: date 12-31 new year' : 'tanggalnya ga ada, bos. bulan-tanggal ya, kayak: tanggal 12-31 tahun baru' };
     const kapan = sebutTanggal(tgl, bahasa);
     const tanpa = daftar.filter(t => t.tgl !== tgl);
     if (hapus)
-        return tanpa.length === daftar.length ? { teks: en ? `Nothing on ${kapan}.` : `Tidak ada apa-apa di ${kapan}.` } : { teks: en ? `Removed: ${kapan}.` : `Dihapus: ${kapan}.`, baru: tanpa, tgl };
+        return tanpa.length === daftar.length ? { teks: en ? `nothing on ${kapan}, boss` : `ga ada apa-apa di ${kapan}, bos` } : { teks: en ? `removed: ${kapan}` : `udah gua hapus: ${kapan}`, baru: tanpa, tgl };
     const label = (0, exports.rapikanLabel)(sisa.join(' '));
     if (!label)
-        return { teks: en ? `What is on ${kapan}? Example: ${satu} new year` : `${kapan} hari apa? Contoh: ${satu} tahun baru` };
+        return { teks: en ? `what's on ${kapan}? like: date ${satu} new year` : `${kapan} ada apa? contoh: tanggal ${satu} tahun baru` };
     if (tanpa.length >= exports.BATAS_TANGGAL)
-        return { teks: en ? `That is the limit: ${exports.BATAS_TANGGAL} dates.` : `Sudah penuh: paling banyak ${exports.BATAS_TANGGAL} tanggal.` };
-    return { teks: en ? `Noted: ${kapan}, ${label}.` : `Dicatat: ${kapan}, ${label}.`, baru: rapikanTanggal([...tanpa, { tgl, label }]), tgl };
+        return { teks: en ? `that's my limit: ${exports.BATAS_TANGGAL} dates` : `udah penuh, bos. paling banyak ${exports.BATAS_TANGGAL} tanggal` };
+    const lama = daftar.find(t => t.tgl === tgl && t.label !== label)?.label;
+    if (lama)
+        return { teks: en ? `${kapan} is now ${label}. it was: ${lama}` : `${kapan} gua ganti jadi ${label}. tadinya: ${lama}`, baru: rapikanTanggal([...tanpa, { tgl, label }]), tgl };
+    return { teks: en ? `noted: ${kapan}, ${label}` : `gua catet: ${kapan}, ${label}`, baru: rapikanTanggal([...tanpa, { tgl, label }]), tgl };
 }

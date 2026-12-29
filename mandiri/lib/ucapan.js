@@ -328,7 +328,8 @@ exports.MASUK = [
 ];
 // Kenalan pertama kali (lihat kenal.ts).
 exports.KENAL = {
-    halo: ['*melambai* "gua alex, manul lu"', '*nengok* "gua alex. manul."'],
+    halo: ['*melambai* "nama gua Alexander Maximus von Schwartz the 3rd"', '*nengok* "nama gua Alexander Maximus von Schwartz the 3rd"'],
+    halo2: ['"bisa lu panggil alex, lex, bebas"'], // balon kedua: nama panggilannya
     nama: ['*ngendus* "nama lu siapa?"', '*natap* "lu siapa namanya?"'],
     panggil: ['*garuk* "gua panggil lu apa?"', '*natap* "mau dipanggil apa?"'],
     beres: ['*angguk* "oke, bos. gua inget"', '*nyengir* "sip, bos. dicatet"', '*angkat paw* "salam kenal, bos"'],
