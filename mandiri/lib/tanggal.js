@@ -1,10 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.isiLabel = exports.rapikanLabel = exports.BATAS_TANGGAL = void 0;
+exports.isiLabel = exports.soalUltah = exports.rapikanLabel = exports.BATAS_TANGGAL = exports.BLN = exports.nomorBulan = void 0;
 exports.hariKhusus = hariKhusus;
 exports.bacaTanggal = bacaTanggal;
 exports.rapikanTanggal = rapikanTanggal;
 exports.acaraHariIni = acaraHariIni;
+exports.tahunBaru = tahunBaru;
 exports.sebutTanggal = sebutTanggal;
 exports.perintahTanggal = perintahTanggal;
 function hariKhusus(kini) {
@@ -17,6 +18,10 @@ function hariKhusus(kini) {
         ...(d.getDate() > akhirBulan - 3 ? ['gajian'] : []), // tiga hari terakhir
     ];
 }
+const POLA_BULAN = ['jan', 'feb', 'mar', 'apr', 'mei|may', 'jun', 'jul', 'agu|aug|ags', 'sep', 'okt|oct', 'nov', 'des|dec'];
+const nomorBulan = (b) => POLA_BULAN.findIndex(x => new RegExp(`^(?:${x})`, 'i').test(b)) + 1;
+exports.nomorBulan = nomorBulan;
+exports.BLN = '(?:jan(?:uari|uary)?|feb(?:ruari|ruary)?|mar(?:et|ch)?|apr(?:il)?|mei|may|jun[ie]?|jul[iy]?|agu(?:stus)?|ags|aug(?:ust)?|sep(?:t|tember)?|okt(?:ober)?|oct(?:ober)?|nov(?:ember)?|des(?:ember)?|dec(?:ember)?)';
 exports.BATAS_TANGGAL = 30;
 const BATAS_LABEL = 30;
 const HARI = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -31,7 +36,7 @@ function bacaTanggal(teks) {
     return bulan >= 1 && hari >= 1 && hari <= (HARI[bulan - 1] ?? 0) ? `${dua(bulan)}-${dua(hari)}` : null;
 }
 // Namanya tampil di balon: tanda bintang dan kutip dibuang supaya tidak dikira petunjuk gerak.
-const rapikanLabel = (teks) => teks.replace(/[^\p{L}\p{N} .,!'&()+/:-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, BATAS_LABEL).trim();
+const rapikanLabel = (teks, batas = BATAS_LABEL) => teks.replace(/[^\p{L}\p{N} .,!'&()+/:-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, batas).trim();
 exports.rapikanLabel = rapikanLabel;
 function rapikanTanggal(nilai) {
     if (!Array.isArray(nilai))
@@ -53,6 +58,15 @@ function acaraHariIni(daftar, kini) {
     const kabisat = new Date(d.getFullYear(), 2, 0).getDate() === 29;
     return cari(kini2) ?? (kini2 === '02-28' && !kabisat ? cari('02-29') : undefined) ?? null;
 }
+// Tahun yang dirayakan pada 31 Desember dan 1 Januari, selain itu null.
+function tahunBaru(kini) {
+    const d = new Date(kini);
+    if (d.getMonth() === 11 && d.getDate() === 31)
+        return d.getFullYear() + 1;
+    return d.getMonth() === 0 && d.getDate() === 1 ? d.getFullYear() : null;
+}
+const soalUltah = (label) => /\b(?:ulang ?tahun|ultah|birthday|b-?day)\b/i.test(label ?? '');
+exports.soalUltah = soalUltah;
 // Isi {l} di balon. Kata yang lebih lebar dari balon dipecah.
 const isiLabel = (teks, label) => teks.replace('{l}', () => (label ?? '').replace(/\S{18}(?=\S)/g, '$& '));
 exports.isiLabel = isiLabel;

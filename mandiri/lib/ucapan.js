@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.INGAT = exports.PAMIT = exports.KENAL = exports.MASUK = exports.ACARA = exports.HARI_KHUSUS = exports.KERJA = exports.CERITA_KATA = exports.BOLA_UMUM = exports.BOLA_TERKINI = exports.BOLA_BASI = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
+exports.INGAT = exports.PAMIT = exports.KENAL = exports.MASUK = exports.DEKAT = exports.ACARA = exports.HARI_KHUSUS = exports.KERJA = exports.CERITA_KATA = exports.BOLA_UMUM = exports.BOLA_TERKINI = exports.BOLA_BASI = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
 exports.bungkus = bungkus;
 exports.bagian = bagian;
 exports.pilihKata = pilihKata;
@@ -320,7 +320,14 @@ exports.HARI_KHUSUS = {
 exports.ACARA = {
     rayakan: ['*selebrasi* "{l}!"', '*selebrasi* "hari ini {l}!"'],
     santai: ['*siul* "{l} nih"', '*tepuk tangan* "{l}!"'],
+    tahunBaru: ['*selebrasi* "selamat tahun baru!"', '*selebrasi* "tahun baru, bos! gua tetep mager"'],
 };
+// Makin sering diajak ngobrol makin nempel, tapi tetap males dan nyinyir (lihat dekat.ts). Yang dipakai: tingkat sekarang dan semua yang di bawahnya.
+exports.DEKAT = [
+    { sapa: ['*lirik* "oh, lu. boleh lah"', '*melek 1 mata* "gua kenal lu"'], santai: ['*geser dikit* "duduk. jangan berisik"', '"lu lumayan. dikit"'], elus: ['*pasrah* "boleh, lu temen"'] },
+    { sapa: ['*nguap* "gua ga nungguin kok"', '*nyender* "pas, gua butuh sandaran"'], santai: ['*nempel* "lu anget. itu doang"', '*nyender* "sandaran gua lu ya"'], elus: ['*purr* "jangan bilang siapa2"'] },
+    { sapa: ['*nempel* "manusia gua. mana pika"', '*melek 1 mata* "bagus, bantal gua dateng"'], santai: ['*nempel* "lu milik gua. sah"', '*nyundul* "gua sayang pika. lu nomor 2"'], elus: ['*merem* "berhenti = gua gigit"'] },
+];
 // Baru dimunculkan: habis masuk layar dia menyapa sekali. Waktu disembunyikan, kadang pamit.
 exports.MASUK = [
     '*nengok* "lu manggil gua, bos?"', '*melambai* "hadir, bos!"', '*nguap* "iya iya, ini dateng"', '*nyengir* "kangen ya?"', '*ngendus* "ada pika ga?"',

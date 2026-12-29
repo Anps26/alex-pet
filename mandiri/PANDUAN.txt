@@ -53,6 +53,11 @@ Ketik sesuatu, lalu tekan Enter. Contoh:
   elus                mengelus dia
   ke taman            pindah tempat (juga: ke kamar, ke atap, ke meja kerja)
   latar polos         menghilangkan gambar latar
+  bikin hujan         menurunkan hujan (juga: hujan petir, stop hujan)
+  timer 25 menit      menghitung mundur
+  ingetin gua minum 1 jam lagi
+                      mengingatkan pada waktunya
+  kita deket ga       menanyakan seberapa akrab kalian
   keluar              menutup (atau tekan Ctrl dan C bersamaan)
 
 Kalimat biasa juga dia mengerti, misalnya "joget dong lex".
@@ -66,11 +71,35 @@ Kalau ragu, tanyakan "serius?". Alex bukan dokter atau ahli: untuk urusan
 kesehatan, keselamatan, dan uang, hubungi orang yang tepat.
 
 
+PENGINGAT
+
+Alex bisa mengingatkan pada waktu yang kamu minta. Contoh:
+
+  ingetin gua minum 1 jam lagi
+  ingetin jam 3 sore rapat
+  ingetin besok jam 9 bayar listrik
+  pengingat                melihat daftarnya
+  batalin pengingat 1      membatalkan yang nomor 1
+  matiin bel               mematikan bunyinya (nyalain bel: menyalakan lagi)
+
+PENTING: pengingat hanya berbunyi selama Alex terbuka. Yang terlewat akan
+disampaikan saat Alex dibuka lagi. Untuk obat dan hal penting lain, pasang
+juga alarm di ponselmu.
+
+
+HARI ISTIMEWA
+
+Latar Alex dihias pada malam tahun baru dan hari tahun baru. Beri tahu juga
+hari ulang tahunmu, misalnya: ulang tahun gua 20 mei. Pada hari itu ada kue
+dan balon. Hujan di latarnya hanya hiasan, bukan cuaca yang sebenarnya.
+
+
 YANG DIINGAT ALEX
 
 Alex bisa mengingat potongan pendek dari ceritamu, supaya nanti bisa
 menanyakan kabarnya. Paling banyak 30 cerita, dan hilang sendiri setelah
-60 hari. Nama, tanggal penting, dan pilihan latarmu juga diingat.
+60 hari. Nama, tanggal penting, pengingat, jumlah hari mengobrol, dan
+pilihan latarmu juga diingat.
 Semuanya hanya disimpan di komputermu, tidak dikirim ke mana pun.
 Cerita yang dikenali sebagai bahaya diri, kekerasan, atau kata sandi
 tidak disimpan. Alex mengenalinya lewat kata kunci, jadi jangan menulis

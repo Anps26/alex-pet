@@ -11898,6 +11898,300 @@ English:
 
 - *points* btw i can change places. type: go to the garden
 
+### ingat-simpan
+
+- *nyatet di paw* oke, {w}: {x} || gua harus tetep kebuka ya. kalo ditutup, gua ga bisa bunyi
+- *manggut* sip. {w} gua tagih: {x} || jangan tutup gua dulu. gua cuma bisa ngingetin selama nyala
+- *angkat paw* dicatet. {x}, {w} || biarin gua kebuka. gua ga bisa kerja dari alam lain
+
+English:
+
+- *writes on paw* okay, {w}: {x} || keep me open though. if i am closed, i can not ping you
+- *nods* got it. {w} i will nag you: {x} || do not close me. i only work while i am running
+- *raises paw* noted. {x}, {w} || one condition: leave me running. i can not do this from the void
+
+### ingat-simpan-lurus
+
+- Oke, dicatet. {w}: {x} || Gua cuma bisa ngingetin selama program ini kebuka. Buat yang penting, pasang alarm hp juga ya.
+
+English:
+
+- Okay, noted. {w}: {x} || I can only remind you while this program is open. For anything important, set a phone alarm too.
+
+### ingat-pas
+
+- *nyundul* woi, waktunya: {x}
+- *ketok layar* waktunya nih: {x}. gua bela-belain jalan ke sini loh
+- *berkacak pinggang* {x}. sekarang. gua liatin
+- *nyodorin kertas* sesuai pesanan, bos: {x}
+
+English:
+
+- *headbutts* hey, it is time: {x}
+- *taps screen* time for this: {x}. i walked all the way here
+- *stares* {x}. now. i am watching
+- *gives paper* as ordered, boss: {x}
+
+### ingat-tagih
+
+- *natap* {x}. udah belum? bilang udah kalo udah
+- *ketok meja* masih nungguin. {x}, bos
+- *ngedumel* gua males ngulang, tapi: {x}
+
+English:
+
+- *stares* {x}. done yet? say done when it is
+- *knocks* still waiting. {x}, boss
+- *grumbles* i hate repeating myself, but: {x}
+
+### ingat-beres
+
+- *tepuk tangan* mantap. gua rebahan lagi ya
+- *manggut* gitu dong. tugas gua kelar juga
+
+English:
+
+- *claps* nice. back to lying down for me
+- *nods* there you go. my job here is done
+
+### ingat-telat
+
+- *baca catetan* ini kelewat pas gua ga nyala, {w}: {x}
+- *garuk kuping* harusnya {w}, tapi gua lagi ga kebuka: {x}
+
+English:
+
+- *reads notes* this one passed while i was off, {w}: {x}
+- *scratches ear* it was due {w}, but i was not running: {x}
+
+### ingat-pas-lurus
+
+- Pengingat dari lu, bos: {x}
+
+English:
+
+- Your reminder, boss: {x}
+
+### ingat-telat-lurus
+
+- Ada pengingat yang kelewat waktu gua ga nyala, {w}: {x}
+
+English:
+
+- A reminder passed while I was not running, {w}: {x}
+
+### ingat-kapan
+
+- kapan? contoh: ingetin gua minum 1 jam lagi, timer 25 menit, atau ingetin jam 3 sore rapat
+
+English:
+
+- when? like: remind me to drink in 1 hour, timer 25 minutes, or remind me at 3pm to call mom
+
+### ingat-ulang
+
+- *geleng* yang berulang belum bisa, bos. gua cuma bisa sekali-sekali. kasih satu waktu aja
+
+English:
+
+- *shakes head* i can not do repeating ones yet, boss. one at a time. give me a single time
+
+### ingat-lewat
+
+- *liat jam* itu udah lewat, bos. kasih waktu yang belum kejadian
+
+English:
+
+- *looks at clock* that is already past, boss. give me a time that has not happened
+
+### ingat-jauh
+
+- *ngitung jari* kejauhan. paling lama setahun ya
+
+English:
+
+- *counts* too far away. one year at most
+
+### ingat-penuh
+
+- *geleng* paw gua penuh. paling banyak {n}. batalin satu dulu: batalin pengingat 1
+
+English:
+
+- *shakes head* my paw is full. {n} at most. cancel one first: cancel reminder 1
+
+### ingat-kosong
+
+- *bolak balik kertas* ga ada pengingat. bikin satu: ingetin gua minum 1 jam lagi
+
+English:
+
+- *flips paper* no reminders. make one: remind me to drink in 1 hour
+
+### ingat-daftar
+
+- *baca catetan* ada {n}. hapus: batalin pengingat 1 atau batalin semua pengingat
+
+English:
+
+- *reads notes* there are {n}. remove: cancel reminder 1, or cancel all reminders
+
+### ingat-batal
+
+- *manggut* oke, ga jadi: {x}
+
+English:
+
+- *nods* okay, cancelled: {x}
+
+### ingat-batal-semua
+
+- *manggut* semua pengingat gua hapus. hidup jadi ringan
+
+English:
+
+- *nods* all reminders gone. life feels lighter
+
+### ingat-mana
+
+- yang mana? sebut nomornya: batalin pengingat 1
+
+English:
+
+- which one? say the number: cancel reminder 1
+
+### bel-nyala
+
+- *manggut* bel nyala. tiap pengingat gua bunyiin terminalnya
+
+English:
+
+- *nods* bell on. i will ring the terminal for each reminder
+
+### bel-mati
+
+- *tutup kuping* bel mati. gua cuma ngomel tanpa suara
+
+English:
+
+- *covers ears* bell off. i will nag silently
+
+### dekat-0
+
+- *nyipit* baru kenal. {n} hari ngobrol. kasih gua waktu, gua kucing
+- *ngendus* tahap ngendus-ngendus. udah {n} hari. lumayan, lu ga nakutin
+
+English:
+
+- *squints* we just met. days talked: {n}. give me time, i am a cat
+- *sniffs* still in the sniffing phase. days so far: {n}. you seem safe
+
+### dekat-1
+
+- *geser* temen lah. {n} hari ngobrol. lu boleh duduk deket gua
+- *manggut* {n} hari ngobrol. gua udah hafal bunyi ketikan lu
+
+English:
+
+- *scoots* friends, i guess. {n} days of talking. you may sit near me
+- *nods* {n} days of talking. i know the sound of your typing by now
+
+### dekat-2
+
+- *nempel* akrab. {n} hari ngobrol. kardus gua boleh lu pake. bentar
+- *nyundul* {n} hari ngobrol. gua dengkur kalo lu dateng, jangan bilang siapa-siapa
+
+English:
+
+- *leans on you* close. {n} days of talking. you may borrow my box. briefly
+- *headbutts* {n} days of talking. i purr when you show up. tell no one
+
+### dekat-3
+
+- *nempel* {n} hari ngobrol. lu manusia gua. gua yang punya lu, bukan sebaliknya
+- *nyundul* {n} hari ngobrol. pika terakhir gua buat lu. setengah. yang ada ekornya
+
+English:
+
+- *leans on you* {n} days of talking. you are my human. i own you, not the other way around
+- *headbutts* {n} days of talking. my last pika is yours. half of it. the tail end
+
+### dekat-naik-1
+
+- *melek sebelah* kayaknya kita temenan. jangan kegeeran, gua cuma males nyari yang lain
+
+English:
+
+- *opens one eye* i think we are friends. do not get smug, i am just too lazy to find another
+
+### dekat-naik-2
+
+- *nyender* gua akuin, lu ga ngeselin. itu pujian tertinggi gua taun ini
+
+English:
+
+- *leans* i admit it, you are not annoying. that is my highest praise this year
+
+### dekat-naik-3
+
+- *nyundul* resmi. lu keluarga gua. ga ada upacaranya, gua males
+
+English:
+
+- *headbutts* it is official. you are family. no ceremony, too lazy
+
+### cuaca-hujan
+
+- *nengok langit* oke, gua turunin. {n} menit. ketik stop hujan kalo udahan
+- *selimutan* hujan pesanan, {n} menit. rebahan resmi dimulai
+
+English:
+
+- *looks up* okay, rain it is. {n} minutes. type stop the rain to end it
+- *blanket* rain as ordered, {n} minutes. lying down begins
+
+### cuaca-petir
+
+- *kaget* hujan petir, {n} menit. gua ga takut. ini merinding karena dingin
+
+English:
+
+- *startled* a thunderstorm, {n} minutes. not scared. just cold
+
+### cuaca-terang
+
+- *ngulet* udah, langitnya gua beresin
+
+English:
+
+- *stretches* done, i cleaned up the sky
+
+### cuaca-kembangapi
+
+- *mata nyala* kembang api! tanpa suara, kuping gua sensitif
+
+English:
+
+- *eyes glow* fireworks! no sound, my ears are sensitive
+
+### cuaca-mulai
+
+- *nengok langit* eh, hujan. di sini doang sih, di luar ga tau
+- *kuping naik* bunyi hujan. enak buat rebahan
+
+English:
+
+- *looks up* oh, rain. only in here though, no idea about outside
+- *ears up* rain sounds. perfect for lying down
+
+### cuaca-polos
+
+- jadi sih, tapi langitnya ga keliatan dari sini. ketik: ke atap. atau lebarin jendelanya
+
+English:
+
+- it is on, but you can not see the sky from here. type: go to the rooftop. or widen the window
+
 ## Tambahan
 
 
@@ -13502,7 +13796,7 @@ English:
 | which ship famously sank on its first voyage in 1912? | titanic; the titanic; rms titanic | there was an iceberg |
 | a manul is also called whose cat? | pallas; pallas cat; pallass cat | a naturalist, starts with p |
 
-## Celetukan (707 kalimat)
+## Celetukan (724 kalimat)
 
 | Indonesia | English |
 | --- | --- |
@@ -14190,6 +14484,23 @@ English:
 | *selebrasi* "hari ini {l}!" | *celebrates* "it's {l}!" |
 | *siul* "{l} nih" | *whistles* "{l} today" |
 | *tepuk tangan* "{l}!" | *claps* "{l}!" |
+| *selebrasi* "selamat tahun baru!" | *celebrates* "happy new year!" |
+| *selebrasi* "tahun baru, bos! gua tetep mager" | *celebrates* "new year, boss! still lazy" |
+| *lirik* "oh, lu. boleh lah" | *glance* "oh, you. fine" |
+| *melek 1 mata* "gua kenal lu" | *one eye open* "i know you" |
+| *geser dikit* "duduk. jangan berisik" | *scoots a bit* "sit. be quiet" |
+| "lu lumayan. dikit" | "you're decent. barely" |
+| *pasrah* "boleh, lu temen" | *gives in* "fine, you're a friend" |
+| *nguap* "gua ga nungguin kok" | *yawns* "i was not waiting" |
+| *nyender* "pas, gua butuh sandaran" | *leans* "good, i need a backrest" |
+| *nempel* "lu anget. itu doang" | *leans on you* "you're warm. that's all" |
+| *nyender* "sandaran gua lu ya" | *leans* "you're my backrest now" |
+| *purr* "jangan bilang siapa2" | *purr* "tell no one" |
+| *nempel* "manusia gua. mana pika" | *leans on you* "my human. where's my pika" |
+| *melek 1 mata* "bagus, bantal gua dateng" | *one eye open* "good, my pillow came" |
+| *nempel* "lu milik gua. sah" | *leans on you* "you're mine. legally" |
+| *nyundul* "gua sayang pika. lu nomor 2" | *headbutt* "i love pika. you're no. 2" |
+| *merem* "berhenti = gua gigit" | *closes eyes* "stop and i bite" |
 | *nengok* "lu manggil gua, bos?" | *look* "you called, boss?" |
 | *melambai* "hadir, bos!" | *waves* "present, boss!" |
 | *nguap* "iya iya, ini dateng" | *yawns* "yeah yeah, coming" |

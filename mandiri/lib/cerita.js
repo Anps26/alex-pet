@@ -37,6 +37,7 @@ const MOMEN_DITEMANI = {
     santai: ['natap', 'dudukManis', 'nyender', 'roti', 'jemur', 'denger'],
     lelap: ['meremMelek', 'kucekMata', 'natap', 'roti', 'liatJam', 'nyender'],
 };
+const MOMEN_DEKAT = ['nempel', 'dudukManis', 'kedipPelan', 'natap', 'senyum']; // makin dekat makin sering
 const LAPAR = ['jilatBibir', 'ngendus'];
 const CAPEK = ['meremMelek', 'napas', 'kucekMata'];
 // Satu momen yang belum lama ini dipakai. Lamanya dari tabel di durasi.ts.
@@ -47,6 +48,7 @@ function pilihMomen(d, lalu, acak) {
         { bobot: 30, isi: MOMEN_HATI[d.hati ?? 'biasa'] },
         { bobot: 30, isi: MOMEN_UMUM },
         { bobot: 20, isi: (d.khusus ?? []).flatMap(k => MOMEN_KHUSUS[k]) },
+        { bobot: 8 * (d.dekat ?? 0), isi: MOMEN_DEKAT },
         { bobot: 15, isi: d.lapar > 45 ? LAPAR : [] },
         { bobot: 20, isi: d.energi < 40 ? CAPEK : [] },
     ];

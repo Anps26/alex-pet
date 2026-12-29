@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.malamkah = exports.NAMA_LATAR = exports.LATAR_SAH = void 0;
+exports.adaLangit = exports.malamkah = exports.NAMA_LATAR = exports.LATAR_SAH = void 0;
 exports.latarOtomatis = latarOtomatis;
 exports.gambarLatar = gambarLatar;
 exports.taruhDia = taruhDia;
@@ -10,9 +10,11 @@ exports.NAMA_LATAR = {
 };
 const malamkah = (jam) => jam < 6 || jam >= 18;
 exports.malamkah = malamkah;
-// Otomatis: ikut jam dan kegiatannya. Tidur selalu di kamar; akhir pekan tidak ke meja kerja.
-function latarOtomatis(kini, tidur) {
+// Otomatis: ikut jam dan kegiatannya. `pesta` = malam tahun baru, ditonton dari atap. Tidur selalu di kamar; akhir pekan tidak ke meja kerja.
+function latarOtomatis(kini, tidur, pesta = false) {
     const jam = kini.getHours();
+    if (pesta && !tidur && (0, exports.malamkah)(jam))
+        return 'atap';
     if (tidur || jam >= 22 || jam < 6)
         return 'kamar';
     if (jam >= 18)
@@ -26,7 +28,10 @@ class Kuas {
     k;
     depan; // 1 = ada benda di depan langit, jadi awan dan bintang lewat di belakangnya
     menggambarLangit = false;
-    constructor(lebar, tinggi, dari) { this.k = { lebar, tinggi, px: dari ? dari.k.px.slice() : new Int32Array(lebar * tinggi) }; this.depan = dari ? dari.depan : new Uint8Array(lebar * tinggi); }
+    mendung; // warna yang mencampuri langitnya waktu hujan
+    kaca = []; // jendela yang ada di gambarnya
+    tembus; // 1 = kaca yang tidak tertutup apa-apa
+    constructor(lebar, tinggi, dari, mendung = null) { this.mendung = dari ? dari.mendung : mendung; this.tembus = dari ? dari.tembus : new Uint8Array(lebar * tinggi); this.k = { lebar, tinggi, px: dari ? dari.k.px.slice() : new Int32Array(lebar * tinggi) }; this.depan = dari ? dari.depan : new Uint8Array(lebar * tinggi); }
     titik(x, y, c) {
         x = Math.round(x);
         y = Math.round(y);
@@ -37,8 +42,10 @@ class Kuas {
             if (this.depan[p])
                 return;
         }
-        else
+        else {
             this.depan[p] = 1;
+            this.tembus[p] = 0;
+        }
         this.k.px[p] = c;
     }
     kotak(x, y, l, t, c) {
@@ -105,7 +112,7 @@ function jejer(dari, ke, sela, benda) {
 }
 // ---------- langit ----------
 function langit(g, sampai, atas, bawah, x = 0, y0 = 0, l = g.k.lebar) {
-    const [a, b] = [W(atas), W(bawah)];
+    const [a, b] = [W(atas), W(bawah)].map(c => (g.mendung === null ? c : campur(c, g.mendung, 0.7)));
     const luar = l === g.k.lebar;
     for (let y = 0; y < sampai; y++)
         g.kotak(x, y0 + y, l, 1, campur(a, b, Math.floor((y / Math.max(1, sampai - 1)) * 14) / 14));
@@ -113,6 +120,8 @@ function langit(g, sampai, atas, bawah, x = 0, y0 = 0, l = g.k.lebar) {
         g.depan.fill(0);
 }
 function bintang(g, sampai, f) {
+    if (g.mendung !== null)
+        return;
     g.menggambarLangit = true;
     const n = Math.round((g.k.lebar * sampai) / 85);
     for (let i = 0; i < n; i++) {
@@ -126,6 +135,8 @@ function bintang(g, sampai, f) {
     g.menggambarLangit = false;
 }
 function bulan(g, x, y, r) {
+    if (g.mendung !== null)
+        return;
     g.cahaya(x, y, r * 4, W('#aeb9e6'), 0.4);
     g.bulat(x, y, r, W('#f3ecd0'));
     const c = W('#d8cfae');
@@ -134,6 +145,8 @@ function bulan(g, x, y, r) {
     g.bulat(x - r * 0.1, y + r * 0.55, Math.max(0.4, r * 0.14), c);
 }
 function matahari(g, x, y, r) {
+    if (g.mendung !== null)
+        return;
     g.cahaya(x, y, r * 4, W('#fff4bd'), 0.75);
     g.bulat(x, y, r, W('#ffd95e'));
     g.bulat(x - r * 0.25, y - r * 0.25, r * 0.55, W('#ffe88f'));
@@ -149,12 +162,13 @@ function awan(g, x, y, k, bentuk, c, bawah) {
 function awanan(g, sampai, k, f, malam) {
     g.menggambarLangit = true;
     const l = g.k.lebar;
+    const kelabu = (hex) => (g.mendung === null ? W(hex) : campur(W(hex), g.mendung, 0.65));
     const n = Math.max(2, Math.round(l / (34 * k)));
     for (let i = 0; i < n; i++) {
         const besar = k * (0.55 + tebar(i * 3 + 5) * 0.55);
         const jalan = Math.floor(f / (malam ? 26 : 12 + (i % 3) * 5));
         const x = ((Math.round((i + tebar(i * 3 + 6) * 0.7) * (l / n)) + jalan) % (l + 36 * k)) - 32 * k;
-        awan(g, Math.round(x), Math.round(sampai * (0.12 + 0.78 * ((i * 0.618) % 1))), besar, i, W(malam ? '#2b3560' : '#f9fdff'), W(malam ? '#252e55' : '#dcebf4'));
+        awan(g, Math.round(x), Math.round(sampai * (0.12 + 0.78 * ((i * 0.618) % 1))), besar, i, kelabu(malam ? '#2b3560' : '#f9fdff'), kelabu(malam ? '#252e55' : '#dcebf4'));
     }
     g.menggambarLangit = false;
 }
@@ -225,8 +239,10 @@ function jendela(g, x, y, l, t, m, bingkai, gelap, luar, k) {
     g.kotak(x - b, y - b, l + 2 * b, t + 2 * b, bingkai);
     langit(g, t, m ? '#141b3c' : '#7cc0e2', m ? '#37406e' : '#d8eff2', x, y, l);
     const [cx, cy, r] = [x + l * 0.74, y + t * 0.27, Math.max(1, Math.min(l, t) * 0.11)];
-    g.bulat(cx, cy, r, W(m ? '#f3ecd0' : '#ffe08a'));
-    if (m)
+    if (g.mendung === null)
+        g.bulat(cx, cy, r, W(m ? '#f3ecd0' : '#ffe08a'));
+    if (g.mendung !== null) { /* langitnya tertutup */ }
+    else if (m)
         for (let i = 0; i < (l * t) / 110; i++)
             g.titik(x + 1 + Math.floor(tebar(i + 301) * (l - 2)), y + 1 + Math.floor(tebar(i + 351) * t * 0.55), W('#c3cdf0'));
     else {
@@ -250,6 +266,9 @@ function jendela(g, x, y, l, t, m, bingkai, gelap, luar, k) {
             i += lb;
         }
     }
+    g.kaca.push({ x, y, l, t });
+    for (let j = Math.max(0, Math.round(y)); j < Math.min(g.k.tinggi, y + t); j++)
+        g.tembus.fill(1, j * g.k.lebar + Math.max(0, Math.round(x)), j * g.k.lebar + Math.max(0, Math.min(g.k.lebar, Math.round(x + l))));
     g.kotak(x + l / 2 - b / 2, y, b, t, bingkai);
     g.kotak(x, y + t * 0.45, l, b, bingkai);
     g.kotak(x - 2 * b, y + t + b, l + 4 * b, b, bingkai);
@@ -655,7 +674,8 @@ function taman(g, m) {
     else
         matahari(g, mx, my, mr);
     g.menggambarLangit = false;
-    g.bulat(mx, my, mr, g.k.px[Math.min(t - 1, my) * l + mx]); // awan lewat di belakangnya
+    if (g.mendung === null)
+        g.bulat(mx, my, mr, g.k.px[Math.min(t - 1, my) * l + mx]); // awan lewat di belakangnya
     if (m)
         bulan(g, mx, my, mr);
     else
@@ -940,7 +960,7 @@ function atap(g, m) {
                     a.cahaya(x, y + 1, 4, W('#ffcf7a'), 0.45);
                 a.kotak(x, y, k > 1.5 ? 2 : 1, 2, W(m ? '#ffe39a' : '#fff6d8'));
             }
-        if (m && f % 150 < 5) {
+        if (m && g.mendung === null && f % 150 < 5) {
             const [x, y] = [l * (0.2 + 0.5 * tebar(Math.floor(f / 150) + 77)) + (f % 150) * 5, tepi * 0.08 + (f % 150) * 2.2];
             a.menggambarLangit = true;
             a.garis(x, y, x + 7, y + 3, W('#e8ecff'));
@@ -948,28 +968,184 @@ function atap(g, m) {
         } // bintang jatuh
     };
 }
+// Semua yang di luar ruangan digambar lewat `menggambarLangit`, jadi dari dalam kamar hanya terlihat di kacanya.
+function hujan(a, bidang, terbuka, f, m) {
+    const { lebar, tinggi, px } = a.k;
+    const c = W(m ? '#9fb2dc' : '#eef6ff');
+    for (const [b, q] of bidang.entries()) {
+        const n = Math.min(110, Math.round((q.l * q.t) / (terbuka ? 75 : 22)));
+        for (let i = 0; i < n; i++) {
+            const benih = i * 3 + b * 1000 + 2001;
+            const y = Math.floor(tebar(benih) * (q.t + 4) + f * (4 + (i % 3))) % (q.t + 4);
+            for (let j = 0; j < 3; j++) {
+                const [x1, y1] = [Math.round(q.x + ((tebar(benih + 1) * q.l + (q.t - y - j) * 0.25) % q.l)), Math.round(q.y + y - j)];
+                const p = y1 * lebar + x1;
+                if (x1 < 0 || x1 >= lebar || y1 < 0 || y1 >= tinggi || y1 >= q.y + q.t || y1 < q.y || (!terbuka && a.depan[p]))
+                    continue;
+                px[p] = campur(px[p], c, 0.5 - j * 0.12);
+            }
+        }
+    }
+}
+// Satu kilat tiap kira-kira 26 detik: terang sekali lalu meredup pelan, hanya di sekitar petirnya. Sengaja tidak pernah berkedip beruntun.
+const JARAK_PETIR = 130;
+function petir(a, bidang, f) {
+    const n = f % JARAK_PETIR;
+    if (n >= 12)
+        return;
+    const ke = Math.floor(f / JARAK_PETIR);
+    a.menggambarLangit = true;
+    for (const q of bidang) {
+        let [x, y] = [q.x + q.l * (0.2 + 0.6 * tebar(ke + 3001)), q.y];
+        const kuat = 0.4 * (n === 0 ? 0.5 : 1 - n / 12);
+        a.cahaya(x, y + q.t * 0.15, Math.min(q.l, q.t) * 0.6, W('#cdd6f5'), kuat);
+        if (n < 5)
+            for (let i = 0; i < 6; i++) {
+                const [x1, y1] = [x + (tebar(ke * 7 + i + 3101) - 0.5) * q.t * 0.16, y + q.t * 0.09];
+                a.garis(x, y, x1, y1, campur(W('#8f9cc8'), W('#fdf6d8'), 1 - n / 6));
+                [x, y] = [x1, y1];
+            }
+    }
+    a.menggambarLangit = false;
+}
+const WARNA_API = ['#ffd25e', '#ff7f8f', '#7fd8ff', '#b59af0', '#8fe6a4', '#ffb070'].map(W);
+function kembangApi(a, bidang, f, ramai) {
+    const { lebar, tinggi, px } = a.k;
+    const titik = (x, y, c, n) => {
+        const p = Math.round(y) * lebar + Math.round(x);
+        if (x >= 0 && Math.round(x) < lebar && y >= 0 && Math.round(y) < tinggi && !a.depan[p])
+            px[p] = campur(px[p], c, n);
+    };
+    const LAMA = 34;
+    const banyak = ramai ? 6 : 3;
+    for (const [b, q] of bidang.entries())
+        for (let s = 0; s < banyak; s++) {
+            const w = f + s * Math.round(LAMA / banyak) + b * 9;
+            const [n, ke] = [w % LAMA, Math.floor(w / LAMA) * 13 + s * 5 + b * 101];
+            const [x, y] = [q.x + q.l * (0.08 + 0.26 * tebar(ke + 4001) + ((s + ke) % 2) * 0.56), q.y + q.t * (0.2 + 0.16 * tebar(ke + 4002))]; // kiri-kanan bergantian, tidak di balik papan tahun
+            const r = Math.min(q.l * 0.3, q.t * 0.3, 22) * (0.75 + 0.4 * tebar(ke + 4003));
+            const c = WARNA_API[ke % WARNA_API.length];
+            if (n < 7) {
+                for (let j = 0; j < 3; j++)
+                    titik(x, y + (q.t * 0.45 * (6 - n)) / 6 + j, W('#ffe6b0'), 0.8 - j * 0.25);
+                continue;
+            } // naik
+            const u = (n - 7) / (LAMA - 13);
+            if (u > 1)
+                continue;
+            const mekar = r * (1 - Math.pow(1 - u, 3));
+            const sinar = r > 9 ? 14 : 8;
+            // Jejak tiap percikan: ujungnya terang, pangkalnya memudar lebih dulu.
+            for (let i = 0; i < sinar; i++)
+                for (let j = Math.round(mekar * (0.25 + 0.6 * u)); j <= mekar; j++) {
+                    const sudut = (i / sinar) * Math.PI * 2 + ke;
+                    const ujung = j / Math.max(1, mekar);
+                    titik(x + Math.cos(sudut) * j, y + Math.sin(sudut) * j * 0.92 + u * u * r * 0.3 * ujung, ujung > 0.85 ? campur(c, 0xffffff, 0.5) : c, (0.25 + 0.75 * ujung) * (1 - u * u * u));
+                }
+        }
+}
+// Bendera segitiga di sepanjang tepi atas, papan tahun, dan kue. Balonnya bergerak, jadi digambar tiap bingkai.
+const ANGKA = ['###|# #|# #|# #|###', ' # |## | # | # |###', '###|  #|###|#  |###', '###|  #|###|  #|###', '# #|# #|###|  #|  #', '###|#  |###|  #|###', '###|#  |###|# #|###', '###|  #|  #| # | # ', '###|# #|###|# #|###', '###|# #|###|  #|###'].map(a => a.split('|'));
+function hiasi(g, o, m) {
+    const { lebar: l, tinggi: t } = g.k;
+    const warna = (o.ultah ? ['#ff8fa3', '#ffd25e', '#7fc8ff', '#a8e08a', '#c9a8f0'] : ['#ffd25e', '#f4f4fa', '#e0604a', '#5b7fd0']).map(c => campur(W(c), W('#262343'), m ? 0.25 : 0));
+    const bentang = Math.max(2, Math.round(l / 48));
+    const tali = (x) => { const p = ((x / l) * bentang) % 1; return Math.round(Math.min(5, t * 0.09) * 4 * p * (1 - p)); };
+    const h = t < 36 ? 3 : 4;
+    for (let x = 0; x < l; x++)
+        g.titik(x, tali(x), W(m ? '#8a84ad' : '#6b5a58'));
+    for (let x = 2, i = 0; x + 5 <= l; x += 7, i++)
+        for (let j = 0; j < h; j++)
+            g.kotak(x + ((j + 1) >> 1), tali(x + 2) + 1 + j, 5 - 2 * ((j + 1) >> 1), 1, warna[i % warna.length]);
+    if (o.tahun && t >= 40) {
+        const s = t >= 64 && l >= 110 ? 2 : 1;
+        const lebar = 15 * s + 6;
+        const [x0, y0] = [Math.round(l * 0.5 - lebar / 2), 5 + h];
+        for (const x of [x0 + 2, x0 + lebar - 3])
+            g.kotak(x, tali(x) + 1, 1, y0 - tali(x), W(m ? '#8a84ad' : '#6b5a58'));
+        g.kotak(x0 - 1, y0 - 1, lebar + 2, 5 * s + 6, W('#ffd25e'));
+        g.kotak(x0, y0, lebar, 5 * s + 4, W('#2b2f5a'));
+        [...String(o.tahun)].forEach((d, i) => ANGKA[Number(d)].forEach((b, j) => [...b].forEach((c, n) => { if (c === '#')
+            g.kotak(x0 + 3 + (i * 4 + n) * s, y0 + 2 + j * s, s, s, W('#ffe9ad')); })));
+    }
+}
+function balon(a, m, f) {
+    const { lebar: l, tinggi: t } = a.k;
+    const r = batas(t / 16, 2, 5);
+    const letak = [[0.035, 0.34], [0.085, 0.46], [0.965, 0.32], [0.915, 0.45], ...(l > 130 ? [[0.14, 0.36], [0.86, 0.35]] : [])];
+    for (const [i, [px, py]] of letak.entries()) {
+        const [x, y] = [Math.round(px * l), Math.round(py * t + Math.sin(f / 7 + i * 1.7) * 1.5)];
+        const c = campur(W(['#ff7f8f', '#ffd25e', '#7fc8ff', '#a8e08a', '#c9a8f0', '#ffb070'][i]), W('#262343'), m ? 0.2 : 0);
+        for (let j = 0; j < r * 3; j++)
+            a.titik(x + Math.sin(j / 3 + i) * 0.8, y + r + j, W(m ? '#8a84ad' : '#fffaf0'));
+        a.lonjong(x, y, r, r * 1.2, c);
+        a.kotak(x - r * 0.45, y - r * 0.6, Math.max(1, r * 0.35), Math.max(1, r * 0.4), campur(c, 0xffffff, 0.6));
+    }
+}
+function kue(a, f) {
+    const { lebar: l, tinggi: t } = a.k;
+    const k = t >= 90 ? 2 : 1;
+    const [x, y] = [Math.round(l * 0.62), t - 2 * k];
+    a.kotak(x - k, y, 13 * k, k, W('#e9e6f2'));
+    a.kotak(x, y - 5 * k, 11 * k, 5 * k, W('#f6cfa0'));
+    a.kotak(x, y - 3 * k, 11 * k, k, W('#e07a8c'));
+    a.kotak(x, y - 6 * k, 11 * k, 2 * k, W('#ffe3ea'));
+    for (const i of [1, 5, 9])
+        a.kotak(x + i * k, y - 4 * k, k, k, W('#ffe3ea'));
+    for (const [i, p] of [2, 5, 8].entries()) {
+        a.kotak(x + p * k, y - 9 * k, k, 3 * k, W(['#7fc8ff', '#ffd25e', '#a8e08a'][i]));
+        a.cahaya(x + (p + 0.5) * k, y - 10 * k, 4 * k, W('#ffc870'), 0.3);
+        a.kotak(x + p * k, y - (10 + (Math.floor(f / 3) + i) % 2 * 0.5) * k, k, k, W('#ffb040'));
+    }
+}
 const GAMBAR = { kamar, taman, kerja, atap };
 const TEMPO = 4; // tik per bingkai latar: 0,4 detik sekali, cukup untuk uap dan kupu-kupu
+const TEMPO_CEPAT = 2; // hujan dan kembang api
 // Gambar diamnya dibuat sekali per ukuran layar; tiap bingkai hanya menambahkan yang bergerak.
 let diam = null;
 let akhir = null;
-function gambarLatar(tempat, malam, lebar, tinggi, t) {
+function gambarLatar(tempat, malam, lebar, tinggi, t, o = {}) {
     const f = Math.floor(t / TEMPO);
-    const dasar = `${tempat} ${malam} ${lebar} ${tinggi}`;
-    const kunci = `${dasar} ${f}`;
+    const cepat = Math.floor(t / TEMPO_CEPAT);
+    const terbuka = tempat === 'taman' || tempat === 'atap';
+    const dasar = `${tempat} ${malam} ${lebar} ${tinggi} ${!!o.cuaca} ${o.tahun} ${o.ultah}`;
+    const kunci = `${dasar} ${o.cuaca} ${o.api} ${o.cuaca || o.api ? cepat : f}`;
     if (akhir?.kunci === kunci)
         return akhir.k;
     if (diam?.kunci !== dasar) {
-        const g = new Kuas(lebar, tinggi);
-        diam = { kunci: dasar, g, gerak: GAMBAR[tempat](g, malam) };
+        const g = new Kuas(lebar, tinggi, undefined, o.cuaca ? W(malam ? '#1d2338' : '#8794a3') : null);
+        const gerak = GAMBAR[tempat](g, malam);
+        if (o.cuaca && terbuka)
+            for (let p = 0; p < g.k.px.length; p++)
+                if (g.depan[p])
+                    g.k.px[p] = campur(g.k.px[p], W('#34405a'), 0.2);
+        if (o.tahun || o.ultah)
+            hiasi(g, o, malam);
+        if (!terbuka)
+            g.tembus.forEach((n, p) => { g.depan[p] = n ? 0 : 1; }); // dari dalam ruangan, langitnya cuma yang di kaca
+        diam = { kunci: dasar, g, gerak };
     }
     const g = new Kuas(lebar, tinggi, diam.g);
     const depan = diam.g.depan.slice(); // yang bergerak tidak mengubah penanda aslinya
+    const bidang = terbuka ? [{ x: 0, y: 0, l: lebar, t: tinggi }] : diam.g.kaca;
+    if (o.cuaca === 'petir')
+        petir(g, bidang, cepat);
     diam.gerak(g, f);
+    if (o.api)
+        kembangApi(g, bidang, cepat, o.api === 2);
+    if (o.cuaca)
+        hujan(g, bidang, terbuka, cepat, malam);
+    if (o.ultah) {
+        balon(g, malam, f);
+        kue(g, f);
+    }
     diam.g.depan.set(depan);
     akhir = { kunci, k: g.k };
     return g.k;
 }
+// Dari tempat yang terakhir digambar, langitnya kelihatan? Meja kerja di layar sedang tidak punya jendela.
+const adaLangit = () => !!diam && (/^(?:taman|atap)/.test(diam.kunci) || diam.g.kaca.length > 0);
+exports.adaLangit = adaLangit;
 // Dia ditaruh di atas latarnya, dengan garis tepi terang supaya tidak pernah menyatu.
 const TEPI = { siang: W('#fffaf0'), malam: W('#aab4d4') };
 function taruhDia(latar, dia, x, y, warna, malam) {

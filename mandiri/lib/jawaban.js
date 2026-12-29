@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.kasar = exports.topikObrolan = exports.kalimat = exports.sedangKrisis = exports.TAHU = exports.HIBURAN = exports.TOPIK = exports.PISAH = exports.PELUANG_NGACO = exports.NETRAL = exports.SERIUS = void 0;
+exports.kasar = exports.topikObrolan = exports.kalimat = exports.lagiSerius = exports.sedangKrisis = exports.TAHU = exports.HIBURAN = exports.TOPIK = exports.PISAH = exports.PELUANG_NGACO = exports.NETRAL = exports.SERIUS = void 0;
 exports.lupakanObrolan = lupakanObrolan;
 exports.dijawabMain = dijawabMain;
 exports.tagih = tagih;
@@ -75,6 +75,9 @@ let jaga = null;
 const JAGA = { bahaya: 'diri', cek: 'diri', 'bahaya-orang-lain': 'orang', kekerasan: 'kekerasan', 'gawat-badan': 'darurat', bencana: 'darurat', 'bahaya-ke-orang': 'ke-orang' };
 const sedangKrisis = (kini) => (jaga && jaga.sampai > kini ? jaga.jenis : null);
 exports.sedangKrisis = sedangKrisis;
+// Lagi atau baru saja membahas hal berat: tidak ada lelucon, pesta, atau kejutan yang muncul sendiri.
+const lagiSerius = (kini) => !!(0, exports.sedangKrisis)(kini) || sehabisKrisis > kini || (!!dengar?.berat && dengar.sampai > kini);
+exports.lagiSerius = lagiSerius;
 let hatiHati = false; // kalimat yang sekarang menyebut hal berat: jangan dijawab iseng
 let jedaCatat = 0;
 let fokus = null; // cerita terakhir yang dicatat atau disebut

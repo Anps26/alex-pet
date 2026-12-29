@@ -12,6 +12,7 @@ exports.gelinding = gelinding;
 exports.bercerita = bercerita;
 exports.bubar = bubar;
 exports.teruskan = teruskan;
+exports.mendekat = mendekat;
 exports.jalanSantai = jalanSantai;
 exports.pilih = pilih;
 exports.salam = salam;
@@ -95,6 +96,8 @@ function ucap(k, topik, s, acak) {
         grup.push(...(s.khusus ?? []).map(h => ({ bobot: 25, isi: ucapan_1.HARI_KHUSUS[h][topik] })));
     if (topik === 'santai' && s.acara)
         grup.push({ bobot: 25, isi: ucapan_1.ACARA.santai });
+    if (s.dekat && (topik === 'sapa' || topik === 'santai' || topik === 'elus'))
+        grup.push({ bobot: 8 * s.dekat, isi: ucapan_1.DEKAT.slice(0, s.dekat).flatMap(d => d[topik]) });
     const mood = khas(s, topik);
     return (0, ucapan_1.pilihKata)(mood ? [{ bobot: 60, isi: mood }, ...grup] : grup, s.bagian, k.riwayat ?? [], acak);
 }
@@ -200,7 +203,7 @@ function tingkah(k, s, acak, jauh) {
 }
 const tertidur = (k, s) => ({ ...k, ...TANPA_CERITA, aksi: 'tidur', sisa: 5 * 60 * durasi_1.DETIK, kata: 'z z Z', spesial: undefined, tampil: undefined, bengong: undefined, selimut: s.bagian === 'tengahMalam' || s.bagian === 'subuh' });
 // ---------- cerita dan momen ----------
-const keadaan = (k, s) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, energi: k.energi, lapar: k.lapar });
+const keadaan = (k, s) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, dekat: s.dekat, energi: k.energi, lapar: k.lapar });
 // Benar-benar menganggur: duduk, tidak sedang ngomong, bergerak, atau menunggu diklik.
 // Kejadian otomatis hanya boleh masuk di sini; kegiatan lain, apalagi tidur, tidak pernah dipotong.
 const menganggur = (k) => k.aksi === 'duduk' && k.tampil === 0 && !k.cerita && !k.pose && !k.kesal && !k.tujuan && k.spesial === undefined;
@@ -268,6 +271,12 @@ function momen(k, s, acak) {
         return k;
     const lama = (0, durasi_1.lamaKegiatan)(pose, acak);
     return { ...k, pose, sisaPose: lama, sisa: Math.max(k.sisa, lama + 3 * durasi_1.DETIK), jedaPose: jeda(), poseLalu: [...(k.poseLalu ?? []), pose].slice(-5) };
+}
+// Membawa pengingat: beberapa langkah ke arah yang lapang, lalu duduk.
+function mendekat(k, jauh) {
+    const x = Math.min(k.x, jauh);
+    const target = x > jauh / 2 ? Math.max(0, x - JARAK_ENAK) : Math.min(jauh, x + JARAK_ENAK);
+    return { ...mulai({ ...k, x }, 'jalan', 1, ''), riwayat: k.riwayat, target, arah: target > x ? 1 : -1, tampil: 0 };
 }
 // Memilih kegiatan berikutnya setelah yang sekarang selesai.
 exports.PELUANG_PINDAH = 0.3;

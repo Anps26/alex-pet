@@ -16,6 +16,8 @@ const ingatan_1 = require("./ingatan");
 const latar_1 = require("./latar");
 const perintah_1 = require("./perintah");
 const bahaya_1 = require("./bahaya");
+const dekat_1 = require("./dekat");
+const pengingat_1 = require("./pengingat");
 const serius_1 = require("./serius");
 const warna_1 = require("./warna");
 const tanggal_1 = require("./tanggal");
@@ -96,7 +98,15 @@ let pemilik = (0, kenal_1.bacaPemilik)(simpanan.pemilik) ?? kenal_1.BELUM_TAHU;
 let tanggal = (0, tanggal_1.rapikanTanggal)(simpanan.tanggal);
 const hariIni = () => new Date().toDateString();
 // Versi mandiri tidak punya buddy Claude Code.
-const s0 = () => ({ ...(0, kucing_1.suasanaKini)(Date.now(), kebiasaan, dibuka), buddy: false, acara: (0, tanggal_1.acaraHariIni)(tanggal, Date.now()) !== null });
+const s0 = () => {
+    const serius = (0, jawaban_1.lagiSerius)(Date.now());
+    return { ...(0, kucing_1.suasanaKini)(Date.now(), kebiasaan, dibuka), buddy: false, acara: !serius && (0, tanggal_1.acaraHariIni)(tanggal, Date.now()) !== null, dekat: serius ? 0 : (0, dekat_1.tingkatDekat)(dekat) };
+};
+let dekat = (0, dekat_1.rapikanDekat)(simpanan.dekat, kebiasaan.hari);
+let naik = 0; // tingkat kedekatan yang belum diumumkan
+let pengingat = (0, pengingat_1.rapikanPengingat)(simpanan.pengingat);
+let menujuPengingat = false; // sedang berjalan mendekat sebelum bilang
+let tagihan = null; // ditagih lagi sampai orangnya mengetik sesuatu
 let k = (0, kucing_1.dimunculkan)({ ...kucing_1.LAHIR, kata: '' });
 let ngoding = kucing_1.BELUM_NGODING;
 let sesaat = null;
@@ -123,7 +133,7 @@ function lanjutBalon() {
     const kata = antre.shift();
     tampilkan(kata, lamaTampil(kata));
 }
-const jadiUcapan = (kata) => (0, jawab_1.omongan)((0, tanggal_1.isiLabel)((0, kenal_1.sapaDia)((0, bahasa_1.terjemah)(kata, bahasa), pemilik.panggil), kata.includes('{l}') ? (0, tanggal_1.acaraHariIni)(tanggal, Date.now()) : null));
+const jadiUcapan = (kata) => (0, jawab_1.omongan)((0, tanggal_1.isiLabel)((0, kenal_1.sapaDia)((0, bahasa_1.terjemah)(kata, bahasa), pemilik.panggil), kata.includes('{l}') ? (0, tanggal_1.acaraHariIni)(tanggal, Date.now()) : null)).replaceAll('\0', '');
 function tampilkan(kata, lama) {
     const { kolom, baris } = ukuran();
     const bagian = (0, ukuran_1.bagiBalon)(jadiUcapan(kata), kolom, ruangBadan(baris));
@@ -229,7 +239,7 @@ function kirim(teks) {
     const gawat = !!polos && ((0, serius_1.krisis)(polos) || !!jaga);
     let p = polos && !(0, serius_1.krisis)(polos) && !(0, jawaban_1.dijawabMain)(polos) ? (0, perintah_1.bacaPerintah)(polos) : null;
     // Sehabis kalimat bahaya dia tidak joget dan tidak langsung pergi. Bahasa, daftar, dan keluar tetap bisa.
-    if (jaga && p && !['bahasa', 'keluar', 'daftar'].includes(p.jenis))
+    if (jaga && p && !['bahasa', 'keluar', 'daftar', 'pengingat'].includes(p.jenis))
         p = null;
     if (jaga && p?.jenis === 'daftar' && /^\W*(?:help|tolong|bantuan)/i.test(polos))
         p = null;
@@ -263,9 +273,17 @@ function kirim(teks) {
     ngoding = (0, kucing_1.catat)(ngoding, kini);
     kebiasaan = (0, kebiasaan_1.pelajari)(kebiasaan, kini);
     simpanan.kebiasaan = kebiasaan;
+    const tingkat = (0, dekat_1.tingkatDekat)(dekat);
+    simpanan.dekat = dekat = (0, dekat_1.tambahDekat)(dekat, kini);
+    if ((0, dekat_1.tingkatDekat)(dekat) > tingkat)
+        naik = (0, dekat_1.tingkatDekat)(dekat);
+    const ditagih = tagihan;
+    tagihan = null;
     simpan();
     nomorTanya++;
     antre = [];
+    if (ditagih && !gawat && !p && /^\W*(?:(?:udah|udh|sudah|dah|done|beres|kelar|iya|ya|ok|oke|sip|yes|yep|siap|lex|alex|bos|kok|nih|ya|makasih|thanks)\b\W*)+$/i.test(polos))
+        return bicara((0, jawaban_1.kalimat)('ingat-beres', pemakai()), 5000);
     if (gawat && !p)
         kenalan = null;
     else {
@@ -326,6 +344,19 @@ function jalankan(p, kini) {
             bahasa = simpanan.bahasa ?? bahasaPerangkat();
             simpan();
             return bicara(bahasa === 'en' ? 'ok, english now' : 'oke, bahasa indonesia', 4000);
+        case 'dekat': return bicara((0, jawaban_1.kalimat)(`dekat-${(0, dekat_1.tingkatDekat)(dekat)}`, pemakai(), { n: String(dekat.hari) }), 9000);
+        case 'pengingat': return aturPengingat(p.suruhan, kini);
+        case 'cuaca': {
+            if (p.ke === 'terang') {
+                cuaca = null;
+                apiSampai = 0;
+            }
+            else if (p.ke === 'kembangapi')
+                apiSampai = kini + 60_000;
+            else
+                cuaca = { jenis: p.ke, sampai: kini + LAMA_HUJAN * 60_000 };
+            return bicara((0, jawaban_1.kalimat)(p.ke !== 'terang' && !terlihat ? 'cuaca-polos' : `cuaca-${p.ke}`, pemakai(), { n: String(LAMA_HUJAN) }), 7000);
+        }
         case 'mood': return bicara(`mood: ${(0, hati_1.hatiHari)(kini)}`, 5000);
         case 'kenalan': return mulaiKenalan();
         case 'tanggal': {
@@ -368,6 +399,109 @@ function jalankan(p, kini) {
     else if (p.jenis === 'pindah')
         k = (0, kucing_1.disuruh)(k, p.ke, s0(), Math.random, jauhnya());
 }
+// ---------- pengingat ----------
+function simpanPengingat(baru) {
+    simpanan.pengingat = pengingat = (0, pengingat_1.rapikanPengingat)(baru);
+    simpan();
+}
+// Kata "bos" di isinya milik orangnya, bukan panggilan untuk dia: ditandai supaya sapaDia tidak menggantinya.
+const sebutIsi = (isi) => (isi ? (0, ingatan_1.balik)(isi).replace(/\bbo(?=ss?\b)/gi, m => `${m}\0`) : bahasa === 'en' ? 'the thing you asked for' : 'yang tadi lu minta');
+// Soal obat, bahaya, dan sejenisnya: diingatkan apa adanya, tanpa bercanda.
+const lurusSoal = (isi, kini) => (0, jawaban_1.lagiSerius)(kini) || (0, bahaya_1.rawan)(isi) || !!(0, serius_1.cariSerius)(isi);
+function aturPengingat(a, kini) {
+    const en = bahasa === 'en';
+    switch (a.aksi) {
+        case 'pasang': {
+            if ((0, ingatan_1.adaRahasia)(a.isi))
+                return bicara((0, jawaban_1.kalimat)('rahasia-data', pemakai()), 9000);
+            if (pengingat.length >= pengingat_1.BATAS_PENGINGAT)
+                return bicara((0, jawaban_1.kalimat)('ingat-penuh', pemakai(), { n: String(pengingat_1.BATAS_PENGINGAT) }), 9000);
+            simpanPengingat([...pengingat, { t: a.t, isi: a.isi }]);
+            return bicara((0, jawaban_1.kalimat)(lurusSoal(a.isi, kini) ? 'ingat-simpan-lurus' : 'ingat-simpan', pemakai(), { w: (0, pengingat_1.sebutWaktu)(a.t, kini, en), x: sebutIsi(a.isi) }));
+        }
+        case 'gagal': return bicara((0, jawaban_1.kalimat)(`ingat-${a.sebab}`, pemakai()), 10_000);
+        case 'bel':
+            simpanan.bel = a.nyala;
+            simpan();
+            return bicara((0, jawaban_1.kalimat)(a.nyala ? 'bel-nyala' : 'bel-mati', pemakai()), 6000);
+        case 'lihat': return daftarPengingat('ingat-daftar', kini);
+        case 'batal': {
+            const buang = (0, pengingat_1.pilihBatal)(pengingat, a.apa);
+            if (!buang.length)
+                return daftarPengingat('ingat-mana', kini);
+            simpanPengingat(pengingat.filter(p => !buang.includes(p)));
+            return bicara(buang.length > 1 ? (0, jawaban_1.kalimat)('ingat-batal-semua', pemakai()) : (0, jawaban_1.kalimat)('ingat-batal', pemakai(), { x: sebutIsi(buang[0].isi) }), 7000);
+        }
+    }
+}
+function daftarPengingat(judul, kini) {
+    if (!pengingat.length)
+        return bicara((0, jawaban_1.kalimat)('ingat-kosong', pemakai()), 9000);
+    bicara((0, jawaban_1.kalimat)(judul, pemakai(), { n: String(pengingat.length) }), undefined, ...pengingat.map((p, i) => `${i + 1}. ${sebutIsi(p.isi)}: ${(0, pengingat_1.sebutWaktu)(p.t, kini, bahasa === 'en')}`));
+}
+// Yang jatuh tempo menunggu balon yang sedang dibaca selesai, lalu dia berjalan mendekat dan bilang.
+// Selama kalimat bahaya masih dijaga, semuanya ditahan dulu; sesudahnya disampaikan apa adanya.
+function cekPengingat(kini) {
+    if ((0, jawaban_1.sedangKrisis)(kini)) {
+        tagihan = null;
+        return;
+    }
+    const tempo = (0, pengingat_1.jatuhTempo)(pengingat, kini);
+    if (!tempo.length)
+        menujuPengingat = false;
+    const tagih = !tempo.length && tagihan && kini >= tagihan.berikut ? tagihan : null;
+    if ((!tempo.length && !tagih) || jawaban || (0, kucing_1.babak)(ngoding, kini) >= 0 || (k.tampil && k.aksi !== 'jalan'))
+        return;
+    if (tagih) {
+        if ((0, jawaban_1.lagiSerius)(kini)) {
+            tagihan = null;
+            return;
+        }
+        tagihan = tagih.sisa > 1 ? { ...tagih, sisa: tagih.sisa - 1, berikut: kini + 60_000 } : null;
+        return bicara((0, jawaban_1.kalimat)('ingat-tagih', pemakai(), { x: sebutIsi(tagih.isi) }), 12_000);
+    }
+    if (!menujuPengingat) {
+        menujuPengingat = true;
+        sesaat = null;
+        if (daftar !== null) {
+            daftar = null;
+            bersihkan();
+        }
+        k = (0, kucing_1.mendekat)((0, kucing_1.dimunculkan)(k), jauhnya());
+        return;
+    }
+    if (k.aksi === 'jalan')
+        return;
+    menujuPengingat = false;
+    const kata = tempo.map(p => {
+        const telat = kini - p.t > pengingat_1.TELAT;
+        return (0, jawaban_1.kalimat)(`ingat-${telat ? 'telat' : 'pas'}${lurusSoal(p.isi, kini) ? '-lurus' : ''}`, pemakai(), { x: sebutIsi(p.isi), w: (0, pengingat_1.sebutWaktu)(p.t, kini, bahasa === 'en') });
+    });
+    simpanPengingat(pengingat.filter(p => !tempo.includes(p)));
+    const akhir = tempo.at(-1);
+    if (kini - akhir.t <= pengingat_1.TELAT && !lurusSoal(akhir.isi, kini))
+        tagihan = { isi: akhir.isi, sisa: 2, berikut: kini + 60_000 };
+    if (simpanan.bel !== false && !(0, jawaban_1.lagiSerius)(kini))
+        process.stdout.write('\x07');
+    bicara(kata[0], 12_000, ...kata.slice(1));
+}
+// ---------- cuaca dan perayaan ----------
+const LAMA_HUJAN = 10; // menit
+const nanti = (a, b) => Date.now() + (a + Math.random() * (b - a)) * 60_000;
+let cuaca = null;
+let hujanBerikut = nanti(20, 60); // sesekali hujan sendiri; bukan cuaca sungguhan
+let apiSampai = 0;
+let terlihat = false; // langitnya kelihatan dari tempatnya sekarang
+function hiasanKini(kini, malam) {
+    if (cuaca && kini >= cuaca.sampai)
+        cuaca = null;
+    if ((0, jawaban_1.lagiSerius)(kini))
+        return { cuaca: cuaca ? 'hujan' : undefined }; // tanpa petir dan tanpa pesta
+    const tahun = (0, tanggal_1.tahunBaru)(kini) ?? undefined;
+    const d = new Date(kini);
+    const pergantian = d.getHours() === 0 ? d.getDate() === 1 && d.getMinutes() < 30 : d.getHours() === 23 && d.getDate() === 31 && d.getMinutes() >= 55;
+    return { cuaca: cuaca?.jenis, tahun, ultah: (0, tanggal_1.soalUltah)((0, tanggal_1.acaraHariIni)(tanggal, kini)), api: kini < apiSampai || (tahun && pergantian) ? 2 : tahun && malam ? 1 : 0 };
+}
 // ---------- latar ----------
 if (simpanan.latar && !latar_1.LATAR_SAH.includes(simpanan.latar))
     delete simpanan.latar;
@@ -380,7 +514,7 @@ function latarKini(kini, tidur) {
         return null;
     if (mau !== 'auto')
         return mau;
-    const baru = (0, latar_1.latarOtomatis)(new Date(kini), tidur);
+    const baru = (0, latar_1.latarOtomatis)(new Date(kini), tidur, !!(0, tanggal_1.tahunBaru)(kini) && !(0, jawaban_1.lagiSerius)(kini));
     if (!tempat || (baru !== tempat && kini - sejak >= JEDA_PINDAH && !jawaban)) {
         tempat = baru;
         sejak = kini;
@@ -408,8 +542,9 @@ function tik() {
         kenalan.tahap = 'nama';
         bicara(sembarang(ucapan_1.KENAL.nama), 20_000);
     }
+    cekPengingat(kini);
     // Yang muncul sendiri (omelan, versi baru, hari istimewa) menunggu dia benar-benar menganggur.
-    if (!jawaban && !sesaat && (0, kucing_1.menganggur)(k) && !(0, jawaban_1.sedangKrisis)(kini)) {
+    if (!jawaban && !sesaat && (0, kucing_1.menganggur)(k) && !(0, jawaban_1.lagiSerius)(kini) && !menujuPengingat) {
         ngoding = (0, kucing_1.cek)(ngoding, kini);
         if ((0, kucing_1.babak)(ngoding, kini) < 0) {
             if (versiBaru) {
@@ -420,6 +555,22 @@ function tik() {
                 simpanan.dirayakan = hariIni();
                 simpan();
                 k = (0, kucing_1.bercerita)(k, 'pesta', sembarang(ucapan_1.ACARA.rayakan));
+            }
+            else if ((0, tanggal_1.tahunBaru)(kini) === new Date(kini).getFullYear() && simpanan.tahunBaru !== (0, tanggal_1.tahunBaru)(kini)) {
+                simpanan.tahunBaru = (0, tanggal_1.tahunBaru)(kini);
+                simpan();
+                k = (0, kucing_1.bercerita)(k, 'pesta', sembarang(ucapan_1.ACARA.tahunBaru));
+            }
+            else if (naik) {
+                bicara((0, jawaban_1.kalimat)(`dekat-naik-${naik}`, pemakai()), 9000);
+                naik = 0;
+            }
+            else if (kini >= hujanBerikut) {
+                hujanBerikut = nanti(60, 150);
+                if (terlihat && !cuaca && !(0, tanggal_1.tahunBaru)(kini)) {
+                    cuaca = { jenis: Math.random() < 0.3 ? 'petir' : 'hujan', sampai: nanti(5, 10) };
+                    bicara((0, jawaban_1.kalimat)('cuaca-mulai', pemakai()), 6000);
+                }
             }
             else if (!simpanan.kabarLatar && simpanan.pemilik && !kenalan && kini - dibuka > 30_000) {
                 bicara(kabarLatar()[0]);
@@ -500,10 +651,13 @@ function gambar() {
             ({ peran, gambar: bingkai } = (0, panggung_1.pentas)(peran, (0, panggung_1.sesuaiTempat)(lakon, posisi, jauh), layar ? (0, tirai_1.keKiri)(layar) : k.arah === -1, t));
         }
         const lokasi = bentuk === 'penuh' && kolom >= TEMPAT_MIN ? latarKini(kini, tidur) : null;
+        if (!lokasi)
+            terlihat = false;
         if (lokasi) {
             const tb = tinggi - (bantuan ? 2 : 1);
             const malam = (0, latar_1.malamkah)(new Date(kini).getHours());
-            const latar = (0, latar_1.gambarLatar)(lokasi, malam, kolom, tb * 2, t);
+            const latar = (0, latar_1.gambarLatar)(lokasi, malam, kolom, tb * 2, t, hiasanKini(kini, malam));
+            terlihat = (0, latar_1.adaLangit)();
             const puncak = tb - bingkai.length / 2; // baris pertama badannya
             const petak = selLatar(latar).slice();
             // Yang dihitung ulang tiap kali hanya baris di belakang dia.

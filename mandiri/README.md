@@ -25,11 +25,16 @@ Ketik lalu Enter. Semua ketikan ditujukan ke dia. Kalimat biasa cukup, tanda `/`
 | `rebahan`, `guling`, `joget`, `ngulet`, `injak`, `kepentok`, `flip` | memperagakan |
 | `gelinding` | guling sampai kejedot pinggir layar |
 | `ke kamar`, `ke taman`, `ke meja kerja`, `ke atap` | pindah latar; `latar auto` ikut jam, `latar polos` tanpa latar |
+| `bikin hujan`, `hujan petir`, `stop hujan`, `kembang api dong` | cuaca buatan di latarnya; sesekali hujan sendiri, tidak mengikuti cuaca sungguhan |
+| `ingetin gua minum 1 jam lagi`, `ingetin jam 3 sore rapat`, `timer 25 menit` | dia datang dan menagih pada waktunya |
+| `pengingat`, `batalin pengingat 1`, `matiin bel` | daftar, pembatalan, dan suara pengingat |
+| `kita deket ga` | seberapa akrab kalian |
 | `elus`, `bangun` | dielus, atau dibangunkan |
 | `energi`, `mood` | lihat tenaga dan suasana hatinya |
 | `cerita dong` | satu adegan, misalnya main bola lalu selonjoran |
 | `nama gua Sam`, `panggil gua kapten`, `kenalan` | kasih tahu namamu dan mau dipanggil apa |
 | `tanggal 12-31 tahun baru` | hari yang dirayakan; `tanggal` melihat daftar, `hapus tanggal 12-31` menghapus |
+| `ulang tahun gua 20 mei` | latarnya dihias pada hari itu |
 | `bahasa inggris`, `bahasa indonesia`, `/lang auto` | ganti bahasa |
 | `list` | tampilkan semua yang dia bisa |
 | `keluar` | dia pamit dan berjalan keluar; Ctrl+C langsung tutup |
@@ -40,11 +45,20 @@ Daftarnya ada di `DAFTAR-KALIMAT.md`. Isinya di `lib/obrolan-dia.js`, `lib/obrol
 
 Ukurannya ikut jendela terminal: penuh mulai 40 kolom x 12 baris, lalu tinggal kepala, lalu satu baris muka. Latarnya muncul mulai lebar 56 kolom.
 
+### Pengingat
+
+Pengingat hanya berbunyi selama Alex terbuka. Kalau dia ditutup atau komputernya tidur, pengingatnya disampaikan begitu dia jalan lagi. Untuk obat atau hal penting lain, pasang alarm di HP juga. Pengingat berulang (`tiap hari`) belum bisa, dan paling banyak ada 20 sekaligus.
+
+### Kedekatan dan perayaan
+
+Makin banyak hari kamu mengobrol dengannya, makin nempel dia, meski tetap males dan nyinyir (empat tingkat). Tingkatnya tidak pernah turun, dan lama tidak datang tidak dihukum. Tanggal 31 Desember dan 1 Januari latarnya dihias, malamnya ada kembang api. Semua itu berhenti selama obrolannya serius.
+
 ### Yang disimpan
 
 Semuanya di `~/.alex-pet.json` di komputermu (Windows: folder pengguna), tidak dikirim ke mana-mana:
 
 - jam pemakaian, pilihan bahasa dan latar, nama dan panggilanmu, daftar tanggal, kapan terakhir menyapa
+- isi dan waktu pengingat (dihapus sesudah disampaikan), serta jumlah hari mengobrol
 - cerita yang kamu ketik: potongan pendek (paling panjang sekitar 60 huruf), topik, nama yang disebut, perasaan, dan harinya. Paling banyak 30 cerita, dan hilang sendiri setelah 60 hari
 
 Kalimat yang dikenali sebagai soal bahaya diri, kekerasan, kata sandi, PIN, dan sejenisnya tidak disimpan. Pengenalannya memakai kata kunci, jadi tetap jangan ketik rahasia di sini. Alex juga bukan layanan darurat: kalau lagi bahaya, hubungi 112 atau orang yang kamu percaya. Lihat isinya dengan `apa yang lu inget`. Hapus dengan `lupain itu` atau `lupain semua`. Awali dengan `jangan diinget ya` supaya satu cerita tidak dicatat, atau ketik `jangan simpen cerita` untuk mematikannya.
@@ -52,7 +66,12 @@ Kalimat yang dikenali sebagai soal bahaya diri, kekerasan, kata sandi, PIN, dan 
 ## English
 
 Run `node alex.js` (Node.js 18+). Or double-click `mulai.command` (Mac) / `mulai.bat` (Windows). Type `list` to see everything he can do. Plain sentences work, the `/` is optional: `how are you`, `capital of japan`, `17 x 6`, `i need to vent`, `riddle`, `come here`, `go away`, `roll`, `dance`, `go to the garden`, `background off`, `pet`, `tell me a story`, `my name is Sam`, `call me captain`, `date 12-31 new year`, `mood`, `speak english`, `quit`.
+
+**Reminders:** `remind me to drink in 1 hour`, `remind me at 3pm to call mom`, `timer 25 minutes`, `reminders`, `cancel reminder 1`, `mute the bell`. They only go off while Alex is open; missed ones are announced the next time he starts. For medicine or anything important, set a phone alarm too. Repeating reminders are not supported.
+
+**Also new:** `how close are we` (he gets more attached over the days you talk, still lazy and sassy, and never drops back), `make it rain`, `thunderstorm`, `stop the rain`, `fireworks please`, `my birthday is may 20`. The scene is decorated on that day and on Dec 31 and Jan 1. The rain is made up, not your real weather.
+
 He asks your name the first time (`skip` is fine).
 He is not an AI. Answers come from a fixed list, so he only knows some topics, and about 40% of his trivia is wrong on purpose. Ask `really?` to check. Health, safety and money are never joked about.
 
-**What is stored:** everything stays in `~/.alex-pet.json` on your computer: usage hours, language, background, your name, your dates, and short notes of stories you tell him (about 60 characters, the topic, names, mood and day; 30 at most, gone after 60 days). Anything recognised as self-harm, violence, passwords or PINs is not stored. That works by keywords, so please do not type secrets here. Alex is not a crisis service: in danger, call your local emergency number or someone you trust. See it with `what do you remember`, erase it with `forget that` or `forget everything`, stop it with `stop remembering`.
+**What is stored:** everything stays in `~/.alex-pet.json` on your computer: usage hours, language, background, your name, your dates, pending reminders, how many days you have talked, and short notes of stories you tell him (about 60 characters, the topic, names, mood and day; 30 at most, gone after 60 days). Anything recognised as self-harm, violence, passwords or PINs is not stored. That works by keywords, so please do not type secrets here. Alex is not a crisis service: in danger, call your local emergency number or someone you trust. See it with `what do you remember`, erase it with `forget that` or `forget everything`, stop it with `stop remembering`.

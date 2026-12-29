@@ -12,6 +12,9 @@ const bahaya_1 = require("./bahaya");
 const serius_1 = require("./serius");
 const kata_1 = require("./kata");
 const kenal_1 = require("./kenal");
+const ingatan_1 = require("./ingatan");
+const pengingat_1 = require("./pengingat");
+const tanggal_1 = require("./tanggal");
 // ---------- tabel suruhan: `frasa, frasa` memakai kata baku (lihat kata.ts) ----------
 const TABEL = [
     [{ jenis: 'keluar' }, 'keluar, exit, quit, bye, dadah, tutup, tutup aplikasi, tutup program, tutup aplikasinya, matiin program, keluar aplikasi, keluar program, close, close app, close the app, exit app, quit app, goodbye, keluar dari aplikasi, keluar dari program, gua mau keluar dari aplikasi, gua mau tutup aplikasi, sampai jumpa, sampe jumpa, sampai jumpa lagi, sampai ketemu lagi, see you, see you later, see ya, bye bye, byebye, byee, byeee, tutup dulu, dadah dulu, gua pamit, pamit dulu, gua cabut dulu, i have to go, gotta go'],
@@ -46,6 +49,11 @@ const TABEL = [
     ].map(([ke, f]) => [{ jenis: 'latar', ke }, f.split(',').flatMap(s => ['ke', 'pindah ke', 'latar', 'latar di', 'ganti latar', 'ganti latar ke', 'ganti latar jadi', 'latarnya', 'ganti background', 'ganti background ke', 'ganti background jadi', 'pulang ke', 'balik ke', 'pindah', 'main ke', 'main di', 'jalan ke', 'pergi ke', 'background', 'scene', 'go to', 'move to', 'let us go to', 'change background to', 'change scene to', 'switch to', 'set background to'].map(a => `${a} ${s.trim()}`)).join(',')])),
     [{ jenis: 'latar', ke: 'auto' }, 'latar auto, latar otomatis, ganti latar auto, ganti latar otomatis, latarnya otomatis, background auto, auto background, scene auto'],
     [{ jenis: 'latar', ke: 'polos' }, 'latar polos, latar off, latar mati, latar kosong, tanpa latar, matiin latar, matiin latarnya, hapus latar, ganti latar polos, ga usah pake latar, background off, background none, no background, turn off background, turn off the background, remove background, plain background'],
+    [{ jenis: 'cuaca', ke: 'hujan' }, 'hujan dong, bikin hujan, hujanin, hujanin dong, turunin hujan, mau hujan dong, latar hujan, ganti latar hujan, hujan buatan, make it rain, let it rain, start the rain, rain please, rain mode, background rain, rainy background'],
+    [{ jenis: 'cuaca', ke: 'petir' }, 'petir dong, bikin petir, hujan petir, hujan petir dong, bikin hujan petir, bikin badai, badai dong, latar badai, latar petir, make it storm, make it thunder, start a storm, start a thunderstorm, thunderstorm, thunderstorm please, thunder please, storm mode'],
+    [{ jenis: 'cuaca', ke: 'terang' }, 'stop hujan, stop hujannya, berhentiin hujan, berhentiin hujannya, matiin hujan, matiin hujannya, udahan hujannya, hujannya udahan, bikin terang, bikin cerah, cerah dong, terangin, stop petir, stop petirnya, matiin petir, matiin petirnya, stop badai, matiin badai, stop kembang api, matiin kembang api, stop the rain, stop rain, stop raining, stop the storm, stop the thunder, stop the fireworks, clear the sky, clear sky, make it sunny'],
+    [{ jenis: 'cuaca', ke: 'kembangapi' }, 'kembang api dong, nyalain kembang api, bikin kembang api, pasang kembang api, liat kembang api, main kembang api, light the fireworks, fireworks please, show fireworks, start the fireworks, launch fireworks, light some fireworks, set off fireworks'],
+    [{ jenis: 'dekat' }, 'kita deket ga, kita udah deket ga, kita udah deket belum, kita deket, seberapa deket kita, sedeket apa kita, kita sedeket apa, kita udah sedeket apa, seberapa akrab kita, kita akrab ga, kita udah akrab belum, kedekatan, kedekatan kita, level kedekatan, tingkat kedekatan, cek kedekatan, liat kedekatan, how close are we, are we close, are we close yet, how close we are, closeness, our bond, bond, bond level, friendship level, our friendship, check closeness'],
     [{ jenis: 'latar', ke: null }, 'latar, ganti latar, latar apa, pilihan latar, background, backgrounds, change background, change the background, scene'],
 ];
 const kunci = (s) => (0, kata_1.katakan)(s).join(' ');
@@ -122,13 +130,20 @@ function satuKlausa(asli) {
     return null;
 }
 const ID_ARAH = /^(?:(?:coba|woi|eh|ah|udah|dah|ih) )*(?:sini|kesini|ke sini|deketan|mendekat|samperin|ke kiri|geser|sono|sana|minggir|hush|awas|pergi|jauh\w*|ke kanan|ke sobat)\b/;
-function bacaPerintah(asli) {
+function bacaPerintah(asli, kini = new Date()) {
     const mentah = asli.trim();
     if (!mentah || mentah.length > 120 || mentah.includes('\n'))
         return null;
     const miring = mentah.startsWith('/');
     const polos = mentah.replace(/^\/+\s*/, '');
     const kecil = (0, kata_1.dasar)(polos).replace(/\s+/g, ' ').trim();
+    const ultah = bacaUltah(polos, kini);
+    if (ultah)
+        return ultah;
+    // Pengingat yang isinya menyangkut nyawa bukan pengingat: dijawab sebagai obrolan serius.
+    const pengingat = (0, pengingat_1.bacaPengingat)(polos, kini.getTime());
+    if (pengingat)
+        return (0, bahaya_1.rawanDiri)(polos) ? null : { jenis: 'pengingat', suruhan: pengingat };
     const tgl = bacaTanggalan(polos, kecil, miring);
     if (tgl)
         return tgl;
@@ -195,11 +210,9 @@ function bacaPerintah(asli) {
     return g ? { jenis: 'gerak', gerak: g } : null;
 }
 // ---------- tanggal ----------
-const BULAN = ['jan', 'feb', 'mar', 'apr', 'mei|may', 'jun', 'jul', 'agu|aug|ags', 'sep', 'okt|oct', 'nov', 'des|dec'];
-const nomorBulan = (b) => BULAN.findIndex(x => new RegExp(`^(?:${x})`, 'i').test(b)) + 1;
 const bakuTanggal = (s) => s
-    .replace(/^(\d{1,2})\s+([a-z]{3,9})\b/i, (semua, h, b) => (nomorBulan(b) ? `${nomorBulan(b)}-${h}` : semua))
-    .replace(/^([a-z]{3,9})\s+(\d{1,2})\b/i, (semua, b, h) => (nomorBulan(b) ? `${nomorBulan(b)}-${h}` : semua));
+    .replace(/^(\d{1,2})\s+([a-z]{3,9})\b/i, (semua, h, b) => ((0, tanggal_1.nomorBulan)(b) ? `${(0, tanggal_1.nomorBulan)(b)}-${h}` : semua))
+    .replace(/^([a-z]{3,9})\s+(\d{1,2})\b/i, (semua, b, h) => ((0, tanggal_1.nomorBulan)(b) ? `${(0, tanggal_1.nomorBulan)(b)}-${h}` : semua));
 function bacaTanggalan(polos, kecil, miring) {
     if (/^(?:tanggal|date|dates|daftar tanggal|(?:liat|lihat|cek|show|list) (?:daftar )?(?:tanggal|tanggalnya|my dates|dates|the dates))$/.test(kecil))
         return { jenis: 'tanggal', isi: '' };
@@ -214,6 +227,34 @@ function bacaTanggalan(polos, kecil, miring) {
         return null;
     const isi = bakuTanggal(m[1].trim()).replace(/^(\d{1,2}-\d{1,2})\s*[:=]?\s*(?:itu |is |as )?/, '$1 ');
     return miring || (/^\d{1,2}-\d{1,2}\s+\S/.test(isi) && !/\?|\b(?:apa|berapa|what|which)\b/i.test(isi)) ? { jenis: 'tanggal', isi: isi.trim() } : null;
+}
+// "ulang tahun gua 20 mei", "nyokap gua ultah tanggal 3 maret", "my mom's birthday is march 3", "hari ini gua ultah". Tahun lahirnya tidak disimpan.
+const EKOR_ULTAH = String.raw `(?:[\s,]+(?:ya|yah|lho|loh|nih|dong|btw|lex|alex|bos|boss|inget ya|catet ya|jangan lupa(?: ya)?))*[\s!.]*$`;
+const POLA_ULTAH = [
+    new RegExp(`^(?:ulang tahun|ultah)(?:nya)? (.{2,24}?) (?:(?:itu|tuh|pas|jatuh|di|tiap|tanggal|tgl) )*(?=\\d|${tanggal_1.BLN} \\d)(.+)$`, 'i'),
+    new RegExp(`^(?!tanggal\\b|tgl\\b)(.{2,24}?) (?:ulang tahun|ultah)(?:nya)? (?:(?:itu|tuh|pas|jatuh|di|tiap|tanggal|tgl) )*(?=\\d|${tanggal_1.BLN} \\d)(.+)$`, 'i'),
+    /^(.{2,24}?)(?:'?s)? (?:birthday|bday)(?:'s| is| falls)?(?: on)?(?: the)? (.+)$/i,
+    /^(gua|gue|gw|aku|saya) lahir (?:pada )?(?:tanggal |tgl )?(.+)$/i,
+    /^(i) was born (?:on )?(?:the )?(.+)$/i,
+];
+function bacaUltah(asli, kini) {
+    if (/\?/.test(asli))
+        return null;
+    const t = asli.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim().replace(/^(?:(?:btw|eh|oi|lex|alex|catet|catat|inget|ingat|remember)[\s,]+)+/i, '');
+    const simpan = (siapa, tgl) => {
+        const en = /birthday|bday|\bborn\b/i.test(t);
+        const diri = /^(?:gua|gue|gw|aku|saya|my|i)$/i.test(siapa);
+        return { jenis: 'tanggal', isi: `${tgl} ${en ? `${diri ? 'your' : `${(0, ingatan_1.balik)(siapa)}'s`} birthday` : `ulang tahun ${diri ? 'lu' : (0, ingatan_1.balik)(siapa)}`}` };
+    };
+    if (new RegExp(`^(?:hari ini (?:gua|gue|gw|aku|saya)(?: lagi)? (?:ulang tahun|ultah)|(?:gua|gue|gw|aku|saya) (?:ulang tahun|ultah) hari ini|hari ini (?:ulang tahun|ultah) (?:gua|gue|gw|aku|saya)|(?:today is|today's|it's|it is) my (?:birthday|bday)(?: today)?|my (?:birthday|bday) is today)${EKOR_ULTAH}`, 'i').test(t))
+        return simpan('gua', `${kini.getMonth() + 1}-${kini.getDate()}`);
+    for (const pola of POLA_ULTAH) {
+        const m = pola.exec(t);
+        const d = m && new RegExp(`^(\\d{1,2})[-/](\\d{1,2})(?:[\\s,/-]+\\d{4})?${EKOR_ULTAH}`, 'i').exec(bakuTanggal(m[2].replace(/^(\d{1,2})(?:st|nd|rd|th)?(?: of)? /i, '$1 ').replace(/(\d)(?:st|nd|rd|th)\b/i, '$1')));
+        if (d && !/^(?:kapan|when|what|apa|siapa|jangan|hapus)\b/i.test(m[1]))
+            return simpan(m[1].replace(/'s$/i, ''), `${d[1]}-${d[2]}`);
+    }
+    return null;
 }
 // ---------- perkenalan kapan saja ----------
 const GUA = String.raw `(?:gua|gue|gw|saya|aku|ane)`;
