@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.adaLangit = exports.malamkah = exports.NAMA_LATAR = exports.LATAR_SAH = void 0;
 exports.latarOtomatis = latarOtomatis;
+exports.kolomMeja = kolomMeja;
 exports.gambarLatar = gambarLatar;
 exports.taruhDia = taruhDia;
 exports.LATAR_SAH = ['kamar', 'taman', 'kerja', 'atap', 'auto', 'polos'];
@@ -480,6 +481,11 @@ function kamar(g, m) {
             a.cahaya(x, y, 5, w, 0.35);
         a.kotak(x, y, 1, 2, m && !nyala ? campur(w, W('#262343'), 0.55) : w);
     } };
+}
+// Kolom badannya (40 lebar) supaya pas di depan monitor, untuk kanvas selebar dan setinggi itu.
+function kolomMeja(lebar, tinggi) {
+    const s = (n) => Math.max(1, Math.round(n * skala({ k: { lebar, tinggi } }, 84, 44, 0.52)));
+    return batas(lebar - s(44) + s(8) + (s(21) >> 1) - 15, 0, Math.max(0, lebar - 40));
 }
 function kerja(g, m) {
     const { lebar: l, tinggi: t } = g.k;

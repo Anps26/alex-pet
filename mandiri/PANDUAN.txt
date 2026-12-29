@@ -47,6 +47,11 @@ Ketik sesuatu, lalu tekan Enter. Contoh:
   apa kabar           mengajak ngobrol
   gua mau cerita      dia mendengarkan ceritamu
   tebak-tebakan       bermain (juga: kuis, suit, tebak angka)
+  main bola           melempar bola, dia yang mengambil
+  petak umpet         dia bersembunyi, kamu menebak di mana
+  main laser          dia mengejar titik merah
+  nih ikan buat lu    memberi camilan
+  udahan              berhenti bermain
   nama gua Sam        memberi tahu namamu
   sini                menyuruh dia mendekat
   guling              menyuruh dia berguling
@@ -61,6 +66,7 @@ Ketik sesuatu, lalu tekan Enter. Contoh:
   keluar              menutup (atau tekan Ctrl dan C bersamaan)
 
 Kalimat biasa juga dia mengerti, misalnya "joget dong lex".
+Kalau ragu, dia bertanya dulu. Jawab "iya" kalau tebakannya benar.
 Tanda garis miring di depan kata (/list) boleh dipakai, tetapi tidak wajib.
 
 Besarkan jendelanya supaya Alex dan latarnya terlihat utuh.
@@ -92,6 +98,35 @@ HARI ISTIMEWA
 Latar Alex dihias pada malam tahun baru dan hari tahun baru. Beri tahu juga
 hari ulang tahunmu, misalnya: ulang tahun gua 20 mei. Pada hari itu ada kue
 dan balon. Hujan di latarnya hanya hiasan, bukan cuaca yang sebenarnya.
+
+
+BERMAIN DI LUAR (PILIHAN)
+
+Bagian ini hanya berlaku kalau Alex versi desktop juga ada di komputermu.
+Tanpa versi itu, Alex tetap tinggal di terminal seperti biasa.
+
+Terminal adalah rumahnya, dan desktop adalah tempatnya bermain. Alex hanya
+berada di satu tempat pada satu waktu.
+
+  ayo main ke desktop    Alex keluar dan bermain di layar
+  pulang                 memanggil dia kembali ke terminal
+
+Selama dia di luar, di terminal hanya terlihat tempatnya yang kosong dengan
+tulisan "lagi main di luar". Sesekali dia pergi atau pulang sendiri. Membuka
+terminal juga memanggil dia pulang.
+
+Di layar, bolanya bisa kamu tarik dan lempar dengan tetikus, dan ukuran Alex
+bisa diubah: ketik "gedein", "kecilin", atau "ukuran normal".
+
+Di Mac, sesekali dia iseng menggeser satu ikon di layar. Dia bilang dulu
+sebelum mulai. Hanya letaknya yang berubah, isinya tidak disentuh.
+
+  jangan usil            melarang, dan ikonnya dikembalikan
+  boleh usil             mengizinkan lagi
+  balikin                mengembalikan ikon ke tempat semula
+
+Di Mac, buka Alex versi desktop satu kali lebih dulu supaya terminal
+mengenalinya.
 
 
 YANG DIINGAT ALEX

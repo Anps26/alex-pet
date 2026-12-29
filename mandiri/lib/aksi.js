@@ -73,6 +73,7 @@ const KAMUS = {
     celingukan: { id: 'celingukan, celingak, tengok kanan kiri, clingak', en: 'look around, looks around' },
     liatLangit: { id: 'liat langit, dongak, mendongak, langit', en: 'look up, looks up, sky' },
     liatBulan: { id: 'liat bulan, bulan', en: 'moon' },
+    liatBintang: { id: 'liat bintang, bintang', en: 'stargaze' },
     liatBurung: { id: 'ngitung burung, liat burung, burung', en: 'bird, birds' },
     kursor: { id: 'ngeliatin kursor, kursor', en: 'cursor' },
     heran: { id: 'heran, miring, bingung, miringin kepala, angkat alis, alis naik', en: 'tilt, tilts, tilts head, confused, puzzled, raise eyebrow, raises eyebrow' },
@@ -132,6 +133,8 @@ const KAMUS = {
     kudaKuda: { id: 'kuda kuda, silat, tinju, jurus', en: 'fighting stance, punch, karate, fight stance' },
     pose: { id: 'pose, berpose, gaya, kibas rambut', en: 'pose, poses, strike pose' },
     ngendus: { id: 'ngendus, endus, mengendus, cium', en: 'sniff, sniffs, smell' },
+    menang: { id: 'menang, juara', en: 'victory' },
+    kalah: { id: 'kalah, bendera putih', en: 'white flag, loses' },
     // pindah dan akrobat
     jalan: { id: '~jalan, jalan santai, jalan pulang, nyamperin, berjalan', en: '~walk, ~walks, stroll, approach' },
     lariKecil: { id: 'lari kecil', en: 'trot, trots, jog' },

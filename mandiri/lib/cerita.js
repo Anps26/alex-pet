@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.RUTIN = exports.adaCerita = exports.CERITA = void 0;
 exports.pilihMomen = pilihMomen;
 exports.pilihCerita = pilihCerita;
+const tempat_1 = require("./tempat");
 const ucapan_1 = require("./ucapan");
 const MOMEN_UMUM = ['celingukan', 'garuk', 'napas', 'ngelamun', 'nengok', 'kedip', 'kedipPelan', 'kumis', 'dagu', 'kupingNaik', 'senyum', 'geserDuduk', 'denger', 'usapMuka'];
 const MOMEN_WAKTU = {
@@ -49,10 +50,11 @@ function pilihMomen(d, lalu, acak) {
         { bobot: 30, isi: MOMEN_UMUM },
         { bobot: 20, isi: (d.khusus ?? []).flatMap(k => MOMEN_KHUSUS[k]) },
         { bobot: 8 * (d.dekat ?? 0), isi: MOMEN_DEKAT },
+        { bobot: 90, isi: (0, tempat_1.momenTempat)(d.di) },
         { bobot: 15, isi: d.lapar > 45 ? LAPAR : [] },
         { bobot: 20, isi: d.energi < 40 ? CAPEK : [] },
     ];
-    return timbang(grup.map(g => ({ bobot: g.bobot, isi: g.isi.filter(n => !lalu.includes(n)) })), acak);
+    return timbang(grup.map(g => ({ bobot: g.bobot, isi: g.isi.filter(n => !lalu.includes(n) && (0, tempat_1.cocok)(n, d.di)) })), acak);
 }
 function timbang(semua, acak) {
     const grup = semua.filter(g => g.isi.length);
@@ -100,7 +102,7 @@ exports.RUTIN = Object.keys(exports.CERITA).filter(n => exports.CERITA[n].bobot)
 function pilihCerita(d, lalu, acak) {
     const boleh = exports.RUTIN.filter(n => {
         const c = exports.CERITA[n];
-        return n !== lalu && (!c.waktu || c.waktu.includes(d.bagian)) && d.energi >= (c.energi ?? 0) && !(c.energi && (d.hati === 'males' || (d.waktu !== undefined && d.waktu !== 'aktif')));
+        return n !== lalu && c.babak.every(b => (0, tempat_1.cocok)(b.pose, d.di)) && (!c.waktu || c.waktu.includes(d.bagian)) && d.energi >= (c.energi ?? 0) && !(c.energi && (d.hati === 'males' || (d.waktu !== undefined && d.waktu !== 'aktif')));
     });
     return timbang(boleh.map(n => ({ bobot: exports.CERITA[n].bobot, isi: [n] })), acak);
 }

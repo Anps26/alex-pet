@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sesuaiTempat = exports.DASAR = void 0;
+exports.BERJALAN = exports.sesuaiTempat = exports.DEKAT_MEJA = exports.DASAR = void 0;
 exports.pilihLakon = pilihLakon;
 exports.bingkai = bingkai;
 exports.pentas = pentas;
@@ -31,17 +31,20 @@ function pilihLakon(a) {
         return a.mood === 'kerja' && !a.bengong ? 'ngetik' : 'diam';
     return a.gaya;
 }
+// Dari meja kerja dia dianggap di depannya sampai sejauh ini (kolom).
+exports.DEKAT_MEJA = 3;
+// Mengetik di depan meja kerja menghadap monitornya; di tempat lain di keyboard-nya sendiri. `meja` = kolomnya, kalau mejanya ada.
 // Bersandar hanya di tembok yang benar-benar ada: pinggir layar. Di tengah dia santai saja, tanpa tembok.
-const sesuaiTempat = (nama, x, jauh) => (nama !== 'nyender' ? nama : x <= 0 ? nama : x >= jauh ? 'nyenderKanan' : 'nyantai');
+const sesuaiTempat = (nama, x, jauh, meja) => (nama === 'ngetik' && meja !== undefined && Math.abs(x - meja) <= exports.DEKAT_MEJA ? 'ngetikMeja' : nama !== 'nyender' ? nama : x <= 0 ? nama : x >= jauh ? 'nyenderKanan' : 'nyantai');
 exports.sesuaiTempat = sesuaiTempat;
 // ---------- simpanan bingkai ----------
 const BATAS_SIMPAN = 400;
 const simpanan = new Map();
-const BERJALAN = new Set([...aksi_1.LOKOMOSI, ...Object.values(SAMBIL)]);
+exports.BERJALAN = new Set([...aksi_1.LOKOMOSI, 'bawaBola', 'intaiLaser', ...Object.values(SAMBIL)]);
 function bingkai(nama, i, e, ekor, kiri) {
     const l = lakon_1.LAKON[nama];
     const j = l.sama ? l.sama(i) : i;
-    const balik = kiri && BERJALAN.has(nama);
+    const balik = kiri && exports.BERJALAN.has(nama);
     const kunci = `${nama} ${j} ${e} ${ekor} ${balik}`;
     const ada = simpanan.get(kunci);
     if (ada)
@@ -69,7 +72,7 @@ function pentas(lama, diminta, kiri, t, lewat = 0) {
     const l = lakon_1.LAKON[diminta];
     const tamat = lama?.tamat === diminta || (lakon_1.SEKALI.has(diminta) && lama?.nama === diminta && t - lama.mulai - TAHAP.length + (lama.lewat ?? 0) >= l.n * l.tempo);
     // Sekali jalan, gayanya dipegang sampai berhenti: ucapan di tengah jalan tidak menggantinya.
-    const main = lama && BERJALAN.has(lama.nama) && BERJALAN.has(diminta) ? lama.nama : diminta;
+    const main = lama && exports.BERJALAN.has(lama.nama) && exports.BERJALAN.has(diminta) ? lama.nama : diminta;
     const hasil = mainkan(lama, tamat ? 'diam' : main, kiri, t);
     const { tamat: _, ...awal } = hasil.peran;
     const peran = lewat > 0 && awal.nama !== lama?.nama && awal.nama !== 'diam' ? { ...awal, lewat } : awal;
@@ -77,11 +80,11 @@ function pentas(lama, diminta, kiri, t, lewat = 0) {
 }
 function mainkan(lama, nama, kiri, t) {
     let p = lama;
-    const arah = kiri && BERJALAN.has(nama);
+    const arah = kiri && exports.BERJALAN.has(nama);
     if (!p || t < (p.lama?.sejak ?? p.mulai))
         p = { nama, kiri: arah, mulai: t - TAHAP.length };
     // Jalan itu mutlak: langsung melangkah, tanpa frame peralihan dari pose sebelumnya.
-    else if (BERJALAN.has(nama) && (p.nama !== nama || p.kiri !== arah))
+    else if (exports.BERJALAN.has(nama) && (p.nama !== nama || p.kiri !== arah))
         p = { nama, kiri: arah, mulai: t - TAHAP.length };
     else if (p.nama !== nama || p.kiri !== arah) {
         if (p.lama && t < p.mulai)

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.adaLakon = exports.SEKALI = exports.LAKON = void 0;
+exports.adaLakon = exports.SEKALI = exports.LAKON = exports.IKAN = void 0;
 exports.langkahGaya = langkahGaya;
 // Lakon untuk *aksi* di balon: tiap petunjuk gerak punya animasinya sendiri. Pemetaannya ada di aksi.ts.
 // Aturannya: bingkai terakhir menyambung ke yang pertama, dan bagian yang bergerak pindah sedikit demi sedikit.
@@ -28,6 +28,7 @@ const PIKIRAN = ['..ooooooo..', '.owwwwwwwo.', 'owwwwwwwwwo', 'owwwwwwwwwo', 'ow
 const PIKA_KECIL = ['c.c..', 'ccccc', 'kcccc'];
 const KEYBOARD = ['oooooooooooooooooooooooo', 'olwlwlwlwlwlwlwlwlwlwlwo', 'olwlwlwllllllllllwlwlwlo', 'oooooooooooooooooooooooo'];
 const MEJA = ['oooooooooooooooooooooooooooooo', 'occcccccccccccccccccccccccccco', 'oeeoooooooooooooooooooooooooeeo'.slice(0, 30)];
+exports.IKAN = ['s....ssss..', 'ss.sssssss.', '.sssssssoss', 'ss.sssssss.', 's....ssss..'];
 const KANTONG = ['oyoyoyoyo', 'ommmmmmmo', 'ommywymmo', 'omyywyymo', 'ommywymmo', 'ommmmmmmo', 'ooooooooo'];
 const KULKAS_BUKA = ['oooooooooooo', 'olyyyyyyyylo', 'olywwyyyyylo', 'olywwymmyylo', 'olsssssssslo', 'olyyyyyyyylo', 'olycyycyyylo', 'olyccccyyylo', 'olsssssssslo', 'olybbyygyylo', 'olybbyggyylo', 'olllllllllo'.padEnd(12, 'o'), 'oooooooooooo', 'olllllllllo'.padEnd(12, 'o'), 'olllllllllo'.padEnd(12, 'o'), 'olllllllllo'.padEnd(12, 'o'), 'oooooooooooo'];
 const GELOMBANG = [['.b', 'b.', 'b.', 'b.', '.b'], ['..b', '.b.', 'b..', 'b..', 'b..', '.b.', '..b']];
@@ -263,6 +264,8 @@ exports.LAKON = {
     }),
     liatLangit: dongak((i, s) => [[27 + (0, gerak_1.ayun)(i, 32, 2) + (0, gerak_1.masuk)(s, 14), 1, AWAN.map(r => r.replace(/l/g, 'y'))], [2 - (0, gerak_1.ayun)(i, 32, 1) - (0, gerak_1.masuk)(s, 14), -1, AWAN.map(r => r.replace(/l/g, 'r'))]]),
     liatBulan: dongak((i, s) => [[31 + (0, gerak_1.masuk)(s, 10), 0, BULAN], [27, 1, i % 16 < 8 ? ['w'] : TITIK], [3, 0, i % 16 < 8 ? TITIK : ['w']]]),
+    // Bintang berkelip bergantian, sesekali satu jatuh.
+    liatBintang: dongak((i, s) => [...[[1, 0], [33, 1]].map(([x, y], j) => [x, y - (0, gerak_1.masuk)(s, 6), (i + j * 5) % 16 < 11 ? gerak_1.BINTANG : ['...', '.w.']]), ...(i > 20 && i < 27 && s.e === 1 ? [[27 + (i - 20) * 2, i - 21, ['w..', '.yy']]] : [])]),
     liatBurung: dongak((i, s) => (s.e < 1 ? [] : [0, 11, 22].map((j) => [((i + j) % 32) * 1.45 - 5, 1 - (0, gerak_1.ayun)(i + j, 16, 1), BURUNG[(i >> 1) % 2]]))),
     // Kursor berkedip menyeberang di depan kaki; matanya mengikuti, sesekali ditepuk.
     kursor: lakon(32, 2, (i, s) => {
@@ -335,6 +338,13 @@ exports.LAKON = {
     ketokMeja: lakon(16, 1, (i, s) => {
         const y = (0, gerak_1.di)([14, 12, 10, 12, 14, 12, 10, 12, 14, 14, 14, 14, 14, 14, 14, 14], i);
         return (0, rangka_1.tambah)((0, rangka_1.rakit)({ kanan: [24, y], mata: 'biasa', mulut: 'datar', alis: 'galak' }, s), [1, 17 + (0, gerak_1.masuk)(s, 3), MEJA], ...(y === 14 && i < 10 && s.e === 1 ? [[28, 13, ['.y', 'y.']], [18, 13, ['y.', '.y']]] : []));
+    }),
+    // Di meja kerja, menghadap monitornya: telapaknya bergantian di atas meja, lalu menoleh memastikan ada yang lihat.
+    ngetikMeja: lakon(56, 1, (i, s) => {
+        if (i > 41)
+            return (0, rangka_1.rakit)({ fx: i < 44 || i > 53 ? 3 : 1, hx: 1, mata: i === 49 ? 'tutup' : i < 44 || i > 53 ? 'kanan' : 'sipit', mulut: 'datar' }, s);
+        const ketik = (j) => (0, gerak_1.di)([0, -2, -1, 0, 0, 0], i + j);
+        return (0, rangka_1.rakit)({ belakang: true, kiri: [4, 6 + ketik(0)], kanan: [25, 6 + ketik(3)], hy: i % 12 < 6 ? 0 : 1, kuping: i % 20 < 3 ? -1 : 0 }, s);
     }),
     // Mengetuk kaca layar dari dalam: telapaknya ke arah penonton.
     ketokLayar: lakon(16, 1, (i, s) => {
@@ -462,6 +472,32 @@ exports.LAKON = {
             const x = 19 - 10 * Math.cos((2 * Math.PI * i) / 48);
             return (0, rangka_1.tambah)((0, gerak_1.bola)(x, (x - 9) / 7.5, 1, 12), [x - (i < 24 ? 13 : -9), 18, i % 4 < 2 ? DEBU_KECIL : ['l..l', '.ll.']]);
         } },
+    // ---------- permainan (lihat games.ts) ----------
+    // Membawa bola pulang di mulutnya.
+    bawaBola: melangkah(1, (b, i) => (0, rangka_1.tambah)(b, [31, 11 - (i % 4 < 2 ? 0 : 1), gerak_1.BOLA[0]], [2 - (i % 3), 17, DEBU_KECIL])),
+    // Mengendap ke titik laser: badan rendah, pantatnya goyang.
+    intaiLaser: melangkah(2, (b, i) => langkahGaya(b, 1, false, i % 4 < 2 ? 2 : 3)),
+    // Bola datang melambung, dia lompat dan menangkapnya di udara.
+    tangkepBola: lakon(26, 1, (i, s) => {
+        const naik = (0, gerak_1.di)([0, 0, 0, 0, 0, -1, -2, -2, -2, -2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i);
+        const u = fase(i, 4, 8, 10, 14);
+        const peluk = i > 13;
+        const b = (0, rangka_1.rakit)({ naik, hy: i < 5 ? 3 : i === 11 || i === 12 ? 2 : 0, kiri: peluk ? [11, 16] : u ? antara([7, 17], [9, 5], u) : undefined, kanan: peluk ? [18, 16] : u ? antara([22, 17], [20, 5], u) : undefined, mata: i < 11 ? 'atas' : 'senang', mulut: i < 11 ? 'biasa' : 'lebar', kuping: i < 5 ? 1 : -1 }, s);
+        const [x, y] = i < 8 ? antara([40, -4], [13, 0], i / 8) : i < 14 ? antara([13, 0], [12, 14], (i - 8) / 6) : [12, 14];
+        return (0, gerak_1.tanda)(s, b, [x, y, gerak_1.BOLA[(i >> 1) % 2]], ...(peluk ? [[4, i % 6 < 3 ? 0 : 1, gerak_1.BINTANG], [31, i % 6 < 3 ? 1 : 0, gerak_1.BINTANG]] : []));
+    }),
+    // Camilan jatuh dari atas, langsung masuk mulut.
+    tangkepCamilan: lakon(22, 1, (i, s) => {
+        const naik = (0, gerak_1.di)([0, 0, 0, 0, 0, -1, -2, -2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i);
+        const b = (0, rangka_1.rakit)({ naik, hy: i < 5 ? 3 : i === 9 ? 2 : 0, fy: i < 8 ? -1 : 0, mata: i < 8 ? 'atas' : 'senang', mulut: i < 4 ? 'biasa' : i < 8 ? 'lebar' : i % 4 < 2 ? 'kunyahKiri' : 'kunyahKanan', kuping: i < 5 ? 1 : -1, pipi: i > 8 }, s);
+        return (0, gerak_1.tanda)(s, b, ...(i < 6 ? [[10, -6 + i * 2, exports.IKAN]] : i < 14 ? [[3, 10, ['y..', '.y.']], [28, 10, ['..y', '.y.']]] : []));
+    }),
+    menang: lakon(24, 1, (i, s) => {
+        const y = (0, gerak_1.ayun)(i, 12, 1.5);
+        return (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ kiri: [3, 6 + y], kanan: [27, 6 - y], hy: i % 6 < 3 ? 1 : 0, mata: 'senang', mulut: 'lebar', pipi: true }, s), [10, 1 + (i % 6 < 3 ? 1 : 0), ['y..y..y', 'yyyyyyy', 'yryyyry']], [33, i % 8 < 4 ? 0 : 1, gerak_1.BINTANG], [36, i % 8 < 4 ? 5 : 4, gerak_1.BINTANG]);
+    }),
+    // Mengibarkan bendera putih.
+    kalah: lakon(24, 1, (i, s) => (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ hy: 3, kuping: 2, mata: i === 12 || i === 13 ? 'tutup' : 'bawah', alis: 'sedih', mulut: 'manyun', kanan: [27, 13] }, s), [27, 1, Array.from({ length: 11 }, () => 'e')], [28, 1, i % 8 < 4 ? ['wwwwww..', 'wwwwwwww', 'wwwwwwww', '..wwwwww'] : ['..wwwwww', 'wwwwwwww', 'wwwwwwww', 'wwwwww..']])),
     // Muncul mendadak dari bawah: BA!
     nongol: lakon(30, 1, (i, s) => {
         const turun = (0, gerak_1.di)([10, 12, 13, 13, 12, 8, 4, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 6, 8, 9], i);
@@ -472,6 +508,6 @@ exports.LAKON = {
     }),
 };
 // Kejadian sekali jadi: dimainkan satu putaran, lalu dia duduk biasa walau masih ada sisa waktu (diatur di panggung.ts).
-exports.SEKALI = new Set(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi']);
+exports.SEKALI = new Set(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi', 'tangkepBola', 'tangkepCamilan']);
 const adaLakon = (n) => Object.hasOwn(exports.LAKON, n);
 exports.adaLakon = adaLakon;

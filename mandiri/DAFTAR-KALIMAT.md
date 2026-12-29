@@ -12192,6 +12192,318 @@ English:
 
 - it is on, but you can not see the sky from here. type: go to the rooftop. or widen the window
 
+### main-bola-mulai
+
+- siap. lempar yang jauh, bos
+- oke. gua lari kalo bolanya sopan
+- lempar. jangan pura-pura doang
+
+English:
+
+- ready. throw it far, boss
+- okay. i run if the ball is polite
+- throw it. no fake throws
+
+### main-bola-dapet
+
+- nih bolanya. lagi?
+- dapet. bolanya basah dikit. lagi?
+- gampang. lagi, bos?
+- udah gua balikin. kerja gua apa coba. lagi?
+
+English:
+
+- here is your ball. again?
+- got it. slightly wet. again?
+- easy. again, boss?
+- delivered. do i get paid? again?
+
+### main-bola-udara
+
+- hap. di udara, liat ga? lagi?
+- ga pake lari. efisien. lagi?
+
+English:
+
+- caught it mid-air. saw that? again?
+- no running needed. efficient. again?
+
+### main-bola-lolos
+
+- bolanya curang. lagi?
+- itu angin. bukan gua. lagi?
+
+English:
+
+- the ball cheated. again?
+- that was the wind. not me. again?
+
+### main-bola-skor
+
+- {n} dapet, {m} lolos. gua catet yang dapet doang
+
+English:
+
+- {n} caught, {m} missed. i only count the first one
+
+### main-bola-hitung
+
+- udah {n} kali gua ambilin. lu itung juga kan? lagi?
+
+English:
+
+- that is {n} times now. are you counting too? again?
+
+### main-umpet-mulai
+
+- tutup mata, bos. gua ngumpet
+- itung sampe sepuluh. jangan ngintip
+
+English:
+
+- close your eyes, boss. i am hiding
+- count to ten. no peeking
+
+### main-umpet-siap
+
+- udah. {x}. gua di balik mana?
+- cari gua. {x}?
+
+English:
+
+- ready. {x}. which one am i behind?
+- find me. {x}?
+
+### main-umpet-salah
+
+- bukan situ. sekali lagi
+- dingin, bos. satu lagi
+
+English:
+
+- not there. one more try
+- cold, boss. one more
+
+### main-umpet-bukan
+
+- itu ga ada di sini. {x}?
+
+English:
+
+- there is none here. {x}?
+
+### main-umpet-ketemu
+
+- ketemu deh. ekor gua keliatan ya?
+- yaah. lu ngintip kan. lagi?
+
+English:
+
+- you found me. was it the tail?
+- aw. you peeked, right? again?
+
+### main-umpet-menang
+
+- gua di sini dari tadi, bos. lagi?
+- menang. gua emang ahli ga keliatan. lagi?
+
+English:
+
+- i was here all along, boss. again?
+- i win. being unseen is my job. again?
+
+### main-umpet-lama
+
+- kelamaan. kaki gua kesemutan
+
+English:
+
+- you took forever. my leg fell asleep
+
+### main-umpet-skor
+
+- lu ketemu {n}, gua menang {m}
+
+English:
+
+- you found me {n} times, i won {m}
+
+### main-laser-mulai
+
+- mana titiknya
+- titik merah itu urusan pribadi
+
+English:
+
+- where is the dot
+- that red dot is personal
+
+### main-laser-habis
+
+- tadi di sini. sumpah
+- dia kabur. minggu depan gua dapet
+
+English:
+
+- it was right here. i swear
+- it got away. i will have it next week
+
+### main-camilan-mulai
+
+- jatuhin aja. gua siap
+- camilan? gua udah di posisi
+
+English:
+
+- just drop it. i am ready
+- a treat? i am in position
+
+### main-camilan-habis
+
+- enak. itu pembukanya kan?
+- makasih. catet, gua belum makan
+- lumayan. ada yang lebih gede?
+
+English:
+
+- nice. that was the starter, right?
+- thanks. for the record, i have not eaten
+- not bad. got a bigger one?
+
+### main-capek
+
+- tenaga gua tinggal {n}%. nanti ya
+- capek, bos. lu aja yang lari, gua liatin
+
+English:
+
+- i am at {n}%. later
+- too tired, boss. you run, i will watch
+
+### main-udahan
+
+- oke. gua juga udah capek menang
+- sip. istirahat itu olahraga juga
+
+English:
+
+- okay. winning is tiring anyway
+- fine. resting is a sport too
+
+### main-sempit
+
+- layarnya kesempitan. lebarin dulu, bos
+
+English:
+
+- this window is too small. make it wider, boss
+
+### main-ajak-ball
+
+- ada bola tuh. mau lempar?
+- gua lagi mau lari. langka. lempar bola?
+
+English:
+
+- there is a ball. want to throw it?
+- i feel like running. rare. throw the ball?
+
+### main-ajak-hide
+
+- petak umpet yuk. gua yang ngumpet
+
+English:
+
+- hide and seek? i do the hiding
+
+### main-ajak-laser
+
+- punya laser ga? gua lagi galak
+
+English:
+
+- got a laser? i feel fierce
+
+### main-cuma-desktop
+
+- itu cuma bisa di desktop. ajak gua ke sana dulu
+
+English:
+
+- that only works on the desktop. take me there first
+
+### tanya-out
+
+- maksud lu gua main ke desktop?
+
+English:
+
+- you mean i should go play on the desktop?
+
+### tanya-home
+
+- maksud lu gua pulang ke terminal?
+
+English:
+
+- you mean i should go home to the terminal?
+
+### tanya-ball
+
+- maksud lu main lempar bola?
+
+English:
+
+- you mean play ball?
+
+### tanya-hide
+
+- maksud lu main petak umpet?
+
+English:
+
+- you mean play hide and seek?
+
+### tanya-laser
+
+- maksud lu main laser?
+
+English:
+
+- you mean play with the laser?
+
+### tanya-treat
+
+- maksud lu gua dikasih camilan?
+
+English:
+
+- you mean i get a treat?
+
+### tanya-still
+
+- maksud lu gua diem dulu?
+
+English:
+
+- you mean i should stay still?
+
+### tanya-play
+
+- maksud lu gua boleh main lagi?
+
+English:
+
+- you mean i can play again?
+
+### tanya-zoomies
+
+- maksud lu gua lari-lari di sini?
+
+English:
+
+- you mean i should run around here?
+
 ## Tambahan
 
 
@@ -13796,7 +14108,7 @@ English:
 | which ship famously sank on its first voyage in 1912? | titanic; the titanic; rms titanic | there was an iceberg |
 | a manul is also called whose cat? | pallas; pallas cat; pallass cat | a naturalist, starts with p |
 
-## Celetukan (724 kalimat)
+## Celetukan (814 kalimat)
 
 | Indonesia | English |
 | --- | --- |
@@ -14524,3 +14836,93 @@ English:
 | *melambai* "cabut dulu" | *waves* "i'm off" |
 | "dadah, bos" | "bye, boss" |
 | "gua ngumpet ya" | "going into hiding" |
+| *melambai* "main dulu, bos" | *waves* "out to play, boss" |
+| *pemanasan* "gua keluar bentar ya" | *warms up* "going out for a bit" |
+| *nyengir* "jaga rumah, bos" | *grins* "watch the house, boss" |
+| *ngos-ngosan* "pulang. luar berisik" | *pants* "back. too loud out there" |
+| *ngulet* "rumah. akhirnya" | *stretches* "home. finally" |
+| *selonjoran* "cukup. sosial gua abis" | *lounges* "enough. i'm out of social" |
+| *ngangkat bahu* "alex desktop belum dipasang. gua di sini aja" | *shrugs* "alex desktop is not installed. i'll stay here" |
+| *selonjoran* "kasur mah buat pajangan" | *lounges* "the bed is just decor" |
+| "kasur itu kantor gua" | "the bed is my office" |
+| *selimutan* "5 menit. jam siapa?" | *blanket* "5 min. whose clock?" |
+| *nyodorin bantal* "rapat rebahan" | *hands pillow* "nap meeting" |
+| *ngumpetin snack* "ga ada apa2" | *hides something* "nothing here" |
+| *gepeng* "karpet gua, jangan injek" | *flops* "my rug. no shoes" |
+| *masuk kardus* "kamar dalam kamar" | *squeezes in* "a room in a room" |
+| *ngelamun* "mimpi, tapi melek" | *daydreams* "dreaming, eyes open" |
+| *guling* "beresin kasur itu mitos" | *rolls* "made beds are a myth" |
+| *nengok jendela* "silau. tutup aja" | *checks window* "too bright. nope" |
+| *nguap* "siang2 di kasur. sah" | *yawns* "bed at noon. legal" |
+| *merem* "lampunya lu aja" | *closes eyes* "you get the lights" |
+| *matiin lampu* "bos juga, tidur" | *lights off* "you too, boss" |
+| *meringkuk* "mode hemat daya" | *curls up* "low power mode" |
+| *denger hujan* "lullaby gratis" | *listens* "rain. free lullaby" |
+| *selimutan* "hujan. libur resmi" | *blanket* "rain. official holiday" |
+| *nengok jendela* "hujan. mager sah" | *checks window* "rain. i stay in" |
+| *selimutan* "gua ga takut. dingin" | *blanket* "not scared. just cold" |
+| *guling* "rumput > kasur" | *rolls* "grass > bed" |
+| *gegulingan* "mandi rumput ini" | *rolls* "it's a grass bath" |
+| *guling* "gatel dikit, worth it" | *rolls* "itchy. worth it" |
+| *ngendus bunga* "wangi. bukan pika" | *sniffs* "nice. not pika though" |
+| *ngincer semut* "jalan lu miring" | *aims at ant* "you walk crooked" |
+| *nyender pohon* "sinyalnya enak sini" | *leans on tree* "good signal here" |
+| *kunyah rumput* "kurang garam" | *chews grass* "needs salt" |
+| *nendang bola* "rumputnya offside" | *kicks* "the grass was offside" |
+| *berjemur* "gua panel surya" | *sunbathes* "i'm a solar panel" |
+| *kupu-kupu* "woi, idung bukan parkiran" | *butterfly* "my nose isn't parking" |
+| *telentang* "awannya mirip pika" | *belly up* "that cloud is a pika" |
+| *ngitung burung* "tujuh. ga ada kurir" | *birds* "seven. no courier" |
+| *denger jangkrik* "band indie, gratis" | *listens* "crickets. free indie gig" |
+| *ngincer kunang2* "lampu kok terbang" | *aims* "since when do lamps fly" |
+| *liat bulan* "lampu taman gede amat" | *moon* "huge garden lamp" |
+| *merinding* "rumput basah. ogah guling" | *shivers* "wet grass. not rolling" |
+| *masuk kardus* "ini payung riset gua" | *squeezes in* "box. my umbrella R&D" |
+| *manyun* "siapa nyiram taman?" | *pouts* "who left the tap on?" |
+| *slurp* "mandi, ga sengaja" | *licks* "accidental shower" |
+| "paw gua becek. salah lu" | "soggy paws. your fault" |
+| *tutup kuping* "langit lagi debat" | *covers ears* "the sky is arguing" |
+| *panik* "itu blitz siapa?!" | *panic* "whose flash was that?!" |
+| *ngoding* "compile pake feeling" | *types* "compiling by vibes" |
+| *sok sibuk* "bug lu gua pindahin" | *types* "moved your bug. enjoy" |
+| *ngoding* "test itu buat manusia" | *types* "tests are for humans" |
+| *ngoding* "O(log n). eh, meong" | *types* "O(log n). uh, meow" |
+| *ngoding* "beres dari tadi. ssst" | *types* "done hours ago. shh" |
+| *ngetik* "asdfgh. deep work" | *types* "asdfgh. deep work" |
+| *ngoding* "jangan liat, masih beta" | *types* "don't look, it's beta" |
+| *jaga keyboard* "enter punya gua" | *guards keyboard* "enter is mine" |
+| *geser gelas* "meja lu kepenuhan" | *pushes glass* "desk was too full" |
+| *beresin kertas* "penting. kosong sih" | *tidies* "vital papers. all blank" |
+| *garuk* "siapa nulis ini? oh, gua" | *scratches* "who wrote this? oh. me" |
+| *pura2 mikir* "rapatnya bisa chat" | *thinks* "this could be a chat" |
+| *ngecap absen* "masuk. lembur" | *stamps* "in. overtime" |
+| *ngoding* "meeting? gua lagi fokus" | *types* "meeting? i'm in focus" |
+| *ngoding* "lembur itu pilihan. salah" | *types* "overtime is a choice. bad" |
+| *kucek mata* "layar lu silau, bos" | *rubs eyes* "bright screen, boss" |
+| *ngantuk* "commit besok aja" | *dozes* "commit tomorrow" |
+| *denger hujan* "white noise premium" | *listens* "rain. premium noise" |
+| *ngoding* "hujan. alesan ga pulang" | *types* "rain. can't go home now" |
+| *jaga keyboard* "petir. save dulu" | *guards keyboard* "thunder. save now" |
+| *ngelamun* "gedung itu gua beli. nanti" | *daydreams* "i'll buy that tower. later" |
+| *pose* "skyline, gua. sempurna" | *poses* "skyline, me. perfect" |
+| *ngintip jemuran* "kaos lu kering?" | *peeks* "is your shirt dry?" |
+| *natap* "macet dari sini lucu" | *stares* "traffic's cute from here" |
+| "kota segede ini, pikanya mana" | "big city. zero pika" |
+| *berjemur* "kasur plus matahari" | *sunbathes* "bed with a sun on it" |
+| *liat burung* "parkir liar tuh" | *birds* "illegal parking" |
+| *kipas-kipas* "panas. males turun" | *fans* "hot. too lazy to leave" |
+| *liat bintang* "itu rasi pika. sumpah" | *stargazes* "that's the pika sign" |
+| *liat bintang* "ada yg jatoh. minta pika" | *stargazes* "one fell. i wished pika" |
+| *liat bintang* "udah tua. sama kok" | *stargazes* "old light. same" |
+| *liat bulan* "384.400 km. kira2" | *moon* "384,400 km. roughly" |
+| *telentang* "planetarium gratis" | *belly up* "free planetarium" |
+| *ngitung lampu kota* "1204. ulang ah" | *counts* "1204 city lights. again" |
+| *celingukan* "bintangnya neduh ya" | *looks around* "stars took cover" |
+| *merinding* "atapnya bocor. oh iya" | *shivers* "roof leaks. oh. right" |
+| *masuk kardus* "atap buat atap" | *squeezes in* "a roof for my roof" |
+| *ngelirik jemuran* "bodo amat" | *glances* "laundry. not my problem" |
+| *tutup kuping* "cari antena lain" | *covers ears* "find another antenna" |
+| *panik* "turun yuk. ini serius" | *panic* "let's go down. for real" |
+| *guling* "basah woi! terlanjur" | *rolls* "it's wet! too late now" |
+| *guling* "becek! salah siapa nih" | *rolls* "soggy! who did this" |
+| *gelinding* "hujan. nyesel gua" | *rolls away* "in the rain. regret" |

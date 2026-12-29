@@ -37,6 +37,7 @@ import { GERAK_EN, HATI_EN, PILIHAN, TEKS, kenali, pilihBahasa, terjemah } from 
 import type { Bahasa, Pilihan } from './bahasa'
 import { BAWAAN, KENALAN } from './kenalan'
 import { ALAMAT_VERSI, KABAR_UPDATE, VERSI, lebihBaru, versiDari } from './versi'
+import { copyCommand, flavour, listen } from './mimic'
 import { adaLakon } from './lakon'
 import type { NamaLakon } from './lakon'
 import { DASAR, pentas, pilihLakon, sesuaiTempat } from './panggung'
@@ -596,7 +597,7 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
   await ngomong($, berbobot(tanya) ? sembarang(MIKIR) : '', 20_000)
   const riwayat = obrolan.length ? `Earlier chat:\n${obrolan.join('\n')}\n\n` : ''
   const hasil = await $.model
-    .complete({ model: 'haiku', system: perintah(undi(Math.random), await $.clock.now(), hatiPaksa, bahasa, false, pemilik), prompt: `${konteksBerita(berita, await $.clock.now())}${riwayat}${pemilik.nama || (bahasa === 'en' ? 'Boss' : 'Bos')}: ${tanya}`, maxTokens: 120, timeoutMs: 15_000 })
+    .complete({ model: 'haiku', system: perintah(undi(Math.random), await $.clock.now(), hatiPaksa, bahasa, false, pemilik, await flavour($, riwayat + tanya)), prompt: `${konteksBerita(berita, await $.clock.now())}${riwayat}${pemilik.nama || (bahasa === 'en' ? 'Boss' : 'Bos')}: ${tanya}`, maxTokens: 120, timeoutMs: 15_000 })
     .catch(() => null) // model diblokir atau ditolak
   if (nomor !== nomorTanya) return
   const ke = hasil?.isAnswered ? tandaPindah(hasil.text) : null
@@ -617,7 +618,7 @@ async function ngobrol($: EngineInterface, pesan: string, jauh: number): Promise
   const riwayat = obrolan.length ? `Earlier chat:\n${obrolan.join('\n')}\n\n` : ''
   const kini = await $.clock.now()
   const hasil = await $.model
-    .complete({ model: 'haiku', system: perintah(undi(Math.random), kini, hatiPaksa, bahasa, true, pemilik), prompt: `${konteksBerita(berita, kini)}${riwayat}${pemilik.nama || (bahasa === 'en' ? 'Boss' : 'Bos')}: ${pesan}`, maxTokens: 350, timeoutMs: 20_000 })
+    .complete({ model: 'haiku', system: perintah(undi(Math.random), kini, hatiPaksa, bahasa, true, pemilik, await flavour($, riwayat + pesan)), prompt: `${konteksBerita(berita, kini)}${riwayat}${pemilik.nama || (bahasa === 'en' ? 'Boss' : 'Bos')}: ${pesan}`, maxTokens: 350, timeoutMs: 20_000 })
     .catch(() => null)
   const ke = hasil?.isAnswered ? tandaPindah(hasil.text) : null
   if (ke) {
@@ -780,6 +781,7 @@ export const register: Register = on => {
     const pesan = e.args.trim()
     if (!pesan) return { text: await modeNgobrol($, !(await read($, ngobrolTerus))) }
     if (UDAHAN.test(pesan)) return { text: await modeNgobrol($, false) }
+    void listen($, pesan).catch(() => {})
     return { text: await ngobrol($, pesan, jauhTerminal) }
   })
 
@@ -787,6 +789,7 @@ export const register: Register = on => {
     const pesan = e.args.trim()
     if (!pesan) return { text: await modeNgobrol($, !(await read($, ngobrolTerus))) }
     if (UDAHAN.test(pesan)) return { text: await modeNgobrol($, false) }
+    void listen($, pesan).catch(() => {})
     return { text: await ngobrol($, pesan, jauhTerminal) }
   })
 
@@ -825,6 +828,8 @@ export const register: Register = on => {
       }
       return { text: teks.mood(hatiPaksa ?? hatiHari(await $.clock.now())) }
     }
+    // `/manul copy [on|off|clear]`: niru gaya yang punya, lihat mimic.ts.
+    if (perintahnya === 'copy') return { text: await copyCommand($, nama, bahasa === 'en') }
     // `/manul energi`: intip energy bar, buat terminal yang tidak bisa hover.
     if (perintahnya === 'energi' || perintahnya === 'energy') {
       await tampilkan($, true)
@@ -960,6 +965,7 @@ export const register: Register = on => {
         return { drop: bahasa === 'en' ? 'Alexander will remember.' : 'Alexander inget.' }
       }
     }
+    if (polos) void listen($, e.text).catch(() => {}) // mini-me: tidak ditunggu, promptnya tidak berubah
     // Mode ngobrol: ketikan biasa buat Alex, tidak sampai ke Claude.
     if (polos && (await read($, ngobrolTerus))) {
       const pesan = e.text

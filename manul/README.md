@@ -68,6 +68,7 @@ These need his name. Freer sentences work too, such as `lex keep me company` or 
 - `lex gelinding` or `/manul gelinding`: he rolls, bonks the screen edge, complains, and carries on. `/manul tail` and `/manul bonk` are his other mishaps.
 - Hover over him (or `/manul energy`) to see his energy bar. While he sleeps it refills.
 - `/manul news`: he reads headlines (Antara, BBC) and jokes about them, politics included. On by default: every 3 hours while you are active it uses one Haiku call. Topics: `campur`, `lokal`, `bola`, `teknologi`, `sains`; `/manul news off` stops it.
+- `/manul copy`: he can pick up a little of your style: slang, humour, temper, habits, interests. Off until you type `/manul copy on`. `/manul copy off` stops it, `/manul copy` shows what he learned, `/manul copy clear` erases it.
 - `/manul mood`: today's mood. It changes daily: normal, lazy, clingy, cheerful, grumpy.
 - `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll, flip.
 - He watches how work goes: passing tests get a dance, three failures in a row get some company, commits get a stamp. Long turns make him check the clock and doze off.
@@ -82,6 +83,7 @@ These need his name. Freer sentences work too, such as `lex keep me company` or 
 - To react to work he looks at whether a command passed or failed. Commands and their output are never saved.
 - Your name and what he calls you are stored on your computer. They are sent along with your chat messages to Haiku, so leave them out if you mind.
 - Each question or free-form request uses one Haiku model call from your own account.
+- With `/manul copy on` he reads what you type to him and to Claude. After 15 or more messages, at most once every 6 hours, those messages go to Haiku on your account. Code, links, paths, numbers, and most names are removed first, as are long messages and ones on health, money, or feelings that he recognises. Only words from a fixed list are saved, in `~/.claude/alex-character.txt`. Your messages are never saved. He drops the style for serious topics.
 - About 40% of his answers are wrong on purpose. Don't take his word for anything.
 - He records the hours you use Claude Code (numbers only, stored on your computer) so his greetings fit.
 - When a session opens he reads your device's language setting (`AppleLocale` on macOS, `LANG` and friends elsewhere). It is not sent anywhere.

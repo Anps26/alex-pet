@@ -68,6 +68,7 @@ Kalimat bebas juga bisa, misalnya `lex temenin gua dong` atau `lex ganggu banget
 - `lex gelinding` atau `/manul gelinding`: dia meluncur, kejedot pinggir layar, ngedumel, lalu lanjut. `/manul injak` dan `/manul kepentok` kesialan lainnya.
 - Arahkan kursor ke dia (atau `/manul energi`) untuk melihat energy bar. Waktu tidur isinya bertambah.
 - `/manul berita`: dia baca judul berita (Antara, BBC) dan menyindirnya, termasuk politik. Sudah nyala dari awal: tiap 3 jam selagi kamu aktif memakai satu panggilan Haiku. Topik: `campur`, `lokal`, `bola`, `teknologi`, `sains`; `/manul berita mati` untuk menghentikan.
+- `/manul copy`: dia bisa meniru sedikit gayamu: slang, humor, watak, kebiasaan, minat. Mati sampai kamu ketik `/manul copy on`. `/manul copy off` menghentikan, `/manul copy` memperlihatkan yang sudah dia pelajari, `/manul copy clear` menghapusnya.
 - `/manul mood`: lihat moodnya hari ini. Tiap hari beda: biasa, males, caper, ceria, jutek.
 - `/manul gerak joget`: lihat satu animasi. Pilihannya: mikir, loncat, ngulet, bola, ngetik, joget, kaget, ngintip, kupu, kardus, kopi, selimut, guling, flip.
 - Dia ikut memantau kerjaanmu: tes lulus dirayakan, tiga kali gagal ditemani, commit dicap. Kalau Claude lama, dia ngecek jam lalu ketiduran.
@@ -82,6 +83,7 @@ Kalimat bebas juga bisa, misalnya `lex temenin gua dong` atau `lex ganggu banget
 - Supaya bisa menanggapi kerjaan, dia melihat perintahnya berhasil atau gagal. Perintah dan hasilnya tidak pernah disimpan.
 - Nama dan panggilanmu tersimpan di komputermu, dan ikut terkirim ke Haiku bersama pesan obrolanmu. Kalau keberatan, tidak usah diisi.
 - Tiap pertanyaan dan suruhan kalimat bebas memakai satu panggilan model Haiku dari akunmu sendiri.
+- Kalau `/manul copy on`, dia membaca yang kamu ketik ke dia dan ke Claude. Setelah 15 pesan atau lebih, paling sering sekali per 6 jam, pesan itu dikirim ke Haiku dari akunmu. Kode, link, path, angka, dan sebagian besar nama dibuang dulu, begitu juga pesan panjang dan pesan soal kesehatan, uang, atau perasaan yang dia kenali. Yang disimpan cuma kata dari daftar tetap, di `~/.claude/alex-character.txt`. Isi pesanmu tidak pernah disimpan. Untuk topik serius, gaya itu tidak dipakai.
 - Sekitar 40% jawabannya sengaja salah. Jangan dipercaya mentah-mentah.
 - Pet ini mencatat jam kamu memakai Claude Code (angka saja, tersimpan di komputermu) supaya sapaannya pas.
 - Waktu sesi dibuka, dia membaca pengaturan bahasa perangkat (`AppleLocale` di macOS, `LANG` dan sejenisnya di tempat lain). Tidak dikirim ke mana-mana.

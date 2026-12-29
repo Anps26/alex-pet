@@ -804,6 +804,250 @@ e *ears up* rain sounds. perfect for lying down
 ? =cuaca-polos
 i jadi sih, tapi langitnya ga keliatan dari sini. ketik: ke atap. atau lebarin jendelanya
 e it is on, but you can not see the sky from here. type: go to the rooftop. or widen the window
+
+# main-bola-mulai
+? =main-bola-mulai
+! lurus
+i siap. lempar yang jauh, bos
+i oke. gua lari kalo bolanya sopan
+i lempar. jangan pura-pura doang
+e ready. throw it far, boss
+e okay. i run if the ball is polite
+e throw it. no fake throws
+
+# main-bola-dapet
+? =main-bola-dapet
+! lurus
+i nih bolanya. lagi?
+i dapet. bolanya basah dikit. lagi?
+i gampang. lagi, bos?
+i udah gua balikin. kerja gua apa coba. lagi?
+e here is your ball. again?
+e got it. slightly wet. again?
+e easy. again, boss?
+e delivered. do i get paid? again?
+
+# main-bola-udara
+? =main-bola-udara
+! lurus
+i hap. di udara, liat ga? lagi?
+i ga pake lari. efisien. lagi?
+e caught it mid-air. saw that? again?
+e no running needed. efficient. again?
+
+# main-bola-lolos
+? =main-bola-lolos
+! lurus
+i bolanya curang. lagi?
+i itu angin. bukan gua. lagi?
+e the ball cheated. again?
+e that was the wind. not me. again?
+
+# main-bola-skor
+? =main-bola-skor
+! lurus
+i {n} dapet, {m} lolos. gua catet yang dapet doang
+e {n} caught, {m} missed. i only count the first one
+
+# main-bola-hitung
+? =main-bola-hitung
+! lurus
+i udah {n} kali gua ambilin. lu itung juga kan? lagi?
+e that is {n} times now. are you counting too? again?
+
+# main-umpet-mulai
+? =main-umpet-mulai
+! lurus
+i tutup mata, bos. gua ngumpet
+i itung sampe sepuluh. jangan ngintip
+e close your eyes, boss. i am hiding
+e count to ten. no peeking
+
+# main-umpet-siap
+? =main-umpet-siap
+! lurus
+i udah. {x}. gua di balik mana?
+i cari gua. {x}?
+e ready. {x}. which one am i behind?
+e find me. {x}?
+
+# main-umpet-salah
+? =main-umpet-salah
+! lurus
+i bukan situ. sekali lagi
+i dingin, bos. satu lagi
+e not there. one more try
+e cold, boss. one more
+
+# main-umpet-bukan
+? =main-umpet-bukan
+! lurus
+i itu ga ada di sini. {x}?
+e there is none here. {x}?
+
+# main-umpet-ketemu
+? =main-umpet-ketemu
+! lurus
+i ketemu deh. ekor gua keliatan ya?
+i yaah. lu ngintip kan. lagi?
+e you found me. was it the tail?
+e aw. you peeked, right? again?
+
+# main-umpet-menang
+? =main-umpet-menang
+! lurus
+i gua di sini dari tadi, bos. lagi?
+i menang. gua emang ahli ga keliatan. lagi?
+e i was here all along, boss. again?
+e i win. being unseen is my job. again?
+
+# main-umpet-lama
+? =main-umpet-lama
+! lurus
+i kelamaan. kaki gua kesemutan
+e you took forever. my leg fell asleep
+
+# main-umpet-skor
+? =main-umpet-skor
+! lurus
+i lu ketemu {n}, gua menang {m}
+e you found me {n} times, i won {m}
+
+# main-laser-mulai
+? =main-laser-mulai
+! lurus
+i mana titiknya
+i titik merah itu urusan pribadi
+e where is the dot
+e that red dot is personal
+
+# main-laser-habis
+? =main-laser-habis
+! lurus
+i tadi di sini. sumpah
+i dia kabur. minggu depan gua dapet
+e it was right here. i swear
+e it got away. i will have it next week
+
+# main-camilan-mulai
+? =main-camilan-mulai
+! lurus
+i jatuhin aja. gua siap
+i camilan? gua udah di posisi
+e just drop it. i am ready
+e a treat? i am in position
+
+# main-camilan-habis
+? =main-camilan-habis
+! lurus
+i enak. itu pembukanya kan?
+i makasih. catet, gua belum makan
+i lumayan. ada yang lebih gede?
+e nice. that was the starter, right?
+e thanks. for the record, i have not eaten
+e not bad. got a bigger one?
+
+# main-capek
+? =main-capek
+! lurus
+i tenaga gua tinggal {n}%. nanti ya
+i capek, bos. lu aja yang lari, gua liatin
+e i am at {n}%. later
+e too tired, boss. you run, i will watch
+
+# main-udahan
+? =main-udahan
+! lurus
+i oke. gua juga udah capek menang
+i sip. istirahat itu olahraga juga
+e okay. winning is tiring anyway
+e fine. resting is a sport too
+
+# main-sempit
+? =main-sempit
+! lurus
+i layarnya kesempitan. lebarin dulu, bos
+e this window is too small. make it wider, boss
+
+# main-ajak-ball
+? =main-ajak-ball
+! lurus
+i ada bola tuh. mau lempar?
+i gua lagi mau lari. langka. lempar bola?
+e there is a ball. want to throw it?
+e i feel like running. rare. throw the ball?
+
+# main-ajak-hide
+? =main-ajak-hide
+! lurus
+i petak umpet yuk. gua yang ngumpet
+e hide and seek? i do the hiding
+
+# main-ajak-laser
+? =main-ajak-laser
+! lurus
+i punya laser ga? gua lagi galak
+e got a laser? i feel fierce
+
+# main-cuma-desktop
+? =main-cuma-desktop
+! lurus
+i itu cuma bisa di desktop. ajak gua ke sana dulu
+e that only works on the desktop. take me there first
+
+# tanya-out
+? =tanya-out
+! lurus
+i maksud lu gua main ke desktop?
+e you mean i should go play on the desktop?
+
+# tanya-home
+? =tanya-home
+! lurus
+i maksud lu gua pulang ke terminal?
+e you mean i should go home to the terminal?
+
+# tanya-ball
+? =tanya-ball
+! lurus
+i maksud lu main lempar bola?
+e you mean play ball?
+
+# tanya-hide
+? =tanya-hide
+! lurus
+i maksud lu main petak umpet?
+e you mean play hide and seek?
+
+# tanya-laser
+? =tanya-laser
+! lurus
+i maksud lu main laser?
+e you mean play with the laser?
+
+# tanya-treat
+? =tanya-treat
+! lurus
+i maksud lu gua dikasih camilan?
+e you mean i get a treat?
+
+# tanya-still
+? =tanya-still
+! lurus
+i maksud lu gua diem dulu?
+e you mean i should stay still?
+
+# tanya-play
+? =tanya-play
+! lurus
+i maksud lu gua boleh main lagi?
+e you mean i can play again?
+
+# tanya-zoomies
+? =tanya-zoomies
+! lurus
+i maksud lu gua lari-lari di sini?
+e you mean i should run around here?
 `;
 // Topik kecil yang belum ada di file lain.
 exports.TAMBAHAN = `

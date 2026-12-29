@@ -13,6 +13,7 @@ exports.bercerita = bercerita;
 exports.bubar = bubar;
 exports.teruskan = teruskan;
 exports.mendekat = mendekat;
+exports.kegiatanTempat = kegiatanTempat;
 exports.jalanSantai = jalanSantai;
 exports.pilih = pilih;
 exports.salam = salam;
@@ -33,6 +34,7 @@ const durasi_1 = require("./durasi");
 Object.defineProperty(exports, "DETIK", { enumerable: true, get: function () { return durasi_1.DETIK; } });
 const aksi_1 = require("./aksi");
 const panggung_1 = require("./panggung");
+const tempat_1 = require("./tempat");
 const tanggal_1 = require("./tanggal");
 const ucapan_1 = require("./ucapan");
 const DUDUK = durasi_1.DURASI.duduk[0]; // detik; duduk paling singkat
@@ -75,7 +77,7 @@ function mulai(k, aksi, detik, kata) {
     const baru = berkata({ ...k, ...TANPA_CERITA, aksi }, kata);
     const gerakan = baru.sisaPose ?? 0;
     const sisa = aksi === 'duduk' ? Math.max(detik * durasi_1.DETIK, gerakan && gerakan + 3 * durasi_1.DETIK) : detik * durasi_1.DETIK + gerakan;
-    return { ...baru, sisa, spesial: undefined, bengong: undefined, jedot: undefined, target: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-ucapan_1.INGAT) };
+    return { ...baru, sisa, spesial: undefined, bengong: undefined, jedot: undefined, target: undefined, rencana: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-ucapan_1.INGAT) };
 }
 // Kegiatan selain duduk dan jalan: lamanya dari tabel di durasi.ts.
 const berkegiatan = (k, aksi, kata, acak) => mulai(k, aksi, (0, durasi_1.lamaKegiatan)(aksi, acak) / durasi_1.DETIK, kata);
@@ -85,6 +87,8 @@ function khas(s, topik) {
 }
 // Kalimat untuk satu kegiatan: keadaan sekarang, jamnya, harinya, atau yang umum.
 function ucap(k, topik, s, acak) {
+    if (topik === 'guling' && (0, tempat_1.basah)(s.di))
+        return (0, ucapan_1.pilihKata)([{ bobot: 1, isi: ucapan_1.BASAH }], s.bagian, k.riwayat ?? [], acak);
     const tema = ucapan_1.HARIAN[s.hari];
     const umum = ucapan_1.UMUM;
     const hari = { bobot: 15, isi: tema[topik] };
@@ -99,7 +103,8 @@ function ucap(k, topik, s, acak) {
     if (s.dekat && (topik === 'sapa' || topik === 'santai' || topik === 'elus'))
         grup.push({ bobot: 8 * s.dekat, isi: ucapan_1.DEKAT.slice(0, s.dekat).flatMap(d => d[topik]) });
     const mood = khas(s, topik);
-    return (0, ucapan_1.pilihKata)(mood ? [{ bobot: 60, isi: mood }, ...grup] : grup, s.bagian, k.riwayat ?? [], acak);
+    const semua = mood ? [{ bobot: 60, isi: mood }, ...grup] : grup;
+    return (0, ucapan_1.pilihKata)(s.di ? semua.map(g => ({ ...g, isi: g.isi?.filter(x => (0, tempat_1.kataCocok)(x, s.di)) })) : semua, s.bagian, k.riwayat ?? [], acak);
 }
 // Tanpa buddy (`buddy === false`), kalimat yang menyebutnya tidak pernah dipilih.
 const tanpaBuddy = (isi, s) => (s.buddy === false ? isi.filter(x => !/sobat/i.test(String(x))) : isi);
@@ -175,7 +180,7 @@ const kataGelinding = (k, jenis, s, acak) => (0, ucapan_1.pilihKata)([{ bobot: 1
 // Gelinding satu arah, ke sisi yang lebih jauh, sampai kejedot. Sesudahnya lanjut kegiatan lain.
 function gelinding(k, s, acak, jauh) {
     const x = Math.min(k.x, jauh);
-    return { ...mulai({ ...k, x }, 'gelinding', 60, kataGelinding(k, 'mulai', s, acak)), kesal: undefined, tujuan: undefined, tengah: undefined, spesial: k.spesial, arah: x > jauh / 2 ? -1 : 1 };
+    return { ...mulai({ ...k, x }, 'gelinding', 60, (0, tempat_1.basah)(s.di) ? ucap(k, 'guling', s, acak) : kataGelinding(k, 'mulai', s, acak)), kesal: undefined, tujuan: undefined, tengah: undefined, spesial: k.spesial, arah: x > jauh / 2 ? -1 : 1 };
 }
 exports.LAJU_GELINDING = 4; // kolom per tik
 exports.LAMA_JEDOT = 18; // tik
@@ -195,7 +200,8 @@ function lanjutGelinding(k, s, acak, jauh) {
 // Tingkah iseng yang pantas saat ini. Joget lebih sering hari Jumat, kopi hanya pagi atau begadang.
 function tingkah(k, s, acak, jauh) {
     const ngopi = s.bagian === 'pagi' || s.situasi.includes('begadang');
-    const daftar = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? ['gelinding'] : []), ...(s.hari === 5 ? ['joget', 'joget'] : []), ...(ngopi ? ['kopi', 'kopi'] : [])];
+    const semua = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? ['gelinding'] : []), ...(s.hari === 5 ? ['joget', 'joget'] : []), ...(ngopi ? ['kopi', 'kopi'] : [])];
+    const daftar = semua.filter(n => (0, tempat_1.cocok)(n, s.di));
     const t = daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))];
     if (t === 'gelinding')
         return gelinding(k, s, acak, jauh);
@@ -203,7 +209,7 @@ function tingkah(k, s, acak, jauh) {
 }
 const tertidur = (k, s) => ({ ...k, ...TANPA_CERITA, aksi: 'tidur', sisa: 5 * 60 * durasi_1.DETIK, kata: 'z z Z', spesial: undefined, tampil: undefined, bengong: undefined, selimut: s.bagian === 'tengahMalam' || s.bagian === 'subuh' });
 // ---------- cerita dan momen ----------
-const keadaan = (k, s) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, dekat: s.dekat, energi: k.energi, lapar: k.lapar });
+const keadaan = (k, s) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, dekat: s.dekat, di: s.di, energi: k.energi, lapar: k.lapar });
 // Benar-benar menganggur: duduk, tidak sedang ngomong, bergerak, atau menunggu diklik.
 // Kejadian otomatis hanya boleh masuk di sini; kegiatan lain, apalagi tidur, tidak pernah dipotong.
 const menganggur = (k) => k.aksi === 'duduk' && k.tampil === 0 && !k.cerita && !k.pose && !k.kesal && !k.tujuan && k.spesial === undefined;
@@ -278,6 +284,24 @@ function mendekat(k, jauh) {
     const target = x > jauh / 2 ? Math.max(0, x - JARAK_ENAK) : Math.min(jauh, x + JARAK_ENAK);
     return { ...mulai({ ...k, x }, 'jalan', 1, ''), riwayat: k.riwayat, target, arah: target > x ? 1 : -1, tampil: 0 };
 }
+// ---------- menurut latarnya ----------
+const PELUANG_TEMPAT = 0.55;
+const GAYA_TEMPAT = ['guling', 'kupu', 'kardus', 'jilat', 'ngintip', 'nguap'];
+function lakukan(k, kata, acak) {
+    const nama = (0, aksi_1.lakonUntuk)(kata);
+    const gaya = GAYA_TEMPAT.find(g => g === nama);
+    return { ...(gaya ? berkegiatan(k, gaya, kata, acak) : mulai(k, 'duduk', DUDUK, kata)), iseng: batas(k.iseng - 15) };
+}
+// Satu kegiatan khas tempatnya. Mengetik di meja kerja: berjalan ke mejanya dulu.
+function kegiatanTempat(k, s, acak, jauh) {
+    if (!s.di)
+        return k;
+    const kata = (0, ucapan_1.pilihKata)((0, tempat_1.kataTempat)(s.di), s.bagian, k.riwayat ?? [], acak);
+    const [x, meja] = [Math.min(k.x, jauh), Math.min(jauh, s.di.meja ?? k.x)];
+    if ((0, aksi_1.lakonUntuk)(kata) !== 'ngetik' || Math.abs(x - meja) <= panggung_1.DEKAT_MEJA)
+        return lakukan(k, kata, acak);
+    return { ...mulai({ ...k, x }, 'jalan', 1, ''), riwayat: k.riwayat, target: meja, rencana: kata, arah: meja > x ? 1 : -1, tampil: 0 };
+}
 // Memilih kegiatan berikutnya setelah yang sekarang selesai.
 exports.PELUANG_PINDAH = 0.3;
 const JARAK_JALAN = 12; // kolom; ruang jalannya paling tidak dua kali ini
@@ -332,6 +356,8 @@ function pilih(k, s, acak, jauh) {
         if (nama)
             return bercerita(k, nama);
     }
+    if (s.di && acak() < PELUANG_TEMPAT)
+        return kegiatanTempat(k, s, acak, jauh);
     // Baru main kalau iseng, atau memang jamnya aktif.
     if (k.iseng > irama.iseng || (s.waktu === 'aktif' && acak() < 0.65)) {
         const r = acak();
@@ -415,6 +441,8 @@ function maju(lama, s, acak, jauh) {
         }
         if (baru.tujuan)
             return sampaiTujuan(baru, s, acak);
+        if (baru.rencana && s.di?.meja !== undefined)
+            return lakukan(baru, baru.rencana, acak);
         // Sampai di tempat pilihannya sendiri: duduk saja, tanpa komentar soal sobat.
         if (baru.target !== undefined)
             return { ...mulai(baru, 'duduk', DUDUK, ''), riwayat: baru.riwayat, tampil: 0 };

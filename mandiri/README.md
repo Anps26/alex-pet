@@ -22,9 +22,10 @@ Ketik lalu Enter. Semua ketikan ditujukan ke dia. Kalimat biasa cukup, tanda `/`
 | `gua mau cerita` | mendengarkan, lalu bertanya balik pelan-pelan |
 | `tebak-tebakan`, `kuis`, `tebak angka`, `suit`, `kasih jokes`, `pantun dong` | main dan menghibur |
 | `sini` / `sono` | nyamperin / minggir lalu bete |
+| `main bola`, `petak umpet`, `main laser`, `nih ikan buat lu` | main bareng: dia ambil bolanya, ngumpet di balik benda (tebak di mana), ngejar titik merah, nangkap camilan; `udahan` untuk berhenti |
 | `rebahan`, `guling`, `joget`, `ngulet`, `injak`, `kepentok`, `flip` | memperagakan |
 | `gelinding` | guling sampai kejedot pinggir layar |
-| `ke kamar`, `ke taman`, `ke meja kerja`, `ke atap` | pindah latar; `latar auto` ikut jam, `latar polos` tanpa latar |
+| `ke kamar`, `ke taman`, `ke meja kerja`, `ke atap` | pindah latar, dan tingkahnya ikut tempatnya: guling di rumput, pura-pura ngoding di meja kerja, lihat bintang di atap; `latar auto` ikut jam, `latar polos` tanpa latar |
 | `bikin hujan`, `hujan petir`, `stop hujan`, `kembang api dong` | cuaca buatan di latarnya; sesekali hujan sendiri, tidak mengikuti cuaca sungguhan |
 | `ingetin gua minum 1 jam lagi`, `ingetin jam 3 sore rapat`, `timer 25 menit` | dia datang dan menagih pada waktunya |
 | `pengingat`, `batalin pengingat 1`, `matiin bel` | daftar, pembatalan, dan suara pengingat |
@@ -35,6 +36,7 @@ Ketik lalu Enter. Semua ketikan ditujukan ke dia. Kalimat biasa cukup, tanda `/`
 | `nama gua Sam`, `panggil gua kapten`, `kenalan` | kasih tahu namamu dan mau dipanggil apa |
 | `tanggal 12-31 tahun baru` | hari yang dirayakan; `tanggal` melihat daftar, `hapus tanggal 12-31` menghapus |
 | `ulang tahun gua 20 mei` | latarnya dihias pada hari itu |
+| `ayo main ke desktop`, `pulang` | keluar main di layar, atau dipanggil balik ke terminal; butuh Alex versi desktop |
 | `bahasa inggris`, `bahasa indonesia`, `/lang auto` | ganti bahasa |
 | `list` | tampilkan semua yang dia bisa |
 | `keluar` | dia pamit dan berjalan keluar; Ctrl+C langsung tutup |
@@ -53,6 +55,16 @@ Pengingat hanya berbunyi selama Alex terbuka. Kalau dia ditutup atau komputernya
 
 Makin banyak hari kamu mengobrol dengannya, makin nempel dia, meski tetap males dan nyinyir (empat tingkat). Tingkatnya tidak pernah turun, dan lama tidak datang tidak dihukum. Tanggal 31 Desember dan 1 Januari latarnya dihias, malamnya ada kembang api. Semua itu berhenti selama obrolannya serius.
 
+### Kalimat bebas
+
+Perintah tidak harus persis. `udah malem pulang gih`, `lempar bolanya dong lex`, dan salah ketik kecil juga dia tangkap. Kalau ragu, dia tanya dulu ("maksud lu gua pulang ke terminal?") dan `iya` menjalankannya. Kalimat yang cuma bercerita, misalnya `kemarin gua main bola`, tetap dijawab sebagai obrolan. Dia lebih memilih tidak paham daripada salah jalan, jadi ada kalimat yang tidak ditangkap; `list` punya bentuk yang pasti.
+
+### Rumah dan desktop
+
+Kalau Alex versi desktop ada di komputer yang sama, terminal jadi rumahnya dan desktop tempat dia main. Dia cuma ada di satu tempat. Selama dia di luar, terminal menampilkan tempatnya yang kosong dengan tulisan "lagi main di luar", dan pengingat disampaikan di desktop. Membuka terminal memanggil dia pulang. Sesekali dia pindah sendiri, asal dua-duanya terbuka dan dia sudah 20 menit di tempat yang sama.
+
+Terminal mengenali versi desktop sesudah aplikasi itu pernah dibuka sekali (di paket Windows langsung dikenali). Tanpa versi desktop tidak ada yang berubah.
+
 ### Yang disimpan
 
 Semuanya di `~/.alex-pet.json` di komputermu (Windows: folder pengguna), tidak dikirim ke mana-mana:
@@ -61,13 +73,21 @@ Semuanya di `~/.alex-pet.json` di komputermu (Windows: folder pengguna), tidak d
 - isi dan waktu pengingat (dihapus sesudah disampaikan), serta jumlah hari mengobrol
 - cerita yang kamu ketik: potongan pendek (paling panjang sekitar 60 huruf), topik, nama yang disebut, perasaan, dan harinya. Paling banyak 30 cerita, dan hilang sendiri setelah 60 hari
 
+Kalau versi desktop terpasang, ada juga folder `~/.alex-pet-presence`: catatan kecil tentang dia sedang di mana, tanpa isi obrolan.
+
 Kalimat yang dikenali sebagai soal bahaya diri, kekerasan, kata sandi, PIN, dan sejenisnya tidak disimpan. Pengenalannya memakai kata kunci, jadi tetap jangan ketik rahasia di sini. Alex juga bukan layanan darurat: kalau lagi bahaya, hubungi 112 atau orang yang kamu percaya. Lihat isinya dengan `apa yang lu inget`. Hapus dengan `lupain itu` atau `lupain semua`. Awali dengan `jangan diinget ya` supaya satu cerita tidak dicatat, atau ketik `jangan simpen cerita` untuk mematikannya.
 
 ## English
 
 Run `node alex.js` (Node.js 18+). Or double-click `mulai.command` (Mac) / `mulai.bat` (Windows). Type `list` to see everything he can do. Plain sentences work, the `/` is optional: `how are you`, `capital of japan`, `17 x 6`, `i need to vent`, `riddle`, `come here`, `go away`, `roll`, `dance`, `go to the garden`, `background off`, `pet`, `tell me a story`, `my name is Sam`, `call me captain`, `date 12-31 new year`, `mood`, `speak english`, `quit`.
 
+**Games:** `play ball`, `hide and seek`, `play laser`, `here is a treat`; `stop` ends one. Commands do not have to be exact, small typos are fine, and he asks once when he is not sure (`yes` runs it).
+
 **Reminders:** `remind me to drink in 1 hour`, `remind me at 3pm to call mom`, `timer 25 minutes`, `reminders`, `cancel reminder 1`, `mute the bell`. They only go off while Alex is open; missed ones are announced the next time he starts. For medicine or anything important, set a phone alarm too. Repeating reminders are not supported.
+
+**Places:** what he says and does follows the scene, the weather and the hour: rolling in the grass (or complaining that it is wet), pretending to code at the desk, stargazing on the rooftop.
+
+**Home and desktop:** if the desktop version is on the same computer, the terminal is his home and the desktop is where he plays. `go play on the desktop` sends him out, `come home` calls him back, and opening the terminal calls him too. While he is out you see his empty place with "out playing", and the desktop announces the reminders. The terminal knows the desktop app once it has been opened one time (in the Windows package, right away). `~/.alex-pet-presence` holds a small note of where he is, no chat. Without the desktop version nothing changes.
 
 **Also new:** `how close are we` (he gets more attached over the days you talk, still lazy and sassy, and never drops back), `make it rain`, `thunderstorm`, `stop the rain`, `fireworks please`, `my birthday is may 20`. The scene is decorated on that day and on Dec 31 and Jan 1. The rain is made up, not your real weather.
 

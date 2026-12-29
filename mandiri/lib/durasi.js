@@ -23,7 +23,7 @@ exports.DURASI = {
 const JENIS = {
     selonjor: 'rebah', gepeng: 'rebah', telentang: 'rebah', meringkuk: 'rebah', tidur: 'rebah',
     kardus: 'betah', selimut: 'betah', selimutan: 'betah', jemur: 'betah',
-    diam: 'duduk', duduk: 'duduk', dudukManis: 'duduk', nyender: 'duduk', nyenderKanan: 'duduk', nyantai: 'duduk', roti: 'duduk', natap: 'duduk', ngetik: 'duduk', nunggu: 'duduk', jaga: 'duduk', jagaKibor: 'duduk',
+    diam: 'duduk', duduk: 'duduk', dudukManis: 'duduk', nyender: 'duduk', nyenderKanan: 'duduk', nyantai: 'duduk', roti: 'duduk', natap: 'duduk', ngetik: 'duduk', ngetikMeja: 'duduk', nunggu: 'duduk', jaga: 'duduk', jagaKibor: 'duduk',
     makan: 'makan', kunyah: 'makan', ngemil: 'makan',
     minum: 'minum', kopi: 'minum',
     jilat: 'dandan', usapMuka: 'dandan',

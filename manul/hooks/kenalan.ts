@@ -16,6 +16,7 @@ export const KENALAN: Record<Bahasa, readonly string[]> = {
     'Bisa ditanya: pengetahuan, hitungan, curhat. Coba: "lex ibu kota Jepang apa?"',
     'Ketik "lex halo" buat nyapa. /manul buat munculin atau sembunyiin. English: /manul lang en',
     'Mau dipanggil lain selain bos? /manul panggil <nama>',
+    'Mau dia niru gaya ngomong lu? Mati dari awal. Penjelasannya: /manul copy',
   ],
   en: [
     'Hello! Meet your new pet:',
@@ -30,8 +31,12 @@ export const KENALAN: Record<Bahasa, readonly string[]> = {
     'Ask him things: facts, maths, or just vent. Try: "lex what is the capital of Japan?"',
     'Type "lex hello" to say hi. /manul shows or hides him. Bahasa Indonesia: /manul lang id',
     'Want to be called something other than boss? /manul call <name>',
+    'Want him to pick up your style? Off by default. Read about it: /manul copy',
   ],
 }
 
 // Belum tahu siapa yang punya: dia bertanya sekali, waktu pertama kali dimunculkan.
 export const BAWAAN: Pemilik | null = null
+
+// Reads nothing until `/manul copy on`. See mimic.ts.
+export const COPY_DEFAULT: boolean = false

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.INGAT = exports.PAMIT = exports.KENAL = exports.MASUK = exports.DEKAT = exports.ACARA = exports.HARI_KHUSUS = exports.KERJA = exports.CERITA_KATA = exports.BOLA_UMUM = exports.BOLA_TERKINI = exports.BOLA_BASI = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
+exports.INGAT = exports.BASAH = exports.TEMPAT = exports.LUAR = exports.PAMIT = exports.KENAL = exports.MASUK = exports.DEKAT = exports.ACARA = exports.HARI_KHUSUS = exports.KERJA = exports.CERITA_KATA = exports.BOLA_UMUM = exports.BOLA_TERKINI = exports.BOLA_BASI = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
 exports.bungkus = bungkus;
 exports.bagian = bagian;
 exports.pilihKata = pilihKata;
@@ -343,6 +343,46 @@ exports.KENAL = {
     lewat: ['*angguk* "yaudah, bos aja"'],
 };
 exports.PAMIT = ['*melambai* "cabut dulu"', '"dadah, bos"', '"gua ngumpet ya"'];
+// Pindah antara rumahnya (terminal) dan desktop (lihat presence.ts).
+exports.LUAR = {
+    pergi: ['*melambai* "main dulu, bos"', '*pemanasan* "gua keluar bentar ya"', '*nyengir* "jaga rumah, bos"'],
+    pulang: ['*ngos-ngosan* "pulang. luar berisik"', '*ngulet* "rumah. akhirnya"', '*selonjoran* "cukup. sosial gua abis"'],
+    belum: ['*ngangkat bahu* "alex desktop belum dipasang. gua di sini aja"'], // aplikasinya tidak ada di komputer ini
+};
+// Menurut latar yang sedang tampil. Aksinya sekaligus kegiatannya: yang mengetik berjalan dulu ke mejanya (lihat tempat.ts dan kucing.ts).
+// `kering` = tidak hujan, siang atau malam. `petir` ditambahkan di atas `hujan`.
+exports.TEMPAT = {
+    kamar: {
+        selalu: ['*selonjoran* "kasur mah buat pajangan"', '"kasur itu kantor gua"', '*selimutan* "5 menit. jam siapa?"', '*nyodorin bantal* "rapat rebahan"', '*ngumpetin snack* "ga ada apa2"', '*gepeng* "karpet gua, jangan injek"', '*masuk kardus* "kamar dalam kamar"', '*ngelamun* "mimpi, tapi melek"', '*guling* "beresin kasur itu mitos"'],
+        siang: ['*nengok jendela* "silau. tutup aja"', '*nguap* "siang2 di kasur. sah"'],
+        malam: ['*merem* "lampunya lu aja"', '*matiin lampu* "bos juga, tidur"', '*meringkuk* "mode hemat daya"'],
+        hujan: ['*denger hujan* "lullaby gratis"', '*selimutan* "hujan. libur resmi"', '*nengok jendela* "hujan. mager sah"'],
+        petir: ['*selimutan* "gua ga takut. dingin"'],
+    },
+    taman: {
+        kering: ['*guling* "rumput > kasur"', '*gegulingan* "mandi rumput ini"', '*guling* "gatel dikit, worth it"', '*ngendus bunga* "wangi. bukan pika"', '*ngincer semut* "jalan lu miring"', '*nyender pohon* "sinyalnya enak sini"', '*kunyah rumput* "kurang garam"', '*nendang bola* "rumputnya offside"'],
+        siang: ['*berjemur* "gua panel surya"', '*kupu-kupu* "woi, idung bukan parkiran"', '*telentang* "awannya mirip pika"', '*ngitung burung* "tujuh. ga ada kurir"'],
+        malam: ['*denger jangkrik* "band indie, gratis"', '*ngincer kunang2* "lampu kok terbang"', '*liat bulan* "lampu taman gede amat"'],
+        hujan: ['*merinding* "rumput basah. ogah guling"', '*masuk kardus* "ini payung riset gua"', '*manyun* "siapa nyiram taman?"', '*slurp* "mandi, ga sengaja"', '"paw gua becek. salah lu"'],
+        petir: ['*tutup kuping* "langit lagi debat"', '*panik* "itu blitz siapa?!"'],
+    },
+    kerja: {
+        selalu: ['*ngoding* "compile pake feeling"', '*sok sibuk* "bug lu gua pindahin"', '*ngoding* "test itu buat manusia"', '*ngoding* "O(log n). eh, meong"', '*ngoding* "beres dari tadi. ssst"', '*ngetik* "asdfgh. deep work"', '*ngoding* "jangan liat, masih beta"', '*jaga keyboard* "enter punya gua"', '*geser gelas* "meja lu kepenuhan"', '*beresin kertas* "penting. kosong sih"', '*garuk* "siapa nulis ini? oh, gua"', '*pura2 mikir* "rapatnya bisa chat"'],
+        siang: ['*ngecap absen* "masuk. lembur"', '*ngoding* "meeting? gua lagi fokus"'],
+        malam: ['*ngoding* "lembur itu pilihan. salah"', '*kucek mata* "layar lu silau, bos"', '*ngantuk* "commit besok aja"'],
+        hujan: ['*denger hujan* "white noise premium"', '*ngoding* "hujan. alesan ga pulang"'],
+        petir: ['*jaga keyboard* "petir. save dulu"'],
+    },
+    atap: {
+        kering: ['*ngelamun* "gedung itu gua beli. nanti"', '*pose* "skyline, gua. sempurna"', '*ngintip jemuran* "kaos lu kering?"', '*natap* "macet dari sini lucu"', '"kota segede ini, pikanya mana"'],
+        siang: ['*berjemur* "kasur plus matahari"', '*liat burung* "parkir liar tuh"', '*kipas-kipas* "panas. males turun"'],
+        malam: ['*liat bintang* "itu rasi pika. sumpah"', '*liat bintang* "ada yg jatoh. minta pika"', '*liat bintang* "udah tua. sama kok"', '*liat bulan* "384.400 km. kira2"', '*telentang* "planetarium gratis"', '*ngitung lampu kota* "1204. ulang ah"'],
+        hujan: ['*celingukan* "bintangnya neduh ya"', '*merinding* "atapnya bocor. oh iya"', '*masuk kardus* "atap buat atap"', '*ngelirik jemuran* "bodo amat"'],
+        petir: ['*tutup kuping* "cari antena lain"', '*panik* "turun yuk. ini serius"'],
+    },
+};
+// Guling di luar waktu hujan: tetap jadi, tapi ngomel.
+exports.BASAH = ['*guling* "basah woi! terlanjur"', '*guling* "becek! salah siapa nih"', '*gelinding* "hujan. nyesel gua"'];
 exports.INGAT = 10; // kalimat terakhir yang tidak boleh keluar lagi dulu
 // Pilih grup menurut bobotnya, lalu satu kalimat yang belum lama ini dipakai.
 function pilihKata(grup, b, riwayat, acak) {
