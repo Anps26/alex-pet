@@ -8,6 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
+const PLACES = ['home', 'out', 'claude'];
 exports.BEAT = 5000;
 exports.STALE = 15_000; // no heartbeat for this long = gone
 const TRAVEL = 25_000; // time an app gets to start after he was sent out to it
@@ -24,11 +25,13 @@ catch (e) {
 function createPresence(place, { dir = HERE(), now = Date.now, alive = running, launch } = {}) {
     const other = place === 'home' ? 'out' : 'home';
     const file = (p) => path.join(dir, `${p}.json`);
+    // The mod writes in place (its sessions share the file), so it can be caught half-written: then the last good reading counts.
+    const last = {};
     const read = (p) => { try {
-        return JSON.parse(fs.readFileSync(file(p), 'utf8')) ?? {};
+        return (last[p] = JSON.parse(fs.readFileSync(file(p), 'utf8')) ?? {});
     }
-    catch {
-        return {};
+    catch (e) {
+        return e.code === 'ENOENT' ? {} : last[p] ?? {};
     } };
     const me = { v: 1, pid: process.pid, beat: 0, showing: false, claim: read(place).claim, launch };
     let since = now();
@@ -50,20 +53,29 @@ function createPresence(place, { dir = HERE(), now = Date.now, alive = running, 
         catch { } // the next beat tries again
     }
     // Just after the computer slept both heartbeats are old; then only a missing process counts as gone.
-    const isAlive = (o) => !!o.beat && (now() - o.beat < exports.STALE || now() < graceUntil) && alive(o.pid);
-    const otherAlive = (o = read(other)) => isAlive(o);
-    const newest = (o) => [me.claim, o.claim].filter((c) => !!(c && c && Number.isFinite(c.t) && (c.at === 'home' || c.at === 'out'))).sort((a, b) => b.t - a.t || (a.at === 'home' ? -1 : 1))[0];
-    function where(o = read(other)) {
+    const isAlive = (o) => !!o.beat && (now() - o.beat < exports.STALE || now() < graceUntil) && (o.pid === undefined || alive(o.pid));
+    const others = () => Object.fromEntries(PLACES.filter(p => p !== place).map(p => [p, read(p)]));
+    const newest = (o) => [me.claim, ...Object.values(o).map(n => n.claim)].filter((c) => !!(c && Number.isFinite(c.t) && PLACES.includes(c.at))).sort((a, b) => b.t - a.t || (a.at === 'home' ? -1 : 1))[0];
+    function where(notes = others()) {
         refresh();
-        const c = newest(o);
+        const up = (p) => p === place || isAlive(notes[p]);
+        const left = up('home') ? 'home' : place; // everybody has to agree on this one
+        const c = newest(notes);
         if (!c)
-            return isAlive(o) ? 'home' : place;
-        if (c.at === place || isAlive(o))
+            return left;
+        if (up(c.at))
             return c.at;
         // We sent him to an app that is not running. Home can wait with its door closed; out must open soon.
-        if (c === me.claim && (c.at === 'home' ? c.t > (o.beat ?? 0) : (o.beat ?? 0) <= c.t && now() - c.t < TRAVEL))
+        const beat = notes[c.at].beat ?? 0;
+        if (c === me.claim && (c.at === 'home' ? c.t > beat : c.at === 'out' && beat <= c.t && now() - c.t < TRAVEL))
             return c.at;
-        return place;
+        return left;
+    }
+    function claim(at) {
+        me.claim = { at, t: Math.max(now(), (newest(others())?.t ?? 0) + 1) };
+        if (!me.beat)
+            me.beat = now();
+        write();
     }
     return {
         // Call about once a second.
@@ -76,11 +88,12 @@ function createPresence(place, { dir = HERE(), now = Date.now, alive = running, 
             write();
         },
         where,
-        otherAlive: () => otherAlive(),
+        // Without a name: the other one of terminal and desktop.
+        otherAlive: (p = other) => isAlive(read(p)),
         // True = he is here and nobody else is showing him.
         mayShow() {
-            const o = read(other);
-            return where(o) === place && !(o.showing && isAlive(o));
+            const o = others();
+            return where(o) === place && !Object.values(o).some(n => n.showing && isAlive(n));
         },
         // Call with true just before he appears, with false once he is out of sight.
         setShowing(on) {
@@ -91,14 +104,15 @@ function createPresence(place, { dir = HERE(), now = Date.now, alive = running, 
             write();
         },
         // Send him somewhere, or call him over.
-        claim(at) {
-            me.claim = { at, t: Math.max(now(), (newest(read(other))?.t ?? 0) + 1) };
-            if (!me.beat)
-                me.beat = now();
-            write();
+        claim,
+        // He is back here because Claude Code was closed. Without this the next session would take him away again.
+        settle() {
+            refresh();
+            if (newest(others())?.at === 'claude')
+                claim(place);
         },
         // Ask once per heartbeat while he is here and idle: does he feel like moving?
-        restless: (random = Math.random) => otherAlive() && now() - since > STAY && random() < WANDER,
+        restless: (random = Math.random) => isAlive(read(other)) && now() - since > STAY && random() < WANDER,
         close() {
             const mine = read(place).pid;
             if (mine !== undefined && mine !== process.pid && alive(mine))

@@ -39,11 +39,11 @@ const JENIS = [
     ['hobi', /\b(?:game|main|nonton|film|lagu|musik|gitar|buku|gym|olahraga|lari|futsal|bola|badminton|masak|gambar|foto|jalan jalan|movie|song|music|guitar|book|running|football|cooking|drawing)\b/],
 ];
 const RASA = [
-    ['marah', /\b(?:marah|ngeselin|nyebelin|kesel|sebel|jengkel|emosi|bete|dongkol|angry|mad|annoyed|pissed|furious|frustrated)\b/],
+    ['marah', /\b(?:marah|ngeselin|nyebelin|kesel|sebel|jengkel|emosi|bete|dongkol|angry|mad|annoyed|pissed|furious|frustrated|frustrating|annoying|muak)\b/],
     ['cemas', /\b(?:takut|cemas|gugup|grogi|deg degan|khawatir|panik|nervous|scared|afraid|worried|anxious)\b/],
-    ['sedih', /\b(?:sedih|nangis|kecewa|galau|kesepian|patah hati|sakit hati|putus|diputusin|ditolak|dimarahin|gagal|berantem|sad|fight|argument|cried|crying|disappointed|lonely|heartbroken|failed|argued|fought|broke up|yelled at)\b/],
+    ['sedih', /\b(?:sedih|nangis|kecewa|galau|kesepian|patah hati|sakit hati|putus|diputusin|ditolak|dimarahin|diomelin|nyesek|gagal|berantem|sad|fight|argument|cried|crying|disappointed|lonely|heartbroken|failed|argued|fought|broke up|yelled at)\b/],
     ['capek', /\b(?:capek|lemes|ngantuk|begadang|lembur|stres|pusing|tired|exhausted|stressed|drained|overwhelmed)\b/],
-    ['senang', /\b(?:seneng|senang|bahagia|seru|lega|bangga|akhirnya|berhasil|lulus|menang|keterima|diterima|jadian|excited|happy|proud|finally|passed|won|got the job|accepted|relieved|great|awesome|amazing)\b/],
+    ['senang', /\b(?:seneng|senang|excited|happy|bahagia|seru|lega|bangga|akhirnya|berhasil|lulus|menang|keterima|diterima|jadian|excited|happy|proud|finally|passed|won|got the job|accepted|relieved|great|awesome|amazing)\b/],
 ];
 const jenisDari = (t) => JENIS.find(([, p]) => p.test(t))?.[0] ?? 'lain';
 exports.jenisDari = jenisDari;

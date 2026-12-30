@@ -1,4 +1,6 @@
 // Mood harian: ditentukan dari tanggal, jadi semua sesi sepakat tanpa menyimpan apa pun.
+import { ANTIC_LINE } from './ucapan'
+
 export const HATI = ['biasa', 'males', 'caper', 'ceria', 'jutek'] as const
 export type Hati = (typeof HATI)[number]
 
@@ -22,25 +24,25 @@ type Celetuk = Record<'sapa' | 'santai' | 'elus' | 'bengong', readonly string[]>
 export const UCAP_HATI: Record<Exclude<Hati, 'biasa'>, Celetuk> = {
   males: {
     sapa: ['*nguap* "males gua hari ni"', '*melek 1 mata* "oh, lu"'],
-    santai: ['"mager parah"', '*gepeng* "jangan ajak gua"', '"gerak dikit capek"'],
+    santai: ['"mager parah"', '*gepeng* "jangan ajak gua"', '"gerak dikit capek"', ANTIC_LINE.melt],
     elus: ['*pasrah* "serah lu"', '*merem* "lanjut aja"'],
     bengong: ['*melongo* "males mikir"', '*natap* "lu aja yg kerja"'],
   },
   caper: {
     sapa: ['*lompat* "liat gua dong!"', '*nyundul* "kangen gaa?"'],
-    santai: ['"bos.. bos.. bos.."', '*pose* "gua lucu kan"', '"elus gua napa"'],
+    santai: ['"bos.. bos.. bos.."', '*pose* "gua lucu. itu fakta"', '"elus gua napa"', ANTIC_LINE.faint, ANTIC_LINE.crown, ANTIC_LINE.mirror],
     elus: ['*purr kenceng* "lagiii"', '*guling* "perut juga!"'],
     bengong: ['*natap* "notice gua"', '*kedip2* "halooo"'],
   },
   ceria: {
     sapa: ['*joget* "hari yang cerah!"', '*melambai* "haii bos!"'],
-    santai: ['"mood gua bagus nih"', '*siul* "lalala~"', '"semangat, bos!"'],
-    elus: ['*purr* "enak bangett"', '*nyengir* "sayang bos"'],
-    bengong: ['*senyum* "bos keren"', '*natap* "gua bangga"'],
+    santai: ['"lagi baik. manfaatin"', '*siul* "lalala~"', '"semangat! gua yg nilai"', ANTIC_LINE.guitar],
+    elus: ['*purr* "enak bangett"', '*nyengir* "fans nomor satu"'],
+    bengong: ['*senyum* "bos keren. ketularan gua"', '*natap* "gua bangga. sama gua"'],
   },
   jutek: {
     sapa: ['*lirik* "oh. lu."', '*buang muka* "hm."'],
-    santai: ['"jangan ganggu"', '*dengus* "apaan"', '"lagi ga mood"'],
+    santai: ['"jangan ganggu"', '*dengus* "apaan"', '"lagi ga mood"', ANTIC_LINE.slowClap, ANTIC_LINE.eyeRoll],
     elus: ['*tepis* "ih, apaan"', '"ya udah, 1x aja"'],
     bengong: ['*natap sinis* "hmm"', '"gitu doang kerjaan?"'],
   },
@@ -50,7 +52,7 @@ export const UCAP_HATI: Record<Exclude<Hati, 'biasa'>, Celetuk> = {
 export const SIFAT: Record<Hati, string> = {
   biasa: '',
   males: 'Today you feel extra lazy: sleepy, unbothered, short answers.',
-  caper: 'Today you crave attention: clingy, dramatic, asking to be noticed.',
+  caper: 'Today you crave attention: clingy, dramatic, fishing for praise.',
   ceria: 'Today you are cheerful: upbeat and warmly encouraging.',
   jutek: 'Today you are grumpy and sassy, but never cruel or hurtful.',
 }

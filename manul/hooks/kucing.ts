@@ -12,14 +12,14 @@ import { LOKOMOSI, lakonUntuk } from './aksi'
 import type { NamaLakon } from './lakon'
 import { pilihLakon } from './panggung'
 import { hariKhusus } from './tanggal'
-import { ACARA, HARI_KHUSUS, BOLA_BASI, BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, HARIAN, INGAT, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UMUM, VINYL, VINYL_MALAM, bagian, pilihKata } from './ucapan'
+import { ANTIC_LINE, BITE, ACARA, HARI_KHUSUS, BOLA_BASI, BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, HARIAN, INGAT, LOUNGE, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UMUM, VINYL, VINYL_MALAM, bagian, pilihKata } from './ucapan'
 
 export { DETIK }
 const DUDUK = DURASI.duduk[0] // detik; duduk paling singkat
 export const LAHIR: Kondisi = { aksi: 'duduk', sisa: DUDUK * DETIK, x: 0, arah: 1, energi: 80, lapar: 30, iseng: 40, kata: '*selonjoran* "santai~"', jedaCerita: 2 * 60 * DETIK }
 
 // Keadaan sekitar saat ini: jam, hari, dan yang diketahui soal kebiasaan yang punya.
-export type Suasana = { hari: number; bagian: Bagian; waktu: Waktu; situasi: readonly Situasi[]; jam: number; hati?: Hati; bolaHangat?: boolean; buddy?: boolean; khusus?: readonly Khusus[]; acara?: boolean; ditemani?: boolean }
+export type Suasana = { hari: number; bagian: Bagian; waktu: Waktu; situasi: readonly Situasi[]; jam: number; hati?: Hati; bolaHangat?: boolean; buddy?: boolean; khusus?: readonly Khusus[]; acara?: boolean; ditemani?: boolean; away?: readonly string[] }
 // Orangnya dianggap masih di depan layar selama ini sejak prompt terakhirnya (atau sejak sesinya dibuka).
 export const MENIT_DITEMANI = 20
 
@@ -61,8 +61,9 @@ export const menyapa = (k: Kondisi, kata: string) => mulai(k, 'duduk', DUDUK, ka
 function mulai(k: Kondisi, aksi: Gaya, detik: number, kata: string): Kondisi {
   const baru = berkata({ ...k, ...TANPA_CERITA, aksi }, kata)
   const gerakan = baru.sisaPose ?? 0
+  const diam = k.aksi === 'duduk' && !k.pose && !(k.tampil && lakonUntuk(k.kata))
   const sisa = aksi === 'duduk' ? Math.max(detik * DETIK, gerakan && gerakan + 3 * DETIK) : detik * DETIK + gerakan
-  return { ...baru, sisa, spesial: undefined, bengong: undefined, jedot: undefined, target: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-INGAT) }
+  return { ...baru, sisa, ancang: aksi === 'jalan' || aksi === 'gelinding' ? (diam ? PERALIHAN / 2 : PERALIHAN) : undefined, spesial: undefined, bengong: undefined, jedot: undefined, target: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-INGAT) }
 }
 // Kegiatan selain duduk dan jalan: lamanya dari tabel di durasi.ts.
 const berkegiatan = (k: Kondisi, aksi: Gaya & NamaLakon, kata: string, acak: () => number) => mulai(k, aksi, lamaKegiatan(aksi, acak) / DETIK, kata)
@@ -80,6 +81,8 @@ function ucap(k: Kondisi, topik: Topik, s: Suasana, acak: () => number): string 
   const jam = { bobot: 45, isi: PER_WAKTU[s.bagian][topik] }
   const sisanya = { bobot: 15, isi: umum[topik] }
   const grup = topik === 'elus' ? [hari, jam, sisanya] : [...s.situasi.map(n => ({ bobot: 30 / s.situasi.length, isi: PER_SITUASI[n][topik] })), jam, hari, sisanya]
+  // His own bite, a little of each kind.
+  if (topik === 'santai') grup.push(...Object.values(BITE).map(isi => ({ bobot: 8, isi })))
   // Hari istimewa cuma ikut menyelip, tidak mengambil alih.
   if (topik === 'sapa' || topik === 'santai') grup.push(...(s.khusus ?? []).map(h => ({ bobot: 25, isi: HARI_KHUSUS[h][topik] })))
   if (topik === 'santai' && s.acara) grup.push({ bobot: 25, isi: ACARA.santai })
@@ -134,7 +137,8 @@ function sampaiTujuan(k: Kondisi, s: Suasana, acak: () => number): Kondisi {
   const jenis = kesobat ? 'sampaisobat' : diusir ? (acak() < 0.5 ? 'bete' : 'dumel') : acak() < 0.3 ? 'sampaiSini' : 'penasaran'
   // Disuruh main ke buddy padahal tidak ada: main sendiri di sana.
   if (k.tujuan === 'sobat' && s.buddy === false) {
-    const main = acak() < 0.5 ? 'bola' : 'kardus'
+    const mine = (['bola', 'kardus'] as const).filter(n => !s.away?.includes(n))
+    const main = mine[Math.floor(acak() * mine.length)] ?? 'joget'
     return { ...berkegiatan(k, main, pilihKata([{ bobot: 1, isi: TINGKAH[main] }], s.bagian, k.riwayat ?? [], acak), acak), spesial: k.spesial, tujuan: undefined, tengah: undefined, tampil: LAMA_BALON }
   }
   // Disuruh ke sobat: nongkrong di sana 2 menit, biar yang punya bisa kerja.
@@ -143,9 +147,11 @@ function sampaiTujuan(k: Kondisi, s: Suasana, acak: () => number): Kondisi {
 }
 
 // "sini lex" jalan ke kiri, "sono lu" dan "sono ke sobat" jalan ke kanan.
-export function disuruh(k: Kondisi, ke: 'sini' | 'sono' | 'sobat' | 'rebah' | 'gelinding', s: Suasana, acak: () => number, jauh: number): Kondisi {
+export function disuruh(k: Kondisi, ke: 'sini' | 'sono' | 'sobat' | 'rebah' | 'santai' | 'gelinding', s: Suasana, acak: () => number, jauh: number): Kondisi {
   if (ke === 'gelinding') return gelinding(k, s, acak, jauh)
-  // Disuruh rebahan: langsung rebah di tempat, semenit.
+  // Stretched out, awake, and he keeps talking (see `maju`). The gesture comes with the line.
+  if (ke === 'santai') return { ...mulai(k, 'duduk', DUDUK, pilihKata([{ bobot: 1, isi: LOUNGE.start }], s.bagian, k.riwayat ?? [], acak)), kesal: undefined, tujuan: undefined, tengah: undefined, spesial: k.spesial }
+  // Told to sleep: right where he is, for a minute.
   if (ke === 'rebah') return { ...mulai(k, 'tidur', 60, 'z z Z'), kesal: undefined, tujuan: undefined, tengah: undefined, tampil: undefined, selimut: false, spesial: k.spesial }
   const sudah = ke === 'sini' ? k.x <= 0 : k.x >= jauh
   const awal: Kondisi = { ...k, tujuan: ke, target: undefined, kesal: undefined, x: Math.min(k.x, jauh) }
@@ -173,10 +179,11 @@ export function gelinding(k: Kondisi, s: Suasana, acak: () => number, jauh: numb
 }
 
 export const LAJU_GELINDING = 4 // kolom per tik
-export const LAMA_JEDOT = 18 // tik
+export const LAMA_JEDOT = 24 // tik
 
 // Satu tik gelinding: meluncur, atau diam sebentar habis kejedot.
 function lanjutGelinding(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kondisi {
+  if (k.ancang) return { ...k, ancang: k.ancang - 1 }
   if (k.jedot) {
     if (k.jedot > 1) return { ...k, jedot: k.jedot - 1 }
     return { ...mulai(k, 'duduk', DUDUK, kataGelinding(k, 'pusing', s, acak)), spesial: k.spesial }
@@ -190,7 +197,10 @@ function lanjutGelinding(k: Kondisi, s: Suasana, acak: () => number, jauh: numbe
 // Tingkah iseng yang pantas saat ini. Joget lebih sering hari Jumat, kopi hanya pagi atau begadang.
 function tingkah(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kondisi {
   const ngopi = s.bagian === 'pagi' || s.situasi.includes('begadang')
-  const daftar: Tingkah[] = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? (['gelinding'] as const) : []), ...(s.hari === 5 ? (['joget', 'joget'] as const) : []), ...(ngopi ? (['kopi', 'kopi'] as const) : [])]
+  // Butterflies fly by day; after dark there are fireflies instead (see cerita.ts).
+  const day = s.bagian === 'pagi' || s.bagian === 'siang' || s.bagian === 'sore'
+  const semua: Tingkah[] = ['bola', 'ngintip', ...(day ? (['kupu'] as const) : []), 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? (['gelinding'] as const) : []), ...(s.hari === 5 ? (['joget', 'joget'] as const) : []), ...(ngopi ? (['kopi', 'kopi'] as const) : [])]
+  const daftar = semua.filter(n => !s.away?.includes(n))
   const t = daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))]!
   if (t === 'gelinding') return gelinding(k, s, acak, jauh)
   return berkegiatan(k, t, pilihKata(t === 'bola' ? [{ bobot: 2, isi: TINGKAH.bola }, { bobot: 3, isi: BOLA_UMUM }, { bobot: 5, isi: s.bolaHangat ? BOLA_TERKINI : undefined }] : [{ bobot: 1, isi: TINGKAH[t] }], s.bagian, k.riwayat ?? [], acak), acak)
@@ -199,7 +209,7 @@ function tingkah(k: Kondisi, s: Suasana, acak: () => number, jauh: number): Kond
 const tertidur = (k: Kondisi, s: Suasana): Kondisi => ({ ...k, ...TANPA_CERITA, aksi: 'tidur', sisa: 5 * 60 * DETIK, kata: 'z z Z', spesial: undefined, tampil: undefined, bengong: undefined, selimut: s.bagian === 'tengahMalam' || s.bagian === 'subuh' })
 
 // ---------- cerita dan momen ----------
-const keadaan = (k: Kondisi, s: Suasana) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, energi: k.energi, lapar: k.lapar })
+const keadaan = (k: Kondisi, s: Suasana) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, away: s.away, energi: k.energi, lapar: k.lapar })
 
 // Benar-benar menganggur: duduk, tidak sedang ngomong, bergerak, atau menunggu diklik.
 // Kejadian otomatis hanya boleh masuk di sini; kegiatan lain, apalagi tidur, tidak pernah dipotong.
@@ -302,6 +312,8 @@ export function pilih(k: Kondisi, s: Suasana, acak: () => number, jauh: number):
   // Kebiasaan: bangun tidur nguap lalu bersih-bersih, habis makan juga bersih-bersih.
   if (k.aksi === 'tidur') return berkegiatan(k, 'nguap', ucap(k, 'nguap', s, acak), acak)
   if (k.aksi === 'nguap') return berkegiatan(k, 'ngulet', pilihKata([{ bobot: 1, isi: TINGKAH.ngulet }], s.bagian, k.riwayat ?? [], acak), acak)
+  // Ate too fast.
+  if (k.aksi === 'makan' && acak() > 0.85) return mulai(k, 'duduk', DUDUK, ANTIC_LINE.hiccup)
   if (k.aksi === 'ngulet' || k.aksi === 'makan') return berkegiatan(k, 'jilat', ucap(k, 'bersih', s, acak), acak)
 
   // Habis berkegiatan, diam dulu sebentar sebelum yang berikutnya.
@@ -375,6 +387,7 @@ export function tumbuh(k: Kondisi, n: number, boros = 1): Kondisi {
 export const ujungJalan = (k: Kondisi, jauh: number) => (k.target === undefined ? (k.arah === 1 ? jauh : 0) : Math.min(jauh, k.target))
 
 // Satu tik kehidupan.
+const CHATTY = 1 / 300 // per tick
 export function maju(lama: Kondisi, s: Suasana, acak: () => number, jauh: number): Kondisi {
   const k = lama.tampil || lama.sisaPose ? { ...lama, ...(lama.tampil ? { tampil: lama.tampil - 1 } : {}), ...(lama.sisaPose ? { sisaPose: lama.sisaPose - 1 } : {}) } : lama
   if (k.sisaPose === 0) k.pose = k.sisaPose = undefined // salinan sendiri, jadi aman diubah
@@ -385,6 +398,8 @@ export function maju(lama: Kondisi, s: Suasana, acak: () => number, jauh: number
   if (baru.aksi === 'gelinding') return lanjutGelinding(baru, s, acak, jauh)
 
   if (baru.aksi === 'jalan') {
+    // Letting go of the last pose and turning happens on the spot; only then does he move.
+    if (baru.ancang) return { ...baru, ancang: baru.ancang - 1 }
     const x = Math.max(0, Math.min(jauh, baru.x + baru.arah))
     baru = { ...baru, x }
     const ujung = ujungJalan(baru, jauh)
@@ -403,6 +418,11 @@ export function maju(lama: Kondisi, s: Suasana, acak: () => number, jauh: number
   }
 
   baru = { ...baru, sisa: baru.sisa - 1 }
+  // Stretched out he is awake, and now and then he has something to say.
+  if (baru.sisa > LAMA_CELETUK && baru.aksi === 'duduk' && baru.pose === 'selonjor' && !baru.tampil && !baru.cerita && s.waktu !== 'lelap' && acak() < CHATTY) {
+    const kata = pilihKata([{ bobot: 1, isi: LOUNGE.more }], s.bagian, baru.riwayat ?? [], acak)
+    return { ...baru, kata, tampil: LAMA_CELETUK, riwayat: [...(baru.riwayat ?? []), kata].slice(-INGAT) }
+  }
   if (baru.sisa > 0) return momen(baru, s, acak)
   return lanjutCerita(baru, s) ?? pilih(baru, s, acak, jauh)
 }

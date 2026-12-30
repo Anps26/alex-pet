@@ -2,40 +2,40 @@
 import type { Hati } from './hati'
 import type { Waktu } from './kebiasaan'
 import type { NamaLakon } from './lakon'
-import { CERITA_KATA } from './ucapan'
+import { ANTIC_LINE, CERITA_KATA } from './ucapan'
 import type { Bagian, Khusus } from './ucapan'
 
 // ---------- momen: satu pose tanpa kata ----------
 type Pose = readonly NamaLakon[]
 const MOMEN_UMUM: Pose = ['celingukan', 'garuk', 'napas', 'ngelamun', 'nengok', 'kedip', 'kedipPelan', 'kumis', 'dagu', 'kupingNaik', 'senyum', 'geserDuduk', 'denger', 'usapMuka']
-const MOMEN_WAKTU: Record<Bagian, Pose> = {
-  subuh: ['merinding', 'kucekMata', 'meremMelek', 'liatJendela', 'roti'],
-  pagi: ['pemanasan', 'jemur', 'liatBurung', 'kucekMata', 'liatJendela'],
-  siang: ['kipas', 'lapJidat', 'gepeng', 'meremMelek', 'liatBurung'],
-  sore: ['liatLangit', 'siul', 'pamerEkor', 'selonjor', 'liatBurung'],
-  malam: ['liatBulan', 'mataNyala', 'mataBulet', 'roti', 'selonjor'],
-  tengahMalam: ['liatBulan', 'mataNyala', 'meremMelek', 'denger', 'liatJam'],
+export const MOMEN_WAKTU: Record<Bagian, Pose> = {
+  subuh: ['merinding', 'kucekMata', 'meremMelek', 'liatJendela', 'roti', 'meditate'],
+  pagi: ['pemanasan', 'jemur', 'liatBurung', 'kucekMata', 'liatJendela', 'brushTeeth', 'mirror', 'sneeze'],
+  siang: ['kipas', 'lapJidat', 'gepeng', 'meremMelek', 'liatBurung', 'iceCream', 'melt'],
+  sore: ['liatLangit', 'siul', 'pamerEkor', 'selonjor', 'liatBurung', 'guitar', 'readBook'],
+  malam: ['liatBulan', 'mataNyala', 'mataBulet', 'roti', 'selonjor', 'chess', 'telescope', 'fireflies', 'brushTeeth'],
+  tengahMalam: ['liatBulan', 'mataNyala', 'meremMelek', 'denger', 'liatJam', 'phone', 'formula'],
 }
-const MOMEN_HATI: Record<Hati, Pose> = {
+export const MOMEN_HATI: Record<Hati, Pose> = {
   biasa: [],
-  males: ['gepeng', 'selonjor', 'nyender', 'napas', 'merem', 'dagu'],
-  caper: ['pose', 'lambai', 'ketokLayar', 'nempel', 'dudukManis'],
-  ceria: ['siul', 'senyum', 'nyengir', 'pamerEkor', 'pose'],
-  jutek: ['sinis', 'dengus', 'buangMuka', 'nyipit', 'lirik'],
+  males: ['gepeng', 'selonjor', 'nyender', 'napas', 'merem', 'dagu', 'melt'],
+  caper: ['pose', 'lambai', 'ketokLayar', 'nempel', 'dudukManis', 'faint', 'mirror', 'crown'],
+  ceria: ['siul', 'senyum', 'nyengir', 'pamerEkor', 'pose', 'guitar'],
+  jutek: ['sinis', 'dengus', 'buangMuka', 'nyipit', 'lirik', 'slowClap', 'eyeRoll'],
 }
-const MOMEN_KHUSUS: Record<Khusus, Pose> = {
+export const MOMEN_KHUSUS: Record<Khusus, Pose> = {
   senin: ['gepeng', 'nyender', 'meremMelek', 'napas'],
   jumatSore: ['siul', 'pose', 'nyengir', 'pamerEkor'],
   gajian: ['hitung', 'ngelamun', 'nyengir'],
 }
 // Fajar dan senja mengintai, siang berjemur dan rebahan, malam meringkuk di sarang.
-const MOMEN_IRAMA: Record<Waktu, Pose> = {
+export const MOMEN_IRAMA: Record<Waktu, Pose> = {
   aktif: ['ngincer', 'ngendus', 'celingukan', 'kudaKuda', 'denger', 'pemanasan', 'pamerEkor'],
   santai: ['jemur', 'selonjor', 'gepeng', 'telentang', 'meremMelek', 'merem'],
   lelap: ['meringkuk', 'roti', 'selimutan', 'meremMelek', 'merem', 'mataNyala'],
 }
 // Menemani yang lagi kerja: dekat-dekat, larut malam sambil nahan ngantuk.
-const MOMEN_DITEMANI: Record<Waktu, Pose> = {
+export const MOMEN_DITEMANI: Record<Waktu, Pose> = {
   aktif: MOMEN_IRAMA.aktif,
   santai: ['natap', 'dudukManis', 'nyender', 'roti', 'jemur', 'denger'],
   lelap: ['meremMelek', 'kucekMata', 'natap', 'roti', 'liatJam', 'nyender'],
@@ -43,7 +43,7 @@ const MOMEN_DITEMANI: Record<Waktu, Pose> = {
 const LAPAR: Pose = ['jilatBibir', 'ngendus']
 const CAPEK: Pose = ['meremMelek', 'napas', 'kucekMata']
 
-export type Keadaan = { waktu?: Waktu; ditemani?: boolean | undefined; bagian: Bagian; hati?: Hati | undefined; khusus?: readonly Khusus[] | undefined; energi: number; lapar: number }
+export type Keadaan = { waktu?: Waktu; ditemani?: boolean | undefined; bagian: Bagian; hati?: Hati | undefined; khusus?: readonly Khusus[] | undefined; away?: readonly string[] | undefined; energi: number; lapar: number }
 
 // Satu momen yang belum lama ini dipakai. Lamanya dari tabel di durasi.ts.
 export function pilihMomen(d: Keadaan, lalu: readonly string[], acak: () => number): NamaLakon | null {
@@ -56,7 +56,7 @@ export function pilihMomen(d: Keadaan, lalu: readonly string[], acak: () => numb
     { bobot: 15, isi: d.lapar > 45 ? LAPAR : [] },
     { bobot: 20, isi: d.energi < 40 ? CAPEK : [] },
   ]
-  return timbang(grup.map(g => ({ bobot: g.bobot, isi: g.isi.filter(n => !lalu.includes(n)) })), acak)
+  return timbang(grup.map(g => ({ bobot: g.bobot, isi: g.isi.filter(n => !lalu.includes(n) && !d.away?.includes(n)) })), acak)
 }
 
 function timbang<T>(semua: readonly { bobot: number; isi: readonly T[] }[], acak: () => number): T | null {
@@ -94,6 +94,12 @@ export const CERITA = {
   silat: { bobot: 2, energi: 50, babak: [{ pose: 'pemanasan' }, { pose: 'kudaKuda' }, { pose: 'gedebuk', kata: CERITA_KATA.silat }, { pose: 'usapBenjol' }] },
   bulan: { bobot: 3, waktu: ['malam', 'tengahMalam'], babak: [{ pose: 'liatBulan' }, { pose: 'ngelamun' }, { pose: 'napas' }, { pose: 'senyum' }] },
   ngantuk: { bobot: 2, waktu: ['malam', 'tengahMalam', 'subuh'], babak: [{ pose: 'nguap' }, { pose: 'meremMelek' }, { pose: 'kucekMata' }, { pose: 'roti' }] },
+  // Cooks dinner, eats it, and pays for it.
+  dinner: { bobot: 2, kenyang: 15, waktu: ['malam'], babak: [{ pose: 'ngendus' }, { pose: 'cook' }, { pose: 'kunyah' }, { pose: 'hiccup', kata: ANTIC_LINE.hiccup }] },
+  // Solves something nobody asked about, then denies it.
+  genius: { bobot: 2, waktu: ['malam', 'tengahMalam'], babak: [{ pose: 'mikir' }, { pose: 'formula', kata: ANTIC_LINE.formula }, { pose: 'phone' }] },
+  // A tragedy in three acts, for an audience of one.
+  drama: { bobot: 2, babak: [{ pose: 'napas' }, { pose: 'faint', kata: ANTIC_LINE.faint }, { pose: 'lirik' }] },
 
   // Dipicu kejadian (lihat kerja.ts dan register.tsx).
   joget: { babak: [{ pose: 'joget' }] },
@@ -108,7 +114,7 @@ export const CERITA = {
   tungguNgantuk: { tidur: true, babak: [{ pose: 'nguap' }, { pose: 'meremMelek' }] },
   kelar: { babak: [{ pose: 'kupingNaik' }, { pose: 'joget' }] },
   // Hari yang didaftarkan yang punya.
-  pesta: { babak: [{ pose: 'selebrasi' }, { pose: 'tepukTangan' }, { pose: 'joget' }] },
+  pesta: { babak: [{ pose: 'selebrasi' }, { pose: 'crown' }, { pose: 'tepukTangan' }, { pose: 'joget' }] },
 } as const satisfies Record<string, Cerita>
 export type NamaCerita = keyof typeof CERITA
 export const adaCerita = (n: string): n is NamaCerita => Object.hasOwn(CERITA, n)
@@ -118,7 +124,7 @@ export const RUTIN = (Object.keys(CERITA) as NamaCerita[]).filter(n => (CERITA[n
 export function pilihCerita(d: Keadaan, lalu: string | undefined, acak: () => number): NamaCerita | null {
   const boleh = RUTIN.filter(n => {
     const c: Cerita = CERITA[n]
-    return n !== lalu && (!c.waktu || c.waktu.includes(d.bagian)) && d.energi >= (c.energi ?? 0) && !(c.energi && (d.hati === 'males' || (d.waktu !== undefined && d.waktu !== 'aktif')))
+    return n !== lalu && !c.babak.some(b => d.away?.includes(b.pose)) && (!c.waktu || c.waktu.includes(d.bagian)) && d.energi >= (c.energi ?? 0) && !(c.energi && (d.hati === 'males' || (d.waktu !== undefined && d.waktu !== 'aktif')))
   })
   return timbang(boleh.map(n => ({ bobot: (CERITA[n] as Cerita).bobot!, isi: [n] })), acak)
 }

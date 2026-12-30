@@ -49,8 +49,8 @@ test('dari satu pose ke pose lain lewat peralihan, lalu kembali', () => {
     jejak.push(hasil.peran.lama && t < hasil.peran.mulai ? `lepas ${hasil.peran.lama.nama}` : `${hasil.peran.nama}`)
   })
   expect(jejak.slice(5, 7)).toEqual(['nyender', 'nyender'])
-  expect(jejak.slice(13, 16)).toEqual(['lepas nyender', 'lepas nyender', 'tos'])
-  expect(jejak.slice(21, 24)).toEqual(['lepas tos', 'lepas tos', 'diam'])
+  expect(jejak.slice(13, 17)).toEqual(['lepas nyender', 'lepas nyender', 'lepas nyender', 'tos'])
+  expect(jejak.slice(21, 25)).toEqual(['lepas tos', 'lepas tos', 'lepas tos', 'diam'])
 })
 
 test('bingkai yang sama diambil dari simpanan', () => {

@@ -235,7 +235,7 @@ test('/manul: masuk dari tepi, menyapa, lalu waktu disembunyikan keluar dulu bar
     return { ada: baris > 0, kiri: Number(kotak?.paddingLeft ?? -1), lebar: Math.max(0, ...gambar), kata: teks.filter(t => /[a-z]/i.test(t)).join(' ') }
   }
   expect((await lihat()).ada).toBe(false)
-  await $.command.run({ ...PERINTAH, args: '' })
+  await $.command.run({ ...PERINTAH, args: 'samping' })
   const jalan = []
   for (let i = 0; i < 40; i++) {
     jalan.push(await lihat())
@@ -252,21 +252,56 @@ test('/manul: masuk dari tepi, menyapa, lalu waktu disembunyikan keluar dulu bar
 
   const potretnya = () => m.c.simpanan.bersama as Potret
   expect(potretnya().denyut > 0).toBe(true)
-  await $.command.run({ ...PERINTAH, args: '' })
+  await $.command.run({ ...PERINTAH, args: 'side' })
   expect(potretnya().denyut).toBe(0) // yang lain boleh langsung menggantikan
   const pergi = []
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 52; i++) {
     pergi.push(await lihat())
     await m.jam.advance(100)
   }
   const hilang = pergi.findIndex(p => !p.ada)
-  expect([hilang > 15, hilang <= 42]).toEqual([true, true])
+  expect([hilang > 15, hilang <= 48]).toEqual([true, true])
   expect(pergi.slice(hilang).some(p => p.ada)).toBe(false)
   expect(pergi[hilang - 1]!.lebar <= 8).toBe(true) // hilangnya baru setelah dia lewat tepi
   expect(pergi.slice(0, hilang).every(p => p.ada && (p.kata === '' || PAMIT.some(k => p.kata.length <= k.length + 4)))).toBe(true)
   m.c.tulis.length = m.c.keadaan.length = 0
   await m.jam.advance(20_000)
   expect([m.c.tulis, m.c.keadaan]).toEqual([[], []])
+})
+
+test('/manul far: grows out of the distance where he will sit, shrinks back into it, and small terminals keep the edge', { timeoutMs: 30_000 }, async ($, on) => {
+  const m = mod(on, { pemilik: { nama: '', panggil: '' }, disapa: new Date(2026, 11, 23, 8, 0).getTime() })
+  await $.session.start(BUKA)
+  // How much of the picture he fills, and the column it starts in.
+  const look = async (band: object = BAND) => {
+    const ui = await $.ui.mount({ ...BAND, ...band } as typeof BAND)
+    const shown = (await ui.findAll({ type: 'Button' })).length > 0
+    const box = (await ui.findAll({ type: 'Box' })).map(b => b.props).find(b => b.alignItems === 'center')
+    const ink = (await ui.findAll({ type: 'Text' })).filter(t => !/[a-z│⚡▰▱%]/i.test(t.text)).reduce((n, t) => n + t.text.replace(/ /g, '').length, 0)
+    await ui.unmount()
+    return { shown, left: Number(box?.paddingLeft ?? -1), ink }
+  }
+  const watch = async (ticks: number) => {
+    const seen = []
+    for (let i = 0; i < ticks; i++) {
+      seen.push(await look())
+      await m.jam.advance(100)
+    }
+    return seen
+  }
+  await look()
+  await $.command.run({ ...PERINTAH, args: 'far' })
+  const come = await watch(34)
+  expect(come.every(c => c.shown)).toBe(true)
+  expect(new Set(come.map(c => c.left)).size).toBe(1) // never sideways
+  expect([come[0]!.ink < 20, come[10]!.ink < come[17]!.ink, come.at(-1)!.ink > 200]).toEqual([true, true, true])
+  await m.jam.advance(4000)
+  await $.command.run({ ...PERINTAH, args: 'jauh' })
+  const go = await watch(62)
+  const gone = go.findIndex(g => !g.shown)
+  expect([gone > 30, gone <= 58, go.slice(gone).some(g => g.shown)]).toEqual([true, true, false])
+  expect(go[gone - 2]!.ink).toBe(0) // the room closes only after he is out of sight
+  expect(new Set(go.slice(0, gone).map(g => g.left)).size).toBe(1)
 })
 
 test('disembunyikan lalu dimunculkan lagi di tengah jalan: berbalik, tetap tampil', async ($, on) => {

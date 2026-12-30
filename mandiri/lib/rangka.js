@@ -10,21 +10,26 @@ exports.rakit = rakit;
 exports.ekorLengkung = ekorLengkung;
 // 5x5, menempati baris 7-11. '.' = bulu di bawahnya.
 const MATA = {
-    biasa: ['.ooo.', 'oyyyo', 'ywkyy', 'ykkky', '.yyy.'],
-    kiri: ['.ooo.', 'oyyyo', 'wkyyy', 'kkkyy', '.yyy.'],
-    kanan: ['.ooo.', 'oyyyo', 'yywky', 'yykkk', '.yyy.'],
-    atas: ['.ooo.', 'oywko', 'ykkky', 'yyyyy', '.yyy.'],
+    biasa: ['.ooo.', 'oyyyo', 'ywkyy', 'ykkky', '.aaa.'],
+    kiri: ['.ooo.', 'oyyyo', 'wkyyy', 'kkkyy', '.aaa.'],
+    kanan: ['.ooo.', 'oyyyo', 'yywky', 'yykkk', '.aaa.'],
+    atas: ['.ooo.', 'oywko', 'ykkky', 'yyyyy', '.aaa.'],
+    atasKiri: ['.ooo.', 'owkyo', 'kkkyy', 'yyyyy', '.aaa.'],
+    atasKanan: ['.ooo.', 'oyywk', 'yykkk', 'yyyyy', '.aaa.'],
     bawah: ['.ooo.', 'oyyyo', 'yyyyy', 'ywkyy', '.kkk.'],
-    setengah: ['.....', '.ooo.', 'ooooo', 'ykkky', '.yyy.'],
+    // The heavy lid is fur, so a sleepy eye reads as an eye and not as a black bar.
+    setengah: ['.ooo.', 'ofhfo', 'ooooo', 'ykkky', '.aaa.'],
+    hampir: ['.....', '.fff.', 'offfo', 'ookoo', '.aaa.'],
     tutup: ['.....', '.....', 'o...o', '.ooo.', '.....'],
     senang: ['.....', '..o..', '.o.o.', 'o...o', '.....'],
     rapat: ['.....', '.oo..', '...oo', '.oo..', '.....'],
     sipit: ['.....', 'ooooo', 'ywkyy', 'ooooo', '.....'],
     bulat: ['.ooo.', 'okkko', 'kwwkk', 'kwkkk', '.kkk.'],
-    melotot: ['ooooo', 'yyyyy', 'yywky', 'yykky', 'yyyyy'],
+    melotot: ['oyyyo', 'yyyyy', 'yywky', 'yykky', 'oyyyo'],
     berkaca: ['.ooo.', 'okkko', 'kwwkk', 'kkkwk', '.kkk.'],
     pusing: ['.....', 'o...o', '.o.o.', '..o..', '.o.o.'],
     nyala: ['.yyy.', 'yyyyy', 'yykyy', 'yykyy', '.yyy.'],
+    cinta: ['.....', 'mm.mm', 'mmmmm', '.mmm.', '..m..'],
 };
 const HIDUNG = ['...wwww...', '.wwwppwww.'];
 // 10 piksel lebar, baris 12-14 (baris keempat = dagu).
@@ -42,6 +47,8 @@ const MULUT = {
     kunyahKiri: ['wwwwoowwww', 'woooowwwww', 'wwwwwwwwww'],
     kunyahKanan: ['wwwwoowwww', 'wwwwwoooow', 'wwwwwwwwww'],
     jilatKiri: ['wppwoowwww', 'wppowwooww', 'wwwwwwwwww'],
+    sinis: ['wwwwoowwow', 'wwwwwwooww', 'wwwooowwww'],
+    siul: ['wwwwoowwww', 'wwwwkkwwww', 'wwwwkkwwww'],
     jilatKanan: ['wwwwoowppw', 'wwoowwoppw', 'wwwwwwwwww'],
 };
 const ALIS = { galak: [[5, 5, 'oooo'], [7, 6, 'oooo'], [7, 7, 'ooooo']], sedih: [[8, 5, 'oo'], [6, 6, 'ooo']] };
@@ -50,6 +57,7 @@ const ALIS_TIPIS = { galak: [[6, 6, 'oo'], [8, 7, 'oo']], sedih: ALIS.sedih };
 const KAKI_DEPAN = { kiri: [7, 17], kanan: [22, 17] };
 const BAHU = { kiri: [8, 16], kanan: [21, 16] };
 const TELAPAK = ['.ooo.', 'owwwo', 'owwwo', '.ooo.'];
+const BANTALAN = ['.ooo.', 'owpwo', 'opppo', '.ooo.']; // raised beside the head: the pads show
 const cermin = (pola) => pola.map(r => [...r].reverse().join(''));
 exports.cermin = cermin;
 const kosong = () => Array.from({ length: 20 }, () => Array(40).fill('.'));
@@ -91,13 +99,16 @@ function kepala(o, duduk) {
             if (px >= 4 && px <= 25)
                 taruh(k, px, y + j + fy, c);
         }));
+        // Cheek stripes, one of the things that make a manul a manul.
+        pasang(5, 12, ['dd', '.dd']);
+        pasang(23, 12, ['.dd', 'dd']);
         pasang(6, 7, MATA[o.mata ?? 'biasa']);
         pasang(19, 7, MATA[o.mataKanan ?? o.mata ?? 'biasa']);
         pasang(10, 10, HIDUNG);
         const mulut = MULUT[o.mulut ?? 'biasa'];
         pasang(10, 12, mulut);
         pasang(10, 15, [mulut[3] ?? '.lwwwwwwl.']);
-        for (const [x, y, s] of o.alis ? (/setengah|sipit|tutup|senang|rapat/.test(o.mata ?? '') ? ALIS_TIPIS : ALIS)[o.alis] : []) {
+        for (const [x, y, s] of o.alis ? (/setengah|hampir|sipit|tutup|senang|rapat/.test(o.mata ?? '') ? ALIS_TIPIS : ALIS)[o.alis] : []) {
             pasang(x, y, [s]);
             pasang(30 - x - s.length, y, [s]);
         }
@@ -129,27 +140,35 @@ function turunKolom(x, m) {
     const besar = Math.abs(m) >= 2 ? (jauh > 4 ? 2 : jauh > 2 ? 1 : 0) : m && jauh > 3 ? 1 : 0;
     return besar * (x < 14.5 ? -1 : 1) * Math.sign(m);
 }
-// Tangan: batang berbulu dari bahu ke titik tujuan, ujungnya telapak putih.
+// An arm: a furry curve from the shoulder to the paw, the elbow bent outwards and down. Shaded on its far side, one stripe above the wrist.
 function lengan(k, [ax, ay], [bx, by]) {
-    const p = Math.hypot(bx - ax, by - ay) || 1;
+    const jauh = Math.hypot(bx - ax, by - ay) || 1;
+    const luar = bx < 14.5 ? -1 : 1;
+    const siku = [(ax + bx) / 2 + luar * Math.min(2.5, jauh / 5), (ay + by) / 2 + Math.min(1.5, jauh / 8)];
+    const lengkung = (u, n) => (1 - u) ** 2 * (n ? ay : ax) + 2 * u * (1 - u) * siku[n] + u * u * (n ? by : bx);
+    const titik = Array.from({ length: 17 }, (_, i) => [lengkung(i / 16, 0), lengkung(i / 16, 1)]);
     for (let y = 0; y < 20; y++)
         for (let x = 0; x < 40; x++) {
-            const u = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (p * p)));
-            const jarak = Math.hypot(x - ax - u * (bx - ax), y - ay - u * (by - ay));
-            if (jarak <= 1.3)
-                taruh(k, x, y, 'g');
-            // Dekat bahu tidak bergaris, supaya menyatu dengan badan.
-            else if (jarak <= 2.2 && (u * p > 2.5 || k[y][x] === '.'))
+            let d = 99;
+            let di = 0;
+            titik.forEach((t, i) => { const n = Math.hypot(x - t[0], y - t[1]); if (n < d)
+                [d, di] = [n, i]; });
+            const u = di / 16;
+            const ujung = (1 - u) * jauh;
+            if (d <= 1.45)
+                taruh(k, x, y, u * jauh > 3 && ujung > 3 && ujung < 4.6 ? 'd' : (x - titik[di][0]) * luar > 0.8 ? 'f' : 'g');
+            // No line near the shoulder, so the arm grows out of the body.
+            else if (d <= 2.3 && (u * jauh > 3 || k[y][x] === '.'))
                 taruh(k, x, y, 'o');
         }
-    cap(k, Math.round(bx) - 2, Math.round(by) - 2, TELAPAK);
+    cap(k, Math.round(bx) - 2, Math.round(by) - 2, by < 12 && (bx < 5 || bx > 25) ? BANTALAN : TELAPAK);
 }
 const KAKI = {
-    biasa: ['ogggollllllllllogggo', 'owwwo.oooooooo.owwwo', '.ooo............ooo.'],
+    biasa: ['ohggollllllllllogggo', 'owwwo.oooooooo.owwwo', '.ooo............ooo.'],
     rapat: ['oggggggggggggggggggo', '.oggowwwoowwwoggggo.', '..oooooooooooooooo..'],
     lipat: ['oggggggggggggggggggo', 'ogggllllllllllllgggo', '.oooooooooooooooooo.'],
 };
-const DADA = ['oggggglwwwwwwlgggggo', 'oggggglllllllllgggggo'];
+const DADA = ['offffflwwwwwwlfffffo', 'ohggggllllllllggggfo'];
 const EKOR_MULAI = (y) => (y < 14 ? 29 : y === 14 ? 28 : 25);
 // Ekor duduk mengibas: ujungnya bergeser paling jauh, pangkalnya tetap.
 function kibas(baris, ayun) {
@@ -175,7 +194,7 @@ exports.ayunan = ayunan;
 function hitungMuka(p, e) {
     const skala = (n) => Math.round((n ?? 0) * e);
     // Mata dan mulut berganti di tengah peralihan; mata yang terpejam lewat setengah tertutup dulu.
-    const mataKini = (m) => (e === 1 || !m ? m : e < 0.4 ? 'biasa' : /tutup|senang|rapat|sipit/.test(m) ? 'setengah' : m);
+    const mataKini = (m) => (e === 1 || !m ? m : e < 0.4 ? 'biasa' : /tutup|senang|rapat|sipit|hampir/.test(m) ? (e < 0.7 ? 'setengah' : m === 'sipit' ? m : 'hampir') : m);
     return {
         ...p,
         hx: skala(p.hx),
@@ -222,7 +241,7 @@ function rakit(p, s) {
         taruh(k, 27, 14 + naik, 'o');
     }
     // Badan. Baris 11-14 biasanya tertutup kepala; kelihatan sebagai leher kalau kepalanya naik atau menyamping.
-    const leher = 'o' + 'g'.repeat(18) + 'o';
+    const leher = 'o' + 'f'.repeat(18) + 'o';
     const badan = [leher, leher, leher, leher, ...DADA, ...KAKI[e < 0.6 ? 'biasa' : (p.kaki ?? 'biasa')]];
     badan.forEach((r, i) => cap(k, 5 + geserBaris(11 + i), 11 + i + naik, [r]));
     const angkat = (x) => {
@@ -284,6 +303,6 @@ function ekorLengkung(b, dari, lewat, ke, ujung = 'k') {
     return jadi(k);
 }
 // Lampu mati: semua warna turun satu tingkat, matanya tetap menyala.
-const REDUP = { g: 'd', l: 'd', w: 'g', p: 'e', c: 'e', r: 'e', m: 'r', s: 'n', b: 'n' };
-const gelap = (b) => b.map(r => r.replace(/[glwpcrmsb]/g, c => REDUP[c]));
+const REDUP = { g: 'd', h: 'd', f: 'd', a: 'y', l: 'd', w: 'g', p: 'e', c: 'e', r: 'e', m: 'r', s: 'n', b: 'n' };
+const gelap = (b) => b.map(r => r.replace(/[ghfalwpcrmsb]/g, c => REDUP[c]));
 exports.gelap = gelap;

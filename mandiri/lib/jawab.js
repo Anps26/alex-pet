@@ -74,7 +74,8 @@ const ALASAN = new RegExp(`^${ALASAN_EN}$`);
 const PAKAI_ALASAN = `(?: ${ALASAN_EN})?`;
 const GANGGU_EN = String.raw `you(?:'re| are|re) (?:in (?:the|my) way|blocking (?:me|my view|my screen|the view|the screen)|bothering me)`;
 const PAL_EN = utuh(String.raw `(?:(?:go away|go on|go|off you go|shoo|run along|move) )?(?:and )?(?:(?:go )?(?:play|hang out|hang|chill|sit|stay|be) with|(?:go |over )?to|(?:go )?(?:visit|see|bother|annoy)) (?:your |my |the )?(?:pal|sobat)`, PAKAI_ALASAN);
-const REBAH_EN = utuh(String.raw `(?:go |go and )?(?:lie down|lay down|take a (?:nap|rest)|have a (?:nap|rest)|nap|nap ?time|sleep|to sleep|to bed|get some (?:sleep|rest)|rest)`);
+const REBAH_EN = utuh(String.raw `(?:go |go and )?(?:(?:take|have) a nap|nap|nap ?time|sleep|to sleep|to bed|get some sleep)`);
+const SANTAI_EN = utuh(String.raw `(?:go |go and )?(?:(?:lie|lay) (?:down|back)|lounge(?: around)?|stretch out|relax|chill(?: out)?|kick back|(?:take|have) a rest|get some rest|rest)(?: (?:on|in) (?:the |your )?(?:sofa|couch|bed|hammock|floor|grass|rug))?`);
 const SINI_EN = utuh(String.raw `(?:(?:come|get|move|scoot) )?(?:over )?here|come (?:over|closer|back|on over|to me)|c'?mere|(?:get|move|scoot) closer|(?:go|move|scoot)(?: to the)? left`);
 const SONO_EN = utuh(String.raw `(?:${GANGGU_EN} )?(?:go away|move(?: (?:over|aside|away|along|out of (?:the|my) way|(?:to the )?right))?|shoo|scram|get (?:out of (?:the|my) way|lost|away|out)|out of (?:the|my) way|leave me alone|back off|buzz off|scoot(?: over| away)?|step aside|off you go|make (?:some )?(?:room|way)|go(?: to the)? right|stop (?:blocking|bothering) me)(?: ${GANGGU_EN})?|${GANGGU_EN}`, PAKAI_ALASAN);
 function suruhanInggris(isi) {
@@ -85,6 +86,8 @@ function suruhanInggris(isi) {
         return 'sobat';
     if (REBAH_EN.test(isi))
         return 'rebah';
+    if (SANTAI_EN.test(isi))
+        return 'santai';
     if (SINI_EN.test(isi))
         return 'sini';
     return SONO_EN.test(isi) ? 'sono' : null;
@@ -116,8 +119,10 @@ function suruhan(teks) {
         return inggris;
     if (isi.split(' ').length > 8)
         return null;
-    if (/^(?:(?:coba|ayo|gih|sana) )*(?:rebahan|tiduran|bobo|tidur)(?: (?:dong|gih|sana|dulu|aja|lu))*$/.test(isi))
+    if (/^(?:(?:coba|ayo|gih|sana) )*(?:bobo|tidur)(?: (?:dong|gih|sana|dulu|aja|lu))*$/.test(isi))
         return 'rebah';
+    if (/^(?:(?:coba|ayo|gih|sana) )*(?:rebahan|tiduran|selonjor(?:an)?|baringan|goleran|leha[- ]?leha|mager(?:an)?|(?:ber)?santai|nyantai)(?: santai)?(?: di (?:sofa|kasur|lantai|karpet|rumput|kursi|sini|situ|tempat tidur))?(?: (?:dong|gih|sana|dulu|aja|lu|yuk))*$/.test(isi))
+        return 'santai';
     if (/^(?:(?:coba|ayo) )*(?:gelinding(?:an)?|guling ?-?guling|guling2|roll around)(?: (?:dong|gih|dulu|aja|lu|lagi))*$/.test(isi))
         return 'gelinding';
     if (SINI.test(isi))

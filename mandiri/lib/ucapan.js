@@ -1,9 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.INGAT = exports.BASAH = exports.TEMPAT = exports.LUAR = exports.PAMIT = exports.KENAL = exports.MASUK = exports.DEKAT = exports.ACARA = exports.HARI_KHUSUS = exports.KERJA = exports.CERITA_KATA = exports.BOLA_UMUM = exports.BOLA_TERKINI = exports.BOLA_BASI = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
+exports.INGAT = exports.BASAH = exports.TEMPAT = exports.PERABOT = exports.LUAR = exports.PAMIT = exports.KENAL = exports.MASUK = exports.DEKAT = exports.ACARA = exports.HARI_KHUSUS = exports.KERJA = exports.CERITA_KATA = exports.BOLA_UMUM = exports.BOLA_TERKINI = exports.BOLA_BASI = exports.GELINDING = exports.UCAPAN = exports.BENGONG = exports.SURUHAN = exports.TINGKAH = exports.GAGAL = exports.MIKIR = exports.NYAUT = exports.SAMBUTAN = exports.PER_SITUASI = exports.VINYL_MALAM = exports.VINYL = exports.UMUM = exports.PER_WAKTU = exports.HARIAN = exports.LEBAR_TEKS = void 0;
 exports.bungkus = bungkus;
 exports.bagian = bagian;
 exports.pilihKata = pilihKata;
+// Semua kalimat Wingman. Tambah atau ubah di sini, lalu tulis terjemahannya di en.ts.
+// Gayanya: *aksi* "ucapan", pendek, paling banyak dua baris balon (dijaga oleh ucapan.test.ts).
+const aksi_1 = require("./aksi");
+const schedule_1 = require("./schedule");
 exports.LEBAR_TEKS = 21; // lebar isi balon
 // Potong kalimat per kata supaya tiap barisnya dapat garis kiri.
 function bungkus(teks, lebar) {
@@ -99,7 +103,7 @@ const HANYA = {
 exports.PER_WAKTU = {
     subuh: {
         sapa: ['*kucek mata* "subuh, bos"', '*ngulet* "ayam aja belum"', '*bisik* "pagi buta nih"', '*melek sebelah* "udah bangun?"'],
-        santai: ['*merinding* "dingin ya"', '"sepi, enak buat mikir"', '*nengok jendela* "masih gelap"', '"ayam belum kerja, lu udah"', '*meringkuk* "selimut mana"', '*nunggu* "matahari mana"'],
+        santai: ['*merinding* "dingin ya"', '"sepi, enak buat mikir"', '*nengok jendela* "masih gelap"', '"ayam belum kerja, lu udah"', '*meringkuk* "selimut mana"', '*nunggu* "matahari mana"', '*meditasi* "kosongin pikiran. gampang"'],
         makan: ['*nyam* "sarapan curi start"', '*nyam* "pemanasan perut"', '*kunyah pelan* "ssst, subuh"', '*nyam* "pika embun"', '*nyam* "duluan dari ayam"'],
         bersih: ['*slurp* "brr, dingin"', '*slurp* "mandi subuh"', '*slurp* "biar melek"', '*slurp* "siap-siap dulu"'],
         guling: ['*guling* "olahraga subuh"', '*gedebuk* "ups, pada tidur"', '*muter* "ngangetin badan"', '*guling* "senam dulu"'],
@@ -110,9 +114,9 @@ exports.PER_WAKTU = {
     },
     pagi: {
         sapa: ['*ngulet* "pagi, bos"', '*melambai* "pagi! gas?"', '*nguap* "pagi.. kopi mana"', '*duduk manis* "siap, pagi"', '*kedip* "cerah nih, bos"'],
-        santai: ['*jemur badan* "anget~"', '"udah sarapan belum?"', '*ngitung burung* "tiga.."', '"kopi dulu, baru ngoding"', '*nengok* "rencana hari ini?"', '"otak masih seger, gas"', '*nyender* "matahari enak"'],
+        santai: ['*jemur badan* "anget~"', '"udah sarapan belum?"', '*ngitung burung* "tiga.."', '"kopi dulu, baru ngoding"', '*nengok* "rencana hari ini?"', '"otak masih seger, gas"', '*nyender* "matahari enak"', '*ngaca* "masih yg terganteng"'],
         makan: ['*nyam* "sarapan dulu"', '*nyam* "lu sarapan juga ya"', '*lahap* "pika pagi, seger"', '*nyam* "modal buat hari ini"', '*kunyah* "bubur pika, diaduk"', '*nyam* "nambah, masih pagi"'],
-        bersih: ['*slurp* "mandi pagi"', '*slurp* "dandan dulu"', '*slurp* "bekas bantal nih"', '*slurp* "biar seger"', '*usap muka* "belek ilang"'],
+        bersih: ['*slurp* "mandi pagi"', '*slurp* "dandan dulu"', '*slurp* "bekas bantal nih"', '*slurp* "biar seger"', '*usap muka* "belek ilang"', '*sikat gigi* "taring itu investasi"'],
         guling: ['*guling* "senam pagi"', '*gedebuk* "pemanasan"', '*muter* "semangat pagi!"', '*guling* "peregangan, bos"', '*gelinding* "kena matahari"'],
         ekor: ['*HAP* "olahraga pagi"', '*muter* "pagi, ekor!"', '*kejar* "kardio dulu"', '"ekor gua udah bangun"'],
         nguap: ['*nguaaap* "pagi, bos"', '*ngulet* "enak tidurnya"', '*hoahm* "udah pagi ya"', '*nguap* "lima menit.. eh"', '*melek* "sarapan mana?"'],
@@ -121,8 +125,8 @@ exports.PER_WAKTU = {
     },
     siang: {
         sapa: ['*kipas-kipas* "siang, bos"', '*melek dikit* "udah siang"', '*angkat paw* "siang! makan?"', '*nyender* "halo, siang"'],
-        santai: ['*kipas-kipas* "gerah"', '"makan siang jangan skip"', '*nyari adem* "lantai enak"', '*merem melek* "jam ngantuk"', '"minum air, jangan kopi"', '*ngelamun* "es batu.."', '"AC-nya gedein dong"'],
-        makan: ['*nyam* "makan siang!"', '*nyam* "lu udah makan?"', '*lahap* "pika bakar siang"', '*nyam* "istirahat makan"', '*nyam* "warteg manul buka"', '*kunyah* "abis ini ngantuk"'],
+        santai: ['*kipas-kipas* "gerah"', '"makan siang jangan skip"', '*nyari adem* "lantai enak"', '*merem melek* "jam ngantuk"', '"minum air, jangan kopi"', '*ngelamun* "es batu.."', '"AC-nya gedein dong"', '*meleleh* "gua cair. bukan males"'],
+        makan: ['*nyam* "makan siang!"', '*nyam* "lu udah makan?"', '*lahap* "pika bakar siang"', '*nyam* "istirahat makan"', '*nyam* "warteg manul buka"', '*kunyah* "abis ini ngantuk"', '*makan es krim* "aw. otak beku"'],
         bersih: ['*slurp* "lap keringet"', '*slurp* "bulu gua lepek"', '*slurp* "ngadem dulu"', '*slurp* "touch up siang"'],
         guling: ['*guling* "ngusir ngantuk"', '*gelinding* "nyari adem"', '*gedebuk* "lantai adem~"', '*muter* "jadi kipas"'],
         ekor: ['*HAP* "biar ga ngantuk"', '*kejar* "eh, keringetan"', '*muter* "kipas ekor"', '"ekor, siang-siang rusuh"'],
@@ -132,7 +136,7 @@ exports.PER_WAKTU = {
     },
     sore: {
         sapa: ['*ngulet* "sore, bos"', '*lompat* "sore! main yuk"', '*melambai* "sore, masih kuat?"', '*nyengir* "eh, udah sore"'],
-        santai: ['*liat langit* "jingga~"', '"ngopi sore, yuk"', '*nengok* "progres aman?"', '"commit dulu, udah sore"', '*nunggu* "tukang bakso mana"', '*selonjoran* "adem ya sore"', '"regangin punggung, bos"'],
+        santai: ['*liat langit* "jingga~"', '"ngopi sore, yuk"', '*nengok* "progres aman?"', '"commit dulu, udah sore"', '*nunggu* "tukang bakso mana"', '*selonjoran* "adem ya sore"', '"regangin punggung, bos"', '*main gitar* "lagu galau buat pika"', '*baca buku* "udah tau endingnya"'],
         makan: ['*nyam* "cemilan sore"', '*nyam* "gorengan pika"', '*nyomot* "satu lagi, sore kok"', '*nyam* "bakso pika lewat"', '*nyam* "ganjel sampe malem"'],
         bersih: ['*slurp* "mandi sore"', '*slurp* "biar ganteng sore"', '*slurp* "debu seharian"', '*slurp* "wangi lagi"'],
         guling: ['*guling* "main sore!"', '*wuss* "jamnya lari-lari"', '*gedebuk* "smackdown sore"', '*gelinding* "wiii~"', '*muter* "tenaga sisa nih"'],
@@ -143,9 +147,9 @@ exports.PER_WAKTU = {
     },
     malam: {
         sapa: ['*mata nyala* "malem, bos"', '*ngintip* "malem, lembur?"', '*duduk rapi* "gua temenin"', '*melambai* "udah makan malem?"'],
-        santai: ['*mata bulet* "gelap, asik"', '"makan malem jangan lupa"', '*denger jangkrik* "krik"', '"redupin layar, bos"', '*nemenin* "santai, ada gua"', '*liat bulan* "gede ya"', '"besok juga bisa, loh"'],
-        makan: ['*nyam* "makan malem"', '*nyam* "pika bakar, wangi"', '*nyam* "nasi goreng pika"', '*lahap* "seharian laper"', '*nyam* "lu makan juga sana"', '*kunyah* "pecel manul"'],
-        bersih: ['*slurp* "bersih sebelum bobo"', '*slurp* "cuci kaki dulu"', '*slurp* "skincare malem"', '*slurp* "hari yang panjang"'],
+        santai: ['*mata bulet* "gelap, asik"', '"makan malem jangan lupa"', '*denger jangkrik* "krik"', '"redupin layar, bos"', '*nemenin* "santai, ada gua"', '*liat bulan* "gede ya"', '"besok juga bisa, loh"', '*main catur* "skakmat. bosen"'],
+        makan: ['*nyam* "makan malem"', '*nyam* "pika bakar, wangi"', '*nyam* "nasi goreng pika"', '*lahap* "seharian laper"', '*nyam* "lu makan juga sana"', '*kunyah* "pecel manul"', '*masak* "chef bintang tujuh"'],
+        bersih: ['*slurp* "bersih sebelum bobo"', '*slurp* "cuci kaki dulu"', '*slurp* "skincare malem"', '*slurp* "hari yang panjang"', '*sikat gigi* "sebelum bobo. rajin"'],
         guling: ['*guling* "energi malem!"', '*wuss* "ninja manul"', '*gedebuk* "maaf, tetangga"', '*muter* "disko dikit"'],
         ekor: ['*ngendap* "mangsa malem"', '*HAP* "kena dalam gelap"', '*kejar* "ronde malem"', '"ekor gua nyala, sumpah"'],
         nguap: ['*nguaaap* "udah malem ya"', '*hoahm* "gua kelewat apa?"', '*ngulet* "shift malem mulai"', '*nguap* "bulan udah nongol"'],
@@ -154,7 +158,7 @@ exports.PER_WAKTU = {
     },
     tengahMalam: {
         sapa: ['*bisik* "belum tidur, bos?"', '*mata nyala* "shift malem ya"', '*ngintip* "jam segini?"', '*pelan-pelan* "ssst, pada bobo"'],
-        santai: ['*bisik* "sepi banget"', '"tidur gih, besok lanjut"', '*denger suara* "itu apa?"', '*ngeronda* "aman, bos"', '"bug-nya ga kabur kok"', '*liat jam* "waduh"', '"yang bangun kita doang"', '*nyender* "jangan maksain ya"'],
+        santai: ['*bisik* "sepi banget"', '"tidur gih, besok lanjut"', '*denger suara* "itu apa?"', '*ngeronda* "aman, bos"', '"bug-nya ga kabur kok"', '*liat jam* "waduh"', '"yang bangun kita doang"', '*nyender* "jangan maksain ya"', '*main hp* "satu video lagi"', '*nulis rumus* "apa? ga nulis apa2"'],
         makan: ['*nyam* "ngemil tengah malem"', '*kresek* "ssst, ngemil"', '*buka kulkas* "ada pika?"', '*nyam* "indomie rasa pika"', '*nyam* "diet mulai besok"', '*ngunyah pelan* "jangan bilang"', '*nyam* "laper malem, wajar"', '*jilat bibir* "sahur kecepetan"'],
         bersih: ['*slurp* "mandi tengah malem"', '*slurp pelan* "ssst"', '*slurp* "nunggu ngantuk"', '*slurp* "biar mimpi indah"'],
         guling: ['*guling pelan* "ssst"', '*gedebuk* "ups, berisik"', '*wuss* "zoomies malem!"', '*guling* "ga bisa bobo"'],
@@ -166,8 +170,8 @@ exports.PER_WAKTU = {
 };
 // Pantas kapan saja.
 exports.UMUM = {
-    santai: ['*selonjoran* "santai~"', '*ngeliatin kursor* "lucu"', '*kedip pelan* "aman kok"', '*pasang kuping* "ngetik apa?"', '"gua bantu doa ya"', '*duduk bulet* "gua roti"', '*bengong* "mikirin pika"', '"tesnya ijo ga tuh?"'],
-    makan: ['*nyam* "pika emang juara"', '*lahap* "jangan minta ya"', '*nyam* "resep rahasia"', '*nyodorin pika* "mau?"'],
+    santai: ['*selonjoran* "santai~"', '*ngeliatin kursor* "lucu"', '*kedip pelan* "aman kok"', '*pasang kuping* "ngetik apa?"', '"gua bantu doa ya"', '*duduk bulet* "gua roti"', '*bengong* "mikirin pika"', '"tesnya ijo ga tuh?"', '*pingsan* "lanjutin tanpa gua"', '*bersin* "ada yg ngomongin gua"', '*pake mahkota* "sujud secukupnya"', '*muter mata* "iya. terserah lu"', '*tepuk pelan* "wow. hebat. banget"'],
+    makan: ['*nyam* "pika emang juara"', '*lahap* "jangan minta ya"', '*nyam* "resep rahasia"', '*nyodorin pika* "mau?"', '*cegukan* "hik. diem lu"'],
     bersih: ['*slurp* "bulu itu aset"', '*slurp* "ganteng maksimal"', '*slurp* "jangan ngintip"', '*slurp* "dikit lagi rapi"'],
     guling: ['*gelinding* "wuhuu"', '*guling* "gua donat"', '*gedebuk* "gapapa, sengaja"', '*muter* "liat gua, bos"'],
     ekor: ['"sini lu, ekor!" *HAP*', '*muter* "ekor siapa ini"', '*ngintai* "dikit lagi.."', '*HAP* "meleset, tes doang"', '*gigit pelan* "aduh, ekor gua"'],
@@ -263,6 +267,9 @@ exports.SURUHAN = {
     // Sesampainya: penasaran kalau dipanggil, bete kalau diusir.
     penasaran: ['*ngintip* "lagi apa sih?"', '*nyipit* "ada pika ya?"', '"mau curhat ya lu?"', '*ngendus* "bau snack nih"', '"error lagi ya, bos?"', '*miring* "ada gosip apa?"', '"kok diem? ngomong"', '*nunggu* "trus apa?"', '"jangan bilang iseng"'],
     sono: ['*manyun* "iya, minggir"', '*mendengus* "galak amat"', '*jalan lesu* "ya udah.."', '*dumel* "diusir lagi"', '"salah gua apa coba"', '*nendang kerikil* "huh"', '"tadi manggil, skrg.."', '"ngalangin apaan sih"'],
+    // Through the distance instead of across the screen.
+    dashHere: ['*tancap gas* "otw, bos!"', '*tancap gas* "sedetik nyampe"', '*tancap gas* "pemanasan dulu"'],
+    dashAway: ['*tancap gas* "oke, gua ilang"', '*tancap gas* "jauh kan? puas?"', '*tancap gas* "dadah, dunia"'],
     sobat: ['*lari kecil* "oke, sobat!"', '"ya udah, kerja sono"', '*dumel* "gua ke sobat"', '*manyun* "sobat lebih asik"', '"awas kangen ya"'],
     sampaisobat: ['"sobat, gua diusir"', '*nyender* "gosip yuk"', '"sobat, bos sibuk"', '*duduk* "main yuk, sobat"'],
     bete: ['*buang muka* "bete gua"', '*manyun* "jahat lu, bos"', '*hmph* "males sama lu"'],
@@ -303,6 +310,9 @@ exports.CERITA_KATA = {
     kopi: '*pemanasan* "oke, gas"',
     gaya: '*pose* "cakep kan"',
     silat: '*gedebuk* "jurus baru"',
+    genius: '*main catur* "sekak mat. gampang"',
+    diva: '*pingsan* "kegantengan gua"',
+    bedtime: '*main hp* "5 menit. janji"',
 };
 // Menanggapi kerjaan. `temani` untuk tes yang gagal terus: menyemangati, tidak pernah mengejek.
 exports.KERJA = {
@@ -348,6 +358,44 @@ exports.LUAR = {
     pergi: ['*melambai* "main dulu, bos"', '*pemanasan* "gua keluar bentar ya"', '*nyengir* "jaga rumah, bos"'],
     pulang: ['*ngos-ngosan* "pulang. luar berisik"', '*ngulet* "rumah. akhirnya"', '*selonjoran* "cukup. sosial gua abis"'],
     belum: ['*ngangkat bahu* "alex desktop belum dipasang. gua di sini aja"'], // aplikasinya tidak ada di komputer ini
+    toClaude: ['*melambai* "ke claude dulu, bos"', '*pemanasan* "gua mandorin claude bentar"'],
+    noClaude: ['*ngangkat bahu* "claude code lagi tutup. gua di sini aja"'], // no session of it is open
+};
+// With his own furniture (furniture.ts). The gesture is always the one he makes there.
+exports.PERABOT = {
+    food: ['*nyam* "mangkuk gua, aturan gua"', '*nyam* "resto paling deket"', '*nyam* "jangan diliatin"', '"pika kering. klasik"'],
+    water: ['*minum* "air putih, bos juga"', '*glek* "seger. gratis lagi"', '*glek* "kadar air manul: aman"'],
+    nest: ['"kasur gua. antre"', '"di sini gua jenius"', '"jam kerja gua di kasur"'],
+    couch: ['"sofa ini udah milih gua"', '"duduk itu olahraga juga"', '"geser? ga denger"'],
+    lounge: ['"gua ga tidur. gua selonjoran"', '"ini namanya manajemen energi"', '"sini, sebelahan. gratis"', '"mata melek, badan libur"', '"cerita dong. gua lagi kosong"', '"posisi terbaik buat mikir"'],
+    ball: ['*tepok bola* "gocek dikit"', '*tepok bola* "latihan, bukan main"'],
+    toy: ['"mainan ini nantangin gua"', '"riset fisika. serius"', '"dia duluan yang mulai"'],
+    // The things of one place, see pieces.ts.
+    swing: ['"dorongin. cape sendiri"', '"ini riset gravitasi"', '"tinggi dikit lagi, bulan"'],
+    slide: ['"minggir. gua turun"', '"naik cape, turun sah"', '"sekali doang. bohong"'],
+    sandbox: ['"proyek properti. rahasia"', '"ini istana, bukan toilet"', '"nyari pika. arkeologi"'],
+    pot: ['"pot ini goyang sendiri"', '"bukan gua. gravitasi"', '"dia lompat. gua saksi"'],
+    flowers: ['"wangi. bukan pika"', '"kebun gua. jangan dipetik"'],
+    beanbag: ['"kursi ini nelen gua"', '"bangun dari sini mustahil"'],
+    scratcher: ['"manikur. jangan ganggu"', '"sofa lu aman. hari ini"', '"asah pena dulu"'],
+    tv: ['"dokumenter pika. nangis gua"', '"spoiler: pikanya lolos"', '"remote-nya gua dudukin"'],
+    chair: ['"rapat direksi. muter dulu"', '"CEO juga begini. yakin"', '"dunia yang muter, bukan gua"'],
+    mug: ['"ini gelas. tadinya"', '"uji meja. standar ISO"', '"dia mau jatuh. gua bantu"'],
+    paperbox: ['"arsip penting. gua dudukin"', '"lembar ini ga perlu"', '"laporan lu anget. sama2"'],
+    lamp: ['"matahari cabang kantor"', '"anget. gua lembur di sini"'],
+    rail: ['"kota gua. dari sini keliatan"', '"gua ga oleng. anginnya"'],
+    antenna: ['"dipukul dikit. teknisi nih"', '"sinyal pika: dua bar"'],
+    line: ['"kaos kaki ini mulai duluan"', '"jemuran lu nantangin"'],
+    mat: ['"tiket planetarium: gratis"', '"langit lagi tayang"'],
+    toBed: ['*nguap* "kasur, gua dateng"', '*nguap* "tutup toko dulu"', ''],
+    pour: ['"kosong. gua lagi yg isi"', '"swalayan. as usual"', '"gua babu gua sendiri"'],
+    emptyFood: ['"mangkuk gua bunyi. kosong"', '"bos, ini mangkuk apa cermin"'],
+    emptyWater: ['"air gua nguap semua, bos"', '"mangkuk minum gua gurun"'],
+    thanksFood: ['*nyam* "nah, gitu dong bos"', '*nyam* "lu boleh tinggal di sini"'],
+    thanksWater: ['*glek* "makasih, bos"', '*glek* "pelayanan bintang lima"'],
+    homeFood: ['"pulang demi mangkuk. ya gitu"', '"laper. luar ga ada mangkuk"'],
+    homeWater: ['"haus. desktop lu gersang"', '"gua pulang cuma buat air"'],
+    homeSleep: ['*nguap* "capek. kasur gua mana"', '*nguap* "shift gua kelar"'],
 };
 // Menurut latar yang sedang tampil. Aksinya sekaligus kegiatannya: yang mengetik berjalan dulu ke mejanya (lihat tempat.ts dan kucing.ts).
 // `kering` = tidak hujan, siang atau malam. `petir` ditambahkan di atas `hujan`.
@@ -362,12 +410,12 @@ exports.TEMPAT = {
     taman: {
         kering: ['*guling* "rumput > kasur"', '*gegulingan* "mandi rumput ini"', '*guling* "gatel dikit, worth it"', '*ngendus bunga* "wangi. bukan pika"', '*ngincer semut* "jalan lu miring"', '*nyender pohon* "sinyalnya enak sini"', '*kunyah rumput* "kurang garam"', '*nendang bola* "rumputnya offside"'],
         siang: ['*berjemur* "gua panel surya"', '*kupu-kupu* "woi, idung bukan parkiran"', '*telentang* "awannya mirip pika"', '*ngitung burung* "tujuh. ga ada kurir"'],
-        malam: ['*denger jangkrik* "band indie, gratis"', '*ngincer kunang2* "lampu kok terbang"', '*liat bulan* "lampu taman gede amat"'],
-        hujan: ['*merinding* "rumput basah. ogah guling"', '*masuk kardus* "ini payung riset gua"', '*manyun* "siapa nyiram taman?"', '*slurp* "mandi, ga sengaja"', '"paw gua becek. salah lu"'],
+        malam: ['*denger jangkrik* "band indie, gratis"', '*ngincer kunang2* "lampu kok terbang"', '*liat bulan* "lampu taman gede amat"', '*ngejar kunang2* "woi, idung gua"'],
+        hujan: ['*merinding* "rumput basah. ogah guling"', '*masuk kardus* "ini payung riset gua"', '*manyun* "siapa nyiram taman?"', '*slurp* "mandi, ga sengaja"', '"paw gua becek. salah lu"', '*pake payung* "gua ga larut. ogah aja"'],
         petir: ['*tutup kuping* "langit lagi debat"', '*panik* "itu blitz siapa?!"'],
     },
     kerja: {
-        selalu: ['*ngoding* "compile pake feeling"', '*sok sibuk* "bug lu gua pindahin"', '*ngoding* "test itu buat manusia"', '*ngoding* "O(log n). eh, meong"', '*ngoding* "beres dari tadi. ssst"', '*ngetik* "asdfgh. deep work"', '*ngoding* "jangan liat, masih beta"', '*jaga keyboard* "enter punya gua"', '*geser gelas* "meja lu kepenuhan"', '*beresin kertas* "penting. kosong sih"', '*garuk* "siapa nulis ini? oh, gua"', '*pura2 mikir* "rapatnya bisa chat"'],
+        selalu: ['*ngoding* "compile pake feeling"', '*sok sibuk* "bug lu gua pindahin"', '*ngoding* "test itu buat manusia"', '*ngoding* "O(log n). eh, meong"', '*ngoding* "beres dari tadi. ssst"', '*ngetik* "asdfgh. deep work"', '*ngoding* "jangan liat, masih beta"', '*jaga keyboard* "enter punya gua"', '*geser gelas* "meja lu kepenuhan"', '*beresin kertas* "penting. kosong sih"', '*garuk* "siapa nulis ini? oh, gua"', '*pura2 mikir* "rapatnya bisa chat"', '*nulis rumus* "bug lu kelar di sini"'],
         siang: ['*ngecap absen* "masuk. lembur"', '*ngoding* "meeting? gua lagi fokus"'],
         malam: ['*ngoding* "lembur itu pilihan. salah"', '*kucek mata* "layar lu silau, bos"', '*ngantuk* "commit besok aja"'],
         hujan: ['*denger hujan* "white noise premium"', '*ngoding* "hujan. alesan ga pulang"'],
@@ -376,8 +424,8 @@ exports.TEMPAT = {
     atap: {
         kering: ['*ngelamun* "gedung itu gua beli. nanti"', '*pose* "skyline, gua. sempurna"', '*ngintip jemuran* "kaos lu kering?"', '*natap* "macet dari sini lucu"', '"kota segede ini, pikanya mana"'],
         siang: ['*berjemur* "kasur plus matahari"', '*liat burung* "parkir liar tuh"', '*kipas-kipas* "panas. males turun"'],
-        malam: ['*liat bintang* "itu rasi pika. sumpah"', '*liat bintang* "ada yg jatoh. minta pika"', '*liat bintang* "udah tua. sama kok"', '*liat bulan* "384.400 km. kira2"', '*telentang* "planetarium gratis"', '*ngitung lampu kota* "1204. ulang ah"'],
-        hujan: ['*celingukan* "bintangnya neduh ya"', '*merinding* "atapnya bocor. oh iya"', '*masuk kardus* "atap buat atap"', '*ngelirik jemuran* "bodo amat"'],
+        malam: ['*liat bintang* "itu rasi pika. sumpah"', '*liat bintang* "ada yg jatoh. minta pika"', '*liat bintang* "udah tua. sama kok"', '*liat bulan* "384.400 km. kira2"', '*telentang* "planetarium gratis"', '*ngitung lampu kota* "1204. ulang ah"', '*neropong* "itu bintang apa kulkas"'],
+        hujan: ['*celingukan* "bintangnya neduh ya"', '*merinding* "atapnya bocor. oh iya"', '*masuk kardus* "atap buat atap"', '*ngelirik jemuran* "bodo amat"', '*payungan* "VIP, sendirian"'],
         petir: ['*tutup kuping* "cari antena lain"', '*panik* "turun yuk. ini serius"'],
     },
 };
@@ -386,7 +434,7 @@ exports.BASAH = ['*guling* "basah woi! terlanjur"', '*guling* "becek! salah siap
 exports.INGAT = 10; // kalimat terakhir yang tidak boleh keluar lagi dulu
 // Pilih grup menurut bobotnya, lalu satu kalimat yang belum lama ini dipakai.
 function pilihKata(grup, b, riwayat, acak) {
-    const saring = (terlarang) => grup.map(g => ({ bobot: g.bobot, isi: (g.isi ?? []).filter(s => (HANYA[s]?.includes(b) ?? true) && !terlarang.includes(s)) })).filter(g => g.isi.length > 0);
+    const saring = (terlarang) => grup.map(g => ({ bobot: g.bobot, isi: (g.isi ?? []).filter(s => (HANYA[s]?.includes(b) ?? true) && (0, schedule_1.fits)((0, aksi_1.lakonUntuk)(s), b) && !terlarang.includes(s)) })).filter(g => g.isi.length > 0);
     let sisa = saring(riwayat);
     if (sisa.length === 0)
         sisa = saring(riwayat.slice(-1));

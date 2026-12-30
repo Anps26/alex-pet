@@ -11,7 +11,7 @@ const NODE_EXE = process.env.NODE_EXE ?? path.join(os.homedir(), 'Documents', 'A
 const { version } = require('./node_modules/electron/package.json')
 const run = (command, ...args) => execFileSync(command, args, { stdio: ['ignore', 'pipe', 'inherit'] })
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'alex-package-'))
-const FILES = ['body.js', 'engine.js', 'icons-mac.js', 'icons-windows.js', 'lib-path.js', 'main.js', 'mischief.js', 'outing.js', 'package.json', 'panel.html', 'panel.js', 'pet.html', 'pet.js', 'poses.js', 'preload.js', 'rig.js', 'shared-store.js', 'style.css', 'terminal-windows.js', 'toy.html', 'toys.js']
+const FILES = ['about.js', 'antics.js', 'blend.js', 'board.js', 'body.js', 'commute.js', 'engine.js', 'far.js', 'front.js', 'fullscreen.js', 'icons-mac.js', 'icons-windows.js', 'lib-path.js', 'main.js', 'mischief.js', 'motion.js', 'naps.js', 'needs.js', 'outing.js', 'package.json', 'panel.html', 'panel.js', 'pet.html', 'pet.js', 'poses.js', 'preload.js', 'rig.js', 'room.css', 'room.html', 'room.js', 'schedule.js', 'shared-store.js', 'style.css', 'tease.js', 'terminal-windows.js', 'toy.html', 'toys.js', 'wishes.js']
 
 function putApp(dir) {
   fs.mkdirSync(dir, { recursive: true })

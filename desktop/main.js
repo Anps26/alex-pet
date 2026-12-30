@@ -1,18 +1,28 @@
-const { app, BrowserWindow, Menu, Notification, Tray, ipcMain, nativeImage, powerMonitor, powerSaveBlocker, screen, session } = require('electron')
+const { app, BrowserWindow, Menu, Notification, Tray, ipcMain, nativeImage, powerMonitor, powerSaveBlocker, screen, session, systemPreferences } = require('electron')
 const path = require('path')
-const { Body, pickAntic, DOT } = require('./body')
+const commute = require('./commute')
+const { Body, DOT } = require('./body')
+const about = require('./about')
+const { BUTTONS, CHAT, PANEL, boardFor, place } = require('./board')
 const { startEngine } = require('./engine')
+const { covering, watchWindows } = require('./fullscreen')
 const { LIB } = require('./lib-path')
 const { macFullscreen, macIcons } = require('./icons-mac')
 const { windowsIcons } = require('./icons-windows')
 const { Mischief } = require('./mischief')
+const { NAPS } = require('./naps')
+const needs = require('./needs')
+const { Tease } = require('./tease')
+const { now, pickAntic } = require('./schedule')
 const { LOGIN, openTerminal, wantsTerminal } = require('./terminal-windows')
 const { HIGH, Toy, WIDE } = require('./toys')
+const { LAZY, TRICKS, readRoom, readTrick } = require('./wishes')
 const { readIntent, saysYes } = require(path.join(LIB, 'maksud'))
 const { BEAT, createPresence } = require(path.join(LIB, 'presence'))
+const { PICTURES, createItems, fetchLine, needsFor } = require(path.join(LIB, 'items'))
+const { openHistory } = require(path.join(LIB, 'history'))
 const { DUDUK: SITTING, WARNA: COLORS } = require(path.join(LIB, 'gambar'))
 
-const PANEL = { width: 320, height: 440 }
 const WINDOWS = process.platform === 'win32'
 const MAC = process.platform === 'darwin'
 const AWAY = 10 * 60 // seconds without anyone touching the computer: no antics
@@ -65,15 +75,18 @@ function onBody() {
   if (drawn !== body.picture) pet.webContents.send('picture', (drawn = body.picture))
   if (panel.isVisible()) placePanel()
   hover()
+  if (engine && using !== inUse()) showLying() // at once, or for a second there would be two of it
 }
 // Only his own pixels catch the mouse; everywhere else the click goes to whatever is behind.
 function hover() {
   const c = screen.getCursorScreenPoint()
-  const on = pet.isVisible() && (body.name === 'held' || !!grip || body.touches(c.x, c.y))
+  const on = pet.isVisible() && covered === null && (body.name === 'held' || !!grip || body.touches(c.x, c.y))
   if (on !== solid) pet.setIgnoreMouseEvents(!(solid = on), { forward: true })
   stroke(on, c)
+  rush(on, c)
   toyHover(c)
 }
+const condition = () => ({ language: engine.language(), energy: engine.mind().energy, ...needs.levels(engine.needs()) })
 // Moving the pointer back and forth over him is petting.
 let strokes = []
 let lastStroke = null
@@ -88,34 +101,176 @@ function stroke(on, c) {
   lastStroke = { x: c.x, way: way || (lastStroke?.way ?? 0) }
   if (strokes.length < 3 || now - strokes.at(-1) > 1500 || body.on !== 'floor') return
   body.petUntil = now + 1500
-  if (body.name === 'petted' || engine.mind().calm || !['', undefined, null, 'stroll', 'nap'].includes(body.name)) return
-  if (now - pettedAt > 25_000 && !frame.text) engine.speak('petted')
+  if (body.name === 'petted' || engine.mind().calm || ![undefined, null, 'stroll', 'nap', 'loaf', 'watch', 'swat', 'groom', 'readBook', 'vibe', 'grudge'].includes(body.name)) return
+  cuddle(1500)
+}
+function cuddle(ms) {
+  const now = Date.now()
+  body.petUntil = now + ms
+  if (tease.forgive(now)) engine.speak('forgiven')
+  else if (now - pettedAt > 25_000 && !frame.text) engine.speak('petted')
   pettedAt = now
-  body.start('petted', true)
+  if (body.name !== 'petted') body.start('petted', true)
+}
+// Lifted, shaken, spun, thrown, poked: see tease.js. Not in a serious talk, and never while a prank runs.
+const tease = new Tease()
+let liftedAt = 0
+const madeUp = () => tease.temper(Date.now()) === 0
+const teased = (what, by) => {
+  const level = tease.annoy(Date.now(), by)
+  engine.speak(level > 2 ? 'enough' : what)
+  return level
+}
+function lift() {
+  const now = Date.now()
+  anyway = true // carried onto a fullscreen window: then he may be there
+  tease.lift(now, body.dot)
+  const wave = () => {
+    if (engine.mind().calm) return {}
+    const how = tease.wave(screen.getCursorScreenPoint(), Date.now())
+    if (how.news) teased(how.news)
+    return how
+  }
+  if (body.sealed) body.abort('held', wave)
+  else body.start('held', true, wave)
+  if (engine.mind().calm || now - liftedAt < 30_000) return
+  liftedAt = now
+  engine.speak('lifted')
+}
+function putDown() {
+  if (engine.mind().calm) return body.start('letGo', true, { quiet: true })
+  const how = tease.release(Date.now())
+  if (how.thrown) teased('thrown')
+  const cross = how.thrown || how.dizzy || how.shaken ? tease.level(Date.now()) : 0
+  body.start('letGo', true, { ...how, cross, over: madeUp })
+}
+// A click on him while he sleeps. He was not asleep, he says.
+function woken() {
+  if (!body.asleep || body.sealed) return false
+  engine.wake()
+  if (!engine.mind().calm) engine.speak('caught')
+  body.start('caught', true)
+  return true
+}
+// True when that click was one too many: he turns away instead of opening the panel.
+function poked() {
+  if (body.sealed || game || engine.mind().calm || (body.antic && body.asked && body.name !== 'grudge') || !tease.poke(Date.now())) return false
+  chat(false)
+  engine.wake()
+  body.start('grudge', true, teased('poked'), madeUp)
+  return true
+}
+// The pointer racing across him makes him jump, now and then.
+let lastPointer = null
+let startledAt = 0
+function rush(on, c) {
+  const now = Date.now()
+  const before = lastPointer
+  lastPointer = { ...c, t: now }
+  if (!on || !before || now - before.t > 120 || now === before.t || now - startledAt < 5 * 60_000 || body.antic) return
+  if (Math.hypot(c.x - before.x, c.y - before.y) / (now - before.t) < 3.5 || !unoccupied()) return
+  startledAt = now
+  if (Math.random() < 0.6) body.start('startle')
+}
+// It dawdles close to him: he looks up, or goes and bats at it.
+let noticedAt = 0
+let pointerWas = null
+function notice() {
+  const c = screen.getCursorScreenPoint()
+  const moved = pointerWas && Math.hypot(c.x - pointerWas.x, c.y - pointerWas.y) > 12
+  pointerWas = c
+  const [dx, dy] = [c.x - body.x - body.W / 2, c.y - body.y - body.H / 2]
+  if (!moved || Math.hypot(dx, dy) > 70 * body.dot || Date.now() - noticedAt < 4 * 60_000 || Math.random() > 0.15) return false
+  noticedAt = Date.now()
+  body.start(engine.mind().energy > 40 && now().rhythm !== 'lelap' && Math.random() < 0.6 ? 'swat' : 'watch')
+  return true
 }
 let tail = null
-function placePanel() {
-  const x = Math.round(body.x)
-  const { W, H, dot } = body
-  const a = area({ x: Math.round(x + W / 2), y: Math.round(body.y + H / 2) })
-  const head = x + 24 * dot
-  const left = Math.max(a.x, Math.min(a.x + a.width - PANEL.width, head - PANEL.width / 2))
-  const top = Math.max(a.y, Math.round(body.y) + H - (body.on === 'floor' ? 20 * dot : H) - PANEL.height - 4)
-  const b = panel.getBounds()
-  if (b.x !== left || b.y !== top) panel.setBounds({ x: left, y: top, ...PANEL })
-  if (tail !== head - left) panel.webContents.send('tail', (tail = head - left))
+let edge = null // the upper edge of the button panel inside its window, as the panel reports it
+const shelf = () => (chatting && !mini && board() && edge !== null && panel.isVisible() ? panel.getBounds().y + edge : null)
+// now = at once: it is just being opened.
+function placePanel(now = false) {
+  if (hiding) return
+  if (body.name === 'drape') return panel.showInactive() // he is on it: it stays where it is
+  if (mini && !now && (body.antic || gliding)) return // you are reading: it does not run along, it comes after him
+  const { bounds, tail: head } = place(body, body.here(), chatting && (mini ? 'chat' : tab === 'about' && !folded() ? 'about' : 'play'))
+  if (mini && !now) glide(panel, bounds)
+  else {
+    stopGlide(panel)
+    moveTo(panel, bounds)
+  }
+  if (tail !== head) panel.webContents.send('tail', (tail = head))
 }
+function moveTo(w, bounds) {
+  const b = w.getBounds()
+  if (['x', 'y', 'width', 'height'].some(k => b[k] !== bounds[k])) w.setBounds(bounds)
+}
+// A window that goes somewhere or changes size: one short, soft movement.
+const GLIDE = 320
+let gliding = null // { w, timer }
+function stopGlide(w) {
+  if (gliding?.w !== w) return
+  clearInterval(gliding.timer)
+  gliding = null
+}
+function glide(w, to, done = () => {}) {
+  if (gliding) stopGlide(gliding.w)
+  const from = w.getBounds()
+  const keys = ['x', 'y', 'width', 'height']
+  if (systemPreferences?.getAnimationSettings?.().prefersReducedMotion || keys.every(k => from[k] === to[k])) {
+    moveTo(w, to)
+    return done()
+  }
+  const began = Date.now()
+  gliding = { w, timer: setInterval(() => {
+    if (w.isDestroyed()) return stopGlide(w)
+    const t = Math.min(1, (Date.now() - began) / GLIDE)
+    const way = 1 - (1 - t) ** 4
+    moveTo(w, Object.fromEntries(keys.map(k => [k, Math.round(from[k] + (to[k] - from[k]) * way)])))
+    if (t < 1) return
+    stopGlide(w)
+    done()
+  }, 12) }
+}
+const folded = () => popped || !!engine.desktop().folded
+// No buttons in a serious talk. While he is busy with an icon they are there, but off.
+function board() {
+  const { bond, calm } = engine.mind()
+  if (!chatting || calm || leaving) return null
+  return {
+    ...boardFor({ ...condition(), bond, game: game?.kind, still, busy: !!body.sealed, folded: folded(), canGrow: body.dot < biggest(), canShrink: body.dot > DOT.min }),
+    about: tab === 'about' ? { ...about.aboutFor(engine.known(), engine.language()), said } : null,
+  }
+}
+let hiding = null
+const LEAVES = 170 // the panel shrinks back into him first, see motion.js
+function hidePanel() {
+  clearTimeout(hiding)
+  hiding = null
+  stopGlide(panel)
+  panel.hide()
+}
+let grown = false // it takes over from the window, so it is there at once
 function updatePanel() {
-  const { text, bar, list } = body.sealed ? { text: '', bar: null, list: null } : frame // balloons wait too
-  panel.webContents.send('frame', { text, bar, list, chatting })
+  // Balloons wait during the prank. In the chat room they are there already.
+  const { text, bar, list } = body.sealed || mini || (inRoom() && (room.isFocused() || leafing)) ? { text: '', bar: null, list: null } : frame
+  panel.webContents.send('frame', { text, bar, list, chatting, mini, grown, board: board() })
   const wanted = here && !hidden && !grip && (chatting || !!text || !!bar || !!list)
-  if (wanted === panel.isVisible()) return
-  if (!wanted) return panel.hide()
-  placePanel()
+  if (!wanted) {
+    if (!panel.isVisible()) return
+    if (grip || !here) return hidePanel()
+    return void (hiding ??= setTimeout(hidePanel, LEAVES))
+  }
+  clearTimeout(hiding)
+  hiding = null
+  if (panel.isVisible()) return placePanel()
+  placePanel(true)
   panel.showInactive()
 }
 function onFrame(next) {
+  const meter = next.bar && !frame.bar && talk && (mini || inRoom()) ? next.bar : null // "energi": in the chat that is an answer too
   frame = next
+  if (meter) onSaid({ text: `${meter.isi}${meter.kosong} ${meter.persen}`, last: true })
   if (body.sealed) return body.rest(next.art ?? body.resting)
   if (engine.leaving() && body.name !== 'leave') body.start('leave', true)
   else if (frame.art) body.rest(frame.art)
@@ -125,52 +280,582 @@ function onFrame(next) {
 }
 
 // ---------- chat ----------
-function chat(on) {
+// quietly = he opens it himself (popBar): only the chat bar, and the keyboard stays with the app you are in.
+let popped = false
+function chat(on, quietly = false) {
   if (on && (!here || hidden)) return
   chatting = on
-  if (on) body.calmDown()
+  popped = on && quietly
+  if (!on) mini = false
+  usedAt = Date.now()
+  if (on ? !['grudge', 'caught'].includes(body.name) : body.name === 'drape') body.calmDown() // sulking he goes on sulking
+  if (WINDOWS && quietly) hidePanel() // setFocusable() on a visible window there passes the keyboard on to some other window
   panel.setFocusable(on)
+  if (WINDOWS && quietly) panel.setSkipTaskbar(true)
   updatePanel()
+  if (quietly) return
   if (on) {
     panel.focus()
     panel.webContents.send('type')
   } else panel.blur()
 }
+// His answer asks for one, or invites it: the chat bar comes back by itself. Not after an order he carries out, not on his way out.
+function popBar() {
+  if (chatting || inRoom() || !here || hidden || leaving || locked || asking || game || grip || engine.leaving() || wait(popBar)) return
+  chat(true, true)
+}
+const POPPED = 45_000 // nobody clicked on it for this long: away again
+
+// ---------- one conversation: his answers, what is kept, the chat room ----------
+const history = openHistory()
+let talk = null // { until, keep, invited }: what you said last, and until when what he says is the answer to it
+let untold = [] // not written down before he has told you that he does
+function note(who, text, keep) {
+  const message = { t: Date.now(), who, text }
+  toChat('message', message)
+  if (!keep) return
+  if (engine.toldHistory()) history.add(who, text, message.t)
+  else untold = [...untold, message].slice(-200)
+}
+function nowTold() {
+  if (!engine.toldHistory()) engine.tellHistory()
+  for (const { who, text, t } of untold.splice(0)) history.add(who, text, t)
+}
+// Once, after the first chat: not in a serious one, and not while he waits for your answer.
+function tellAboutHistory() {
+  if (!untold.length || engine.toldHistory() || !here || hidden || leaving || body.sealed || talk || Date.now() - usedAt < 10_000) return
+  const { calm, meeting } = engine.mind()
+  if (calm || meeting || (frame.text && !body.asleep && !/^z/.test(frame.text)) || (untold.at(-1).who === 'alex' && engine.invites(untold.at(-1).text) && Date.now() - usedAt < 60_000)) return
+  engine.speak('savedChats')
+  nowTold()
+}
+const typing = on => toChat('typing', on)
+// Whatever you type, in the bar or in the room.
+function hear(text) {
+  if (!text.trim()) return say(text) // the next page of the list
+  const way = engine.care(text) ? null : readRoom(text)
+  if (way) return way === 'open' ? openRoom() : closeRoom()
+  const keep = engine.mayKeep(text)
+  note('you', text.trim(), keep)
+  talk = { until: Date.now() + 10_000, keep, invited: false }
+  typing(true)
+  say(text)
+}
+function onSaid({ text, last, thinking, idle }) {
+  const answer = talk && Date.now() < talk.until
+  if (thinking) return void (answer && (talk.until = Date.now() + 10_000))
+  if (!answer) return void (!idle && inRoom() && note('alex', text, engine.mayKeep(''))) // a reminder, a remark
+  note('alex', text, talk.keep && !engine.crisis())
+  talk.invited ||= engine.invites(text)
+  talk.until = Date.now() + 60_000
+  if (!last) return
+  const { invited } = talk
+  talk = null
+  typing(false)
+  if (invited) popBar()
+}
+// Every second: he did not say anything to that, and a bar nobody uses goes away.
+function endTalk() {
+  if (talk && !body.sealed && Date.now() > talk.until) {
+    talk = null
+    typing(false)
+  }
+  if (popped && !panel.isFocused() && Date.now() - usedAt > POPPED && !talk) chat(false)
+  if (mini && !panel.isFocused() && Date.now() - usedAt > 15 * 60_000) chat(false) // forgotten
+}
+// `written` = the files are gone already ("lupain semua").
+function wipe(written = false) {
+  const gone = written || history.clear()
+  untold = []
+  above = null
+  shown = []
+  toChat('wiped', gone)
+}
+
+// The chat has two sizes with the same page in them (room.js): the panel stretched, and a window like any other, which can be
+// minimised. A button in each goes to the other one, and the last choice is remembered. Only one is open at a time.
+let mini = false
+let room = null // exists only while it is open
+let shown = [] // the messages in it, so that the other size goes on from there
+let above = null // where the messages above those begin
+let told = '' // what it last heard about him
+let leafing = false // reading the list for it, page by page
+const FULL = { width: 380, height: 580 }
+const inRoom = () => (mini ? panel.isVisible() : !!room && room.isVisible() && !room.isMinimized())
+const listening = () => inRoom() && ((mini ? panel : room).isFocused() || Date.now() - usedAt < 3 * 60_000) // he sits with you
+function toChat(name, value) {
+  if (!mini && !room) return
+  if (name === 'message') shown.push(value)
+  ;(mini ? panel : room).webContents.send(name, value)
+}
+function openRoom() {
+  usedAt = Date.now()
+  if (room) {
+    chat(false)
+    if (room.isMinimized()) room.restore()
+    return showRoom()
+  }
+  if (here && hidden) setHidden(false)
+  if (mini) return panel.focus()
+  if (!here || leaving || hidden || engine.desktop().chatView === 'full') {
+    chat(false)
+    if (here && !leaving) body.calmDown()
+    return openFull()
+  }
+  mini = true
+  chat(true)
+  startChat()
+}
+function closeRoom() {
+  if (mini) chat(false)
+  room?.close()
+}
+// from, carry: it takes over from the small one, and grows out of it.
+function openFull(from, carry) {
+  const { workArea: a } = displayAt(...(here ? [body.x + body.W / 2, body.y] : Object.values(screen.getCursorScreenPoint())))
+  const [width, height] = [Math.min(FULL.width, a.width), Math.min(FULL.height, a.height)]
+  const inside = (v, low, room) => Math.round(Math.max(low, Math.min(low + room, v)))
+  const b = from ?? { x: a.x + a.width / 2, y: a.y + (a.height - height) / 2, width: 0, height }
+  const to = { x: inside(b.x + (b.width - width) / 2, a.x, a.width - width), y: inside(b.y + b.height - height, a.y, a.height - height), width, height }
+  const mine = room = new BrowserWindow({
+    ...(from ?? to), title: 'Alex', show: false, fullscreenable: false, autoHideMenuBar: true, backgroundColor: '#f2ede2', icon: trayIcon(),
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
+  })
+  room.on('closed', () => { if (room === mine) room = null; updatePanel() })
+  for (const e of ['focus', 'blur', 'minimize', 'restore']) room.on(e, () => { if (room === mine) updatePanel() })
+  room.loadFile(path.join(__dirname, 'room.html')).then(() => {
+    if (room !== mine) return
+    if (mini) {
+      chat(false)
+      hidePanel()
+    }
+    room.webContents.send('colors', COLORS)
+    startChat(carry)
+    showRoom()
+    const settle = () => { if (room === mine) room.setMinimumSize(300, 360) }
+    if (from) glide(room, to, settle)
+    else settle()
+  }, () => {})
+}
+function showRoom() {
+  room.show()
+  if (MAC) app.focus({ steal: true }) // you asked for it
+  room.focus()
+}
+// carry = { draft, at }: the same messages, at the same place, and what you were typing.
+function startChat(carry) {
+  told = ''
+  tellRoom()
+  if (!engine.known().ingatan.mati) nowTold() // it says so itself, below the messages
+  if (carry) toChat('page', { messages: shown, more: !!above, first: true, ...carry })
+  else {
+    shown = []
+    above = null
+    older(true)
+  }
+  typing(!!talk)
+}
+function swap(carry) {
+  if (gliding || !inRoom() || (mini && room) || !carry || typeof carry !== 'object') return
+  const at = Number.isInteger(carry.at?.i) && Number.isFinite(carry.at.y) ? { i: carry.at.i, y: carry.at.y } : null
+  const kept = { draft: String(carry.draft ?? '').slice(0, 300), at }
+  usedAt = Date.now()
+  if (mini) {
+    engine.keep({ chatView: 'full' })
+    const b = panel.getBounds()
+    const [width, height] = [Math.min(CHAT.width, b.width), Math.min(CHAT.height, b.height)]
+    return openFull({ x: b.x + Math.round((b.width - width) / 2), y: b.y + b.height - height, width, height }, kept)
+  }
+  if (!here || leaving) return
+  engine.keep({ chatView: 'mini' })
+  if (hidden) setHidden(false)
+  const old = room
+  old.setMinimumSize(1, 1)
+  const { bounds: b } = place(body, body.here(), 'chat')
+  const [width, height] = [Math.min(CHAT.width, b.width), Math.min(CHAT.height, b.height)]
+  glide(old, { x: b.x + Math.round((b.width - width) / 2), y: b.y + b.height - height, width, height }, () => {
+    if (room !== old) return // closed on the way
+    if (!here || leaving || hidden) return old.setMinimumSize(300, 360) // he left in the meantime
+    room = null
+    mini = grown = true
+    chat(true)
+    grown = false
+    startChat(kept)
+    setTimeout(() => old.close(), 60) // once the small one is drawn on top of it
+  })
+}
+function older(first = false) {
+  if ((!mini && !room) || (first !== true && !above)) return
+  const { messages, before } = history.page(above)
+  above = before
+  shown = [...messages, ...shown]
+  toChat('page', { messages, more: !!before, first: first === true })
+}
+function tellRoom() {
+  if (!mini && !room) return
+  const w = ROOM_WORDS[engine.language()]
+  const off = !!engine.known().ingatan.mati
+  const now = { language: engine.language(), ...w, status: here && !leaving ? w.here : w.away, away: !here, note: off ? w.off : w.kept, face: SITTING.slice(2, 17).map(r => r.slice(0, 29)) }
+  if (JSON.stringify(now) !== told) toChat('room', (told = JSON.stringify(now), now))
+}
+const ROOM_WORDS = {
+  id: { say: 'ngomong apa kek...', here: 'dengerin lu', typing: 'lagi ngetik...', away: 'lagi di terminal', call: 'Panggil ke sini', kept: 'Obrolan disimpen di komputer ini aja.', off: 'Obrolan ga disimpen. Lu yang minta.', wipe: 'Hapus riwayat', grow: 'Jadiin jendela', shrink: 'Kecilin, balik ke dekat dia', back: 'Balik ke tombol', shut: 'Tutup', sure: 'Hapus semua obrolan? Ga bisa dibalikin.', yes: 'Hapus', no: 'Batal', wiped: 'Riwayat udah dihapus.', failed: 'Ada yang ga kehapus. Coba lagi.', empty: 'Belum ada obrolan. Mulai aja, dia pura-pura ga nunggu.', today: 'Hari ini', yesterday: 'Kemarin' },
+  en: { say: 'say something...', here: 'listening', typing: 'typing...', away: 'at home, in the terminal', call: 'Call him over', kept: 'Chats are kept on this computer only.', off: 'Chats are not kept. You asked for that.', wipe: 'Delete history', grow: 'Open as a window', shrink: 'Smaller, back next to him', back: 'Back to the buttons', shut: 'Close', sure: 'Delete all chats? This can not be undone.', yes: 'Delete', no: 'Cancel', wiped: 'History deleted.', failed: 'Some of it is still there. Try again.', empty: 'No chats yet. Go ahead, he pretends he is not waiting.', today: 'Today', yesterday: 'Yesterday' },
+}
+const ROOM_HANDLERS = {
+  say(text) {
+    if (typeof text !== 'string' || !text.trim() || !here) return
+    hear(text)
+    // His list: all pages at once, as one message.
+    const rows = []
+    leafing = true
+    for (let i = 0; frame.list && !body.sealed && i < 40; i++) {
+      rows.push(...frame.list.slice(i ? 1 : 0, -1))
+      engine.say('')
+    }
+    leafing = false
+    if (!rows.length) return
+    toChat('message', { t: Date.now(), who: 'alex', text: rows.map(r => r.replace(/^  (.{31})/, (_, a) => `  ${a.trim()}: `)).join('\n'), list: true })
+    talk = null
+    typing(false)
+    updatePanel()
+  },
+  older: () => older(),
+  swap,
+  wipe: () => wipe(),
+  act: name => { if (name === 'call' && !here) { anyway = true; presence.claim('out'); look() } },
+}
+
+// ---------- something fills the screen (see fullscreen.js) ----------
+// Then he is not on that display. Reminders come as a silent notification; calling or carrying him there brings him out all the same.
+let watcher = null
+let onScreen = { t: 0, list: null }
+let covered = null // the display he hides from. `hidden` is true then too
+let anyway = false // he was asked to be there, so he stays until that display is free again
+const bars = new Set() // displays that have had the Mac menu bar; a fullscreen app takes it away
+function filled() {
+  const displays = screen.getAllDisplays().map(({ id, bounds, workArea }) => {
+    if (workArea.y > bounds.y) bars.add(id)
+    return { id, bounds, bar: bars.has(id) }
+  })
+  return watcher && onScreen.list && Date.now() - onScreen.t < 15_000 ? covering(onScreen.list, displays) : []
+}
+const toPoints = w => (WINDOWS && screen.screenToDipRect ? { ...w, ...screen.screenToDipRect(null, { x: w.x, y: w.y, width: w.width, height: w.height }) } : w)
+function watchScreens() {
+  const on = engine.desktop().fullscreen !== false // also while he is at home: he has to know before he comes out
+  if (on && !watcher) watcher = watchWindows(({ front, windows }) => {
+    onScreen = { t: Date.now(), list: { front, windows: windows.map(toPoints) } }
+    minding()
+  })
+  else if (!on && watcher) {
+    watcher.stop()
+    watcher = null
+    onScreen.list = null
+  }
+  minding()
+}
+function minding() {
+  if (!here || leaving || locked || asking) return
+  const full = filled()
+  if (covered !== null) {
+    if (!full.includes(covered) && body.name !== 'leave') comeBack()
+    return
+  }
+  if (!full.includes(displayAt(body.x + body.W / 2, body.y + body.H / 2).id)) anyway = false
+  else if (!anyway && !hidden && !grip) hideFrom(displayAt(body.x + body.W / 2, body.y + body.H / 2).id)
+}
+const displayAt = (x, y) => screen.getDisplayNearestPoint({ x: Math.round(x), y: Math.round(y) })
+// He walks out first; no words, no balloon.
+function hideFrom(id) {
+  endGame()
+  chat(false)
+  body.abort()
+  covered = id
+  hidden = true
+  updatePanel()
+  body.onIdle = () => {
+    body.onIdle = null
+    pet.hide()
+  }
+  body.start('leave', true, body.outerSides().length ? 'side' : 'far')
+}
+function comeBack() {
+  covered = null
+  hidden = false
+  body.onIdle = null
+  arrive()
+  updatePanel()
+}
+// Onto the display of the pointer, or another one when that is full.
+function arrive() {
+  const c = screen.getCursorScreenPoint()
+  const full = anyway ? [] : filled()
+  const at = displayAt(c.x, c.y)
+  const { workArea: a } = [at, ...screen.getAllDisplays()].find(d => !full.includes(d.id)) ?? at
+  body.x = c.x > a.x + a.width / 2 ? a.x + a.width - body.W : a.x
+  body.y = body.floor(a)
+  body.start('enter', true, engine.mind().calm ? 'side' : undefined)
+  onBody()
+  pet.showInactive()
+}
+
 let asked = null // { intent, until }: he asked "did you mean ..?", or invited to play
+let usedAt = 0 // the panel, last
 function say(text) {
+  usedAt = Date.now()
+  tease.pokes = []
   if (body.sealed && engine.serious(text)) {
     waiting.unshift(() => say(text)) // before anything else that was asked
     return body.abort()
   }
   if (wait(() => say(text))) return
-  const answer = asked && Date.now() < asked.until && saysYes(text) ? asked.intent : null
+  if (talk) talk.until = Math.max(talk.until, Date.now() + 10_000) // it may have waited for the prank
+  const care = engine.care(text)
+  const answer = !care && asked && Date.now() < asked.until && saysYes(text) ? asked.intent : null
   asked = null
   // In a serious talk only the engine answers. No jokes, no walking off. An answer to his riddle comes first too.
-  const free = !engine.mind().calm && !leaving && !engine.answers(text)
+  const free = !care && !engine.mind().calm && !leaving && !engine.answers(text)
   const wish = !free ? null : answer ? { intent: answer } : game?.waiting && saysYes(text) ? { intent: 'ball' } : readIntent(text, { at: 'out', game: game?.kind ?? null, moved: mischief.moved })
   // The owner asks for it on the spot: no 10 minute wait, no daily limit.
+  if (free && !madeUp() && /^\W*(?:(?:oke?|iya|aduh|lex|alex)\W+)*(?:maaf|maap|sori|sorry|ampun)\b.{0,20}$/i.test(text)) {
+    tease.forgive(Date.now())
+    return engine.speak('forgiven')
+  }
   if (free && /^\W*(?:lex\W+)?usil (?:sekarang|now)\b/i.test(text)) return mischiefNow()
+  const trick = free && !engine.mind().meeting ? readTrick(text) : null
+  if (['farRun', 'stayHere', 'mayGo'].includes(trick)) return obey(trick) // `lari sini` is more than just running
   if (wish && !wish.unsure) return obey(wish.intent)
+  if (trick) return obey(trick)
   if (wish && !engine.mind().meeting && !engine.topic(text)) {
     asked = { intent: wish.intent, until: Date.now() + 60_000 }
     return engine.line(`tanya-${wish.intent}`)
   }
   engine.say(text)
-  if (engine.mind().calm) endGame()
+  if (engine.mind().calm) {
+    endGame()
+    if (body.name === 'fetch') body.start('drop', true) // back on the spot, with or without it
+    tease.forgive(Date.now()) // no sulking now
+    if (['grudge', 'stagger', ...NAPS].includes(body.name)) body.calmDown()
+  }
 }
 function obey(wish) {
   if (wait(() => obey(wish))) return
   if (wish === 'home') return presence.claim('home') // noticed by the next look()
+  if (wish === 'claude') return presence.otherAlive('claude') ? presence.claim('claude') : engine.speak('noClaude')
   if (wish === 'stop') return stopGame()
+  if (wish === 'room') return openRoom()
+  if (hidden && !/^(?:login|mischief|putback|stayHere|mayGo|still$|play$)/.test(wish)) setHidden(false) // asked for in the chat room
+  const item = needsFor(wish === 'ball' ? 'playBall' : wish)
+  if (item && !atHand(item) && !(wish === 'ball' && engine.mind().energy < 25)) return fetchThing(item, () => obey(wish))
   if (['ball', 'hide', 'laser', 'treat'].includes(wish)) return play(wish)
+  if (wish === 'drink') return water()
+  if (wish === 'stayHere' || wish === 'mayGo') {
+    engine.keep({ homebody: wish === 'stayHere' })
+    return engine.speak(wish)
+  }
+  if (wish === 'farHome') {
+    wayOut = 'far'
+    return obey('home')
+  }
   if (['bigger', 'smaller', 'normal'].includes(wish)) return changeSize(wish)
   if (wish === 'putback') return mischief.putBack().then(n => { if (here) engine.speak(n ? 'putback' : 'putbackNone') })
   if (wish.startsWith('mischief')) return setMischief(wish === 'mischief on')
   if (wish.startsWith('login')) return engine.speak(startAtLogin(wish === 'login on') ? (wish === 'login on' ? 'loginOn' : 'loginOff') : 'loginNo')
   if (wish === 'still' || wish === 'play') return stayStill(wish === 'still')
   endGame()
-  engine.speak('asked')
+  engine.speak(LAZY.includes(wish) ? 'askedLazy' : 'asked')
   body.start(wish, true)
+}
+// ---------- the things he carries around (mandiri/src/items.ts) ----------
+const barang = createItems()
+const atHand = item => barang.carrying() === item || barang.here(item, 'out')
+const usable = name => !needsFor(name) || atHand(needsFor(name))
+// Asked for something that is elsewhere: he walks off the screen and comes back with it. Also with the terminal closed.
+function fetchThing(item, then) {
+  if (!here || leaving || hidden || locked || body.sealed || body.name === 'fetch' || engine.mind().calm) return
+  const line = fetchLine(item, barang.where(item), engine.language())
+  endGame()
+  setDown()
+  engine.wake()
+  engine.tell(line)
+  body.start('fetch', true, () => {
+    barang.pickUp(item)
+    body.load = PICTURES[item]
+  }, () => {
+    setDown()
+    // The walk is still the running antic here. A lot can have happened on the way; and when it could not be written down
+    // he does not go round in circles.
+    setTimeout(() => { if (here && !leaving && !hidden && !locked && !engine.mind().calm && atHand(item)) then() }, 0)
+  })
+}
+// What is in his paws goes on the floor in front of him.
+function setDown() {
+  if (barang.carrying()) barang.putDown('out', body.front().x)
+  body.load = null
+}
+// What lies on this floor while he is not using it, also when he has gone home. Only the ball can be thrown.
+const lying = new Map() // item -> { toy, window, solid, timer }
+let using = null
+const inUse = () => (!here ? null : game?.kind === 'ball' ? 'ball' : needsFor(body.antic ? body.name : engine.acting()))
+function showLying() {
+  using = inUse()
+  const full = filled()
+  for (const item of ['ball', 'toy', 'box']) {
+    let thing = lying.get(item)
+    const spot = barang.here(item, 'out') ? (barang.read().items[item] ?? {}) : null
+    const start = screen.getAllDisplays()[0].workArea
+    const at = spot && { x: Math.round(spot.x ?? start.x + start.width / 2), y: Math.round(start.y + start.height / 2) }
+    if (!spot || using === item || locked || (here && hidden) || full.includes(displayAt(at.x, at.y).id)) {
+      if (thing) {
+        clearInterval(thing.timer)
+        thing.window.destroy()
+        lying.delete(item)
+      }
+      continue
+    }
+    if (!thing) {
+      const toy = new Toy(item === 'ball' ? 'ball' : 'thing', at.x, 0, body.dot)
+      const [window, ready] = makeWindow({ width: WIDE * body.dot, height: HIGH * body.dot }, 'toy.html', STAYS)
+      lying.set(item, (thing = { toy, window, solid: false }))
+      ready.then(() => {
+        if (window.isDestroyed()) return
+        window.webContents.send('colors', COLORS)
+        window.webContents.send('picture', item === 'ball' ? toy.picture() : PICTURES[item])
+        moveThing(thing)
+        window.showInactive()
+      })
+    }
+    if (thing.timer) continue // in your hand, or still rolling
+    const a = area(at)
+    thing.toy.dot = body.dot
+    Object.assign(thing.toy, { x: Math.max(a.x, Math.min(a.x + a.width - thing.toy.size, at.x)), y: a.y + a.height - (item === 'ball' ? thing.toy.size : PICTURES[item].length * body.dot) })
+    moveThing(thing)
+  }
+}
+const moveThing = ({ toy, window }) => window.setBounds({ x: Math.round(toy.x), y: Math.round(toy.y), width: WIDE * toy.dot, height: HIGH * toy.dot })
+// The owner throws the ball he left lying: where it comes to rest is written down.
+function throwLying(thing) {
+  clearInterval(thing.timer)
+  thing.toy.grab()
+  thing.timer = setInterval(() => {
+    const { toy, window } = thing
+    if (window.isDestroyed()) return clearInterval(thing.timer)
+    if (toy.held) toy.drag(screen.getCursorScreenPoint(), Date.now())
+    toy.step(area({ x: Math.round(toy.x), y: Math.round(toy.y) }))
+    moveThing(thing)
+    window.webContents.send('picture', toy.picture())
+    const a = area({ x: Math.round(toy.x), y: Math.round(toy.y) })
+    if (toy.held || Math.abs(toy.vx) >= 0.2 || Math.abs(toy.vy) >= 5 || toy.y < a.y + a.height - toy.size - 1) return
+    clearInterval(thing.timer)
+    thing.timer = null
+    barang.moved('ball', 'out', toy.x)
+  }, 33)
+}
+function lyingPointer(name, sender) {
+  const thing = lying.get('ball')
+  if (!thing || thing.window.webContents !== sender) return
+  if (name === 'grab') return throwLying(thing)
+  if (name === 'release') return void (thing.toy.held && thing.toy.release())
+  if (name !== 'hover') return
+  const { toy } = thing
+  const c = screen.getCursorScreenPoint()
+  const on = toy.held || (c.x >= toy.x - 4 && c.x <= toy.x + toy.size + 4 && c.y >= toy.y - 4 && c.y <= toy.y + toy.size + 4)
+  if (on !== thing.solid) thing.window.setIgnoreMouseEvents(!(thing.solid = on), { forward: true })
+}
+
+// ---------- food and water ----------
+// From you: full again, and he remembers who it was.
+function given(name) {
+  engine.keepNeeds(needs.filled(engine.needs(), name))
+  engine.closer()
+  if (tease.forgive(Date.now())) engine.speak('forgiven')
+  updatePanel()
+}
+function water() {
+  endGame()
+  engine.wake()
+  engine.speak('drink')
+  body.start('drink', true, () => given('water'))
+}
+let helpsAt = null // when he goes and gets something himself
+let keptAt = 0
+// True when he did or said something about it. Called when nobody needs him.
+function lookAfterHimself() {
+  const n = needs.levels(engine.needs())
+  const { energy } = engine.mind()
+  const what = commute.reason(n, energy)
+  const short = what === 'nap' ? null : what
+  if (!what) helpsAt = null
+  else if (Date.now() >= (helpsAt ??= Date.now() + (10 + Math.random() * 30) * 60_000)) {
+    helpsAt = null
+    const open = presence.otherAlive()
+    if (!short) {
+      // Too tired for anything. Home to bed, if he makes it that far.
+      if (Math.random() < commute.ODD && doze()) return true
+      if (commute.mayGo(engine.desktop(), open)) return trip('nap')
+      return body.start('nap', true), true
+    }
+    if (commute.mayGo(engine.desktop(), open)) return trip(short)
+    if (short === 'food' && !open) {
+      engine.speak('lunch')
+      body.start('lunchbox', true, () => {
+        engine.keepNeeds(needs.filled(engine.needs(), 'food', true))
+        updatePanel()
+      })
+      return true
+    }
+    engine.speak(short === 'food' ? 'selfFood' : 'selfWater')
+    body.start(short === 'food' ? 'snack' : 'pour', true, () => {
+      engine.keepNeeds(needs.filled(engine.needs(), short, true))
+      updatePanel()
+    })
+    return true
+  }
+  const wants = needs.remark(engine.needs())
+  if (!wants || now().rhythm === 'lelap') return false
+  engine.keepNeeds({ ...n, told: Date.now() })
+  engine.speak(wants === 'food' ? 'wantFood' : 'wantWater')
+  body.start('emptyBowl', true)
+  return true
+}
+// Home for a bite, a drink or a nap. He says so, and what he comes for goes with him (needs.trip).
+let errand = null
+function trip(what) {
+  errand = { what, t: Date.now() }
+  engine.keep({ trips: commute.oneMore(engine.desktop().trips) })
+  engine.keepNeeds(needs.sentHome(engine.needs(), what))
+  presence.claim('home') // noticed by the next look()
+  return true
+}
+// Falls asleep where he should not. False when he did not feel like it.
+function doze() {
+  const scene = commute.dropsOff(engine.desktop(), engine.mind().energy)
+  if (!scene) return false
+  engine.keep({ naps: commute.oneMore(engine.desktop().naps) })
+  body.start(usable(scene) ? scene : 'nodOff', true, line => { if (!engine.mind().calm) engine.speak(line) })
+  return true
+}
+// The panel is open and nobody has touched it for a while: a warm place to lie on.
+let drapeAt = 0
+function onThePanel() {
+  if (!chatting || mini || body.antic || hidden || leaving || locked || grip || game || still || Date.now() - usedAt < 3 * 60_000 || Date.now() < drapeAt) return
+  const { idle, calm, energy } = engine.mind()
+  const a = body.here()
+  const top = shelf()
+  const b = panel.getBounds()
+  const over = body.x + 5 * body.dot >= b.x && body.x + 44 * body.dot <= b.x + b.width // he goes straight up, so it has to be above him
+  if (!idle || calm || energy > 70 || top === null || !over || top - 24 * body.dot < a.y || powerMonitor.getSystemIdleTime() < 20) return
+  drapeAt = Date.now() + (1 + Math.random() * 2) * 3600_000
+  body.start('drape', true, shelf)
+}
+function keepNeeds() {
+  const n = needs.levels(engine.needs())
+  if (n.food > 60) engine.sated()
+  if (Date.now() - keptAt < 10 * 60_000) return
+  keptAt = Date.now()
+  engine.keepNeeds(n)
+  const change = about.keepFields(engine.known())
+  if (change) engine.learn(change)
 }
 function stayStill(on) {
   if (wait(() => stayStill(on))) return
@@ -274,6 +959,7 @@ function play(kind) {
   endGame()
   if (kind === 'hide') {
     game = { kind }
+    if (mini) chat(false) // it would give away where he is
     engine.line('main-umpet-mulai')
     return body.start('hide', true, what => {
       if (what === 'ready') return engine.speak('hideReady')
@@ -304,6 +990,7 @@ function play(kind) {
     toy.x = Math.max(a.x, Math.min(a.x + a.width - 11 * toy.dot, middle + (Math.random() < 0.5 ? -1 : 1) * (150 + Math.random() * 250) * body.pace))
     engine.line('main-camilan-mulai')
     body.start('catchTreat', true, toy, () => {
+      given('food')
       endGame(false)
       engine.line('main-camilan-habis')
     })
@@ -326,15 +1013,14 @@ const hideScore = line => (score.found + score.won) % 3 ? engine.line(line) : en
 // stopHim = also stop what he is doing for the game.
 function endGame(stopHim = true) {
   const was = game
+  if (was?.kind === 'ball') barang.moved('ball', 'out', was.toy.x)
   game = null
   clearInterval(toyTimer)
   toySolid = false
   toyWindow?.destroy()
   toyWindow = null
   if (!was || !stopHim || !['playBall', 'hide', 'chaseLaser', 'catchTreat'].includes(body.name)) return
-  const [low, high] = body.range()
-  body.x = Math.max(low, Math.min(high, body.x))
-  body.start('drop', true)
+  body.start('drop', true) // walks back in from behind the edge by himself
 }
 function stopGame() {
   endGame()
@@ -410,7 +1096,8 @@ async function nudge(forced = false, only) {
 function look() {
   presence.tick()
   // At home with the terminal closed, a reminder is due: he comes out to tell.
-  if (!here && !presence.otherAlive() && engine.due()) presence.claim('out')
+  // In Claude Code he can not tell it either.
+  if (!here && (!presence.otherAlive() || presence.where() === 'claude') && engine.due()) presence.claim('out')
   const mine = presence.mayShow()
   if (mine && !here) comeOut()
   else if (!mine && here && !leaving && !grip && !body.sealed) goHome() // the prank first; the next look sends him
@@ -430,36 +1117,59 @@ let met = false
 function comeOut() {
   here = true
   hidden = false
+  covered = null
+  presence.settle()
   presence.setShowing(true)
+  body.load = PICTURES[barang.carrying()] ?? null
   const c = screen.getCursorScreenPoint()
-  const a = area(c)
-  body.x = c.x > a.x + a.width / 2 ? a.x + a.width - body.W : a.x
-  body.y = body.floor(a)
-  body.start('enter', true)
-  onBody()
-  pet.showInactive()
+  const full = anyway ? [] : filled()
+  if (screen.getAllDisplays().every(d => full.includes(d.id))) {
+    covered = displayAt(c.x, c.y).id
+    hidden = true
+    body.y = body.floor(area(c))
+    body.x = area(c).x
+  } else arrive()
   engine.pause(false)
-  if (met) engine.greet() // the first time the engine greets by itself
+  // Back from a nap at home: rested, as long as he was gone.
+  if (errand?.what === 'nap') engine.tire(Math.min(60, Math.round((Date.now() - errand.t) / 20_000)))
+  errand = null
+  if (met && !hidden) engine.greet() // the first time the engine greets by itself
   met = true
 }
+let wayOut // 'far' when asked for
 function goHome() {
   leaving = true
+  const way = engine.mind().calm ? 'side' : wayOut // nothing playful after a serious talk
+  wayOut = undefined
   endGame()
   chat(false)
   if (hidden) return gone()
-  const quick = presence.otherAlive()
+  const toClaude = presence.where() === 'claude'
+  const quick = toClaude || presence.otherAlive()
   // No jokes on the way out of a serious talk.
-  if (!engine.mind().calm) engine.speak(quick ? 'leave' : 'leaveAlone', { bar: WINDOWS ? label('pojok kanan bawah', 'bottom right corner') : 'menu bar' })
+  if (!engine.mind().calm) engine.speak(toClaude ? 'toClaude' : quick ? (errand ? { food: 'tripFood', water: 'tripWater', nap: 'tripNap' }[errand.what] : 'leave') : 'leaveAlone', { bar: WINDOWS ? label('pojok kanan bawah', 'bottom right corner') : 'menu bar' })
   setTimeout(() => {
     body.onIdle = gone
-    body.start('leave', true)
-  }, quick ? 2000 : 5000)
+    // Going home he takes one thing along, if it is not a serious moment. What lies on another screen he leaves there.
+    let item = toClaude || engine.mind().calm ? barang.carrying() : barang.bringHome('out')
+    const thing = lying.get(item)?.toy
+    if (thing && displayAt(thing.x, thing.y).id !== displayAt(body.x + body.W / 2, body.y).id) item = null
+    const pick = () => {
+      if (barang.pickUp(item)) body.load = PICTURES[item]
+      showLying()
+    }
+    const x = lying.get(item)?.toy.x
+    if (item && x === undefined) pick()
+    body.start('leave', true, way, x === undefined ? undefined : { x, pick })
+  }, quick ? (errand && !toClaude ? 3000 : 2000) : 5000)
 }
 function gone() {
   body.onIdle = null
-  here = leaving = false
+  covered = null
+  hidden = here = leaving = false
+  body.load = null
   pet.hide()
-  panel.hide()
+  hidePanel()
   engine.pause(true)
   presence.setShowing(false)
 }
@@ -470,28 +1180,47 @@ let lastAntic = null
 let beats = 0
 let nextInvite = 30 * 60 + Math.random() * 3600
 let outFor = 0 // seconds
+let slept = 0 // seconds
+let nextDoze = 40 * 60 + Math.random() * 5400
 // Nobody is talking to him, nothing serious is going on, and someone is there.
 function unoccupied() {
-  if (!here || hidden || leaving || still || locked || chatting || grip || game) return false
+  if (!here || hidden || leaving || still || locked || (chatting && !mini) || grip || game || listening()) return false
   const { idle, calm } = engine.mind()
   return idle && !calm && powerMonitor.getSystemIdleTime() <= AWAY
 }
 function everySecond() {
   look()
+  watchScreens()
+  endTalk()
+  tellAboutHistory()
+  tellRoom()
+  if (here && !leaving) keepNeeds()
+  onThePanel()
+  if (body.asleep && ++slept % 20 === 0) engine.tire(1) // also in the wrong place it helps
+  if (chatting) updatePanel() // his energy and the rest
   if (game && engine.mind().calm) endGame()
   if (body.sealed && engine.mind().calm) body.abort()
+  // Arrived with something, or interrupted on the way: down it goes.
+  if (here && !leaving && !hidden && !grip && !body.antic && barang.carrying()) setDown()
+  showLying()
   if (here) outFor++
   if (body.antic || !unoccupied()) return
+  if (lookAfterHimself() || notice() || bringUp()) return
   const { energy } = engine.mind()
-  if (++beats % (BEAT / 1000) === 0 && presence.restless()) return presence.claim('home')
+  if (--nextDoze < 0) {
+    nextDoze = 40 * 60 + Math.random() * 5400
+    if (doze()) return
+  }
+  if (++beats % (BEAT / 1000) === 0 && !engine.desktop().homebody && presence.restless()) return presence.claim('home')
   if (outFor > 90 && mischief.needsWarning()) {
     mischief.warned()
     return engine.speak('warn')
   }
   if (--nextInvite < 0) {
     nextInvite = 45 * 60 + Math.random() * 4500
-    if (energy >= 55) {
-      const kind = ['ball', 'ball', 'hide', 'laser'][Math.floor(Math.random() * 4)]
+    if (energy >= 55 && now().rhythm !== 'lelap') {
+      const kinds = (atHand('ball') ? ['ball', 'ball'] : []).concat('hide', 'laser')
+      const kind = kinds[Math.floor(Math.random() * kinds.length)]
       asked = { intent: kind, until: Date.now() + 120_000 }
       return engine.line(`main-ajak-${kind}`)
     }
@@ -499,7 +1228,7 @@ function everySecond() {
   if (--nextAntic > 0) return
   nextAntic = 40 + Math.random() * 70
   if (mischief.ready() && Math.random() < 0.4) return void nudge()
-  body.start((lastAntic = pickAntic(energy, lastAntic)))
+  body.start((lastAntic = pickAntic(energy, lastAntic, Math.random, undefined, usable)))
 }
 
 // ---------- menu ----------
@@ -513,6 +1242,10 @@ function startAtLogin(on) {
 }
 function setHidden(on) {
   if (wait(() => setHidden(on))) return
+  if (covered !== null && !on) {
+    anyway = true
+    return comeBack()
+  }
   hidden = on
   if (on) {
     endGame()
@@ -528,19 +1261,86 @@ function ask(wish) {
   if (hidden) setHidden(false)
   if (!engine.mind().calm && !leaving) obey(wish)
 }
+// A button on the panel. The ones that send him running close it, or it would run along (and give away where he hides).
+function press(name) {
+  if (name === 'fold') { // only the look of the panel, so any time; remembered with his size
+    if (mini) {
+      mini = false
+      updatePanel()
+      return panel.webContents.send('type')
+    }
+    engine.keep({ folded: !folded() })
+    popped = false
+    return updatePanel()
+  }
+  usedAt = Date.now()
+  tease.pokes = [] // using the panel is not poking him
+  if (!Object.hasOwn(BUTTONS, name) || !here || leaving || body.sealed || engine.mind().calm) return
+  if (!BUTTONS[name][4]) chat(false)
+  if (name === game?.kind) return ask('stop')
+  if (name === 'still') ask(still ? 'play' : 'still')
+  else if (name !== 'pet') ask(name)
+  else {
+    endGame()
+    cuddle(4000)
+  }
+  updatePanel()
+}
+// The tab about you. What is typed there goes into his memory (see about.js).
+let tab = 'play'
+let said = null // the last answer of the form: { n, field, ok, text }
+function form(message) {
+  if (!message || typeof message !== 'object' || !here || leaving) return
+  usedAt = Date.now()
+  const words = about.WORDS[engine.language()]
+  const answer = (ok, text, field) => { said = { n: (said?.n ?? 0) + 1, field, ok, text } }
+  const { field, value, t } = message
+  if (message.do === 'tab') {
+    tab = message.tab === 'about' ? 'about' : 'play'
+    said = null
+  } else if (message.do === 'set') {
+    const { change, why } = about.setField(engine.known(), field, value, engine.language())
+    if (change) engine.learn(change)
+    answer(!!change, change ? (value.trim() ? words.saved : words.cleared) : words.why[why], Object.hasOwn(about.FIELDS, field) ? field : '')
+  } else if (message.do === 'forget' && typeof t === 'number') {
+    engine.learn(about.forgetNote(engine.known(), t))
+    answer(true, words.cleared)
+  } else if (message.do === 'forgetAll') {
+    engine.learn(about.forgetAll(engine.known()))
+    wipe()
+    answer(true, words.gone)
+  }
+  updatePanel()
+}
+// Once in a few hours he brings up something you told him about yourself.
+let nextAbout = Date.now() + (1 + Math.random() * 3) * 3600_000
+function bringUp() {
+  if (Date.now() < nextAbout || now().rhythm === 'lelap') return false
+  nextAbout = Date.now() + (3 + Math.random() * 4) * 3600_000
+  const values = about.valuesOf(engine.known(), engine.language())
+  const options = [['food', 'aboutFood'], ['work', 'aboutWork'], ['hobby', 'aboutHobby']].filter(([name]) => values[name])
+  if (!options.length) return false
+  const [name, line] = options[Math.floor(Math.random() * options.length)]
+  engine.speak(line, { x: values[name] })
+  return true
+}
 function menu() {
   const items = !here
-    ? [{ label: label('Panggil Alex ke sini', 'Call Alex over'), click: () => { presence.claim('out'); look() } }]
+    ? [{ label: label('Panggil Alex ke sini', 'Call Alex over'), click: () => { anyway = true; presence.claim('out'); look() } }]
     : [
-        { label: label('Ajak ngobrol', 'Chat'), click: () => { if (hidden) setHidden(false); chat(true) } },
+        { label: label('Ngobrol dan tombol', 'Chat and buttons'), click: () => { if (hidden) setHidden(false); mini = false; chat(true) } },
+        { label: label('Ruang ngobrol', 'Chat room'), click: () => openRoom() },
+        { label: label('Soal lu', 'About you'), click: () => { if (hidden) setHidden(false); if (folded()) press('fold'); form({ do: 'tab', tab: 'about' }); mini = false; chat(true) } },
         { label: label('Diem dulu', 'Stay still'), type: 'checkbox', checked: still, click: () => stayStill(!still) },
         { label: label('Main', 'Play'), submenu: [
           { label: label('Lempar bola', 'Throw the ball'), click: () => ask('ball') },
           { label: label('Petak umpet', 'Hide and seek'), click: () => ask('hide') },
           { label: label('Laser', 'Laser'), click: () => ask('laser') },
           { label: label('Kasih camilan', 'Give a treat'), click: () => ask('treat') },
+          { label: label('Kasih minum', 'Give him water'), click: () => ask('drink') },
           { label: label('Udahan', 'Stop the game'), enabled: !!game, click: () => ask('stop') },
         ] },
+        { label: label('Tingkah', 'Tricks'), submenu: Object.entries(TRICKS).filter(([name]) => name !== 'drink').map(([name, t]) => ({ label: label(t[0], t[1]), click: () => ask(name) })) },
         { label: label('Ukuran', 'Size'), submenu: [
           { label: label('Lebih besar', 'Bigger'), enabled: body.dot < biggest(), click: () => changeSize('bigger') },
           { label: label('Lebih kecil', 'Smaller'), enabled: body.dot > DOT.min, click: () => changeSize('smaller') },
@@ -548,8 +1348,10 @@ function menu() {
         ] },
         ...(mischief.possible ? [{ label: label('Boleh geser ikon', 'May nudge icons'), type: 'checkbox', checked: mischief.on, click: () => setMischief(!mischief.on) }] : []),
         ...(mischief.moved ? [{ label: label('Balikin ikon', 'Put icons back'), click: () => obey('putback') }] : []),
+        { label: label('Ngumpet kalau ada yang layar penuh', 'Hide when something is fullscreen'), type: 'checkbox', checked: engine.desktop().fullscreen !== false, click: () => { engine.keep({ fullscreen: engine.desktop().fullscreen === false }); watchScreens() } },
         { label: hidden ? label('Munculkan', 'Show') : label('Sembunyikan', 'Hide'), click: () => setHidden(!hidden) },
         { label: label('Suruh pulang', 'Send him home'), click: () => { presence.claim('home'); look() } },
+        ...(presence.otherAlive('claude') ? [{ label: label('Suruh ke Claude Code', 'Send him to Claude Code'), click: () => { presence.claim('claude'); look() } }] : []),
       ]
   return Menu.buildFromTemplate([
     ...items,
@@ -572,21 +1374,26 @@ function trayIcon() {
 }
 
 function onReminder({ text, silent }) {
-  if (hidden) setHidden(false) // a reminder is worth coming back for
-  if (WINDOWS) return tray.displayBalloon({ title: 'Alex', content: text, noSound: silent }) // toasts need an installed shortcut
-  const note = new Notification({ title: 'Alex', body: text, silent })
-  note.on('click', () => chat(true))
-  note.show()
+  const quiet = silent || covered !== null
+  if (hidden && covered === null) setHidden(false) // a reminder is worth coming back for, but not in front of a film
+  if (WINDOWS) return tray.displayBalloon({ title: 'Alex', content: text, noSound: quiet }) // toasts need an installed shortcut
+  const news = new Notification({ title: 'Alex', body: text, silent: quiet })
+  news.on('click', () => { if (hidden) setHidden(false); chat(true) })
+  news.show()
 }
 
 // ---------- mouse ----------
 let grip = null
+let wasOpen = false
+let closedAt = 0
 const HANDLERS = {
   hover,
   scroll: way => { if (here && !leaving && body.name !== 'hide') onScroll(way) },
   menu: () => menu().popup({ window: pet }),
   grab() {
     if (leaving || body.name === 'leave') return
+    // Read before the click can take focus off the panel and close it, or that same click would open it again.
+    wasOpen = chatting || Date.now() - closedAt < 400
     if (body.name === 'hide') return foundHim()
     grip = screen.getCursorScreenPoint()
     const started = grip
@@ -598,19 +1405,24 @@ const HANDLERS = {
       clearInterval(watch)
       endGame()
       updatePanel()
-      if (body.sealed) body.abort('held')
-      else body.start('held', true)
+      lift()
     }, 30)
   },
   release() {
     if (!grip) return
     grip = null
-    if (body.name === 'held') body.start('letGo', true)
-    else chat(!chatting)
+    if (body.name === 'held') putDown()
+    else if (!poked()) {
+      const up = woken()
+      chat(up || !wasOpen)
+    }
     updatePanel()
   },
-  say: text => { if (typeof text === 'string' && here) say(text) },
-  close: () => chat(false),
+  say: text => { if (mini) ROOM_HANDLERS.say(text); else if (typeof text === 'string' && here) hear(text) },
+  close: why => { if (chatting) { if (why === 'blur') closedAt = Date.now(); chat(false) } },
+  act: press,
+  about: form,
+  top: y => { if (Number.isFinite(y)) edge = y },
   solid: on => panel.setIgnoreMouseEvents(on !== true, { forward: true }),
 }
 
@@ -661,6 +1473,7 @@ app.on('web-contents-created', (_, contents) => {
 app.on('second-instance', (_, argv = []) => { // opened again: he comes here, or his home opens again when it was closed
   if (!engine || argv.includes(LOGIN) || openHome(argv)) return
   if (hidden) setHidden(false)
+  anyway = true
   presence.claim('out')
   look()
 })
@@ -691,17 +1504,30 @@ if (only) app.whenReady().then(async () => {
   for (const [name, f] of Object.entries(HANDLERS)) ipcMain.on(name, (e, value) => {
     if (e.sender === pet.webContents || e.sender === panel.webContents) f(value)
     else if (toyWindow && e.sender === toyWindow.webContents) TOY_HANDLERS[name]?.()
+    else lyingPointer(name, e.sender)
   })
+  for (const [name, f] of Object.entries(ROOM_HANDLERS)) ipcMain.on(name, (e, value) => { if ((room && e.sender === room.webContents) || (mini && !HANDLERS[name] && e.sender === panel.webContents)) f(value) })
 
   body = new Body({ area, outer, cursor: () => screen.getCursorScreenPoint(), onChange: onBody })
   engine = startEngine({
     onFrame,
     onReminder,
-    onMove: to => body.start({ sini: 'near', near: 'near', gelinding: 'roll' }[to] ?? 'away', true),
+    onSaid,
+    onForget: () => wipe(true),
+    wall: () => body.wall(),
+    onFetch: fetchThing,
+    onMove(to) {
+      if (to === 'sini' && hidden) setHidden(false)
+      const how = { sini: 'near', near: 'near', gelinding: 'roll' }[to] ?? 'away'
+      // Called or sent off: now and then the long way round, out of the distance.
+      if (how === 'roll' || to === 'near' || engine.mind().calm || Math.random() > 0.35) return body.start(how, true)
+      const pointer = screen.getCursorScreenPoint().x - body.W / 2
+      body.start('farRun', true, how === 'near' ? pointer : undefined)
+    },
     busy: () => !!body.antic,
     onExit() {
       // Not inside before-quit: Electron forgets a quit that starts while it is cancelling another one.
-      const done = () => { quitting = true; presence.close(); setImmediate(() => app.quit()) }
+      const done = () => { quitting = true; watcher?.stop(); presence.close(); setImmediate(() => app.quit()) }
       if (body.name === 'leave') body.onIdle = done
       else done()
     },

@@ -57,6 +57,49 @@ export const GERAK_EN: Record<Gerak, readonly string[]> = {
   kopi: ['coffee'],
   selimut: ['blanket'],
   guling: ['roll'],
+  melt: ['melt'],
+  faint: ['play dead', 'faint'],
+  chess: ['chess', 'play chess'],
+  formula: ['write a formula', 'formula'],
+  readBook: ['read a book', 'read your book'],
+  phone: ['scroll your phone', 'scroll phone', 'phone'],
+  fireflies: ['catch fireflies', 'chase fireflies', 'fireflies'],
+  sneeze: ['sneeze'],
+  hiccup: ['hiccup', 'hiccups'],
+  mirror: ['look in the mirror', 'mirror'],
+  crown: ['wear your crown', 'crown'],
+  umbrella: ['use an umbrella', 'umbrella'],
+  brushTeeth: ['brush your teeth', 'brush teeth'],
+  telescope: ['use the telescope', 'telescope'],
+  meditate: ['meditate'],
+  iceCream: ['eat ice cream', 'ice cream'],
+  guitar: ['play guitar', 'guitar'],
+  slowClap: ['slow clap'],
+  eyeRoll: ['roll your eyes', 'eye roll'],
+  cook: ['cook something', 'cook'],
+}
+// The newer ones have English keys, so their Indonesian names are listed too. Same rule: the first one is shown.
+export const GERAK_ID: Partial<Record<Gerak, readonly string[]>> = {
+  melt: ['meleleh', 'mencair'],
+  faint: ['pura-pura pingsan', 'pura pura pingsan', 'pingsan'],
+  chess: ['main catur', 'catur'],
+  formula: ['tulis rumus', 'nulis rumus', 'rumus'],
+  readBook: ['baca buku'],
+  phone: ['main hp', 'mainin hp'],
+  fireflies: ['kejar kunang-kunang', 'ngejar kunang-kunang', 'kunang-kunang'],
+  sneeze: ['bersin'],
+  hiccup: ['cegukan'],
+  mirror: ['ngaca'],
+  crown: ['pake mahkota', 'pakai mahkota', 'mahkota'],
+  umbrella: ['pake payung', 'pakai payung', 'payung'],
+  brushTeeth: ['sikat gigi', 'gosok gigi'],
+  telescope: ['pake teropong', 'pakai teropong', 'neropong'],
+  meditate: ['meditasi', 'semedi'],
+  iceCream: ['makan es krim', 'es krim'],
+  guitar: ['main gitar', 'gitaran', 'gitar'],
+  slowClap: ['tepuk tangan pelan', 'tepuk pelan'],
+  eyeRoll: ['putar mata', 'muter mata'],
+  cook: ['masak'],
 }
 export const HATI_EN: Record<Hati, readonly string[]> = {
   biasa: ['normal'],
@@ -69,8 +112,12 @@ export const HATI_EN: Record<Hati, readonly string[]> = {
 // Nama Indonesia atau Inggris, dua-duanya diterima di bahasa mana pun.
 export function kenali<K extends string>(daftar: Record<K, readonly string[]>, nama: string | undefined): K | undefined {
   const n = nama?.toLowerCase()
-  return (Object.keys(daftar) as K[]).find(k => k === n || daftar[k].includes(n ?? ''))
+  return (Object.keys(daftar) as K[]).find(k => k.toLowerCase() === n || daftar[k].includes(n ?? ''))
 }
+const GERAK_SEMUA = Object.fromEntries((Object.keys(GERAK_EN) as Gerak[]).map(g => [g, [...GERAK_EN[g], ...(GERAK_ID[g] ?? [])]])) as unknown as Record<Gerak, readonly string[]>
+export const kenaliGerak = (nama: string | undefined) => kenali(GERAK_SEMUA, nama)
+export const sebutGerak = (g: Gerak, bahasa: Bahasa) => (bahasa === 'en' ? GERAK_EN : GERAK_ID)[g]?.[0] ?? g
+const semuaGerak = (bahasa: Bahasa) => (Object.keys(GERAK_EN) as Gerak[]).map(g => sebutGerak(g, bahasa)).join(', ')
 export const sebut = <K extends string>(daftar: Record<K, readonly string[]>, nama: K, bahasa: Bahasa) => (bahasa === 'en' ? daftar[nama][0]! : nama)
 const semua = <K extends string>(daftar: Record<K, readonly string[]>, bahasa: Bahasa) => (Object.keys(daftar) as K[]).map(k => sebut(daftar, k, bahasa)).join(', ')
 
@@ -95,12 +142,12 @@ type Teks = {
 export const TEKS: Record<Bahasa, Teks> = {
   id: {
     perintah: 'Tampilkan atau sembunyikan Alexander',
-    petunjuk: '[mood | lang id|en|auto | gerak <nama> | cerita | tanggal 12-31 <nama> | copy on|off|clear]',
+    petunjuk: '[jauh | samping | mood | lang id|en|auto | gerak <nama> | cerita | tanggal 12-31 <nama> | copy on|off|clear]',
     marah: 'Siap-siap diomelin.',
     pilihMood: `Pilih salah satu: /manul mood ${semua(HATI_EN, 'id')}`,
     mood: h => `Mood Alex: ${h}.`,
-    gerak: g => `Nih, ${g}.`,
-    pilihGerak: `Pilih salah satu: /manul gerak ${semua(GERAK_EN, 'id')}`,
+    gerak: g => `Nih, ${sebutGerak(g, 'id')}.`,
+    pilihGerak: `Pilih salah satu: /manul gerak ${semuaGerak('id')}`,
     spesial: 'Alexander punya sesuatu buat lu.',
     pergi: 'Alexander Maximus von Schwartz the 3rd undur diri.',
     datang: 'Alexander Maximus von Schwartz the 3rd telah tiba.',
@@ -111,12 +158,12 @@ export const TEKS: Record<Bahasa, Teks> = {
   },
   en: {
     perintah: 'Show or hide Alexander',
-    petunjuk: '[mood | lang id|en|auto | gesture <name> | story | date 12-31 <name> | copy on|off|clear]',
+    petunjuk: '[far | side | mood | lang id|en|auto | gesture <name> | story | date 12-31 <name> | copy on|off|clear]',
     marah: 'Brace yourself, a scolding is coming.',
     pilihMood: `Pick one: /manul mood ${semua(HATI_EN, 'en')}`,
     mood: h => `Alex's mood: ${sebut(HATI_EN, h, 'en')}.`,
-    gerak: g => `Here you go: ${sebut(GERAK_EN, g, 'en')}.`,
-    pilihGerak: `Pick one: /manul gesture ${semua(GERAK_EN, 'en')}`,
+    gerak: g => `Here you go: ${sebutGerak(g, 'en')}.`,
+    pilihGerak: `Pick one: /manul gesture ${semuaGerak('en')}`,
     spesial: 'Alexander has something for you.',
     pergi: 'Alexander Maximus von Schwartz the 3rd has taken his leave.',
     datang: 'Alexander Maximus von Schwartz the 3rd has arrived.',

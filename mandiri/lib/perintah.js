@@ -16,6 +16,7 @@ const ingatan_1 = require("./ingatan");
 const pengingat_1 = require("./pengingat");
 const tanggal_1 = require("./tanggal");
 // ---------- tabel suruhan: `frasa, frasa` memakai kata baku (lihat kata.ts) ----------
+const LIES = 'selonjor, selonjoran, rebahan, tiduran, baringan, goleran, leha leha, mager, mageran, santai, bersantai, nyantai, lie down, lay down, lie back, lie around, lounge, lounge around, stretch out, relax, chill, chill out, kick back, take a rest, rest'.split(', ');
 const TABEL = [
     [{ jenis: 'keluar' }, 'keluar, exit, quit, bye, dadah, tutup, tutup aplikasi, tutup program, tutup aplikasinya, matiin program, keluar aplikasi, keluar program, close, close app, close the app, exit app, quit app, goodbye, keluar dari aplikasi, keluar dari program, gua mau keluar dari aplikasi, gua mau tutup aplikasi, sampai jumpa, sampe jumpa, sampai jumpa lagi, sampai ketemu lagi, see you, see you later, see ya, bye bye, byebye, byee, byeee, tutup dulu, dadah dulu, gua pamit, pamit dulu, gua cabut dulu, i have to go, gotta go'],
     [{ jenis: 'daftar' }, 'list, help, daftar, bantuan, menu, daftar perintah, liat daftar, lihat daftar, tampilin daftar, buka daftar, buka menu, liat menu, daftar kemampuan, show list, show menu, show commands, commands, command list, open menu'],
@@ -23,6 +24,9 @@ const TABEL = [
     [{ jenis: 'kenalan' }, 'kenalan, kenalan lagi, kenalan ulang, ayo kenalan, meet, introduce yourself again, introductions, let us meet'],
     [{ jenis: 'energi' }, 'energi, energy, energi lu, energi lu berapa, berapa energi lu, energi lu gimana, liat energi, liat energi lu, cek energi, cek energi lu, tenaga lu, tenaga lu berapa, berapa tenaga lu, sisa tenaga lu, sisa energi lu berapa, energy bar, your energy, how much energy, how much energy do you have, how much energy you got, show energy, show your energy, check energy, energy level, what is your energy'],
     [{ jenis: 'elus' }, 'elus, elus elus, elus lu, gua elus, gua elus lu, sini gua elus, sini elus, mau dielus, mau dielus ga, dielus, pet, pet you, pat, pat pat, pet pet, pet pat, pet the cat, let me pet you, can i pet you, i pet you, head pat, head pats, belai, gua belai, usap usap, puk puk, pukpuk'],
+    [{ jenis: 'isi', apa: 'water' }, 'kasih minum, kasih lu minum, kasih air, kasih lu air, kasih air minum, gua kasih minum, gua kasih lu minum, ini minum, ini air, nih minum, nih air, nih minum buat lu, nih air buat lu, minum nih, ambilin air, ambilin minum, tuangin air, tuangin minum, isi air, isi airnya, isiin air, isi mangkuk minum, isi mangkuk air, isi air minum, minum gih, give water, give you water, give you some water, get you some water, pour you some water, here is some water, heres some water, have some water, water for you, drink some water, drink your water, fill the water bowl, fill your water bowl'],
+    [{ jenis: 'isi', apa: 'food' }, 'isi mangkuk makan, isi mangkuk makanan, isi makanan, isi makanannya, isiin makanan, fill the food bowl, fill your food bowl'],
+    [{ jenis: 'isi', apa: 'both' }, 'isi mangkuk, isi mangkok, isiin mangkuk, isiin mangkok, isi mangkuknya, isi mangkoknya, isi mangkuk lu, isi mangkok lu, fill the bowl, fill the bowls, fill your bowl, fill your bowls, refill the bowls, refill your bowl'],
     [{ jenis: 'bangun' }, 'bangun, bangun bangun, bangun udah siang, bangun udah pagi, wake up, wake, wakey wakey, rise and shine, get up, jangan tidur, jangan tidur mulu, jangan tidur terus, melek'],
     [{ jenis: 'cerita' }, 'cerita, cerita gua, lu cerita, bikin cerita, bikin adegan, mainin cerita, main cerita, kasih cerita, cerita sesuatu, story, a story, tell a story, tell me a story, tell me story, act a story, act out a story, do a story, show me a story, bikin satu adegan'],
     [{ jenis: 'bahasa', pilih: 'en' }, 'bahasa inggris, ganti bahasa inggris, ganti ke bahasa inggris, ganti bahasa ke inggris, ganti inggris, ke bahasa inggris, pake bahasa inggris, pake inggris, ngomong inggris, ngomong bahasa inggris, ngomong pake bahasa inggris, bahasa english, ganti bahasa english, ganti bahasa ke english, pake english, english, lang en, language english, speak english, talk in english, talk english, switch to english, change language to english, change to english, use english, in english, ganti ke english, pakai bahasa inggris, pakai inggris, balik ke inggris, balik ke english, english mode, english only, set language to english'],
@@ -31,18 +35,45 @@ const TABEL = [
     [{ jenis: 'bahasa', pilih: null }, 'ganti bahasa, bahasa, lang, language, change language, switch language'],
     [{ jenis: 'pindah', ke: 'sini' }, 'sini, sini sini, kesini, ke sini, deketan, mendekat, deket sini, samperin gua, samperin, ke kiri, geser kiri, geser ke kiri, minggir ke kiri, pindah ke kiri, temenin gua, sini temenin gua, sini deket gua, come here, here kitty, here boy, come sit with me, sit with me, keep me company'],
     [{ jenis: 'pindah', ke: 'sono' }, 'sono, sana, sana sana, ke sana, ke sono, kesana, kesono, minggir, minggir lu, minggir dikit, minggir dulu, geser, geser dikit, geser dulu, geser sana, geser sono, geser kanan, geser ke kanan, ke kanan, minggir ke kanan, pindah ke kanan, keluar sana, sana keluar, hush, hush hush, awas, awas lu, pergi, pergi sana, pergi sono, pergi lu, pergi dulu, jauhan, jauhan dikit, jauh sana, jauh dikit, sana pergi, sana main, sana dulu, sono main, sono dulu, main sana, main sono, sana jauh, lu ngalangin, ngalangin, ngalangin lu, minggir ngalangin, minggir lu ngalangin, jangan ngalangin, jangan ngehalangin, nutupin layar, lu nutupin layar, jangan nutupin layar, jangan di situ'],
+    [{ jenis: 'pindah', ke: 'sini', deep: true }, 'lari sini, lari ke sini, sini lari, lari kesini, lari dari jauh, run here, run over here, run from far away, come running, run to me'],
+    [{ jenis: 'pindah', ke: 'sono', deep: true }, 'lari jauh, lari yang jauh, lari jauh sana, lari sana, kabur sana, kabur jauh, run away, run far away, run off'],
     [{ jenis: 'pindah', ke: 'sobat' }, 'main sama sobat, main bareng sobat, ke sobat, ke sobat sana, sana ke sobat, sana main sama sobat, sono main sama sobat, sana sama sobat, sono sama sobat, pergi ke sobat, samperin sobat, temenin sobat'],
-    [{ jenis: 'pindah', ke: 'rebah' }, 'rebahan, tiduran, tidur, tidur sana, tidur gih, sana tidur, sono tidur, rebahan sana, rebahan gih, selonjoran, lie down, go to sleep, go sleep, sleep, take a nap, go to bed, nap'],
+    // Asleep, and awake: "tidur" is sleeping, "rebahan", "selonjoran" and "tiduran" are lying about with open eyes.
+    [{ jenis: 'pindah', ke: 'rebah' }, 'tidur, tidur sana, tidur gih, sana tidur, sono tidur, tidur di kasur, tidur di sofa, go to sleep, go sleep, sleep, take a nap, go to bed, nap'],
+    ...[[undefined, ['', 'santai']], ['couch', ['di sofa', 'di sofa lu', 'di kursi', 'on the sofa', 'on the couch', 'on your sofa', 'on your couch']], ['nest', ['di kasur', 'di kasur lu', 'di tempat tidur', 'di ranjang', 'di hammock', 'di ayunan', 'in bed', 'on the bed', 'in your bed', 'on your bed', 'in the hammock', 'on the mattress']], ['floor', ['di lantai', 'di karpet', 'di rumput', 'di sini', 'di situ', 'on the floor', 'on the grass', 'on the rug', 'right here', 'right there']]]
+        .map(([di, tails]) => [{ jenis: 'santai', ...(di ? { di } : {}) }, LIES.flatMap(v => tails.map(t => `${v} ${t}`.trim())).join(',')]),
     [{ jenis: 'pindah', ke: 'gelinding' }, 'gelinding, gelindingan, gelinding gelinding, guling guling, guling gulingan, roll around, roll away, roll into the wall'],
     ...([
-        ['mikir', 'mikir, mikir keras, pake otak lu'], ['loncat', 'loncat, lompat, loncat loncat, lompat lompat, melompat'], ['ngulet', 'ngulet, regangin badan, stretching, peregangan'], ['bola', 'bola, tendang bola, tendang bola yuk, tendang bolanya, play soccer, play football, kick the ball, play with the ball'],
-        ['ngetik', 'ngetik, main keyboard, sok sibuk'], ['joget', 'joget, joget joget, nari, menari, dansa, goyang, bergoyang, joged, show me your moves, bust a move'], ['kaget', 'kaget, pura pura kaget'], ['ngintip', 'ngintip, ciluk ba, cilukba, peek a boo'], ['kupu', 'kupu, kupu kupu, kejar kupu kupu, tangkep kupu kupu, chase the butterfly, chase a butterfly'],
+        ['mikir', 'mikir, mikir keras, pake otak lu, think hard, be a genius'], ['loncat', 'loncat, lompat, loncat loncat, lompat lompat, melompat'], ['ngulet', 'ngulet, regangin badan, stretching, peregangan'], ['bola', 'bola, tendang bola, tendang bola yuk, tendang bolanya, play soccer, play football, kick the ball, play with the ball'],
+        ['ngetik', 'ngetik, main keyboard, sok sibuk'], ['joget', 'joget, joget joget, nari, menari, dansa, goyang, bergoyang, joged, show me your moves, bust a move'], ['kaget', 'kaget, pura pura kaget, kagetin'], ['ngintip', 'ngintip, ciluk ba, cilukba, peek a boo'], ['kupu', 'kupu, kupu kupu, kejar kupu kupu, tangkep kupu kupu, chase the butterfly, chase a butterfly'],
         ['kardus', 'kardus, masuk kardus, main kardus, get in the box, go in the box'], ['kopi', 'kopi, ngopi, minum kopi, drink coffee, have a coffee'], ['selimut', 'selimut, selimutan, pake selimut, use a blanket'], ['guling', 'guling, berguling, ngguling, roll over, roll, do a roll'], ['injak', 'injak, injek ekor, injak ekor, injek ekor lu, step on your tail'], ['kepentok', 'kepentok, kejedot, kejatuhan panci, bonk yourself'], ['flip', 'flip, salto, jungkir balik, backflip, do a flip, do a backflip, somersault'],
     ].map(([gerak, f]) => [{ jenis: 'gerak', gerak }, f])),
     ...([
         ['lambai', 'lambai, melambai, lambaikan tangan, wave, wave your paw'], ['kedip', 'kedip, kedipin mata, wink, blink'], ['senyum', 'senyum, smile'], ['garuk', 'garuk garuk, garuk kuping, scratch your ear'], ['siul', 'siul, bersiul, nyanyi, bernyanyi, whistle, sing, sing a song, sing something, nyanyiin lagu, nyanyi lagu, nyanyiin gua lagu, nyanyi satu lagu'], ['muter', 'muter, muter muter, putar badan, berputar, spin, spin around, twirl'],
-        ['kejarEkor', 'kejar ekor, kejar ekor lu, chase your tail'], ['hiss', 'marah, pura pura marah, hiss'], ['ngakak', 'ketawa, laugh'], ['jaga', 'hormat, salute'], ['tos', 'tos, high five, give me five'], ['pose', 'pose, bergaya, strike a pose'], ['tutupMuka', 'tutup muka, hide your face'], ['tepukTangan', 'tepuk tangan, clap, clap your paws'], ['pemanasan', 'pemanasan, senam, warm up, exercise'],
-        ['kudaKuda', 'silat, karate, kuda kuda, jurus, do karate'], ['breakdance', 'breakdance'], ['lari', 'lari, lari lari, run, zoomies, do zoomies'], ['jilat', 'mandi, jilat jilat, groom, take a bath'], ['makan', 'nyemil, makan pika, eat a pika'], ['ngomong', 'meong, ngeong, meow'], ['nguap', 'nguap, yawn'], ['telentang', 'telentang, show your belly, belly up'], ['angguk', 'angguk, ngangguk, nod'], ['geleng', 'geleng, geleng geleng, shake your head'], ['duduk', 'duduk, duduk manis, sit, sit down'],
+        ['kejarEkor', 'kejar ekor, kejar ekor lu, chase your tail'], ['hiss', 'marah, pura pura marah, hiss'], ['ngakak', 'ketawa, laugh'], ['jaga', 'hormat, salute'], ['tos', 'tos, high five, give me five'], ['pose', 'pose, bergaya, strike a pose'], ['tutupMuka', 'tutup muka, hide your face'], ['tepukTangan', 'tepuk tangan, clap, clap your paws'], ['pemanasan', 'pemanasan, senam, warm up, exercise, push up, do a push up, work out'],
+        ['kudaKuda', 'silat, karate, kuda kuda, jurus, do karate'], ['breakdance', 'breakdance'], ['lari', 'lari, lari lari, run, zoomies, do zoomies'], ['jilat', 'mandi, jilat jilat, groom, take a bath, jilat paw, groom yourself, wash your face'], ['makan', 'nyemil, makan pika, eat a pika'], ['ngomong', 'meong, ngeong, meow'], ['nguap', 'nguap, yawn'], ['telentang', 'telentang, show your belly, belly up'], ['angguk', 'angguk, ngangguk, nod'], ['geleng', 'geleng, geleng geleng, shake your head'], ['duduk', 'duduk, duduk manis, sit, sit down'],
+        ['roti', 'jadi roti, be a loaf, become a loaf'], ['manyun', 'ngambek, merajuk, sulk'], ['kursor', 'liatin kursor, watch the cursor, tepok kursor, swat the cursor'], ['hap', 'terkam, nerkam, pounce'],
+        ['meremMelek', 'tidur ayam, tidur siang, merem bentar, power nap, nod off'], ['ngelamun', 'mimpi, dream'], ['denger', 'dengerin musik, listen to music, listen to some music'],
+        // acts.ts
+        ['melt', 'meleleh, leleh, melt, melt down'], ['faint', 'pingsan, pura pura pingsan, pura pura mati, faint, play dead'], ['chess', 'main catur, main catur sendiri, play chess'], ['formula', 'tulis rumus, nulis rumus, write a formula, write an equation'], ['readBook', 'baca buku, read a book'],
+        ['phone', 'main hp, scroll hp, scroll your phone, play with your phone'], ['fireflies', 'kejar kunang kunang, tangkep kunang kunang, catch fireflies, chase the fireflies'], ['sneeze', 'bersin, pura pura bersin, sneeze'], ['hiccup', 'cegukan, hiccup'], ['mirror', 'ngaca, bercermin, look in the mirror'],
+        ['crown', 'pake mahkota, wear your crown, put on your crown, wear a crown'], ['umbrella', 'pake payung, buka payung, use an umbrella, open your umbrella'], ['brushTeeth', 'sikat gigi, gosok gigi, brush your teeth'], ['telescope', 'pake teropong, neropong, neropong bintang, liat pake teropong, use the telescope, look through the telescope'], ['meditate', 'meditasi, semedi, meditate'],
+        ['iceCream', 'makan es krim, eat ice cream, eat an ice cream'], ['guitar', 'main gitar, gitaran, play guitar, play the guitar'], ['slowClap', 'tepuk tangan pelan, tepuk pelan, slow clap'], ['eyeRoll', 'putar mata, muter mata, roll your eyes'], ['cook', 'masak, masak ikan, goreng ikan, cook, cook something, cook a fish'],
+        ['dash', 'tancap gas, road runner, lari kayak road runner, lari ke ujung dunia, dash off, floor it, run like the road runner'],
+        // The things of one place, see playacts.ts.
+        ['swing', 'main ayunan, ayunan, ayun ayunan, berayun, naik ayunan, swing, play on the swing, go on the swing, sit on the swing, use the swing'],
+        ['slide', 'main perosotan, perosotan, prosotan, merosot, main prosotan, naik perosotan, slide, go down the slide, play on the slide, use the slide'],
+        ['digSand', 'main pasir, gali pasir, main di kotak pasir, bikin istana pasir, dig, dig in the sand, play in the sand, play in the sandbox, build a sandcastle'],
+        ['knockPot', 'jatuhin pot, dorong pot, jatuhin pot bunga, senggol pot, knock over the pot, knock the flower pot over, push the pot'],
+        ['scratch', 'garuk tiang, cakar tiang, asah kuku, cakar cakar, garuk garukan, scratch the post, use the scratching post, sharpen your claws'],
+        ['watchTv', 'nonton tv, nonton, nonton televisi, nyalain tv, watch tv, watch television, turn on the tv'],
+        ['spinChair', 'muter di kursi, muter kursi, main kursi, puter kursi, spin the chair, spin on the chair, spin in the chair, chair spin'],
+        ['pushMug', 'jatuhin gelas, dorong gelas, jatuhin cangkir, dorong cangkir, senggol gelas, push the mug, knock over the mug, push the mug off, push the cup'],
+        ['paperBox', 'duduk di kardus kertas, main kertas, duduk di kertas, lempar kertas, sit on the papers, throw papers, play with the papers'],
+        ['lampBask', 'berjemur di lampu, tiduran di bawah lampu, rebahan di bawah lampu, di bawah lampu, lie under the lamp, warm up under the lamp'],
+        ['railSit', 'duduk di pagar, naik pagar, duduk di pembatas, nangkring, nangkring di pagar, sit on the railing, sit on the fence, climb the railing'],
+        ['fixAntenna', 'benerin antena, pukul antena, betulin antena, fix the antenna, hit the antenna'],
+        ['batSock', 'main jemuran, tarik jemuran, tepok kaos kaki, main kaos kaki, bat the sock, play with the laundry, play with the sock'],
     ].map(([lakon, f]) => [{ jenis: 'lakon', lakon }, f])),
     ...([
         ['kamar', 'kamar, kamar tidur, kamar lu, bedroom, the bedroom, your room, your bedroom, bed room'], ['taman', 'taman, kebun, halaman, garden, the garden, park, the park, the yard'], ['kerja', 'meja kerja, ruang kerja, tempat kerja, meja, workspace, the workspace, desk, the desk, office, the office, kantor'], ['atap', 'atap, atap rumah, rooftop, the rooftop, the roof, roof'],
@@ -83,7 +114,10 @@ const LARANG = /\b(?:jangan|ga usah|ga boleh|bukan|berhenti|stop|do not|not|neve
 const TANYA = /\b(?:apa|kenapa|siapa|kapan|gimana|di mana|berapa|maksud|arti|artinya|what|why|when|who|where|how|which|meaning|mean)\b/;
 const ORANG = /\b(?:gua|kita|dia|mereka|temen|kucing gua|i|my|he|she|they|we|his|her|orang)\b/;
 // Kata kerja yang juga biasa dipakai orangnya soal dirinya sendiri: "tidur dulu ya" berarti dia yang pamit.
-const PAMIT_SENDIRI = /^(?:tidur|makan|kerja|mandi|keluar|main|lari|jalan|ngopi|nap|sleep|rebahan)(?: dulu| bentar| sebentar)+(?: ya| yah| lex| alex)*$/;
+const PAMIT_SENDIRI = /^(?:tidur|makan|kerja|mandi|keluar|main|lari|jalan|ngopi|nap|sleep|rebahan|selonjoran|tiduran|santai|nyantai)(?: dulu| bentar| sebentar)+(?: ya| yah| lex| alex)*$/;
+// Things people also do themselves: a bare "main gitar" is their answer to "what are you up to". It only becomes a command when it is asked of him.
+const HOBBY = new Set(['nonton', 'nonton tv', 'nonton televisi', 'watch tv', 'watch television', 'asah kuku', 'swing', 'slide', 'dig', 'ayunan', 'perosotan', 'prosotan', 'nangkring', 'main catur', 'main catur sendiri', 'baca buku', 'main hp', 'scroll hp', 'sikat gigi', 'gosok gigi', 'meditasi', 'semedi', 'makan es krim', 'main gitar', 'gitaran', 'masak', 'masak ikan', 'goreng ikan', 'bersin', 'cegukan', 'pingsan', 'santai', 'santai santai', 'bersantai', 'nyantai', 'leha leha', 'mager', 'mageran', 'relax', 'chill', 'chill out', 'kick back', 'rest', 'take a rest', 'ngambek', 'merajuk', 'sulk', 'mimpi', 'dream', 'dengerin musik', 'listen to music', 'listen to some music', 'tidur ayam', 'tidur siang', 'merem bentar', 'power nap', 'nod off', 'push up', 'work out'].map(kunci));
+const ASKED = /\b(?:dong|gih|coba|ayo|yuk|tolong|please|lu|cepet|buruan)\b/;
 function satuKlausa(asli) {
     const lengkap = (0, kata_1.katakan)(asli);
     const tanpa = lengkap.filter(k => !/^(?:lex|alex|alexander|bos|boss|woi|woy|oi|eh)$/.test(k)); // "bangun lex udah siang"
@@ -92,8 +126,9 @@ function satuKlausa(asli) {
         return null;
     const cocok = (k) => tabel().get(k.join(' ')) ?? null;
     const langsung = cocok(kata);
+    const hobby = (k) => HOBBY.has(k.join(' ')) && tanpa.length === lengkap.length;
     if (langsung)
-        return langsung;
+        return hobby(kata) ? null : langsung;
     if (PAMIT_SENDIRI.test(kata.join(' ')))
         return null;
     // Buang basa-basi dari depan dan belakang; yang tersisa harus tepat satu frasa di tabel.
@@ -109,6 +144,8 @@ function satuKlausa(asli) {
             const depan = kata.slice(0, a).join(' ');
             const belakang = kata.slice(z).join(' ');
             const semua = `${depan} ${belakang}`;
+            if (hobby(kata.slice(a, z)) && !ASKED.test(semua))
+                continue;
             // "gua mau tidur" itu soal orangnya; "gua mau lu joget" suruhan.
             if (/\b(?:gua|i)\b/.test(depan) && !/\b(?:gua|i) (?:mau|pengen|minta|suruh|want)(?: \w+)? (?:lu|you)(?: to)?$/.test(depan))
                 continue;
@@ -120,7 +157,7 @@ function satuKlausa(asli) {
                 continue; // "do you sleep" itu pertanyaan
             if (/\bga\b/.test(depan) || (/\bga\b/.test(belakang) && !/\b(?:bisa|mau|boleh)\b/.test(semua)))
                 continue;
-            if (p.jenis === 'lakon' && /\blu\b/.test(belakang))
+            if ((p.jenis === 'lakon' || p.jenis === 'santai') && /\blu\b/.test(belakang) && !/\b(?:dong|gih|sana)\b/.test(belakang))
                 continue; // "marah ya lu"
             if (p.jenis === 'keluar' && /\b(?:lagi|mau|lu|bisa|can|you|yuk|dulu)\b/.test(semua))
                 continue; // menutup program butuh suruhan yang jelas
@@ -164,13 +201,15 @@ function bacaPerintah(asli, kini = new Date()) {
     if (/^(?:abis|habis|after|setelah|sebelum|before)\b/.test(t))
         return null;
     if (tabel().has(t))
-        return tabel().get(t);
+        return HOBBY.has(t) ? null : tabel().get(t);
     if (TANYA.test(t) && !/^(?:(?:lex|alex|eh|oi) )*(?:(?:lu|you) )?(?:bisa|mau|can|could|will|would)\b/.test(t))
         return null;
     const klausa = polos.split(/[,.;!?]+|\b(?:terus|trus|abis itu|lalu|and then|then)\b/i).map(s => s.trim()).filter(Boolean);
     // Alasan di belakang ("guling dong biar seru") tidak mengubah suruhannya.
     const rapi = klausa.map(k => k.replace(/\s+(?:biar|supaya|soalnya|karena|krn|gara-gara|so that|because|cause|cuz)\s.+$/i, ''));
     for (const k of rapi) {
+        if (rapi.length > 1 && t.split(' ').length > 4 && tabel().get(kunci(k))?.jenis === 'daftar')
+            continue; // "arisan keluarga minggu ini, help"
         const lain = rapi.filter(x => x !== k).map(kunci).join(' ');
         if (LARANG.test(lain))
             return null; // "guling, eh jangan"
@@ -197,8 +236,8 @@ function bacaPerintah(asli, kini = new Date()) {
     const isi = kecil.replace(/^(?:lex|alex|alexander)[\s,]+/, '').replace(/[\s,]+(?:lex|alex)$/, '');
     if (!ID_ARAH.test(isi)) {
         const ke = (0, jawab_1.suruhan)(`lex ${mentah.toLowerCase().replace(/^(?:lex|alex|alexander)[\s,]+/, '')}`) ?? (/\b(?:lex|alex)\b/.test(isi) ? (0, jawab_1.suruhan)(mentah) : null);
-        if (ke)
-            return { jenis: 'pindah', ke };
+        if (ke && ke !== 'santai')
+            return { jenis: 'pindah', ke }; // lying about: the table above has it all
     }
     else if (!ORANG.test(kunci(isi))) {
         // "minggir lu ngalangin kerjaan": usiran dengan keterangan, asal bukan soal pergi ke suatu tempat.

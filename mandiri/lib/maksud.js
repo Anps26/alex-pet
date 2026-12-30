@@ -56,6 +56,7 @@ petakumpet: umpetan petakumpetan
 camilan: cemilan snack snacks jajan jajanan makanan treat treats pika ikan biskuit
 ikon: icon icons ikonnya
 kursor: cursor pointer tetikus mouse
+claude: claud klaude claudecode
 usil: iseng jail jahil isengin mischief mischievous naughty usilin ngusilin
 gedein: grow gedeinn besarin besarkan perbesar gedekan gedean besaran
 kecilin: ciutin kecilkan perkecil kecilan
@@ -76,6 +77,7 @@ for (const line of SAME.trim().split('\n')) {
 }
 // Several words that are one idea.
 const JOIN = [
+    [/\bclaude (?:code|mod)\b/g, 'claude'],
     [/\bpetak umpet\b|\bpetak ngumpet\b|\bhide (?:and|n) (?:seek|cari)\b|\bngumpet (?:ngumpet|petakumpet)\b/g, 'petakumpet'],
     [/\btitik merah\b|\bred dot\b|\blaser kursor\b/g, 'laser'],
     [/\bjalan jalan\b/g, 'jalanjalan'],
@@ -126,6 +128,7 @@ const RULES = [
     { intent: 'out', need: 'keluar', may: 'jalanjalan', when: f => /\b(?:yuk|ayo|gih)\b/.test(f.text), ask: () => true },
     { intent: 'out', need: 'outside go|play|come|run' },
     { intent: 'out', need: 'out go|come', may: 'play', ask: f => !f.has('play') && !f.strong && !f.mild },
+    { intent: 'claude', need: 'claude ke|go|come|head|run|move|hop|pindah|main|balik|masuk|pulang', may: 'to into over back jalan jalanjalan lari cabut keluar pergi di get dariterminal daridesktop' },
     { intent: 'home', need: 'pulang', may: 'ke rumah terminal balik masuk daridesktop', ask: f => f.has('mau') },
     { intent: 'home', need: 'balik|masuk|pindah|main|pergi rumah|terminal', may: 'ke dalam lari daridesktop', when: f => !/\bpindah (?!ke\b)/.test(f.text) },
     { intent: 'home', need: 'ke terminal', may: 'main lari jalan' },

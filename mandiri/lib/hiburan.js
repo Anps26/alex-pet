@@ -1014,6 +1014,12 @@ e mine is smaller than that. cuter, too.
 e *ducks* that flew right over it. lower.
 e nope, lower. think small, think nap-sized.
 e *wipes brow* too high. it's cold up there.
+i *melongo* kegedean. ambisi lu doang yang segitu, bos
+i turun. angka gua ga setinggi standar gua
+i tinggi amat. tapi kalo niatnya bikin gua ngakak, berhasil
+e *gapes* too high. save that ambition for real life, boss
+e lower. my number isn't as high as my standards
+e way too big. were you trying to impress me? go down
 
 # angka-kecil
 ? =angka-kecil
@@ -1033,6 +1039,12 @@ e *jumps* higher, boss. like this.
 e mine is bigger than that. dream larger.
 e *yawns* too low. that number is still in bed.
 e up, up. don't be shy with it.
+i *nguap* kekecilan. mimpi lu gedein dikit, bos
+i naik. angka segitu mah gua lompatin sambil tidur
+i kurang tinggi. ayo, gua ga sabar nunggu lu nyampe
+e *stifles yawn* too low. dream a bit bigger, boss
+e go up. i could hop over that number in my sleep
+e higher. hurry, i'm losing interest down here
 
 # angka-dekat
 ? =angka-dekat
@@ -1052,6 +1064,12 @@ e *wide eyes* who told you? oh wait. still wrong.
 e almost. nudge it a little. which way? not saying.
 e *gasps* that nearly hit it. i actually sat up.
 e you're standing right next to it. keep going.
+i *ekor tegang* waduh, mepet. jangan sampe lu menang, bos
+i deket. gua mulai ga suka arah permainan ini
+i tipis! tapi kalo gua ganti angkanya diem-diem, sah ga?
+e *tail stiffens* too close. don't you dare win, boss
+e so near. i'm starting to dislike where this is going
+e a hair off! would it be cheating if i changed it now?
 
 # angka-menang
 ? =angka-menang
@@ -1071,6 +1089,12 @@ e *celebrates* yes! score: {n}. next time i pick a sneakier one.
 e correct. total guesses: {n}. you may be a genius too.
 e *pouts* you found it. count: {n}. i hid it so well.
 e *high five* done, with {n} on the counter. can i sleep now?
+i *buang muka* {n} tebakan. gua bisa lebih dikit, ayo gantian
+i bener sih. {n} kali. hoki lu kepake semua hari ini, bos
+i ketebak juga, skor {n}. rematch, sekarang, jangan kabur
+e *pouts* solved, tries: {n}. i'd have needed fewer
+e correct, count: {n}. that's all your luck gone, boss
+e you got it, guesses: {n}. rematch, right now, no running
 
 # angka-nyerah
 ? =angka-nyerah
@@ -1088,6 +1112,12 @@ e fine, i'll leak it. {x}. tell no one.
 e *shrugs* {x}. giving up saves energy. i respect it.
 e the secret number was {x}. i win. payment in pika.
 e *claps* {x}. good game, though. you'll get the next one.
+i *joget* {x}. nyerah juga akhirnya, gua suka pemandangan ini, bos
+i jawabannya {x}, bos. dicatet ya, skor kemenangan gua
+i {x}. tapi kalo lu nahan satu tebakan lagi, siapa tau kan
+e *dances* {x}. you quit, and i'm enjoying this far too much
+e it was {x}, boss. put that down as a win for me
+e {x}. but one more guess and who knows. sad, really
 
 # suit-mulai
 ? =suit-mulai
@@ -1105,6 +1135,12 @@ e rock, paper, scissors? no peeking at my paw.
 e *warms up* one, two.. you go. rock, paper, or scissors?
 e let's settle this. type rock, paper, or scissors.
 e *squints* i can read your face. rock, paper, or scissors?
+i *kuda kuda* ayo, bos. batu, gunting, apa kertas?
+i batu, gunting, kertas. buruan, gua pengen cepet menang, bos
+i gua udah tau pilihan lu. buktiin: batu, gunting, kertas?
+e *fighting stance* come on, boss. rock, paper, or scissors?
+e rock, paper, scissors. hurry up, i want to win already
+e i know what you'll pick. rock, paper, or scissors?
 
 # suit-menang
 ? =suit-menang
@@ -1124,6 +1160,12 @@ e *smirks* {a}. told you. genius.
 e i picked {a}. the prize is one pika, please.
 e *yawns* {a}. i win again. greatness is tiring.
 e my {a} is simply too strong. again?
+i *joget* {a}! menang telak. foto muka lu dong, bos
+i gua {a}. lu kalah, tapi gapapa, lawannya kan legenda
+i {a}. gampang banget, hampir ga seru. lagi ah, bos
+e *victory lap* {a}! wish you could see your face, boss
+e {a} wins. don't feel bad, you were up against a legend
+e {a}. too easy, barely fun. go again
 
 # suit-kalah
 ? =suit-kalah
@@ -1143,6 +1185,12 @@ e *hisses* my {a} lost. rematch!
 e {a}. i let you win. you looked like you needed it.
 e *grumbles* {a}. should have listened to my tail.
 e you win. i had {a}. don't tell pal.
+i *lempar bantal* {a} gua kalah. tiga ronde baru sah, bos
+i gua {a}. itu kalah teknis, anginnya ganggu
+i {a}. oke, tapi kalo diitung gaya, gua yang menang
+e *throws pillow* my {a} lost. best of three, boss
+e i had {a}. technical loss, there was a draft in here
+e {a}. fine, but on style points i clearly won
 
 # suit-seri
 ? =suit-seri
@@ -1160,6 +1208,12 @@ e draw, {a} on both sides. nobody gets the pika.
 e *squints* also {a}? get out of my head.
 e {a} and {a}. let's say we both won.
 e *yawns* a tie with {a}. the laziest result. i love it.
+i *natap* {a} juga lu? gas lagi, gua ga terima seri
+i kembar {a}. bos, otak lu mulai ketularan jenius
+i {a} ketemu {a}. tapi kalo gua yang duluan, gua menang dong
+e *stare down* {a} too? again, i don't accept ties
+e matching {a}. my genius is rubbing off on you, boss
+e {a} meets {a}. but i thought of it first, so i win
 
 # tebak-benar
 ? =tebak-benar
@@ -1179,6 +1233,12 @@ e *nods* exactly. i'm proud. slightly.
 e got it. you've heard that one before, admit it.
 e *celebrates* yes! want another? i have a pile of them.
 e that's the one. okay, smarty.
+i *manyun* bener. lain kali gua cari yang lebih jahat
+i iya, betul. jangan senyum gitu, baru satu, bos
+i tepat. tapi kalo gua yang jawab pasti lebih cepet
+e *pouts* right. next one will be much meaner
+e correct. stop grinning, it's only one, boss
+e yes. i'd have answered faster, but fine
 
 # tebak-salah
 ? =tebak-salah
@@ -1198,6 +1258,12 @@ e *yawns* not yet. you can say hint, or give up. no shame.
 e creative, but wrong. need a hint?
 e *scratches ear* no. i can wait. a hint is there if you want it.
 e nah. think again. if you're stuck, type give up.
+i *joget dikit* salah. mau petunjuk, atau nyerah demi gua, bos?
+i bukan, bos. pede lu bener, jawabannya engga. petunjuk?
+i belum kena. ketik petunjuk, atau nyerah biar gua menang
+e *little dance* wrong. want a hint, or give up for my sake?
+e no, boss. great confidence, bad answer. hint?
+e missed. say hint, or give up and let me have this
 
 # tebak-nyerah
 ? =tebak-nyerah
@@ -1215,6 +1281,12 @@ e the answer is {x}. keep it, use it on a friend.
 e *whispers* {x}. just pretend you knew.
 e {x}! i've been dying to say that.
 e *closes eyes* {x}. you'll get the next one.
+i *joget kemenangan* {x}. kalah sama kucing kardus, bos
+i jawabannya {x}. tu orang pasti juga ga bakal nebak
+i {x}. gimana, mau bilang soalnya curang? silakan, bos
+e *victory wiggle* {x}. beaten by a cat in a box, boss
+e it's {x}. go ahead, say the riddle was unfair
+e {x}. i'd have got it instantly, naturally
 
 # tebak-petunjuk
 ? =tebak-petunjuk
@@ -1251,6 +1323,12 @@ e *surprised* that was quick. you didn't look it up, right?
 e full marks. your pika is in the mail. eventually.
 e *smiles* right. you're smart, and i'm a witness.
 e yep, that's the one. next question?
+i *tepuk males* bener. jangan besar kepala, itu jatah gua
+i tumben, bos. eh maksud gua, bener. gas lagi
+i betul. tapi soal berikutnya gua pilih yang bikin lu nangis
+e *lazy clap* correct. don't get a big head, that's my job
+e wow, boss. i mean, correct. keep going
+e right. i'm picking a nastier one next, out of spite
 
 # kuis-salah
 ? =kuis-salah
@@ -1270,6 +1348,12 @@ e *scratches* hmm, no. i know the answer, you know.
 e missed it. relax, only a cat saw.
 e *yawns* nope. think about it, i'll nap.
 e not quite. say hint if you're stuck.
+i *nyengir lebar* salah. momen favorit gua ini, bos
+i bukan. tapi debat aja sama gua, siapa tau lu menang
+i meleset. mau petunjuk, atau mau pura-pura salah ketik?
+e *wide grin* wrong. this is my favourite part, boss
+e nope. argue your case if you like, you'll lose
+e missed. want a hint, or are we calling it a typo?
 
 # koin
 ? =koin

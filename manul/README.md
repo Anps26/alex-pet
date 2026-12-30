@@ -55,14 +55,17 @@ If a message is for Claude, leave his name out. Messages with work words such as
 | `go away lex` or `lex you're in the way` | moves to the right, then sulks |
 | `go play with pal lex` | plays at the far right and stays there for 2 minutes |
 
-`lex lie down` makes him rest for a minute. `lex stretch` (or `/manul stretch`) plays one animation.
+`lex lie down` (or `lex relax`) has him stretch out, wide awake. `lex take a nap` puts him to sleep for a minute. `lex stretch` (or `/manul stretch`) plays one animation.
 
 These need his name. Freer sentences work too, such as `lex keep me company` or `lex you're so distracting`.
 
 ### Everything else
 
-- `/manul`: call him or send him away. Every session starts without him, so he takes no space until you call. He walks in from the edge of the screen and walks out the same way.
+- `/manul`: call him or send him away. Every session starts without him, so he takes no space until you call. He walks in over the edge of the screen, or comes running from the horizon and skids to a stop; he leaves either way too. `/manul far` and `/manul side` pick one. In a small terminal it is always the edge.
 - `/manul name Sam` and `/manul call captain`: tell him your name and what to call you. He asks both the first time you call him; `skip` is fine. `/manul meet` asks again.
+- There is one Alex. With the terminal or desktop version on the same computer he is in one place at a time: calling him here makes him walk out over there first. `lex go to the desktop`, `lex go to the terminal` (or `/manul desktop`, `/manul terminal`) send him there, `go to claude` brings him back. If that place is closed, he says so and stays.
+- `/manul feed` and `/manul water`, or `lex here is some water`: fill his bowls. The energy row shows how full he is. When they run empty he complains once, then helps himself.
+- `/manul about`: how close you are, and what he knows about you. Shown on your screen, not sent to Claude.
 - `/manul date 12-31 new year`: a day he should celebrate. `/manul date` lists them, `/manul date remove 12-31` removes one.
 - `/manul story`: play a short routine now, such as football, a drink, then a lie-down.
 - `lex gelinding` or `/manul gelinding`: he rolls, bonks the screen edge, complains, and carries on. `/manul tail` and `/manul bonk` are his other mishaps.
@@ -70,7 +73,8 @@ These need his name. Freer sentences work too, such as `lex keep me company` or 
 - `/manul news`: he reads headlines (Antara, BBC) and jokes about them, politics included. On by default: every 3 hours while you are active it uses one Haiku call. Topics: `campur`, `lokal`, `bola`, `teknologi`, `sains`; `/manul news off` stops it.
 - `/manul copy`: he can pick up a little of your style: slang, humour, temper, habits, interests. Off until you type `/manul copy on`. `/manul copy off` stops it, `/manul copy` shows what he learned, `/manul copy clear` erases it.
 - `/manul mood`: today's mood. It changes daily: normal, lazy, clingy, cheerful, grumpy.
-- `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll, flip.
+- `/manul gesture dance`: play one animation. Choices: think, jump, stretch, ball, type, dance, surprised, peek, butterfly, box, coffee, blanket, roll, flip, tail, bonk, melt, play dead, chess, write a formula, read a book, scroll your phone, catch fireflies, sneeze, hiccup, look in the mirror, wear your crown, use an umbrella, brush your teeth, use the telescope, meditate, eat ice cream, play guitar, slow clap, roll your eyes, cook something. `lex play dead` or `lex brush your teeth` works too.
+- He keeps his own schedule: meditation before dawn, teeth and mirror in the morning, ice cream at noon, guitar and a book in the afternoon, chess, telescope and cooking in the evening, his phone after midnight. Moods show as well: clingy means fainting and a crown, grumpy means slow claps and eye rolls.
 - He watches how work goes: passing tests get a dance, three failures in a row get some company, commits get a stamp. Long turns make him check the clock and doze off.
 - Click him: pet him, or wake him if he is asleep.
 - After about an hour of non-stop coding he tells you to take a break, then repeats every 15 minutes. The count resets when you pause for more than 10 minutes.
@@ -82,6 +86,7 @@ These need his name. Freer sentences work too, such as `lex keep me company` or 
 - He sleeps like a real Pallas's cat, mostly at midday and at night, but stays awake while you are working. Nothing automatic wakes him up.
 - To react to work he looks at whether a command passed or failed. Commands and their output are never saved.
 - Your name and what he calls you are stored on your computer. They are sent along with your chat messages to Haiku, so leave them out if you mind.
+- The terminal and desktop versions share your name, dates, his food and water, and how close you are, in `~/.alex-pet.json`. So a name you typed there is sent to Haiku here as well. `~/.alex-pet-presence` only says where he is, and `~/.alex-pet-news.json` holds the last headlines for the other two to read; `/manul news off` deletes it.
 - Each question or free-form request uses one Haiku model call from your own account.
 - With `/manul copy on` he reads what you type to him and to Claude. After 15 or more messages, at most once every 6 hours, those messages go to Haiku on your account. Code, links, paths, numbers, and most names are removed first, as are long messages and ones on health, money, or feelings that he recognises. Only words from a fixed list are saved, in `~/.claude/alex-character.txt`. Your messages are never saved. He drops the style for serious topics.
 - About 40% of his answers are wrong on purpose. Don't take his word for anything.

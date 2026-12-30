@@ -1,8 +1,13 @@
 // Lakon untuk *aksi* di balon: tiap petunjuk gerak punya animasinya sendiri. Pemetaannya ada di aksi.ts.
 // Aturannya: bingkai terakhir menyambung ke yang pertama, dan bagian yang bergerak pindah sedikit demi sedikit.
+import { ANTICS } from './antics'
+import { DISTANCE } from './distance'
+import { LIRIK, TATAPAN, TERIAK } from './gambar'
+import { bridge, resize } from './bridge'
+import { STAND, STRIDE, amble, gallop, side, trot } from './side'
 import { cermin, gelap, rakit, tambah } from './rangka'
-import type { Benda, Bingkai, Lakon, Mata, Mulut, Pose, Suasana, Titik } from './rangka'
-import { BINTANG, BOLA, KEGIATAN, MUG, NADA, PAW, UAP, ayun, bola, denganEkor, di, gepeng, geser, jongkok, kupuKupu, masuk, melompat, menoleh, pening, rebahan, tanda, telentang } from './gerak'
+import type { Benda, Bingkai, Lakon, Mata, Mulut, Pose, Stance, Suasana, Titik } from './rangka'
+import { BINTANG, BOLA, KEGIATAN, MUG, NADA, PAW, UAP, ayun, bola, denganEkor, di, gepeng, geser, kupuKupu, masuk, melompat, pening, rebahan, tanda, telentang } from './gerak'
 
 // ---------- benda ----------
 const HATI = ['m.m', 'mmm', '.m.']
@@ -14,6 +19,7 @@ const BATU = ['..oooo..', '.odggdo.', 'odggllgo', 'oddddggo', '.oooooo.']
 const JAM = ['..ooooo..', '.owwwwwo.', 'owwwowwwo', 'owwwowwwo', 'owwwooowo', 'owwwwwwwo', '.owwwwwo.', '..ooooo..']
 const JAM2 = JAM.map((r, i) => (i === 4 ? 'owwwowwwo' : i === 5 ? 'owwwwowwo' : r))
 const JENDELA = ['eeeeeeeeeee', 'ennnnennyne', 'enwnnennnne', 'ennnnennnne', 'eeeeeeeeeee', 'ennnnenwnne', 'ennwnennnne', 'eeeeeeeeeee']
+const WINDOW_DAY = ['eeeeeeeeeee', 'ebbbbebbyye', 'ebwwbebbyye', 'ebbbbebbbbe', 'eeeeeeeeeee', 'ebbbbewwbbe', 'ebbbbebbbbe', 'eeeeeeeeeee']
 const BULAN = ['..yyy..', '.yyyyy.', 'yyyyoyy', 'yoyyyyy', 'yyyyyyy', '.yyoyy.', '..yyy..']
 const MATAHARI = [['...y...', '.......', '..yyy..', 'y.yyy.y', '..yyy..', '.......', '...y...'], ['y.....y', '.......', '..yyy..', '..yyy..', '..yyy..', '.......', 'y.....y']]
 const AWAN = ['....llll....', '..llllllll..', 'llllllllllll']
@@ -93,44 +99,53 @@ const tendang = (benda: (i: number) => readonly string[], lantai: number, muka: 
     return tambah(b, [x, lantai - y + masuk(s, 6), benda(i)])
   })
 
-// Jalan di tempat dengan gaya sendiri; kepala bingkai jalan bisa diturunkan dan matanya disayu.
-const TUTUP_SAYU: Record<string, string> = { yyy: 'ooo' }
-export function langkahGaya(b: Bingkai, turun: number, sayu: boolean, rendah: number): Bingkai {
-  let k = b
-  if (sayu) k = k.map(r => (r.slice(23).includes('gyyygggyyyg') ? r.slice(0, 23) + r.slice(23).replace(/yyy/g, m => TUTUP_SAYU[m]!) : r))
-  if (turun) {
-    // Kepala (kolom 23 ke kanan, di atas kaki) turun; lehernya diisi garis punggung.
-    k = k.map((r, y) => {
-      const atas = (k[y - turun] ?? '').slice(23, 40)
-      const sisa = r.slice(23)
-      const isi = y < 15 ? [...atas.padEnd(17, '.')].map((c, x) => (c !== '.' ? c : y < 3 + turun ? '.' : y > 12 ? sisa[x]! : '.')).join('') : sisa
-      return r.slice(0, 23) + isi
-    })
-  }
-  // Merendah: dua baris kaki dilipat, badannya turun.
-  if (rendah) k = [...Array.from({ length: rendah }, () => '.'.repeat(40)), ...k.slice(0, 15 - rendah), ...k.slice(15)].slice(0, 20)
-  return k
-}
-const melangkah = (tempo: number, gaya: (b: Bingkai, i: number, s: Suasana) => Bingkai): Lakon =>
-  lakon(8, tempo, (i, s) => (s.e < 1 ? menoleh(s) : gaya(KEGIATAN.jalan.gambar(i, s), i, s)))
-const larian = (b: Bingkai, i: number) =>
-  tambah(geser(b, i % 2 ? -1 : 0), [0 + (i % 3), 6, ['lll']], [1 - (i % 2), 10, ['lllll']], [0 + (i % 2), 14, ['llll']], [4 - (i % 4), 18, DEBU_KECIL])
+// Every gait he keeps up while the schedule moves him: one tick per frame, so the planted feet stay where they are (see side.ts).
+const gait = (n: number, draw: (i: number) => Bingkai): Lakon => ({ n, tempo: 1, stance: 'side', gambar: draw })
+const PEBBLE = ['.ll.', 'lggd', '.dd.']
 
 // Berputar di tempat lewat samping dan belakang.
-const PUTAR = (i: number, s: Suasana): Bingkai => {
-  const samping = s.jalan[0]!
-  if (i === 0 || s.e < 1) return rakit({ fx: 1, hy: 1 }, s)
-  if (i === 1) return rakit({ fx: 3, hx: 2, hy: 1 }, s)
-  if (i === 2) return geser(samping, 0)
-  if (i === 3) return rakit({ belakang: true, hx: 2, bx: 1 }, s)
-  if (i === 4) return rakit({ belakang: true }, s)
-  if (i === 5) return rakit({ belakang: true, hx: -1 }, s)
-  if (i === 6) return cermin(samping)
-  return rakit({ fx: -3, hx: -1, hy: 1 }, s)
+// Longer routines that change stance halfway are filmed shot by shot, each shot naming the stance it ends in.
+type Shot = { stance: Stance; mirrored?: boolean; draw: (s: Suasana) => Bingkai }
+const reel = (tempo: number, shots: readonly Shot[]): Lakon => ({ n: shots.length, tempo, stance: i => shots[i % shots.length]!.stance, mirrored: i => !!shots[i % shots.length]!.mirrored, gambar: (i, s) => shots[i % shots.length]!.draw(s) })
+const hold = (n: number, draw: (i: number, s: Suasana) => Bingkai, stance: Stance = 'front'): Shot[] => Array.from({ length: n }, (_, i) => ({ stance, draw: s => draw(i, s) }))
+// The shared in-between frames, forwards (getting into a stance) or backwards.
+const into = (stance: Stance, kiri = false): Shot[] => [0.25, 0.5, 0.75].map(u => ({ stance: u < 0.4 ? 'front' : stance, mirrored: kiri, draw: s => bridge(stance, u, { ...s, kiri }) }))
+const outOf = (stance: Stance, kiri = false): Shot[] => into(stance, kiri).reverse()
+
+const still = side({ ...STAND, tail: [[6, 12], [5, 6]] })
+const ABOUT_FACE: Shot[] = [...into('side'), ...hold(1, () => still, 'side'), ...hold(1, (_, s) => resize(bridge('rear', 0.75, s), 0.9, 1, 17, 20), 'rear'), ...hold(1, (_, s) => rakit({ belakang: true, hx: 1 }, s), 'rear')]
+const mirrored = (shots: Shot[]): Shot[] => shots.map(x => ({ ...x, mirrored: true }))
+const FACE_AGAIN: Shot[] = [...mirrored([...hold(1, (_, s) => cermin(resize(bridge('rear', 0.75, s), 0.9, 1, 17, 20)), 'rear'), ...hold(1, () => cermin(resize(still, 0.85, 1, 31, 28)), 'side'), ...hold(1, () => cermin(still), 'side')]), ...outOf('side', true)]
+
+const BLISS: Pose = { mata: 'senang', mulut: 'senyum' }
+const ontoBack = (muka: Pose): Shot[] => [
+  { stance: 'lying', draw: s => resize(rebahan(s, 0, muka), 0.9, 0.85, 20, 17) },
+  ...[0.6, 0.75, 0.9].map((f): Shot => ({ stance: 'belly', draw: s => gepeng(telentang(0, s, muka), f) })),
+]
+const ROLL: Shot[] = [
+  ...into('lying'), ...hold(3, (_, s) => rebahan(s, 0, BLISS), 'lying'),
+  ...ontoBack(BLISS), ...hold(18, (i, s) => telentang(i, s, BLISS), 'belly'), ...ontoBack(BLISS).reverse(),
+  ...hold(3, (_, s) => rebahan(s, 0, BLISS), 'lying'), ...outOf('lying'),
+]
+// Wind up, tuck into a ball, one and a half turns in the air, land flat on the back, pretend it was planned.
+const spin = (i: number) => {
+  const n = i / 14
+  return bola(15 + 3 * Math.sin(Math.PI * n), 3 * Math.PI * n, 1, 12 - 3.5 * Math.sin(Math.PI * n))
 }
+const FLIP: Shot[] = [
+  ...hold(6, (i, s) => rakit({ hy: di([1, 2, 3, 3, 3, 3], i), mata: i < 4 ? 'atas' : 'rapat', kuping: i > 2 ? 1 : 0, bx: i > 2 ? i % 2 : 0 }, s)),
+  ...into('ball').slice(1), ...hold(15, spin, 'ball'), ...hold(1, () => resize(spin(14), 1.4, 0.8, 15, 15), 'ball'),
+  ...hold(4, (i, s) => tambah(gepeng(telentang(0, s, { mata: 'bulat' }), di([0.78, 0.8, 0.9, 1], i)), [i < 3 ? 1 - (i >> 1) : 0, 18, i < 3 ? DEBU_KECIL : ['.']], [i < 3 ? 32 + i : 35, 18, i < 3 ? DEBU_KECIL : ['.']]), 'belly'),
+  ...hold(20, (i, s) => telentang(i, s, { mata: i < 6 ? 'bulat' : i < 8 ? 'setengah' : i < 15 ? 'tutup' : 'senang', mulut: i > 14 ? 'miring' : 'biasa' }), 'belly'),
+  ...outOf('belly'),
+]
+const PEEK = [12, 10, 9, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 9, 10, 12, 13, 14, 14, 13]
+const POP = [10, 12, 13, 13, 11, 8, 5, 2, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 6, 8, 9]
 
 export const LAKON = {
   ...KEGIATAN,
+  ...ANTICS,
+  ...DISTANCE,
 
   // ---------- makan dan minum ----------
   kunyah: lakon(16, 2, (i, s) => {
@@ -211,24 +226,31 @@ export const LAKON = {
   nyender: bersantai({ condong: -6, bx: 5, miring: -1 }, s => [-masuk(s, 4), 0, TEMBOK]),
   nyenderKanan: bersantai({ condong: 6, bx: 5, miring: 1 }, s => [36 + masuk(s, 4), 0, TEMBOK_KANAN]),
   nyantai: bersantai({ hy: 1, miring: -1 }),
-  selonjor: { n: 48, tempo: 1, gambar: (i, s) => (s.e < 1 ? jongkok(s) : rebahan(s, di([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: i > 30 && i < 34 ? 'tutup' : 'setengah', mulut: 'senyum' }, i > 38 && i % 4 < 2 ? 1 : 0)) },
+  // Stretched out and wide awake: front legs forward, he looks around, has something to say, blinks. Not to be mixed up with `tidur`.
+  selonjor: { n: 80, tempo: 1, stance: 'lying', gambar: (i, s) => {
+    const talks = (i > 9 && i < 28) || (i > 55 && i < 70)
+    const taps = i > 55 && i < 70 && i % 8 < 4
+    const mata: Mata = i === 7 || i === 44 || i === 74 ? 'tutup' : i > 31 && i < 42 ? 'kiri' : i > 46 && i < 52 ? 'atas' : 'biasa'
+    const b = rebahan(s, di([0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata, mulut: talks && i % 6 < 3 ? 'bicara' : 'senyum', kuping: i > 31 && i < 35 ? -1 : 0 }, i % 20 > 16 ? 1 : 0)
+    return tambah(b, [13, 16, PAW], [taps ? 30 : 31, taps ? 14 : 16, PAW])
+  } },
   gepeng: lakon(36, 2, (i, s) => {
     const k = s.e < 0.5 ? 1 : 3
     const b = rakit({ hy: 4, mata: i === 18 ? 'tutup' : 'setengah', mulut: 'datar', kuping: di([1, 1, 2, 2, 2, 1], Math.floor(i / 6)) }, s)
     return tanda(s, tambah(b, [3 - k, 16, PAW], [20 + k, 16, PAW]), ...(i > 11 && i < 24 ? [[7 - ((i - 12) >> 2), 18 - ((i - 12) >> 3), ['ll']]] as Benda[] : []))
   }),
-  meringkuk: { n: 16, tempo: 1, gambar: (i, s) => (s.e < 1 ? jongkok(s) : tambah(rebahan(s, 0, { mata: 'rapat', kuping: 1, hx: i % 4 < 2 ? 0 : -1, mulut: i % 4 < 2 ? 'datar' : 'biasa' }), [6 + (i % 2), 2, ['s.s', '.s.', 's.s']], [20 - (i % 2), 1, ['.s.', 'sss', '.s.']])) },
+  meringkuk: { n: 16, tempo: 1, stance: 'lying', gambar: (i, s) => (tambah(rebahan(s, 0, { mata: 'rapat', kuping: 1, hx: i % 4 < 2 ? 0 : -1, mulut: i % 4 < 2 ? 'datar' : 'biasa' }), [6 + (i % 2), 2, ['s.s', '.s.', 's.s']], [20 - (i % 2), 1, ['.s.', 'sss', '.s.']])) },
   merinding: lakon(8, 1, (i, s) => tanda(s, rakit({ hx: i % 2, hy: 1, mata: 'rapat', alis: 'sedih', mulut: i % 4 < 2 ? 'nyengir' : 'datar', kuping: 1, ekor: i % 2 }, s), [30 + (i % 2), 0, ['s.s', '.s.', 's.s']], [35 - (i % 2), 3, ['.s.', 'sss', '.s.']])),
   selimutan: lakon(36, 2, (i, s) => {
     const u = fase(i, 2, 12, 26, 34)
-    const y = 16 - Math.round(7 * u) + masuk(s, 4)
+    const y = 16 - Math.round(7 * u * s.e) + masuk(s, 5) // lowered, not whipped away
     const b = rakit({ hy: Math.round(2 * u), mata: u === 1 ? (i < 20 ? 'sipit' : 'tutup') : 'setengah', alis: u === 1 && i < 20 ? 'galak' : undefined, kuping: u > 0.7 ? 1 : 0 }, s)
     const kain = ['.oooooooooooooooooooooooooo.', ...Array.from({ length: 12 }, (_, k) => 'o' + (k % 4 === 1 ? 's'.repeat(26) : 'nnnsnnnsnnnsnnnsnnnsnnnsnn') + 'o')]
     return tambah(b, [1, y, kain], [4, y - 1, PAW], [20, y - 1, PAW])
   }),
   roti: lakon(24, 2, (i, s) => tanda(s, rakit({ kaki: 'lipat', hy: di([1, 1, 2, 2, 2, 1], i >> 2), mata: i > 9 && i < 13 ? 'setengah' : 'senang', mulut: 'senyum' }, s), [9, 0, UAP[(i >> 1) % 4]!], [16, -1, UAP[((i >> 1) + 2) % 4]!])),
-  jemur: { n: 48, tempo: 1, gambar: (i, s) => (s.e < 1 ? jongkok(s) : tambah(rebahan(s, di([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: 'senang', mulut: 'senyum' }), [1, -1 + 0, MATAHARI[Math.floor(i / 8) % 2]!])) },
-  telentang: { n: 36, tempo: 1, gambar: (i, s) => (s.e < 1 ? jongkok(s) : telentang(i, s, { mata: i < 24 ? 'senang' : 'tutup', mulut: 'senyum' })) },
+  jemur: { n: 48, tempo: 1, stance: 'lying', gambar: (i, s) => (tambah(rebahan(s, di([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: 'senang', mulut: 'senyum' }), [1, -1 + 0, MATAHARI[Math.floor(i / 8) % 2]!])) },
+  telentang: { n: 36, tempo: 1, stance: 'belly', gambar: (i, s) => (telentang(i, s, { mata: i < 24 ? 'senang' : 'tutup', mulut: 'senyum' })) },
   // Duduk: berdiri tinggi, lalu pantatnya dijatuhkan, debu sedikit, diam sebentar.
   duduk: lakon(24, 1, (i, s) => {
     const hy = di([-1, -2, -2, -2, -1, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i)
@@ -272,6 +294,7 @@ export const LAKON = {
   }),
   liatJam: lihat(i => (i % 10 < 5 ? JAM : JAM2), 30),
   liatJendela: lihat(() => JENDELA, 29),
+  windowDay: lihat(() => WINDOW_DAY, 29),
   celingukan: lakon(24, 1, (i, s) => {
     const a = Math.max(-1, Math.min(1, 1.5 * Math.sin((2 * Math.PI * i) / 24)))
     return tanda(s, rakit({ fx: Math.round(3 * a), hx: Math.round(a), mata: a > 0.5 ? 'kanan' : a < -0.5 ? 'kiri' : 'biasa', kuping: -1 }, s), [32, 1, ['.yyy.', 'y...y', '...y.', '..y..', '.....', '..y..']])
@@ -364,9 +387,14 @@ export const LAKON = {
     const x = 22
     return tambah(rakit({ kanan: [x, y], mata: 'bawah', mulut: i > 7 ? 'senyum' : 'biasa', hy: y > 12 ? 2 : 1 }, s), [1, 17 + masuk(s, 3), MEJA], [17, 16 + masuk(s, 4), ['wwwwwwwwww']], ...(i > 8 && s.e === 1 ? [[21, 16, ['mm']]] as Benda[] : []), ...(s.e < 1 ? [] : [[20, y + 1, ['.eee.', 'mmmmm']]] as Benda[]))
   }),
-  geserGelas: lakon(28, 2, (i, s) => {
-    const dx = Math.round(4 * fase(i, 3, 12, 18, 27))
-    return tambah(rakit({ kanan: [26 + dx, 16], fx: 2, mata: i > 12 && i < 20 ? 'biasa' : 'kanan', mulut: i > 12 ? 'senyum' : 'biasa', hx: dx > 2 ? 1 : 0 }, s), [29 + dx + masuk(s, 8), 14, GELAS])
+  // Pushes it, inch by inch, over the edge. Watches it go. Another one slides in.
+  geserGelas: lakon(36, 2, (i, s) => {
+    const push = i < 3 ? 0 : i < 8 ? 1 : i < 12 ? 2 : i < 15 ? 3 : 4
+    const reach = i < 16 ? 1 : Math.max(0, 1 - (i - 16) / 5)
+    const gone = i > 15 && i < 27
+    const glass: Titik = i < 16 ? [29 + push, 14] : i < 20 ? [di([34, 35, 36, 36], i - 16), di([15, 16, 18, 20], i - 16)] : [Math.max(29, 40 - (i - 26) * 3), 14]
+    const b = rakit({ kanan: reach ? antara([22, 17], [26 + push, 16], reach) : undefined, fx: i < 22 ? 2 : 0, hy: i > 16 && i < 21 ? 1 : 0, mata: i < 16 ? (i % 5 === 4 ? 'biasa' : 'kanan') : i < 22 ? 'bawah' : i < 30 ? 'setengah' : 'kanan', mulut: i > 19 && i < 31 ? 'miring' : 'biasa' }, s)
+    return tambah(b, ...((i < 20 || i > 26 ? [[glass[0] + masuk(s, 8), glass[1], GELAS]] : []) as Benda[]), ...((gone && i > 20 && s.e === 1 ? [[33 - ((i - 20) >> 1), 17, ['s.s', '.s.']], [37, 16 - ((i - 20) >> 1), ['s']]] : []) as Benda[]))
   }),
   geserDuduk: lakon(24, 1, (i, s) => {
     const bx = di([0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 6, 6, 6, 6, 5, 4, 4, 3, 2, 2, 1, 0, 0, 0], i)
@@ -407,36 +435,55 @@ export const LAKON = {
   ngendus: lakon(20, 1, (i, s) => tanda(s, rakit({ hx: ayun(i, 20, 2), hy: 2 + (i % 4 < 2 ? 0 : 1), fy: 1, mata: i % 20 < 10 ? 'setengah' : 'bawah', mulut: i % 4 < 2 ? 'biasa' : 'datar' }, s), [29, 2 + ((i >> 1) % 2), ['.l..', 'l...', '.l..', '..l.', '.l..']], [34, 2 - ((i >> 1) % 2), ['.l..', '..l.', '.l..', 'l...', '.l..']])),
 
   // ---------- pindah dan akrobat ----------
-  muter: lakon(8, 2, PUTAR),
-  balikBadan: lakon(28, 1, (i, s) => PUTAR(i < 2 ? 0 : i < 4 ? 1 : i < 6 ? 2 : i < 8 ? 3 : i < 22 ? 4 : i < 24 ? 5 : i < 26 ? 6 : 7, s)),
+  muter: reel(1, [...hold(1, (_, s) => rakit({}, s)), ...ABOUT_FACE, ...FACE_AGAIN]),
+  balikBadan: reel(1, [...hold(1, (_, s) => rakit({}, s)), ...ABOUT_FACE, ...hold(14, (i, s) => rakit({ belakang: true, kuping: i === 6 || i === 7 ? 1 : 0, hy: i > 9 ? 1 : 0 }, s), 'rear'), ...FACE_AGAIN]),
+  // Side, back, wriggle, side again: he goes over the way a cat does.
+  guling: reel(1, ROLL),
+  // Dari video "manul flip": bangun, nyungsep, jungkir, mendarat telentang.
+  flip: reel(1, FLIP),
+  // Muncul pelan dari bawah, lirik kiri kanan, kedip, lalu turun lagi.
+  ngintip: {
+    n: 30, tempo: 2, stance: 'under',
+    gambar: (i, s) => {
+      const mata: Mata = i < 6 ? 'biasa' : i < 10 ? 'kiri' : i < 15 ? 'kanan' : i === 17 || i === 19 ? 'setengah' : i === 18 ? 'tutup' : 'biasa'
+      const paw = Math.max(17, PEEK[i]! + 7)
+      return tambah(geser(rakit({ ekor: 'tanpa', mata, kuping: i === 16 ? 1 : 0, fx: i > 5 && i < 10 ? -1 : i > 9 && i < 15 ? 1 : 0 }, s), PEEK[i]!), [2, paw, PAW], [21, paw, PAW])
+    },
+  },
+  // The scolding, face pressed against the screen (used by register.tsx).
+  omelTatap: { n: TATAPAN.length, tempo: 1, stance: 'close', gambar: i => TATAPAN[i]! },
+  omelLirik: { n: LIRIK.length, tempo: 2, stance: 'close', gambar: i => LIRIK[i]! },
+  omelTeriak: { n: TERIAK.length, tempo: 1, stance: 'close', gambar: i => TERIAK[i]! },
   // Jatuh telentang ke samping: melayang sedikit, BUK, gepeng, lalu mengembang lagi.
   gedebuk: lakon(32, 1, (i, s) => {
     if (i < 6) return rakit({ naik: di([0, -1, -2, -2, -1, 0], i), mata: 'bulat', condong: di([0, 0, 1, 2, 3, 3], i), kuping: -1 }, s)
     const j = i - 6
-    const f = di([0.75, 0.55, 0.5, 0.55, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1, 1, 1, 1], j)
+    // Lets go of the squash as well when he is interrupted.
+    const f = 1 - s.e * (1 - di([0.86, 0.68, 0.5, 0.55, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1, 1, 1, 1], j))
     const b = gepeng(rakit({ mata: j < 14 ? 'pusing' : j < 22 ? 'setengah' : 'biasa', mulut: 'datar' }, s), f)
     return tanda(s, b, ...(j < 6 ? [[2 - (j >> 1), 16 - (j >> 1), DEBU_KECIL], [25 + (j >> 1), 16 - (j >> 1), DEBU_KECIL], [4, 6 - (j >> 1), BINTANG], [24, 6 - (j >> 1), BINTANG]] as Benda[] : []))
   }),
   // Berputar di atas punggung.
-  breakdance: { n: 24, tempo: 1, gambar: (i, s) => {
-    if (s.e < 1) return jongkok(s)
+  breakdance: { n: 24, tempo: 1, stance: 'belly', gambar: (i, s) => {
     const c = Math.cos((2 * Math.PI * i) / 12)
     const b = telentang(i, s)
-    const lebar = Math.max(0.25, Math.abs(c))
+    const lebar = Math.max(0.5, Math.abs(c))
     const putar = b.map(r => Array.from({ length: 40 }, (_, x) => { const u = (x + 0.5 - 17) / lebar * (c < 0 ? -1 : 1) + 15; return u >= 0 && u < 30 ? r[Math.floor(u)]! : '.' }).join(''))
     return tambah(putar, [34, 1 + (i % 8 < 4 ? 0 : 1), NADA], [1, 17, i % 4 < 2 ? DEBU_KECIL : ['l..l', '.ll.']])
   } },
-  lari: melangkah(1, larian),
-  lariKecil: melangkah(1, (b, i) => tambah(b, [2 - (i % 3), 17, DEBU_KECIL])),
-  lesu: melangkah(3, b => langkahGaya(b, 2, true, 0)),
-  ngendap: melangkah(3, b => langkahGaya(b, 1, false, 2)),
+  lari: gait(8, i => tambah(gallop(i), [i % 3, 16, ['lll']], [1 - (i % 2), 13, ['llll']], [4 - (i % 4), 18, DEBU_KECIL])),
+  lariKecil: gait(8, i => trot(i)),
+  // Head hanging, tail dragging along the floor.
+  lesu: gait(STRIDE, i => amble(i, { headY: 4 + (i % 6 < 3 ? 0 : 1), headX: -1, eyes: 'half', mouth: 'frown', ears: 1, tail: [[7, 15], [3, 15 + (i % 6 < 3 ? 0 : 1)]] })),
+  // Belly to the ground, head level, only the tail tip gives him away.
+  ngendap: gait(STRIDE, i => amble(i, { low: 3, bob: 0, headY: 1, eyes: 'wide', ears: 1, tail: [[5, 10], [2, 9 + Math.sin((2 * Math.PI * i) / STRIDE)]] })),
   // Ronda: jalan pelan sambil menggigit lentera yang berayun.
-  ronda: melangkah(3, (b, i) => tambah(b, [33 + di([0, 0, 1, 1, 0, 0, -1, -1], i), (i % 2 ? 12 : 13), ['..e..', '.eee.', 'eyyye', 'eywye', '.eee.']])),
+  ronda: gait(STRIDE, i => tambah(amble(i, { headY: -1 }), [34 + Math.sin((2 * Math.PI * i) / STRIDE), 12, ['..e..', '.eee.', 'eyyye', 'eywye', '.eee.']])),
   // Sambil jalan: ngos-ngosan, ngedumel, menendang kerikil, menguap.
-  jalanNgos: melangkah(2, (b, i) => tambah(b, [30, 13, i % 4 < 2 ? ['ppp', '.p.'] : ['ppp']], [20 - (i >> 1), 1 + (i >> 1), ['b', 'b']], [15 - (((i + 4) % 8) >> 1), 1 + (((i + 4) % 8) >> 1), ['b', 'b']])),
-  jalanDumel: melangkah(2, (b, i) => tambah(langkahGaya(b, 1, true, 0), [17, 0 + (i < 4 ? 0 : 1), AWAN_KESAL[(i >> 1) % 2]!])),
-  jalanTendang: melangkah(2, (b, i) => tambah(langkahGaya(b, 1, true, 0), [33 + di([0, 1, 2, 3, 3, 2, 1, 0], i), 17 - di([0, 2, 3, 2, 0, 0, 0, 0], i), ['.ll.', 'lggd', '.dd.']])),
-  jalanNguap: lakon(24, 2, (i, s) => (s.e < 1 ? menoleh(s) : tambah(langkahGaya(KEGIATAN.jalan.gambar(i % 8, s), 0, i > 3 && i < 20, 0), ...(i > 5 && i < 18 ? [[29, 10 - (i % 2), i > 7 && i < 16 ? ['.kkk.', 'kpppk', '.kkk.'] : ['.....', '.kkk.']]] as Benda[] : [])))),
+  jalanNgos: gait(STRIDE, i => tambah(amble(i, { eyes: 'half', mouth: 'tongue', headY: i % 6 < 3 ? 0 : 1 }), [20 - (i >> 1), 1 + (i >> 1), ['b', 'b']])),
+  jalanDumel: gait(STRIDE, i => tambah(amble(i, { headY: 2, eyes: 'half', mouth: i % 6 < 3 ? 'frown' : 'open', ears: 1 }), [18, i % 6 < 3 ? 0 : 1, AWAN_KESAL[(i >> 1) % 2]!])),
+  jalanTendang: gait(STRIDE, i => tambah(amble(i, { headY: 2, eyes: 'half', mouth: 'frown' }), [32 + 5 * Math.sin((Math.PI * i) / STRIDE), 16, PEBBLE])),
+  jalanNguap: gait(STRIDE * 2, i => amble(i, { eyes: i < 4 || i > 20 ? 'open' : i < 7 || i > 17 ? 'half' : 'tight', mouth: i > 6 && i < 18 ? (i > 8 && i < 16 ? 'yawn' : 'open') : 'closed', headY: i > 7 && i < 17 ? -1 : 0 })),
   // Pose lain dengan kupu-kupu yang tetap terbang di tempatnya.
   kupuLirik: { n: 32, tempo: 2, serempak: true, gambar: (i, s) => kupuKupu(rakit({ mata: i === 20 ? 'tutup' : 'kanan', fx: i % 16 < 8 ? 1 : 2, mulut: 'datar' }, s), i, s) },
   kupuIncar: { n: 32, tempo: 2, serempak: true, gambar: (i, s) => kupuKupu(rakit({ hy: 3, bx: ayun(i, 4, 1), hx: -ayun(i, 4, 1), fx: 1, mata: 'bulat', kuping: 1 }, s), i, s) },
@@ -472,21 +519,18 @@ export const LAKON = {
     return tambah(rakit({ hy: di([3, 2, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 3], i), mata: 'atas', mulut: i < 6 ? 'senyum' : 'biasa', kuping: i < 3 ? 1 : 0 }, s), [12 + ayun(i, 16, 1), y - masuk(s, 6), BOLA[(i >> 1) % 2]!])
   }),
   puyeng: { n: 18, tempo: 1, gambar: (i, s) => pening(i, s) },
-  gelinding: { n: 48, tempo: 1, gambar: (i, s) => {
-    if (s.e < 1) return jongkok(s)
+  gelinding: { n: 48, tempo: 1, stance: 'ball', at: i => 19 - 10 * Math.cos((2 * Math.PI * i) / 48), gambar: i => {
     const x = 19 - 10 * Math.cos((2 * Math.PI * i) / 48)
     return tambah(bola(x, (x - 9) / 7.5, 1, 12), [x - (i < 24 ? 13 : -9), 18, i % 4 < 2 ? DEBU_KECIL : ['l..l', '.ll.']])
   } },
   // Muncul mendadak dari bawah: BA!
-  nongol: lakon(30, 1, (i, s) => {
-    const turun = di([10, 12, 13, 13, 12, 8, 4, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 6, 8, 9], i)
-    if (s.e < 1) return geser(rakit({}, s), Math.round(10 * s.e))
+  nongol: { n: 30, tempo: 1, stance: i => (POP[i]! > 4 ? 'under' : 'front'), gambar: (i, s) => {
     const atas = i > 6 && i < 24
-    return geser(rakit({ kiri: atas ? [3, 7] : undefined, kanan: atas ? [27, 7] : undefined, mata: atas ? 'bulat' : 'biasa', mulut: atas ? 'lebar' : 'senyum', kuping: atas ? -1 : 0 }, s), turun)
-  }),
+    return geser(rakit({ kiri: atas ? [3, 7] : undefined, kanan: atas ? [27, 7] : undefined, mata: atas ? 'bulat' : 'biasa', mulut: atas ? 'lebar' : 'senyum', kuping: atas ? -1 : 0 }, s), Math.round(POP[i]! * s.e))
+  } },
 } satisfies Record<string, Lakon>
 
 export type NamaLakon = keyof typeof LAKON
 // Kejadian sekali jadi: dimainkan satu putaran, lalu dia duduk biasa walau masih ada sisa waktu (diatur di panggung.ts).
-export const SEKALI: ReadonlySet<NamaLakon> = new Set<NamaLakon>(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi'])
+export const SEKALI: ReadonlySet<NamaLakon> = new Set<NamaLakon>(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi', 'faint', 'sneeze'])
 export const adaLakon = (n: string): n is NamaLakon => Object.hasOwn(LAKON, n)

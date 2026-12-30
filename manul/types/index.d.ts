@@ -11,6 +11,7 @@ export type Kondisi = {
   tengah?: number // kolom tempat dia ngedumel di jalan
   tampil?: number // sisa tik balonnya kelihatan; kosong = selalu
   bengong?: boolean // duduk menatap yang punya
+  ancang?: number // ticks left turning on the spot before he moves
   jedot?: number // tik sisa setelah kejedot
   target?: number // kolom tujuan jalan santai; kosong = sampai ujung
   aksi: Gaya

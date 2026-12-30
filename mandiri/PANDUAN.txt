@@ -51,10 +51,19 @@ Ketik sesuatu, lalu tekan Enter. Contoh:
   petak umpet         dia bersembunyi, kamu menebak di mana
   main laser          dia mengejar titik merah
   nih ikan buat lu    memberi camilan
+  kasih minum         mengisi mangkuk airnya
+  isi mangkuk         mengisi mangkuk makan dan minumnya
   udahan              berhenti bermain
   nama gua Sam        memberi tahu namamu
   sini                menyuruh dia mendekat
+  lari jauh           dia berlari ke kejauhan lalu kembali (juga: lari sini)
   guling              menyuruh dia berguling
+  selonjoran          dia bersantai dengan mata terbuka
+  main ayunan         bermain di taman (juga: main perosotan, main pasir)
+  nonton tv dong      memakai barang di kamarnya (juga: cakar tiang)
+  muter di kursi      memakai barang di tempat kerjanya (juga: jatuhin gelas)
+  duduk di pagar      bersantai di atap (juga: main jemuran)
+  tidur gih           menyuruh dia tidur
   elus                mengelus dia
   ke taman            pindah tempat (juga: ke kamar, ke atap, ke meja kerja)
   latar polos         menghilangkan gambar latar
@@ -64,6 +73,14 @@ Ketik sesuatu, lalu tekan Enter. Contoh:
                       mengingatkan pada waktunya
   kita deket ga       menanyakan seberapa akrab kalian
   keluar              menutup (atau tekan Ctrl dan C bersamaan)
+
+TOMBOL DI ATAS KOTAK KETIK
+Di sana terlihat seberapa kenyang, seberapa cukup minum, dan seberapa bertenaga dia.
+Tombolnya bisa diklik. Dengan keyboard: tekan Tab, pilih dengan panah kiri dan kanan,
+lalu Enter. Esc untuk kembali mengetik.
+Tombol paling kiri melipat dan membuka baris ini. Pilihanmu diingat.
+Selama barisnya terbuka, klik dipakai oleh Alex. Untuk memilih dan menyalin tulisan,
+tahan Shift (di Mac: Option atau Fn) sambil menarik mouse, atau lipat dulu barisnya.
 
 Kalimat biasa juga dia mengerti, misalnya "joget dong lex".
 Kalau ragu, dia bertanya dulu. Jawab "iya" kalau tebakannya benar.

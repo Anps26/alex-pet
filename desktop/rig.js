@@ -15,37 +15,54 @@ function stamp(g, x, y, pattern) {
   pattern.forEach((r, j) => [...r].forEach((c, i) => { if (c !== '.') put(g, Math.round(x) + i, Math.round(y) + j, c === '_' ? '.' : c) }))
 }
 function near(g, points, reach, f) {
-  const [xs, ys] = [points.map(p => p[0]), points.map(p => p[1])]
-  for (let y = Math.max(0, Math.floor(Math.min(...ys) - reach)); y <= Math.min(HEIGHT - 1, Math.max(...ys) + reach); y++)
-    for (let x = Math.max(0, Math.floor(Math.min(...xs) - reach)); x <= Math.min(WIDTH - 1, Math.max(...xs) + reach); x++) f(x, y)
+  let [x0, y0, x1, y1] = [WIDTH, HEIGHT, 0, 0]
+  for (const [x, y] of points) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y) }
+  for (let y = Math.max(0, Math.floor(y0 - reach)), end = Math.min(HEIGHT - 1, y1 + reach); y <= end; y++)
+    for (let x = Math.max(0, Math.floor(x0 - reach)), last = Math.min(WIDTH - 1, x1 + reach); x <= last; x++) f(x, y)
 }
 // Along (0..1) and across the line a-b; across > 0 is his belly side when a = hip and b = chest.
-function along(x, y, [ax, ay], [bx, by]) {
+// Made once per line and asked for every dot, always the same object back: this runs thousands of times a second.
+function line([ax, ay], [bx, by]) {
   const [dx, dy] = [bx - ax, by - ay]
   const length = Math.hypot(dx, dy) || 1
-  const u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / length ** 2))
-  return { u, length, off: Math.hypot(x - ax - u * dx, y - ay - u * dy), across: (dx * (y - ay) - dy * (x - ax)) / length }
+  const at = { u: 0, length, off: 0, across: 0 }
+  return (x, y) => {
+    const u = at.u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (length * length)))
+    const [ex, ey] = [x - ax - u * dx, y - ay - u * dy]
+    at.off = Math.sqrt(ex * ex + ey * ey)
+    at.across = (dx * (y - ay) - dy * (x - ax)) / length
+    return at
+  }
 }
 const PAWS = {
   floor: [['.oooo.', 'o####o', '.oooo.'], -3, -2],
   wall: [['oo.', '##o', '##o', '##o', 'oo.'], -2, -2],
   air: [['.oo.', 'o##o', 'o##o', '.oo.'], -1.5, -1.5],
 }
-function leg(g, from, paw, far, grip) {
+// `bend` = which way the knee goes, 1 = forward. A leg that is not stretched has one.
+function leg(g, from, paw, far, grip, bend = 0) {
   const fill = far ? 'd' : 'g'
-  near(g, [from, paw], 3, (x, y) => {
-    const { u, length, off } = along(x, y, from, paw)
+  const reach = Math.hypot(paw[0] - from[0], paw[1] - from[1]) || 1
+  const slack = grip === 'wall' ? 0 : bend * Math.min(2.2, Math.sqrt(Math.max(0, 30 - reach ** 2 / 4)) / 2)
+  const knee = [(from[0] + paw[0]) / 2 + ((paw[1] - from[1]) / reach) * slack, (from[1] + paw[1]) / 2 - ((paw[0] - from[0]) / reach) * slack]
+  const [upper, lower] = [line(from, knee), line(knee, paw)]
+  near(g, [from, knee, paw], 3, (x, y) => {
+    const a = upper(x, y)
+    const b = lower(x, y)
+    const off = Math.min(a.off, b.off)
     if (off <= 1.5) put(g, x, y, fill)
-    else if (off <= 2.4 && (u * length > 2.5 || g[y][x] === '.')) put(g, x, y, 'o')
+    else if (off <= 2.4 && (b.off < a.off || a.u * a.length > 2.5 || g[y][x] === '.')) put(g, x, y, 'o')
   })
   const [pattern, dx, dy] = PAWS[grip]
   stamp(g, paw[0] + dx, paw[1] + dy, pattern.map(r => r.replaceAll('#', far ? 'l' : 'w')))
 }
 function torso(g, hip, chest) {
   const length = Math.hypot(chest[0] - hip[0], chest[1] - hip[1])
-  const r = Math.max(3.3, Math.min(4.6, 3.9 * Math.sqrt(14 / Math.max(6, length)))) // longer = thinner
-  near(g, [hip, chest], r + 2, (x, y) => {
-    const s = along(x, y, hip, chest)
+  const base = Math.max(3.3, Math.min(4.6, 3.9 * Math.sqrt(14 / Math.max(6, length)))) // longer = thinner
+  const spine = line(hip, chest)
+  near(g, [hip, chest], base + 3, (x, y) => {
+    const s = spine(x, y)
+    const r = base + (s.across > 0 ? 0.7 * Math.sin(Math.PI * s.u) : 0) // a lazy belly
     if (s.off <= r) {
       const step = s.u * s.length
       put(g, x, y, s.across > r * 0.45 && s.u > 0.1 ? 'l' : s.across < -r * 0.3 && step > 1.5 && Math.floor(step) % 4 === 2 ? 'd' : 'g')
@@ -55,19 +72,23 @@ function torso(g, hip, chest) {
 function thigh(g, [x0, y0]) {
   near(g, [[x0, y0]], 4, (x, y) => { if (Math.hypot(x - x0, y - y0) <= 3.1) put(g, x, y, 'g') })
 }
-function tail(g, from, bend, tip) {
+// fat = how far the hair on it stands up.
+function tail(g, from, bend, tip, fat = 0) {
   const points = Array.from({ length: 13 }, (_, i) => {
     const u = i / 12
     return [0, 1].map(n => (1 - u) ** 2 * from[n] + 2 * u * (1 - u) * bend[n] + u * u * tip[n])
   })
   let long = 0
   const at = points.map((p, i) => (long += i ? Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) : 0))
-  near(g, points, 3, (x, y) => {
+  near(g, points, 3 + fat, (x, y) => {
     let best = 99
     let where = 0
-    points.forEach((p, i) => { const d = Math.hypot(x - p[0], y - p[1]); if (d < best) [best, where] = [d, at[i]] })
-    if (best <= 1.6) put(g, x, y, long - where < 3 ? 'k' : Math.floor(where / 2.4) % 2 ? 'd' : 'l')
-    else if (best <= 2.5) put(g, x, y, 'o')
+    for (let i = 0; i < points.length; i++) {
+      const d = Math.hypot(x - points[i][0], y - points[i][1])
+      if (d < best) { best = d; where = at[i] }
+    }
+    if (best <= 1.6 + fat) put(g, x, y, long - where < 3 ? 'k' : Math.floor(where / 2.4) % 2 ? 'd' : 'l')
+    else if (best <= 2.5 + fat) put(g, x, y, 'o')
   })
 }
 
@@ -78,29 +99,41 @@ const EYES = {
   shut: ['ggg', 'oog', 'ggo', 'oog'],
   half: ['ggg', 'ooo', 'yky', 'ggg'],
   wide: ['ooo', 'kww', 'kkw', 'kkk'],
+  back: ['yyy', 'kyy', 'kky', 'ggg'],
+  up: ['ykw', 'ykk', 'yyy', 'ggg'],
+  down: ['yyy', 'yyy', 'ykw', 'gkk'],
+  happy: ['ggg', 'gog', 'ogo', 'ggg'],
+  slit: ['yyy', 'yky', 'yky', 'ggg'],
 }
 const MOUTHS = {
   shut: null,
   open: [[5, 9, ['wkkkkw', 'wkppkw']]],
   grit: [[5, 9, ['oooooo', 'wowwow']]],
+  smile: [[4, 9, ['owwoowwo', 'wowwwwow']]],
+  yawn: [[4, 8, ['wkkkkkkw', 'kkkkkkkk', 'wkppppkw']]],
+  tongue: [[5, 9, ['wooooow', 'wwpppww']]],
 }
 // Seen more from the side, with the snout out in front. The gap between the jaws is see-through: what he bites shows in it.
 const BITE = [[4, 4, ['ggggggggggggg', 'ggggggggggggg', 'ggggggggggggg', 'ggggggggggggg', 'ggggggggggggg', 'ggggggggggggg', 'gggggggggggg']]]
 const SNOUT = [[10, 6, ['..ooooo.', 'wwwwwppo', 'wwwwwwwo', 'wwoo_o_o', 'woo____.', 'wwoowoo.', '.wwwwwo.', '..oooo..']]]
-function head(g, [x, y], eyes, mouth) {
+// ears: -1 pricked, 1 back, 2 flat.
+function head(g, [x, y], eyes, mouth, ears = 0) {
   x = Math.round(x)
   y = Math.round(y)
+  ears = Math.round(ears)
+  const top = !ears ? HEAD : HEAD.map((r, j) => [...r].map((c, i) => (j > 2 || (i > 5 && i < 11) || (j === 2 && ears < 0) ? c : ears < 0 ? HEAD[Math.min(2, j + 1)][i] : j >= ears ? HEAD[j - ears][i] === '.' ? HEAD[j][i] === '.' ? '.' : j === 2 ? c : '.' : HEAD[j - ears][i] : '.')).join(''))
   const edge = (i, j) => { if (g[y + j]?.[x + i] === '.') put(g, x + i, y + j, 'o') }
   for (let j = 4; j < 11; j++) edge(-1, j)
   for (let i = 0; i < 4; i++) edge(i, 11)
-  stamp(g, x, y, HEAD)
+  if (ears < 0) stamp(g, x, y - 1, [HEAD[0]])
+  stamp(g, x, y, top)
   const bite = mouth === 'bite'
   if (bite) for (const [i, j, pattern] of [...BITE, ...SNOUT]) stamp(g, x + i, y + j, pattern)
   const e = EYES[eyes]
   if (bite) return stamp(g, x + 9, y + 3, { shut: ['.oo.', '...o', '.oo.'], wide: ['.ooo', 'okww', 'okkk'] }[eyes] ?? ['.ooo', 'oyyy', '.ykk'])
   if (e) {
     stamp(g, x + 4, y + 4, e)
-    stamp(g, x + 10, y + 4, eyes === 'shut' ? e.map(r => [...r].reverse().join('')) : e)
+    stamp(g, x + 10, y + 4, eyes === 'shut' || eyes === 'happy' ? e.map(r => [...r].reverse().join('')) : e)
   }
   for (const [i, j, pattern] of MOUTHS[mouth] ?? []) stamp(g, x + i, y + j, pattern)
 }
@@ -139,21 +172,56 @@ const onWall = (one, two, liftOne = 0, liftTwo = 0, more = {}) => ({ ...POSES.wa
 const mix = (a, b, p) => {
   const out = { ...(p < 0.5 ? a : b) }
   for (const k of ['hip', 'chest', 'head', 'fn', 'ff', 'hn', 'hf', 'bend', 'tip']) out[k] = a[k].map((n, i) => n + (b[k][i] - n) * p)
+  for (const k of ['ears', 'fat']) out[k] = (a[k] ?? 0) + ((b[k] ?? 0) - (a[k] ?? 0)) * p
   return out
 }
 function draw(p) {
   const g = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill('.'))
   const hands = p.hands ?? p.grip
-  tail(g, [p.hip[0] - 2, p.hip[1]], p.bend, p.tip)
-  leg(g, p.hip, p.hf, true, p.grip)
-  leg(g, p.chest, p.ff, true, hands)
+  tail(g, [p.hip[0] - 2, p.hip[1]], p.bend, p.tip, p.fat)
+  leg(g, p.hip, p.hf, true, p.grip, 1)
+  leg(g, p.chest, p.ff, true, hands, -1)
   torso(g, p.hip, p.chest)
   thigh(g, p.hip)
-  leg(g, p.hip, p.hn, false, p.grip)
-  if (p.over) head(g, p.head, p.eyes, p.mouth)
-  leg(g, p.chest, p.fn, false, hands)
-  if (!p.over) head(g, p.head, p.eyes, p.mouth)
+  leg(g, p.hip, p.hn, false, p.grip, 1)
+  if (p.over) head(g, p.head, p.eyes, p.mouth, p.ears)
+  leg(g, p.chest, p.fn, false, hands, -1)
+  if (!p.over) head(g, p.head, p.eyes, p.mouth, p.ears)
   return g.map(r => r.join(''))
 }
 
-module.exports = { WIDTH, HEIGHT, WALL, POSES, draw, mix, onWall }
+// ---------- walking and running ----------
+// A paw is on the floor for `down` of every round and then goes back exactly as fast as he moves on, so no foot ever slides.
+// stride = dots he covers in one round.
+const GAITS = {
+  walk: { step: 10, down: 0.62, lift: 3, at: { hn: 0, fn: 0.75, hf: 0.5, ff: 0.25 }, bob: 0.6 },
+  trot: { step: 10, down: 0.48, lift: 4, at: { hn: 0, ff: 0.03, hf: 0.5, fn: 0.53 }, bob: 1.1 },
+  run: { step: 13, down: 0.36, lift: 5, at: { hn: 0, hf: 0.09, fn: 0.5, ff: 0.6 }, bob: 1.6, flex: 3 },
+  sneak: { step: 8, down: 0.72, lift: 2, at: { hn: 0, fn: 0.75, hf: 0.5, ff: 0.25 }, bob: 0.4, low: 3.5 },
+}
+const stride = name => GAITS[name].step / GAITS[name].down
+function gait(name, round, more = {}) {
+  const { step, down, lift, at, bob, flex = 0, low = 0 } = GAITS[name]
+  const wave = (n, shift = 0) => Math.sin(2 * Math.PI * (round * n + shift))
+  const paw = (x, k) => {
+    const t = (((round - at[k]) % 1) + 1) % 1
+    if (t < down) return [x + step / 2 - (step * t) / down, 43]
+    const u = (t - down) / (1 - down)
+    return [x - step / 2 + step * u * u * (3 - 2 * u), 43 - lift * Math.sin(Math.PI * u) ** 0.8]
+  }
+  const s = POSES.stand
+  // Running he folds up and stretches out once a round; walking his shoulders and hips go up and down in turn.
+  const fold = flex * wave(1, 0.12)
+  const [up, back] = flex ? [bob * wave(1, 0.3), bob * wave(1, 0.05)] : [bob * wave(2, 0.1), bob * wave(2, 0.35)]
+  const hip = [23 + fold * 0.6, 34 + low + back]
+  const chest = [36 - fold * 0.5, 34 + low * 0.9 + up]
+  return {
+    ...s, hip, chest,
+    head: [33 - fold * 0.5 + (flex ? 1.5 : 0), 26 + low + (flex ? 1 : 0) + up * 0.7 + (flex ? 0 : 0.5 * wave(2, 0.25))],
+    hn: paw(24, 'hn'), hf: paw(22, 'hf'), fn: paw(35, 'fn'), ff: paw(38, 'ff'),
+    bend: flex ? [14, 33 + low + back] : [15, 36 + low * 0.6], tip: flex ? [8 - fold * 0.3, 31 + 2 * wave(1, 0.5)] : [12 + wave(1, 0.2), 29 + low + 1.4 * wave(1)],
+    ...(flex ? { ears: 1 } : {}), ...more,
+  }
+}
+
+module.exports = { WIDTH, HEIGHT, WALL, POSES, draw, mix, onWall, tail, gait, stride }

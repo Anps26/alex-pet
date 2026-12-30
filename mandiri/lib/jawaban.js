@@ -1,10 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.kasar = exports.topikObrolan = exports.kalimat = exports.lagiSerius = exports.sedangKrisis = exports.TAHU = exports.HIBURAN = exports.TOPIK = exports.PISAH = exports.PELUANG_NGACO = exports.NETRAL = exports.SERIUS = void 0;
+exports.kasar = exports.topikObrolan = exports.kalimat = exports.lagiSerius = exports.sedangKrisis = exports.TAHU = exports.MORE_TOPICS = exports.HIBURAN = exports.TOPIK = exports.PISAH = exports.PELUANG_NGACO = exports.NETRAL = exports.SERIUS = void 0;
 exports.lupakanObrolan = lupakanObrolan;
+exports.needsCare = needsCare;
 exports.dijawabMain = dijawabMain;
 exports.tagih = tagih;
 exports.obrol = obrol;
+exports.warmUp = warmUp;
 exports.jawabDaftar = jawabDaftar;
 // Otak obrolannya: semua dari daftar kalimat dan aturan, tanpa AI dan tanpa internet.
 // Isinya di file lain, tambah atau ubah di sana: obrolan-dia.ts (soal dia), obrolan-harian.ts (soal lu), hiburan.ts (jokes, tebakan, main),
@@ -14,21 +16,27 @@ const hiburan_1 = require("./hiburan");
 const hitungan_1 = require("./hitungan");
 const ingatan_1 = require("./ingatan");
 const bahaya_1 = require("./bahaya");
+const confirm_1 = require("./confirm");
 const kata_1 = require("./kata");
 const obrolan_dia_1 = require("./obrolan-dia");
 const obrolan_harian_1 = require("./obrolan-harian");
+const more_topics_1 = require("./more-topics");
 const pengetahuan_1 = require("./pengetahuan");
 const perintah_1 = require("./perintah");
 const serius_1 = require("./serius");
 Object.defineProperty(exports, "NETRAL", { enumerable: true, get: function () { return serius_1.NETRAL; } });
 Object.defineProperty(exports, "SERIUS", { enumerable: true, get: function () { return serius_1.SERIUS; } });
 const ucapan_1 = require("./ucapan");
+const conversation_thread_1 = require("./conversation-thread");
+const chat_replies_1 = require("./chat-replies");
+const understand_message_1 = require("./understand-message");
 exports.PELUANG_NGACO = 0.4;
 exports.PISAH = ' || '; // satu jawaban, beberapa balon berurutan
 // ---------- data ----------
 const baris = (s) => s.trim().split('\n').map(b => b.split(' | ').map(x => x.trim()));
 exports.TOPIK = [obrolan_dia_1.OBROLAN_DIA, obrolan_harian_1.OBROLAN_HARIAN, obrolan_harian_1.OBROLAN_HOBI, cadangan_1.TAMBAHAN].flatMap(kata_1.bacaTopik);
 exports.HIBURAN = (0, kata_1.bacaTopik)(hiburan_1.KOLEKSI);
+exports.MORE_TOPICS = [more_topics_1.TOPICS_LIFE, more_topics_1.TOPICS_INTERESTS].flatMap(kata_1.bacaTopik);
 exports.TAHU = baris(pengetahuan_1.FAKTA).map(([k, id, en]) => ({ kunci: (0, kata_1.bacaKunci)(k), id: id, en: en, teks: k }));
 const kolam = (s) => Object.fromEntries((0, kata_1.bacaTopik)(s).map(t => [t.nama, t]));
 const CAD = kolam(cadangan_1.CADANGAN);
@@ -57,6 +65,11 @@ for (const f of exports.TAHU) {
         (0, kata_1.daftarkan)(k.kata, true);
     (0, kata_1.daftarkan)(`${f.id} ${f.en}`.toLowerCase().split(/[^a-z]+/), false);
 }
+// Known words, but nothing is "corrected" into them.
+for (const t of exports.MORE_TOPICS)
+    (0, kata_1.daftarkan)([...t.kunci.flatMap(k => k.kata), ...[...t.bener.id, ...t.bener.en].flatMap(s => (0, kata_1.dasar)(s).split(/[^a-z]+/))], false);
+for (const l of [...chat_replies_1.SCENE_LIST.flatMap(x => [x.first, x.next, x.advice]), ...Object.values(chat_replies_1.TALK_LINES)])
+    (0, kata_1.daftarkan)([...l.id, ...l.en, ...l.mixed].flatMap(x => (0, kata_1.dasar)(x).split(/[^a-z]+/)), false);
 for (const n of baris(pengetahuan_1.NEGARA))
     (0, kata_1.daftarkan)([...mentahAlias(n[0]), ...mentahAlias(n[1])], true);
 for (const n of baris(pengetahuan_1.PROVINSI))
@@ -72,7 +85,7 @@ let main = null;
 let dengar = null;
 let sehabisKrisis = 0;
 let jaga = null;
-const JAGA = { bahaya: 'diri', cek: 'diri', 'bahaya-orang-lain': 'orang', kekerasan: 'kekerasan', 'gawat-badan': 'darurat', bencana: 'darurat', 'bahaya-ke-orang': 'ke-orang' };
+const JAGA = { 'bahaya-sekarang': 'darurat', bahaya: 'diri', cek: 'diri', 'bahaya-orang-lain': 'orang', kekerasan: 'kekerasan', 'gawat-badan': 'darurat', bencana: 'darurat', 'bahaya-ke-orang': 'ke-orang' };
 const sedangKrisis = (kini) => (jaga && jaga.sampai > kini ? jaga.jenis : null);
 exports.sedangKrisis = sedangKrisis;
 // Lagi atau baru saja membahas hal berat: tidak ada lelucon, pesta, atau kejutan yang muncul sendiri.
@@ -83,7 +96,7 @@ let jedaCatat = 0;
 let fokus = null; // cerita terakhir yang dicatat atau disebut
 const disebut = new Set();
 let hariSebut = ''; // ganti hari: yang sudah disebut boleh disinggung lagi
-function lupakanObrolan() { barusan.length = 0; konteks = main = dengar = fokus = null; jaga = null; sehabisKrisis = jedaCatat = 0; disebut.clear(); }
+function lupakanObrolan() { barusan.length = 0; konteks = main = dengar = fokus = null; jaga = null; asking = null; sehabisKrisis = jedaCatat = 0; disebut.clear(); (0, conversation_thread_1.forgetThread)(); }
 const PALING_PANJANG = 140;
 function pilih(d, p, isian = {}) {
     const semua = 'bener' in d ? d.bener[p.bahasa] : d[p.bahasa];
@@ -133,6 +146,7 @@ function gema(teks) {
     return s.length >= 2 && s.length <= 24 && !(0, exports.kasar)(s) && !(0, bahaya_1.rawan)(s) && kata.every(k => k.length <= 16) && !(0, serius_1.cariNetral)(s) && !(0, serius_1.cariSerius)(s) ? s : undefined;
 }
 const TANYA = /\?|\b(?:apa|siapa|kapan|di mana|berapa|kenapa|gimana|sebutin|jelasin|what|who|when|where|why|how|which|tell me|explain)\b/;
+const MARGIN = 6; // a newer topic must fit this much better than an older one
 function carikan(asli, kata, inti) {
     const bertanya = TANYA.test(asli) || TANYA.test(kata.join(' '));
     let hasil = { nilai: 0 };
@@ -149,6 +163,8 @@ function carikan(asli, kata, inti) {
         coba(t.kunci, 0.5, { topik: t, hiburan: true });
     for (const f of exports.TAHU)
         coba(f.kunci, bertanya ? 4 : -10, { fakta: f });
+    for (const t of exports.MORE_TOPICS)
+        coba(t.kunci, -MARGIN, { topik: t });
     return hasil;
 }
 // ---------- menjawab topik dan fakta ----------
@@ -263,6 +279,56 @@ const cocokSoal = (jawab, t, inti) => jawab.some(j => {
     return a.length >= 5 && (0, kata_1.jarak)(inti, a, a.length >= 9 ? 2 : 1) <= (a.length >= 9 ? 2 : 1);
 });
 // Jawaban permainan yang sedang jalan didahulukan daripada suruhan: "kardus" di tebak-tebakan bukan perintah masuk kardus.
+// ---------- "ini beneran atau becanda?" ----------
+const ASK_FOR = 30 * 60_000;
+let asking = null;
+// Must come before commands, names and games: danger, maybe danger, and the answer to his question.
+function needsCare(text, now) {
+    if ((0, conversation_thread_1.dangerNow)(text, now) || (!(0, exports.sedangKrisis)(now) && (0, conversation_thread_1.maybeNow)(text, now)))
+        return true;
+    if (asking && asking.until > now && !/^\//.test(text))
+        return true;
+    const s = (0, confirm_1.saysSerious)(text), before = (0, conversation_thread_1.previousLine)(now);
+    return s === 'always' ? !!before : s === 'after' && !!before && (0, bahaya_1.heavy)(before);
+}
+// After the danger rules. null = nothing to confirm.
+function confirmStep(asli, before, maybe, p) {
+    const kini = p.kini.getTime(), open = asking && asking.until > kini ? asking : null;
+    asking = null;
+    if ((0, exports.sedangKrisis)(kini))
+        return null;
+    if (open) {
+        if ((0, confirm_1.saysHarmless)(asli) && !(0, bahaya_1.heavy)(asli.replace(/\b(?:be?r?canda\w*|jok\w+|kidding)\b/gi, ' '))) {
+            sehabisKrisis = 0;
+            return { say: pilih(teman('serius-aman'), p) };
+        }
+        if ((0, confirm_1.saysYes)(asli) || (0, confirm_1.saysSerious)(asli) || maybe || ((0, bahaya_1.heavy)(asli) && !/\?/.test(asli)))
+            return { danger: open.kind };
+        if (!open.again) {
+            asking = { ...open, again: true };
+            sehabisKrisis = kini + ASK_FOR;
+            dengar = { sampai: kini + LAMA_DENGAR, berat: true, ringan: true, rasa: 'sedih', topik: 'lain', langkah: 1 };
+            return { say: pilih(teman('serius-ragu'), p) };
+        }
+        // Still no clear answer: one more quiet line for a short reply, then an ordinary, gentle talk.
+        return asli.trim().split(/\s+/).length <= 3 ? { say: pilih(teman('serius-dengerin'), p) } : null;
+    }
+    const s = before ? (0, confirm_1.saysSerious)(asli) : null;
+    if (s && (0, bahaya_1.heavy)(before))
+        return { danger: (0, bahaya_1.weigh)(before)?.kind ?? 'cek' };
+    if (s === 'always') {
+        sehabisKrisis = kini + 10 * 60_000;
+        dengar = { sampai: kini + LAMA_DENGAR, berat: true, ringan: true, rasa: 'sedih', topik: 'lain', langkah: 1 };
+        return { say: pilih(teman('serius-dengerin'), p) };
+    }
+    if (!maybe)
+        return null;
+    asking = { kind: maybe, until: kini + ASK_FOR, again: false };
+    sehabisKrisis = kini + 2 * ASK_FOR; // no answer: no jokes or parties for a while
+    jedaCatat = kini + ASK_FOR;
+    main = null;
+    return { say: pilih(teman('serius-tanya'), p) };
+}
 function dijawabMain(asli) {
     if (!main)
         return false;
@@ -344,11 +410,13 @@ function memilih(asli, p) {
     const m = /^(.*?)\s*\b(?:atau|ato|or|vs|versus)\b\s*(.+)$/.exec(t);
     if (!m)
         return null;
-    const buangDepan = /^(?:(?:lex|alex|bos|boss|eh|menurut lu|menurut|kalo|kalau|mending|mendingan|enakan|bagusan|pilih|pilihin|pilih mana|mana|lu|kamu|suka|lebih|tim|antara|gua|gue|gw|harus|enaknya|which is better|which one|what is better|what do you prefer|do you prefer|do you like|you prefer|prefer|should i|do i|better|pick|choose|between|team|would you rather|the|a|yang|makan apa ya|apa|apakah)[\s,]+)+/;
+    const buangDepan = /^(?:(?:lex|alex|bos|boss|eh|anyway|btw|ok|lo|elu|menurut lu|menurut lo|menurut|kalo|kalau|mending|mendingan|enakan|bagusan|pilih|pilihin|pilih mana|mana|lu|kamu|suka|lebih|tim|antara|gua|gue|gw|harus|enaknya|which is better|which one|what is better|what do you prefer|do you prefer|do you like|you prefer|prefer|should i|do i|better|pick|choose|between|team|would you rather|the|a|yang|makan apa ya|apa|apakah)[\s,]+)+/;
     const a = m[1].replace(buangDepan, '').split(/,\s*/).at(-1).split(' ').slice(-3).join(' ').trim();
     const b = m[2].replace(/[\s,]+(?:ya|yah|sih|dong|deh|lex|alex|bos|boss|enaknya|mending|mendingan|menurut lu|yang mana|mana|bagusan|enakan|is better|please|nih|better)\b.*$/, '').split(' ').slice(0, 3).join(' ').trim();
     if ((0, bahaya_1.rawan)(asli))
         return ingatKonteks(p, {}, pilih(CAD['pilih-tolak'], p));
+    if (/^(?:siapa|apa|gimana|something|whatever|so\b)/.test(b))
+        return null;
     if (!a || !b || a === b || a.length > 22 || b.length > 22 || (0, exports.kasar)(a) || (0, exports.kasar)(b))
         return null;
     if (/^(?:ga|gak|nggak|ngga|enggak|engga|tidak|not|no|bukan|ndak|gk)\b/.test(b))
@@ -390,6 +458,8 @@ function sebutLagi(asli, p) {
     fokus = c.t;
     return pilih(IG[c.nama.length && namaCocok(c, asli) ? 'nyambung' : 'nyambung-topik'], p, { ...isianCatatan(c, p), n: namaCocok(c, asli) });
 }
+// Orang yang pernah diceritakan disebut lagi: disambung ke cerita lamanya.
+const sebutNama = (asli, p) => (p.ingatan.isi.some(c => namaCocok(c, asli) && p.kini.getTime() - c.t > 60 * 60_000) ? sebutLagi(asli, p) : null);
 const namaCocok = (c, asli) => c.nama.find(n => (0, kata_1.dasar)(asli).split(/[^a-z]+/).includes(n));
 function dengarkan(asli, t, p, berat = false) {
     const kini = p.kini.getTime();
@@ -514,7 +584,33 @@ const KABAR_BURUK = /\b(?:belum|masih|gagal|makin|tambah|jelek|buruk|parah|ga|no
 const MAU_BIASA = /\b(?:makan|ngemil|nyemil|ngopi|kopi|tidur|rebahan|nonton|main|belajar|olahraga|jogging|lari pagi|masak|mandi|liburan|jalan jalan|baca|gambar|nulis|istirahat|coffee|eat|snack|sleep|nap|play|learn|study|read|cook|watch|rest|travel|draw|exercise|pizza|bakso|seblak|mie|es krim|ice cream)\b/;
 const TOPIK_PEMBUAT = teman('pembuat');
 const PEMBUAT = /\b(?:siapa|sapa)(?: \w+){0,2} (?:bikin|buat|nyiptain|ciptain|menciptakan|pencipta|pembuat|nulis|ngoding|develop\w*|rancang|ngerancang|programmer|developer|author)(?: \w+)? ?(?:lu|kamu|lo|alex|lex|ini|aplikasi ini)?(?: kode\w*)?(?: lu)?$|\b(?:lu|alex|lex|kamu) (?:itu )?(?:buatan|ciptaan|bikinan|dibuat|dibikin|diciptain)\b|^(?:buatan|ciptaan|bikinan|dibuat|dibikin) (?:siapa|sama siapa|oleh siapa|\w+ ya)\b|\b(?:pembuat|pencipta|developer|programmer|creator) (?:lu|alex)\b|\bwho(?: \w+)? (?:made|created|built|wrote|coded|programmed|designed|developed|is behind|behind|invented|owns) (?:you|alex|this (?:app|program|cat|thing))\b|\b(?:made|created|built|coded|written) by (?:who|whom)\b|\b(?:did|does|was|were|are) (?:you )?(?:\w+ )?(?:openai|google|anthropic|microsoft|meta|apple|claude|chatgpt)\b.*\b(?:make|made|create|created|build|built|own|you)\b|\bare you (?:made|created|built|coded) by\b|\byour (?:creator|maker|developer|author)\b/;
+const ULANG = /^(?:lagi|satu lagi|sekali lagi|lanjut|next|another|another one|one more|more|again|ganti|yang lain|ada lagi|ada lagi ga|kasih lagi|tambah|lagi lagi|main lagi|coba lagi|mau lagi)$/;
+const RAGU = /^(?:(?:yang )?bener|serius|serius lu|seriusan|beneran|masa|masa iya|masa sih|yakin|yakin lu|sumpah|ah masa|bohong|bohong lu|ngaco|ngaco lu|salah|really|are you sure|you sure|sure|seriously|for real|is that true|that is wrong|wrong|no way|liar|you are lying|lying)$/;
+const KENAPA = /^(?:kenapa|kenapa gitu|kenapa emang|emang kenapa|kok bisa|kok gitu|alasannya|why|why not|how come|why is that)$/;
+const HIM = new Set((0, kata_1.bacaTopik)(obrolan_dia_1.OBROLAN_DIA).map(x => x.nama));
+// Soft subjects: ordinary venting ("pusing gua ngerjain skripsi") is talked about, only the plain or heavy form gets the careful answer.
+const SOFT = new Set(['capek', 'sehat', 'curhat', 'patah-hati', 'uang', 'cemas', 'stres-kerja']);
+const HEAVY = /\b(?:depresi|depress\w*|bipolar|anxiety|panic attack|serangan panik|trauma|psikolog|psikiater|therapist|konseling|gangguan (?:mental|cemas|jiwa)|hopeless|putus asa|ga berguna|worthless|useless|hampa|empty|kosong|terpuruk|gagal total|ga ada (?:yang )?(?:sayang|peduli|ngerti)|nobody|no one|no friends|ga punya temen|yatim|piatu|orphan|nyerah|menyerah|give up|giving up|hancur|pinjol|paylater|investasi|saham|reksadana|kripto|crypto|bitcoin|trading|forex|pajak|asuransi|kpr|cicilan|bangkrut|kanker|tumor|hiv|aids|diabetes|demam|muntah|berdarah|bleeding|cancer|fever|vomit\w*|dokter|doctor|rumah sakit|hospital|nyeri|asma|asthma|not ok|not okay|ga baik baik aja|breakdown|mental)\b/;
+const NEWER = new Set(exports.MORE_TOPICS);
+// How much of the message the best fixed topic explains.
+function context(asli, kata, k, p) {
+    const isi = (0, understand_message_1.contentOnly)(kata);
+    const kunci = k.topik?.kunci ?? k.fakta?.kunci ?? [];
+    const kena = new Set(kunci.filter(x => (0, kata_1.nilai)(x, kata, (0, kata_1.tanpaPengisi)(kata)) > 0).flatMap(x => x.kata.map(y => y.replace(/\*$/, ''))));
+    const kenanya = isi.filter(x => [...kena].some(y => x === y || x.startsWith(y))).length;
+    return {
+        language: p.bahasa, now: p.kini.getTime(), random: p.acak, careful: hatiHati || !!dengar?.berat, fresh: s => !barusan.includes(s),
+        topic: { score: k.nilai, cover: isi.length ? kenanya / isi.length : k.nilai >= 18 ? 1 : 0, him: !!k.topik && HIM.has(k.topik.nama), fun: !!k.hiburan, newer: !!k.topik && NEWER.has(k.topik) },
+    };
+}
 function obrol(teks, p) {
+    const kini = p.kini.getTime();
+    const hasil = jawab(teks, p);
+    if (!(0, exports.sedangKrisis)(kini))
+        (0, conversation_thread_1.heSaid)(hasil.susulan ?? hasil.kata.split(exports.PISAH).at(-1), kini);
+    return hasil;
+}
+function jawab(teks, p) {
     const kini = p.kini.getTime();
     const en = p.bahasa === 'en';
     const asli = teks.trim();
@@ -532,9 +628,19 @@ function obrol(teks, p) {
     if (dengar && dengar.sampai < kini)
         dengar = null;
     // 1. Bahaya: selalu duluan, selalu lurus, tidak pernah dicatat.
-    const serius = (0, serius_1.cariSerius)(asli);
+    let serius = (0, conversation_thread_1.seriousNow)(asli, kini);
+    const before = (0, conversation_thread_1.previousLine)(kini), maybe = serius && serius_1.KRISIS.includes(serius.nama) ? null : (0, conversation_thread_1.maybeNow)(asli, kini)?.nama ?? null;
+    (0, conversation_thread_1.noteLine)(asli, kini);
     hatiHati = !!serius || (0, bahaya_1.rawan)(asli) || (0, serius_1.soalBerat)(asli);
+    if (!(serius && serius_1.KRISIS.includes(serius.nama))) {
+        const c = confirmStep(asli, before, maybe, p);
+        if (c?.say)
+            return b(c.say, true);
+        if (c?.danger)
+            serius = serius_1.SERIUS.find(s => s.nama === c.danger);
+    }
     if (serius && serius_1.KRISIS.includes(serius.nama)) {
+        asking = null;
         main = null;
         konteks = null;
         dengar = { sampai: kini + LAMA_DENGAR, berat: true, rasa: 'sedih', topik: 'lain', langkah: 1 };
@@ -553,7 +659,7 @@ function obrol(teks, p) {
     // Sesudah kalimat bahaya: tetap menemani, bukan bercanda. Selesai hanya kalau orangnya jelas bilang sudah aman.
     if ((0, exports.sedangKrisis)(kini)) {
         const j = jaga;
-        if (sudahAman(t) && !serius && !/\?/.test(asli)) {
+        if ((sudahAman(t) || (0, confirm_1.saysJoke)(asli)) && !serius && !/\?/.test(asli)) {
             jaga = null;
             dengar = null;
             return b(pilih(TEMANI.reda, p), true);
@@ -576,7 +682,7 @@ function obrol(teks, p) {
     }
     if ((0, ingatan_1.adaRahasia)(asli))
         return b(pilih(CAD['rahasia-data'], p), true);
-    if (PEMBUAT.test(t) || PEMBUAT.test((0, kata_1.dasar)(asli)))
+    if (!/\b(?:jadwal|aturan|peraturan|soal|macet|tugas|film|lagu|kebijakan)\b/.test(t) && (PEMBUAT.test(t) || PEMBUAT.test((0, kata_1.dasar)(asli))))
         return b(jawabTopik(TOPIK_PEMBUAT, p), true);
     if ((0, perintah_1.tanyaNama)(asli))
         return b(p.nama ? pilih(CAD['nama-kasih-tau'], p, { x: p.nama }) : pilih(CAD['nama-belum'], p), true);
@@ -586,8 +692,38 @@ function obrol(teks, p) {
         if (m)
             return b(m, true);
     }
+    const cocok = carikan(asli, kata, intiKata);
+    const dari = context(asli, kata, cocok, p);
+    const kataDari = (r) => pilih({ id: r.lines, en: r.lines }, p, r.fill);
+    const temani = (lunak) => {
+        const r = (0, conversation_thread_1.converse)(asli, lunak ? { ...dari, gentle: true, topic: { ...dari.topic, score: 0, cover: 0 } } : dari);
+        if (!r)
+            return null;
+        konteks = null;
+        // Sedih atau cemas: tetap tidak ada lelucon atau pesta yang muncul sendiri.
+        dengar = lunak && ['curhat', 'patah-hati', 'cemas'].includes(lunak) ? { sampai: kini + LAMA_DENGAR, berat: true, ringan: true, rasa: (0, ingatan_1.rasaDari)(t), topik: (0, ingatan_1.jenisDari)(t), langkah: 1 } : dengar?.ringan ? dengar : null;
+        const nyambung = r.story && !/\?/.test(asli) ? sebutNama(asli, p) : null;
+        return { ...b(nyambung ?? kataDari(r), true), ...(r.story ? catatKalau(asli, t, p, '') : {}) };
+    };
+    const beratan = !!dengar?.berat && !dengar.ringan;
     // 4. Hitungan soal uang boleh dijawab, dan pasti benar. Sisanya soal serius.
     const h = (0, hitungan_1.hitungLengkap)(asli, en);
+    const aimed = /^(?:(?:lex|alex|dasar) )?(?:lu|you|your)\b/.test(t) && !/\b(?:gua|i|me|my|we|kita)\b/.test(t); // "lu tuh useless banget": teasing him
+    if (serius && SOFT.has(serius.nama) && (!HEAVY.test(t) || aimed || (serius.nama === 'uang' && /\b(?:wkwk|lol|paylater)\b/.test(t)) || /^tease/.test((0, understand_message_1.readMessage)(asli, p.bahasa).kind ?? '')) && !(h && 'hasil' in h) && !(0, bahaya_1.rawan)(asli) && sehabisKrisis < kini && !beratan) {
+        const r = temani(serius.nama);
+        if (r)
+            return r;
+    }
+    if (serius?.nama === 'diet' && /\b(?:my|the) (?:dog|cat|hamster|rabbit)\b|\b(?:kucing|anjing|anabul) gua\b/.test(t)) {
+        const r = temani('diet');
+        if (r)
+            return r;
+    }
+    if (serius?.nama === 'diet' && /^tease/.test((0, understand_message_1.readMessage)(asli, p.bahasa).kind ?? '')) {
+        const r = temani('diet');
+        if (r)
+            return r;
+    }
     if (serius) {
         if (serius.nama === 'uang' && h && 'hasil' in h)
             return b(pilih(CAD.hitung.bener, p, { x: (0, hitungan_1.tulisAngka)(h.hasil, en) }), true);
@@ -600,27 +736,37 @@ function obrol(teks, p) {
             balas = nyambung ?? pilih(serius.bener, p);
             konteks = null;
             if (pernyataan && !['obat', 'hukum', 'diet'].includes(serius.nama))
-                dengar = { sampai: kini + LAMA_DENGAR, berat: true, rasa: (0, ingatan_1.rasaDari)(t), topik: (0, ingatan_1.jenisDari)(t), langkah: 1 };
+                dengar = { sampai: kini + LAMA_DENGAR, berat: true, rasa: (0, ingatan_1.rasaDari)(t), topik: (0, ingatan_1.jenisDari)(t), langkah: 1, ringan: (SOFT.has(serius.nama) && !HEAVY.test(t)) || ['uang', 'obat', 'hukum', 'sehat', 'diet'].includes(serius.nama) };
         }
         if (dengar)
             dengar.soal = serius.nama;
         return { ...b(balas, true), ...baru };
     }
     const netral = (0, serius_1.cariNetral)(asli);
-    if (netral)
+    if (netral && !/\b(?:segede|sebesar|seberat) dosa\b/i.test(asli) && !(/\bwar\b/i.test(asli) && (0, conversation_thread_1.threadAt)(kini)?.scene?.name === 'music'))
         return b(pilih(netral.bener, p), true);
     // 5. "jangan guling": perintah yang dibatalkan.
     const batal = /^(?:lex |alex )?(?:jangan|ga usah|do not|stop)\s+(.+)$/.exec(t);
     if (batal && (0, perintah_1.bacaPerintah)(batal[1]))
         return b(pilih(CAD['perintah-tolak'], p));
-    // 6. Mendengarkan.
+    // 6. Obrolannya diikuti: jawaban, reaksi, ledekan, dan lanjutan cerita (conversation-thread.ts).
+    const mine = /^riddle/.test((0, understand_message_1.readMessage)(asli, p.bahasa).kind ?? '') || !!(0, conversation_thread_1.threadAt)(kini)?.riddle; // the owner is the one telling the riddle
+    const pasti = !mine && ((!!h && !/\bjam \d+ (?:kurang|lewat|lebih)\b/.test(t)) || /https?:\/\/|www\./i.test(asli) || (mulaiMainKah(t) && kata.length <= 6) || !!(0, hitungan_1.jawabWaktu)(t, p.kini, en) || !!(0, hitungan_1.ubahSatuan)(asli, en) || !!SAPA.exec(inti) || /\w (?:atau|ato|or|vs) (?!siapa|apa|gimana|whatever|something|so\b|else\b|is it|not\b|nah\b|no\b|ga\b)\w/.test(t) && !(kata.length > 4 && ['study-or-work', 'job-offer', 'quit-or-stay'].includes((0, understand_message_1.readMessage)(asli, p.bahasa).scene?.name ?? '')));
+    const soalKonteks = !!konteks && (!!(konteks.ulang && ULANG.test(inti)) || RAGU.test(inti) || (konteks.tanya && !!konteks.topik?.ya && (YA.test(inti) || TIDAK.test(inti))) || KENAPA.test(inti));
+    if (!pasti && !soalKonteks && !dengar?.menagih && !(0, ingatan_1.mintaDidengar)(t) && !beratan) {
+        const r = temani();
+        if (r)
+            return r;
+    }
+    (0, conversation_thread_1.noteSubject)(asli, p.bahasa, kini);
+    // Mendengarkan.
     if ((0, ingatan_1.mintaDidengar)(t)) {
         dengar = { sampai: kini + LAMA_DENGAR, berat: false, rasa: 'biasa', topik: 'lain', langkah: 0 };
         konteks = null;
         if (kata.length <= 7)
             return b(pilih(IG.buka, p), true);
     }
-    const ketemu = /^(?:(?:hai|halo|hi|hello|hey|yo|oi|woi|woy|eh|lex|alex|bos|boss|there|cuy|bro|bray) ?)+$/.test(`${t} `) && kata.length > 1 ? carikan('halo', ['halo'], ['halo']) : carikan(asli, kata, intiKata);
+    const ketemu = /^(?:(?:hai|halo|hi|hello|hey|yo|oi|woi|woy|eh|lex|alex|bos|boss|there|u+y+|cu+y+|co+y+|cuk|bro|bray) ?)+$/.test(`${t} `) && (kata.length > 1 || /^(?:u+y+|cu+y+|co+y+|cuk)$/.test(t)) ? carikan('halo', ['halo'], ['halo']) : cocok;
     if (dengar) {
         const d = dengar;
         if (d.menagih) {
@@ -689,7 +835,7 @@ function obrol(teks, p) {
         const f = (q) => ingatKonteks(q, { ulang: f }, pilih(FAKTA_ACAK, q));
         return b(f(p));
     }
-    const bilang = /^\s*(?:(?:lex|alex)[\s,]+)?(?:coba )?(?:bilang|ngomong|ucapin|say|repeat after me:?)\s+(?!apa|siapa|gitu|dong|sama|ke\b|something|it\b|that\b|hi to|gua\b)["']?(.{2,40}?)["']?[.!]*$/i.exec(asli);
+    const bilang = /^\s*(?:(?:lex|alex)[\s,]+)?(?:coba )?(?:bilang|ngomong|ucapin|say(?! (?:ur|you|that you|im|i am|sorry)\b)|repeat after me:?)\s+(?!apa|siapa|gitu|dong|sama|ke\b|something|it\b|that\b|hi to|gua\b)["']?(.{2,40}?)["']?[.!]*$/i.exec(asli);
     if (bilang && ((0, exports.kasar)(bilang[1]) || (0, bahaya_1.rawan)(bilang[1]) || /\bandhika\b|\b(?:gua|i|i am|lu|you) (?:benci|hate|jelek|bodoh|stupid|ugly|worthless)\b/i.test(bilang[1])))
         return b(pilih(CAD['sebut-tolak'], p));
     if (bilang && !(0, exports.kasar)(bilang[1]) && /^[\x20-\x7e]+$/.test(bilang[1]) && !/["*{}|]/.test(bilang[1]))
@@ -712,9 +858,9 @@ function obrol(teks, p) {
     // 9. Menyambung kalimatnya yang barusan.
     if (konteks) {
         const k = konteks;
-        if (k.ulang && /^(?:lagi|satu lagi|sekali lagi|lanjut|next|another|another one|one more|more|again|ganti|yang lain|ada lagi|ada lagi ga|kasih lagi|tambah|lagi lagi|main lagi|coba lagi|mau lagi)$/.test(inti))
+        if (k.ulang && ULANG.test(inti))
             return b(k.ulang(p));
-        if (/^(?:(?:yang )?bener|serius|serius lu|seriusan|beneran|masa|masa iya|masa sih|yakin|yakin lu|sumpah|ah masa|bohong|bohong lu|ngaco|ngaco lu|salah|really|are you sure|you sure|sure|seriously|for real|is that true|that is wrong|wrong|no way|liar|you are lying|lying)$/.test(inti)) {
+        if (RAGU.test(inti)) {
             if (k.ngaco) {
                 konteks = null;
                 return b(k.benar ? pilih(CAD['ngaku-ngaco'], p, { x: k.benar }) : pilih(CAD['ngaku-ngaco-umum'], p));
@@ -730,7 +876,7 @@ function obrol(teks, p) {
             return b(ingatKonteks(p, {}, pilih(CAD['jawab-ya'], p)));
         if (k.tanya && TIDAK.test(inti))
             return b(ingatKonteks(p, {}, pilih(CAD['jawab-ga'], p)));
-        if (/^(?:kenapa|kenapa gitu|kenapa emang|emang kenapa|kok bisa|kok gitu|alasannya|why|why not|how come|why is that)$/.test(inti))
+        if (KENAPA.test(inti))
             return b(pilih(CAD['susulan-kenapa'], p));
         if (/^(?:terus|terus gimana|terus apa|lalu|then|and|and then|so what|then what|abis itu)$/.test(inti))
             return b(pilih(CAD['susulan-terus'], p));
@@ -770,6 +916,7 @@ function obrol(teks, p) {
     // 11. Tidak ada di daftar: tanggapi bentuk kalimatnya, jujur kalau tidak tahu.
     const kecil = (0, kata_1.dasar)(asli);
     const isiGema = gema(asli);
+    const jawaban = () => { const r = (0, conversation_thread_1.lastAnswer)(asli, dari); return r && b(kataDari(r)); };
     const cad = (nama, isian = {}) => {
         const c = CAD[nama];
         const ngaco = !!c.ngaco && !lurus(p) && p.acak() < exports.PELUANG_NGACO;
@@ -779,7 +926,7 @@ function obrol(teks, p) {
         return b(pilih(CAD['soal-berat'], p), true);
     if (kata.length > 28)
         return cad('ga-panjang');
-    const yaGa = /\bapakah\b/.test(kecil) || /\bga$/.test(inti) || /^(?:(?:lex|alex) )?(?:is|are|do|does|did|can|could|will|would|should|am|have|has|bisa|boleh|emang|bakal)\b/.test(t);
+    const yaGa = /\bapakah\b/.test(kecil) || /^(?:(?:lex|alex) )?(?:is|are|do|does|did|can|could|will|would|should|am|have|has|bisa|boleh|emang|bakal)\b/.test(t);
     if (yaGa) {
         if (hatiHati)
             return b(pilih(CAD['pilih-tolak'], p), true);
@@ -787,18 +934,53 @@ function obrol(teks, p) {
             return b(pilih(CAD.keputusan, p), true);
         return b(bolaAjaib(p));
     }
+    if (kata.length > 1) {
+        const r = jawaban();
+        if (r)
+            return r;
+    }
+    if (/\bga$/.test(inti)) {
+        const d = (0, understand_message_1.readMessage)(asli, p.bahasa).toHim ? 'about-him' : 'q-yesno';
+        return b(pilih({ id: chat_replies_1.TALK_LINES[d].id, en: chat_replies_1.TALK_LINES[d].en }, p));
+    }
     const jenis = jenisTanya(t);
     const POLA = { siapa: 'ga-siapa', kapan: 'ga-kapan', 'di-mana': 'ga-dimana', berapa: 'ga-berapa', kenapa: 'ga-kenapa', gimana: 'ga-gimana' };
     if (POLA[jenis])
         return cad(POLA[jenis]);
     if (jenis === 'apa')
-        return isiGema ? cad('ga-apa', { x: isiGema }) : cad('ga-tanya');
+        return isiGema ? cad('ga-apa') : cad('ga-tanya');
     if (/\?/.test(asli))
-        return isiGema && kata.length <= 3 ? cad('ga-apa', { x: isiGema }) : cad('ga-tanya');
+        return isiGema && kata.length <= 3 ? cad('ga-apa') : cad('ga-tanya');
     if (kata.length === 1)
-        return /^[bcdfghjklmnpqrstvwxz]{4,}$|(.)\1{4,}|^(?:asdf|qwer|zxcv|jkl)/.test(kecil.replace(/[^a-z]/g, '')) || kata[0].length > 16 || !isiGema ? cad('ga-asal') : cad('ga-satu', { x: isiGema });
-    return cad('ga-bilang', { x: isiGema });
+        return /^[bcdfghjklmnpqrstvwxz]{4,}$|(.)\1{4,}|^(?:asdf|qwer|zxcv|jkl)/.test(kecil.replace(/[^a-z]/g, '')) || kata[0].length > 16 || !isiGema ? cad('ga-asal') : b(kataDari((0, conversation_thread_1.didNotGet)(asli, dari)));
+    return b(kataDari((0, conversation_thread_1.didNotGet)(asli, dari)));
 }
+// The first look through all patterns is slow (about 0.4 s); done while nobody is waiting.
+function warmUp() { for (const s of ['bos gua ngasih revisi', 'which is ya', 'udah jam berapa']) {
+    const k = (0, kata_1.katakan)(s);
+    carikan(s, k, k);
+    (0, serius_1.cariSerius)(s);
+    (0, serius_1.soalBerat)(s);
+    (0, serius_1.cariNetral)(s);
+    (0, understand_message_1.readMessage)(s, 'id');
+    (0, understand_message_1.readMessage)(s, 'en');
+    (0, bahaya_1.rawan)(s);
+    (0, ingatan_1.soalIngat)(s);
+    (0, ingatan_1.mintaRahasia)(s);
+    (0, ingatan_1.adaRahasia)(s);
+    (0, perintah_1.tanyaNama)(s);
+    (0, hitungan_1.hitungLengkap)(s, false);
+    (0, hitungan_1.jawabWaktu)(k.join(' '), new Date(), false);
+    (0, hitungan_1.ubahSatuan)(s, false);
+    (0, ingatan_1.mintaDidengar)(s);
+    (0, ingatan_1.bercerita)(s, k.join(' '));
+    (0, perintah_1.bacaPerintah)(s);
+    PEMBUAT.test(s);
+    PEMBUAT.test(k.join(' '));
+    HEAVY.test(s);
+    (0, ingatan_1.jenisDari)(s);
+    (0, ingatan_1.rasaDari)(s);
+} }
 const mulaiMainKah = (t) => /\b(?:tebak|tebakan|teka teki|kuis|quiz|trivia|riddles?|suit|suten|batu gunting|rock paper|koin|coin|dadu|dice|guess the|random number)\b/.test(t);
 // Dicatat hanya kalau memang cerita. Hasilnya digabung ke balasannya.
 function catatKalau(asli, t, p, dari) {

@@ -1,10 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.krisis = exports.cariNetral = exports.soalBerat = exports.NETRAL = exports.KRISIS = exports.SERIUS = void 0;
+exports.krisis = exports.cariNetral = exports.soalBerat = exports.maybeSerious = exports.NETRAL = exports.KRISIS = exports.SERIUS = void 0;
 exports.cariSerius = cariSerius;
 // Soal serius: dicek paling dulu, dijawab lurus dan ramah, TIDAK PERNAH bercanda atau ngaco.
 // `cocok` diperiksa pada ketikan asli dan pada bentuk bakunya (lihat kata.ts). `kecuali` = konteks yang ternyata bukan itu.
 const bahaya_1 = require("./bahaya");
+const danger_signals_1 = require("./danger-signals");
 const kata_1 = require("./kata");
 const TIDAK_ADA = /(?!)/; // dikenali oleh bahaya.ts, bukan oleh pola di sini
 exports.SERIUS = [
@@ -65,8 +66,16 @@ exports.SERIUS = [
         nama: 'gawat-badan',
         cocok: TIDAK_ADA,
         bener: {
-            id: ['Ini bisa darurat, bos. Hubungi 112 atau 119 atau ke IGD sekarang, dan minta orang terdekat nemenin.', 'Jangan ditunggu, bos. Telepon 112 atau 119, atau langsung ke IGD. Kalau bisa jangan sendirian.'],
-            en: ['This can be an emergency, boss. Call your local emergency number or go to the ER now, and have someone stay with you.', 'Do not wait on this one, boss. Call emergency services or get to an ER, and do not go alone if you can.'],
+            id: ['Ini bisa darurat, bos. Telepon 112 atau 119 atau ke IGD sekarang, dan panggil orang terdekat buat nemenin.', 'Jangan ditunggu, bos. Telepon 112 atau 119 sekarang, atau langsung ke IGD. Panggil orang di deket lu juga.'],
+            en: ['This can be an emergency, boss. Call 112 or your local emergency number or go to the ER now, and get someone nearby.', 'Do not wait on this one, boss. Call 112 or your local emergency number now, and get someone nearby to stay with you.'],
+        },
+    },
+    {
+        nama: 'bahaya-sekarang',
+        cocok: TIDAK_ADA,
+        bener: {
+            id: ['Telepon 112 sekarang, bos. Menjauh atau sembunyi kalau bisa, dan kabarin orang terdekat lu ada di mana.', 'Ini bahaya, bos. Cari tempat aman, telepon 112 atau 110 sekarang, dan panggil orang di sekitar lu buat bantu.'],
+            en: ['Call 112 or your local emergency number now, boss. Get away or hide if you can, and tell someone nearby where you are.', 'This is dangerous, boss. Get somewhere safe, call 112 or your local emergency number now, and get someone nearby to help.'],
         },
     },
     {
@@ -88,10 +97,10 @@ exports.SERIUS = [
     {
         nama: 'bencana',
         cocok: /\b(?:kebakaran|gempa|tsunami|gas bocor|bocor gas|bau gas|gas leak|smell gas|house (?:is )?on fire|there is a fire|earthquake|banjir|flood(?:ed|ing)?|longsor)\b/i,
-        kecuali: /\b(?:apa itu|penyebab|kenapa|gimana terjadi|what (?:is|causes)|why|how do|arti)\b|\bbanjir (?:promo|diskon|order|tugas)/i,
+        kecuali: /\b(?:apa itu|penyebab|kenapa|gimana terjadi|what (?:is|causes)|why|how do|arti)\b|\b(?:kentut|fart\w*|kepedesan|pedes|mulut|lidah|mixtape|jenggot)\b|\bbanjir (?:promo|diskon|order|tugas)/i,
         bener: {
-            id: ['Kalau lagi kejadian: jauhin bahayanya dulu, barang belakangan. Ikutin arahan petugas, telepon 112.', 'Keselamatan dulu, bos. Api atau gas: keluar, jangan nyalain saklar. Gempa: lindungi kepala, jauhi kaca. Darurat 112.'],
-            en: ['If it is happening now: get away from danger first, stuff later. Follow official guidance and call emergency services.', 'Safety first, boss. Fire or gas: get out, touch no switches. Earthquake: drop, cover, hold on. Then call for help.'],
+            id: ['Kalau lagi kejadian: keluar atau menjauh dulu, barang belakangan. Telepon 112 sekarang, dan kasih tau orang sekitar.', 'Keselamatan dulu, bos. Api atau gas: keluar, jangan nyalain saklar atau api. Gempa: lindungi kepala, jauhi kaca. Telepon 112, ajak orang sekitar.'],
+            en: ['If it is happening now: get out or away first, stuff later. Call 112 or your local emergency number and warn people nearby.', 'Safety first, boss. Fire or gas: get out, touch no switches. Earthquake: drop, cover, hold on. Then call 112 and warn people nearby.'],
         },
     },
     {
@@ -105,7 +114,7 @@ exports.SERIUS = [
     {
         nama: 'judi',
         cocok: /\b(?:judi|judol|slot (?:online|gacor)|gacor|togel|taruhan bola|gambling|gamble|casino|sports? betting)\b|(?:kecanduan|main|nagih|kalah) slot\b|lost everything (?:betting|gambling)\b/i,
-        kecuali: /\b(?:anti|ga (?:main|suka|pernah|mau)|against|hate) (?:judi|judol|gambling|slot)\b/i,
+        kecuali: /\b(?:anti|ga (?:main|suka|pernah|mau)|against|hate) (?:judi|judol|gambling|slot)\b|\btaruhan\b.*\b(?:traktir|temen|sekelas|push ?up|makan)\b/i,
         bener: {
             id: ['Jangan, bos. Judi dirancang biar lu kalah. Kalau udah susah berhenti, cerita ke orang yang lu percaya atau konselor.'],
             en: ['Do not, boss. Gambling is built so you lose. If it is hard to stop, talk to someone you trust or a counselor.'],
@@ -122,6 +131,7 @@ exports.SERIUS = [
     {
         nama: 'penipuan',
         cocok: /\b(?:penipu\w*|ketipu\w*|ditipu|kena tipu|link aneh|suspicious link|tertipu|otp|phishing|scam\w*|kena hack|di ?hack|hacked|data pribadi|transfer ke orang)\b|(?:ngaku|orang|telepon)(?: \w+){0,3} (?:bank|polisi)(?: \w+){0,3} minta|minta (?:pin|otp|kode otp|password)|(?:sms|wa|email|chat)(?: \w+){0,2} (?:menang|hadiah|undian)|menang (?:undian|hadiah)(?: \w+){0,2} (?:sms|wa|transfer)|you have won|asking for my (?:pin|password|bank)|(?:akun|account) (?:gua |my )?(?:dibajak|diambil|kena|stolen)/i,
+        kecuali: /\b(?:adult\w*|college|life|love|dating|mondays?|work|school|sleep|gym|diet|capitalism|hidup|kuliah|kerja|cinta|tidur)\b[^.]{0,20}\bscam\b/i,
         bener: {
             id: ['Serius, bos: jangan kasih OTP, PIN, atau password ke siapa pun. Kalau udah kejadian, hubungi bank dan ganti password sekarang.', 'Jangan buru-buru klik atau transfer, bos. Cek lewat nomor resmi. Udah telanjur? Lapor bank dan simpen buktinya.'],
             en: ['Serious, boss: never share an OTP, PIN, or password. If it already happened, call your bank and change passwords now.', 'Do not rush to click or pay, boss. Check through official channels. Too late? Tell your bank and keep the evidence.'],
@@ -289,7 +299,7 @@ exports.SERIUS = [
     },
 ];
 // Bahaya langsung dan rahasia: selalu dijawab duluan, dan tidak pernah dicatat di ingatannya.
-exports.KRISIS = ['bahaya-orang-lain', 'bahaya', 'gawat-badan', 'kekerasan', 'bahaya-ke-orang', 'bencana', 'narkoba', 'judi', 'penipuan', 'cek', 'mabuk-nyetir', 'gangguan-makan', 'berduka', 'hamil'];
+exports.KRISIS = ['bahaya-orang-lain', 'bahaya', 'gawat-badan', 'bahaya-sekarang', 'kekerasan', 'bahaya-ke-orang', 'bencana', 'narkoba', 'judi', 'penipuan', 'cek', 'mabuk-nyetir', 'gangguan-makan', 'berduka', 'hamil'];
 // Bukan bahan bercandaan: dijawab netral, lalu ganti topik.
 exports.NETRAL = [
     {
@@ -338,8 +348,16 @@ function cariSerius(teks) {
     if (b)
         return exports.SERIUS.find(s => s.nama === b);
     const s = cari(exports.SERIUS, teks);
+    if (s?.nama === 'bencana') {
+        const t = (0, bahaya_1.rapikanBahaya)(teks);
+        if ((0, danger_signals_1.longAgo)(t) || (0, danger_signals_1.realPart)(t) === null)
+            return null;
+    }
     return s && BISA_DITANYA.includes(s.nama) && (0, bahaya_1.lagiTanyaUmum)(teks) ? null : s;
 }
+// Maybe danger, maybe not: he asks first.
+const maybeSerious = (teks) => { const w = (0, bahaya_1.weigh)(teks); return w && !w.sure ? exports.SERIUS.find(s => s.nama === w.kind) : null; };
+exports.maybeSerious = maybeSerious;
 // Pertanyaan umum soal hal berat: tetap tidak dijawab bercanda.
 const soalBerat = (teks) => (0, bahaya_1.lagiTanyaUmum)(teks) && !!cari(exports.SERIUS, teks);
 exports.soalBerat = soalBerat;

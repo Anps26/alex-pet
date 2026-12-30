@@ -15,7 +15,11 @@ const MATA = {
   kanan: ['.ooo.', 'oyyyo', 'yywky', 'yykkk', '.yyy.'],
   atas: ['.ooo.', 'oywko', 'ykkky', 'yyyyy', '.yyy.'],
   bawah: ['.ooo.', 'oyyyo', 'yyyyy', 'ywkyy', '.kkk.'],
-  setengah: ['.....', '.ooo.', 'ooooo', 'ykkky', '.yyy.'],
+  setengah: ['.....', '.ddd.', 'ooooo', 'ykkky', '.yyy.'],
+  layu: ['.....', '.....', 'ddddd', 'ooooo', '.yky.'], // almost shut
+  malas: ['.....', '.ddd.', 'ooooo', 'yykky', '.yyy.'], // half-lidded, looking right
+  malasKiri: ['.....', '.ddd.', 'ooooo', 'ykkyy', '.yyy.'],
+  putih: ['.ooo.', 'okkko', 'ywwwy', 'yyyyy', '.yyy.'], // pupils rolled up
   tutup: ['.....', '.....', 'o...o', '.ooo.', '.....'],
   senang: ['.....', '..o..', '.o.o.', 'o...o', '.....'],
   rapat: ['.....', '.oo..', '...oo', '.oo..', '.....'],
@@ -39,6 +43,7 @@ const MULUT = {
   lidah: ['wwwwoowwww', 'wwoppppoww', 'wwwppppwww', '.lwwppwwl.'],
   gigi: ['wkkkkkkkkw', 'wkwkkkkwkw', 'wwkppppkww'],
   datar: ['wwwwoowwww', 'wwooooooww', 'wwwwwwwwww'],
+  miring: ['wwwwoowwww', 'wwwwwwwoww', 'wwoooooowww'.slice(0, 10)], // smirk, one corner up
   kunyahKiri: ['wwwwoowwww', 'woooowwwww', 'wwwwwwwwww'],
   kunyahKanan: ['wwwwoowwww', 'wwwwwoooow', 'wwwwwwwwww'],
   jilatKiri: ['wppwoowwww', 'wppowwooww', 'wwwwwwwwww'],
@@ -50,7 +55,7 @@ const ALIS_TIPIS = { galak: [[6, 6, 'oo'], [8, 7, 'oo']], sedih: ALIS.sedih } as
 
 const KAKI_DEPAN: Record<'kiri' | 'kanan', Titik> = { kiri: [7, 17], kanan: [22, 17] }
 const BAHU: Record<'kiri' | 'kanan', Titik> = { kiri: [8, 16], kanan: [21, 16] }
-const TELAPAK = ['.ooo.', 'owwwo', 'owwwo', '.ooo.']
+const TELAPAK = ['.ooo.', 'owwwo', 'owlwo', '.ooo.']
 
 export type Pose = {
   hx?: number // kepala menyamping, positif = kanan
@@ -73,18 +78,26 @@ export type Pose = {
   pipi?: boolean
   belakang?: boolean // dilihat dari belakang
   ekor?: number | 'tanpa' // ayunan ujung ekor, -2 sampai 2
+  tekuk?: number // legs tucked under the belly while airborne: feet rise this many extra pixels
 }
 
 // Gambar asli yang dirakit.
-export type Dasar = { duduk: Bingkai; jalan: readonly Bingkai[]; rebah: readonly Bingkai[] }
+export type Dasar = { duduk: Bingkai; rebah: readonly Bingkai[] }
 // Keadaan saat menggambar: e = seberapa jauh posenya sudah terbentuk (0-1), ekor = ayunan ekor yang sedang berjalan.
 export type Suasana = Dasar & { e: number; ekor: number; kiri?: boolean } // kiri = sedang jalan ke kiri
+
+// front = sitting and facing you, rear = sitting with his back to you, belly = on his back, under = below the edge, close = face pressed to the screen, far = somewhere between here and the horizon.
+export type Stance = 'front' | 'side' | 'lying' | 'belly' | 'rear' | 'ball' | 'under' | 'close' | 'far'
 
 // Satu animasi: n bingkai, masing-masing tampil `tempo` tik. Yang tidak berulang mulus tidak ada: bingkai terakhir menyambung ke yang pertama.
 export type Lakon = {
   n: number
   tempo: number
   gambar: (i: number, s: Suasana) => Bingkai
+  stance?: Stance | ((i: number) => Stance) // how he holds himself in each frame; front (sitting, facing you) when left out
+  at?: (i: number) => number // ball: its centre column; far: his size, 1 = here
+  oneWay?: boolean // a journey, not a loop: it holds its last frame
+  mirrored?: (i: number) => boolean // frames turned to the left
   serempak?: boolean // mengikuti detak bersama, bukan dihitung sejak lakonnya mulai
   sama?: (i: number) => number // bingkai yang gambarnya sama cukup dibuat sekali
 }
@@ -138,7 +151,7 @@ function kepala(o: Pose, duduk: Bingkai): Kanvas {
     const mulut: readonly string[] = MULUT[o.mulut ?? 'biasa']
     pasang(10, 12, mulut)
     pasang(10, 15, [mulut[3] ?? '.lwwwwwwl.'])
-    for (const [x, y, s] of o.alis ? (/setengah|sipit|tutup|senang|rapat/.test(o.mata ?? '') ? ALIS_TIPIS : ALIS)[o.alis] : []) {
+    for (const [x, y, s] of o.alis ? (/setengah|sipit|tutup|senang|rapat|layu|malas/.test(o.mata ?? '') ? ALIS_TIPIS : ALIS)[o.alis] : []) {
       pasang(x, y, [s])
       pasang(30 - x - s.length, y, [s])
     }
@@ -185,21 +198,15 @@ const KAKI = {
   lipat: ['oggggggggggggggggggo', 'ogggllllllllllllgggo', '.oooooooooooooooooo.'],
 }
 const DADA = ['oggggglwwwwwwlgggggo', 'oggggglllllllllgggggo']
-const EKOR_MULAI = (y: number) => (y < 14 ? 29 : y === 14 ? 28 : 25)
 
-// Ekor duduk mengibas: ujungnya bergeser paling jauh, pangkalnya tetap.
-export function kibas(baris: Bingkai, ayun: number): Bingkai {
-  if (!ayun) return baris
-  return baris.map((r, y) => {
-    const jauh = y > 13 ? 0 : Math.round((ayun * (14 - Math.max(7, y))) / 7)
-    if (!jauh) return r
-    const hasil = [...r.slice(0, 29).padEnd(40, '.')]
-    for (let x = 29; x < 40; x++) {
-      const c = r[x]!
-      if (c !== '.' && x + jauh < 40 && x + jauh >= 29) hasil[x + jauh] = c
-    }
-    return hasil.join('')
-  })
+// Sitting tail: one smooth banded curve. The base stays put and the tip swings furthest and dips a little, so it never tears.
+const tails = new Map<number, Bingkai>()
+export function sittingTail(swing: number): Bingkai {
+  const known = tails.get(swing)
+  if (known) return known
+  const drawn = ekorLengkung(jadi(kosong()), [24, 16.5], [39 + swing / 3, 18.5], [34 + swing, 8 + Math.abs(swing) * 0.5], 'k', 1.9)
+  tails.set(swing, drawn)
+  return drawn
 }
 const AYUNAN = [0, 1, 2, 1, 0, -1, -2, -1]
 export const ayunan = (t: number, tempo = 4) => AYUNAN[Math.floor(t / tempo) % 8]!
@@ -208,7 +215,7 @@ export const ayunan = (t: number, tempo = 4) => AYUNAN[Math.floor(t / tempo) % 8
 function hitungMuka(p: Pose, e: number): Pose {
   const skala = (n: number | undefined) => Math.round((n ?? 0) * e)
   // Mata dan mulut berganti di tengah peralihan; mata yang terpejam lewat setengah tertutup dulu.
-  const mataKini = (m: Mata | undefined): Mata | undefined => (e === 1 || !m ? m : e < 0.4 ? 'biasa' : /tutup|senang|rapat|sipit/.test(m) ? 'setengah' : m)
+  const mataKini = (m: Mata | undefined): Mata | undefined => (e === 1 || !m ? m : e < 0.4 ? 'biasa' : /tutup|senang|rapat|sipit|layu/.test(m) ? 'setengah' : m)
   return {
     ...p,
     hx: skala(p.hx),
@@ -250,21 +257,21 @@ export function rakit(p: Pose, s: Suasana): Bingkai {
   const k = kosong()
 
   // Ekor paling belakang; ujungnya mengayun paling jauh, pangkalnya tetap.
-  if (p.ekor !== 'tanpa') {
-    const sumber = kibas(s.duduk, p.ekor ?? s.ekor)
-    for (let y = 0; y < 20; y++) for (let x = EKOR_MULAI(y); x < 40; x++) taruh(k, x, y + naik, sumber[y]![x]!)
-    taruh(k, 27, 14 + naik, 'o')
-  }
+  const tuck = skala(p.tekuk)
+  if (p.ekor !== 'tanpa') cap(k, 0, naik - tuck, sittingTail(p.ekor ?? s.ekor))
 
   // Badan. Baris 11-14 biasanya tertutup kepala; kelihatan sebagai leher kalau kepalanya naik atau menyamping.
   const leher = 'o' + 'g'.repeat(18) + 'o'
   const badan = [leher, leher, leher, leher, ...DADA, ...KAKI[e < 0.6 ? 'biasa' : (p.kaki ?? 'biasa')]]
-  badan.forEach((r, i) => cap(k, 5 + geserBaris(11 + i), 11 + i + naik, [r]))
+  // The chest fills on the same slow beat as the tail, so every held pose still breathes.
+  if (s.ekor > 0 && p.ekor === undefined && !tuck) for (const i of [4, 5]) badan[i] = `og${badan[i]!.slice(1, -1)}go`
+  badan.forEach((r, i) => cap(k, 5 + geserBaris(11 + i) - ((r.length - 20) >> 1), 11 + i + naik - (i > 3 ? tuck : 0), [r]))
   const angkat = (x: number) => {
     // Kaki yang jadi tangan tidak lagi menapak.
     for (let i = 0; i < 5; i++) {
-      if (k[18 + naik]) k[18 + naik]![x + i + bx] = 'o'
-      if (k[19 + naik]) k[19 + naik]![x + i + bx] = '.'
+      const y = 18 + naik - tuck
+      if (k[y]) k[y]![x + i + bx] = 'o'
+      if (k[y + 1]) k[y + 1]![x + i + bx] = '.'
     }
   }
   if (p.kiri) angkat(5)
@@ -283,7 +290,7 @@ export function rakit(p: Pose, s: Suasana): Bingkai {
 }
 
 // Ekor belang yang dilengkungkan dari pangkal ke tujuan lewat satu titik kendali.
-export function ekorLengkung(b: Bingkai, dari: Titik, lewat: Titik, ke: Titik, ujung = 'k'): Bingkai {
+export function ekorLengkung(b: Bingkai, dari: Titik, lewat: Titik, ke: Titik, ujung = 'k', thick = 1.6): Bingkai {
   const k = buka(b)
   let jauh = 0
   const titik = Array.from({ length: 25 }, (_, i) => {
@@ -296,7 +303,7 @@ export function ekorLengkung(b: Bingkai, dari: Titik, lewat: Titik, ke: Titik, u
     t.jauh = jauh
   })
   // Cukup kotak di sekitar lengkungnya, dan kuadrat jarak, supaya ringan.
-  const tepi = (f: (t: { x: number; y: number }) => number, batas: number) => [Math.max(0, Math.floor(Math.min(...titik.map(f)) - 2.5)), Math.min(batas, Math.ceil(Math.max(...titik.map(f)) + 2.5))] as const
+  const tepi = (f: (t: { x: number; y: number }) => number, batas: number) => [Math.max(0, Math.floor(Math.min(...titik.map(f)) - thick - 1)), Math.min(batas, Math.ceil(Math.max(...titik.map(f)) + thick + 1))] as const
   const [x0, x1] = tepi(t => t.x, 39)
   const [y0, y1] = tepi(t => t.y, 19)
   for (let y = y0; y <= y1; y++)
@@ -307,8 +314,8 @@ export function ekorLengkung(b: Bingkai, dari: Titik, lewat: Titik, ke: Titik, u
         const n = (x - t.x) ** 2 + (y - t.y) ** 2
         if (n < d) [d, di] = [n, t.jauh]
       }
-      if (d <= 2.56) taruh(k, x, y, jauh - di < 4 ? ujung : Math.floor(di / 2.5) % 2 ? 'd' : 'l')
-      else if (d <= 6.25) taruh(k, x, y, 'o')
+      if (d <= thick ** 2) taruh(k, x, y, jauh - di < 2.5 ? ujung : Math.floor(di / 2.5) % 2 ? 'd' : 'l')
+      else if (d <= (thick + 0.9) ** 2) taruh(k, x, y, 'o')
     }
   return jadi(k)
 }

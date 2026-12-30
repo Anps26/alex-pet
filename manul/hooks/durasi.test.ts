@@ -1,6 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import type { Kondisi } from '../types'
+import { LOKOMOSI } from './aksi'
 import { DURASI, PERALIHAN, jenisDurasi, lamaKegiatan, satuPutaran } from './durasi'
 import type { Jenis } from './durasi'
 import { DETIK, LAHIR, maju, suasana } from './kucing'
@@ -51,7 +52,7 @@ test('dua hari penuh: tidak ada kegiatan yang lebih singkat dari paling sedikitn
         // Gerakan yang dibawa kalimat di tengah kegiatan lain cukup satu putaran, kecuali rebahan dan sebangsanya.
         const jenis = jenisDurasi(nama)
         const sedikit = SEKALI.has(nama) || !(sambilDuduk || ['rebah', 'betah'].includes(jenis)) ? satuPutaran(nama) : DURASI[jenis][0] * DETIK
-        if (!pertama && !BEBAS.includes(nama) && !nama.startsWith('jalan') && nama !== 'lari' && nama !== 'lariKecil') {
+        if (!pertama && !BEBAS.includes(nama) && !nama.startsWith('jalan') && !LOKOMOSI.includes(nama)) {
           terlihat.add(jenis)
           if (lama < sedikit) kurang.add(`${nama} ${lama} < ${sedikit}`)
         }

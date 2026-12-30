@@ -15,13 +15,15 @@ import { JEDA_AMBIL, TOPIK, celetukanBerita, judulRss, konteksBerita, masihHanga
 import type { Berita, Topik } from './berita'
 import { buatKemudi, lanjutkan, luang as sedangLuang, tampak } from './bersama'
 import type { Kemudi, Tampilan } from './bersama'
-import { keKiri, keluar, langkah, letak, masuk, paskan, potong } from './tirai'
-import type { Tirai } from './tirai'
-import { gambarKepala, gambarMuka, ruangBaris, tataLetak, tinggiPohon } from './ukuran'
+import { comeFromAfar, keKiri, keluar, langkah, leaveIntoDistance, letak, masuk, paskan, pickWay, potong } from './tirai'
+import type { Tirai, Way } from './tirai'
+import { gambarKepala, gambarMuka, pilihBentuk, ruangBaris, tataLetak, tinggiPohon } from './ukuran'
 import type { Raut } from './ukuran'
 import { BELUM_ADA, adaDiDaftar, bacaBuddy, efektif, namai, samakan } from './buddy'
 import type { Buddy } from './buddy'
 import { ambilAksi, cocokkan, lakonUntuk } from './aksi'
+import { minta } from './asked'
+import type { Asked } from './asked'
 import { PERALIHAN, lamaKegiatan, satuPutaran } from './durasi'
 import { RUTIN } from './cerita'
 import type { NamaCerita } from './cerita'
@@ -30,19 +32,28 @@ import type { Antrean, Catatan, Kejadian } from './kerja'
 import { acaraHariIni, isiLabel, perintahTanggal, rapikanTanggal } from './tanggal'
 import type { Tanggal } from './tanggal'
 import { JARAK_BALON, dengkuran } from './balon'
-import { DUDUK, LIRIK, TATAPAN, TERIAK, WARNA } from './gambar'
-import { GERAK, bingkaiGelinding } from './gerak'
+import { DUDUK, WARNA } from './gambar'
+import { DIZZY, GERAK, ballCentre, bingkaiGelinding } from './gerak'
 import type { Gerak } from './gerak'
-import { GERAK_EN, HATI_EN, PILIHAN, TEKS, kenali, pilihBahasa, terjemah } from './bahasa'
+import { HATI_EN, PILIHAN, TEKS, kenali, kenaliGerak, pilihBahasa, terjemah } from './bahasa'
 import type { Bahasa, Pilihan } from './bahasa'
 import { BAWAAN, KENALAN } from './kenalan'
 import { ALAMAT_VERSI, KABAR_UPDATE, VERSI, lebihBaru, versiDari } from './versi'
-import { copyCommand, flavour, listen } from './mimic'
+import { asksOrigin, originAnswer } from './origin'
+import { copyCommand, flavour, isSerious, listen } from './mimic'
+import { HELPS, feeds, filled, levels, lowest, remark } from './needs'
+import type { Need, Needs } from './needs'
+import { awayActs, createItems, fetchLine, needsFor, withItem, withoutAway } from './items'
+import type { Item, Items } from './items'
+import { createPlaces, placeWish } from './places'
+import type { Other, Place, Places } from './places'
+import { aboutLines, changeShared, closer, homePath, presenceDisk, readBond, readShared, saveNews } from './shared'
+import type { SharedData } from './shared'
 import { adaLakon } from './lakon'
 import type { NamaLakon } from './lakon'
 import { DASAR, pentas, pilihLakon, sesuaiTempat } from './panggung'
 import type { Peran } from './panggung'
-import { KENAL, MASUK, PAMIT, ACARA, GAGAL, MIKIR, NYAUT, UCAPAN } from './ucapan'
+import { KENAL, MASUK, PAMIT, ACARA, GAGAL, MIKIR, NEED_LINES, NYAUT, PLACE_LINES, UCAPAN } from './ucapan'
 
 const mood = atom({ plugin: 'manul', key: 'mood' } as const, 'santai' as Mood)
 const tick = atom({ plugin: 'manul', key: 'tick' } as const, 0)
@@ -63,6 +74,7 @@ const ngobrolTerus = atom({ plugin: 'manul', key: 'ngobrolTerus' } as const, fal
 
 const LEBAR = DUDUK[0]!.length
 const DENGKUR = 'z z Z'
+const SCOLDING = { tatap: 'omelTatap', lirik: 'omelLirik', teriak: 'omelTeriak' } as const
 
 type Potongan = { isi: string; fg?: `#${string}`; bg?: `#${string}` }
 
@@ -107,7 +119,7 @@ let kenalan: { tahap: 'halo' | 'halo2' | 'nama' | 'panggil'; tanya: number; samp
 let claudeBertanya = false // jawaban Claude yang terakhir mengandung pertanyaan
 
 async function kenaliPemilik($: EngineInterface): Promise<boolean> {
-  const isi = await $.store.get('pemilik').then(bacaPemilik, () => pemilik)
+  const isi = bacaPemilik(shared?.pemilik) ?? (await $.store.get('pemilik').then(bacaPemilik, () => pemilik))
   pemilik = isi ?? BAWAAN ?? BELUM_TAHU
   return isi !== null || BAWAAN !== null
 }
@@ -115,6 +127,7 @@ async function simpanPemilik($: EngineInterface, baru: Partial<Pemilik>) {
   await kenaliPemilik($)
   pemilik = { nama: rapikanNama(baru.nama ?? pemilik.nama), panggil: rapikanPanggilan(baru.panggil ?? pemilik.panggil) }
   await $.store.set('pemilik', pemilik)
+  await keepShared($, () => ({ pemilik }))
 }
 // Ditanya sekali saja: begitu mulai sudah dicatat, jadi yang tidak dijawab tetap "bos" dan tidak ditagih.
 async function mulaiKenalan($: EngineInterface) {
@@ -152,7 +165,7 @@ let kerjaan: Catatan = CATATAN_KOSONG // hitungan dan waktu saja, bukan isi peri
 let giliran: { mulai: number; tahap: number } | null = null // giliran Claude yang sedang jalan
 let beritaSampai = 0 // celetukan berita yang jatuh tempo, menunggu sampai kapan
 let adaUpdate = false // kabar versi baru, menunggu dia menganggur
-const kinian = (kini: number) => ({ ...suasanaKini(kini, kebiasaan, dibuka, hatiPaksa), buddy: efektif(buddy).ada, acara: acaraHariIni(tanggal, kini) !== null })
+const kinian = (kini: number) => ({ ...suasanaKini(kini, kebiasaan, dibuka, hatiPaksa), away: awayActs(atHand), buddy: efektif(buddy).ada, acara: acaraHariIni(tanggal, kini) !== null })
 
 async function ubahBuddy($: EngineInterface, baru: Partial<Buddy>) {
   const lama = { ...BELUM_ADA, ...((await $.store.get('buddy')) as Buddy | undefined) }
@@ -169,6 +182,174 @@ let sapaan: { datang: Kedatangan; saat: number } | null = null // orangnya balik
 let jauhTerminal = 40 // diisi saat menggambar, sesuai lebar terminal
 let kolomTerminal = 80
 let tetangga = 0 // baris yang dipakai plugin lain di tempat yang sama
+
+// ---------- what the three places share (shared.ts) ----------
+let shared: SharedData | null = null // the last reading; null = never read
+// Not while he is somewhere else: whoever has him then keeps the file.
+async function keepShared($: EngineInterface, change: (now: SharedData) => Partial<SharedData>): Promise<boolean> {
+  if (places?.elsewhere()) return false
+  const next = await changeShared($, change)
+  if (next) shared = next
+  return next !== null
+}
+async function loadDates($: EngineInterface) {
+  const own = await $.store.get('tanggal').catch(() => tanggal)
+  tanggal = rapikanTanggal(Array.isArray(shared?.tanggal) ? shared.tanggal : own)
+}
+// He is here: read the file, and once give it what only this mod knew so far.
+async function joinShared($: EngineInterface) {
+  shared = (await readShared($)) ?? shared
+  if (shared && !places?.elsewhere()) {
+    const adds: Partial<SharedData> = {}
+    const mine = bacaPemilik(await $.store.get('pemilik').catch(() => null))
+    if (mine && !bacaPemilik(shared.pemilik)) adds.pemilik = mine
+    if (!shared.needs) adds.needs = levels(null, await $.clock.now())
+    const joined = await $.store.get('sharedDates').catch(() => true)
+    const own = joined ? [] : rapikanTanggal(await $.store.get('tanggal').catch(() => []))
+    if (own.length) adds.tanggal = rapikanTanggal([...own, ...rapikanTanggal(shared.tanggal)])
+    if ((!Object.keys(adds).length || (await keepShared($, () => adds))) && !joined) await $.store.set('sharedDates', true).catch(() => null)
+  }
+  await loadDates($)
+}
+const keepNeeds = ($: EngineInterface, change: (stored: unknown) => Needs) => keepShared($, now => ({ needs: change(now.needs) }))
+const talked = async ($: EngineInterface) => {
+  const kini = await $.clock.now()
+  await keepShared($, now => ({ dekat: closer(readBond(now), kini) }))
+}
+// From the owner: full again.
+async function given($: EngineInterface, need: Need) {
+  const kini = await $.clock.now()
+  await keepNeeds($, stored => filled(stored, need, false, kini))
+  await update($, kucing, k => ({ ...k, lapar: Math.min(k.lapar, 40) }))
+  const line = sembarang(need === 'food' ? NEED_LINES.thanksFood : NEED_LINES.thanksWater)
+  await ngomong($, line)
+  return line
+}
+// Low: he says so, once in a few hours. Nearly empty: he helps himself to a part.
+async function lookAfterHimself($: EngineInterface, kini: number): Promise<boolean> {
+  const wants = shared && remark(shared.needs, kini)
+  if (!wants) return false
+  const self = lowest(levels(shared!.needs, kini), HELPS)
+  if (!(await keepNeeds($, stored => ({ ...(self ? filled(stored, self, true, kini) : levels(stored, kini)), told: kini })))) return false
+  await ngomong($, sembarang(self ? (self === 'food' ? NEED_LINES.selfFood : NEED_LINES.selfWater) : wants === 'food' ? NEED_LINES.emptyFood : NEED_LINES.emptyWater))
+  return true
+}
+
+// ---------- one Alex on the whole computer (places.ts) ----------
+const LOOK = 2000 // how often a session looks where he is, also while he is hidden
+const WAIT = 20_000 // time he gets to walk out of the terminal or the desktop
+let places: Places | null = null // null = nobody at the prompt, or no home folder: then he is simply here
+let cameFrom: Other | null = null // where he goes again when he is sent away
+let wanted = false // called, but he could not come yet
+let hurry = false // somebody is in trouble: he comes at once
+let arriving = false
+let onWait: (() => void) | null = null // a command is waiting for him: answer it now
+let looking = false
+class NotHere extends Error {}
+let items: Items | null = null // null = no places either: then everything is at hand
+const atHand = (item: Item) => !items || items.atHand(item)
+// Asked for something that is elsewhere: he walks off, and comes back with it.
+let fetching: { item: Item; then: () => Promise<void>; back?: boolean } | null = null
+let calmUntil = 0 // after something serious he does not walk off for a toy
+async function noteSerious($: EngineInterface, text: string): Promise<boolean> {
+  const serious = isSerious(text)
+  if (serious) calmUntil = (await $.clock.now()) + 10 * 60_000
+  return serious
+}
+const placeName = (p: Place) => (p === 'claude' ? 'Claude Code' : p === 'home' ? 'terminal' : 'desktop')
+
+async function openPlaces($: EngineInterface, kini: number) {
+  if (!(await homePath($, '').catch(() => null))) return
+  const id = (await read($, sesi)) || Math.random().toString(36).slice(2, 12)
+  await update($, sesi, () => id)
+  places = createPlaces(id, presenceDisk($), kini)
+  items = createItems(presenceDisk($))
+  await lookAround($)
+  $.clock.every(LOOK, () => lookAround($))
+}
+async function lookAround($: EngineInterface) {
+  if (!places || looking) return
+  looking = true
+  try {
+    const kini = await $.clock.now()
+    await places.look(kini)
+    await items?.look()
+    await places.sit(kini, detak !== null || arriving)
+    const c = places.newest()
+    if (c?.at !== 'claude') wanted = false
+    if (detak) {
+      // Called to another place, from there or in another session.
+      if (tirai?.arah !== 'keluar' && c && c.at !== 'claude' && places.alive(c.at)) await sembunyikan($, c.at)
+    } else if (!membuka && places.chosen()) {
+      if (wanted || places.invited()) {
+        if (!places.elsewhere()) void tampilkan($, true).catch(() => {})
+      } else if (c?.at === 'claude' && !places.shownHere()) {
+        // Sent away here, or the session that had him is gone: back to where he is welcome.
+        const to = ([cameFrom, 'home', 'out'] as const).find(p => p && places!.alive(p))
+        if (to) await places.claim(to, kini)
+      }
+    }
+  } catch {
+    // The files cannot be reached now; the next look tries again.
+  } finally {
+    looking = false
+  }
+}
+// Called over here. He walks out of the other place first, so nobody sees him twice.
+async function comeOver($: EngineInterface) {
+  if (!places) return
+  try {
+    let kini = await $.clock.now()
+    await places.look(kini)
+    const from = places.elsewhere()
+    if (from) cameFrom = from
+    await places.claim('claude', kini)
+    if (from && !hurry) onWait?.()
+    for (const until = kini + WAIT; !hurry && places.elsewhere() && kini < until; ) {
+      await $.clock.sleep(400)
+      kini = await $.clock.now()
+      await places.look(kini)
+      await places.sit(kini, false)
+      if (places.newest()?.at !== 'claude') throw new NotHere() // called back
+    }
+    if (!hurry && places.elsewhere()) {
+      wanted = true
+      $.ui.log(bahasa === 'en' ? `Alex is still busy (${placeName(from!)}). He comes when he is done.` : `Alex masih sibuk di ${placeName(from!)}. Nanti nyusul kalau udah kelar.`)
+      throw new NotHere()
+    }
+    arriving = true
+    await places.sit(kini, true)
+    await items?.look()
+  } catch (e) {
+    if (e instanceof NotHere) throw e // anything else is trouble with the files: he comes anyway
+  }
+}
+const inTime = (work: Promise<{ text: string }>): Promise<{ text: string }> =>
+  Promise.race([work, new Promise<{ text: string }>(done => (onWait = () => done({ text: bahasa === 'en' ? 'Alex is on his way over.' : 'Alex lagi jalan ke sini.' })))])
+
+// "ke terminal", "ke desktop", "ke claude". The answer is what the prompt shows.
+async function goTo($: EngineInterface, to: Place): Promise<string> {
+  const en = bahasa === 'en'
+  const visible = detak !== null && tirai?.arah !== 'keluar'
+  const says = async (line: string) => {
+    if (visible && !nanti(() => ngomong($, line))) await ngomong($, line)
+  }
+  if (to === 'claude') {
+    if (visible) await says(sembarang(PLACE_LINES.here))
+    else return (await inTime(tampilkan($, true).then(() => ({ text: TEKS[bahasa].datang })))).text
+    return en ? 'Alex is already here.' : 'Alex udah di sini.'
+  }
+  const kini = await $.clock.now()
+  await places?.look(kini).catch(() => {})
+  if (!places?.alive(to)) {
+    await says(sembarang(to === 'home' ? PLACE_LINES.noHome : PLACE_LINES.noOut))
+    return en ? `The ${placeName(to)} is closed. Open it first.` : `Alex di ${placeName(to)} lagi tutup. Buka dulu.`
+  }
+  nomorTanya++
+  await places.claim(to, kini)
+  if (visible) await sembunyikan($, to)
+  return en ? `Alex is off to the ${placeName(to)}.` : `Alex pindah ke ${placeName(to)}.`
+}
 
 // ---------- satu Alex untuk semua sesi (lihat bersama.ts) ----------
 let detak: { cancel: () => void } | null = null // timernya cuma hidup selagi dia tampil di sesi ini
@@ -218,6 +399,8 @@ async function catatNgoding($: EngineInterface, kini: number) {
 
 // ---------- masuk dan keluar layar (lihat tirai.ts) ----------
 let tirai: Tirai | null = null
+let roomForAll = false // the whole body fits, so he may also come from the distance
+let wish: Way | undefined // asked for with `/manul far` or `/manul side`, for one trip
 let sesudahMasuk: (() => Promise<void>) | null = null // suruhan yang menunggu dia sampai di tempatnya
 let belumKenal = false // dipanggil pertama kali: dia memperkenalkan diri begitu sampai
 let kataMasuk: string | null = null // sapaannya; kosong kalau dia dipanggil untuk disuruh sesuatu
@@ -232,13 +415,18 @@ const nanti = (f: () => Promise<void>): boolean => {
 // Dimunculkan orangnya. Keadaan terbarunya dimuat dulu, baru dia masuk, jadi tidak pernah terlihat meloncat.
 // `menyapa`: dia dipanggil saja. Selain itu, suruhannya yang jadi jawabannya.
 let membuka: Promise<void> | null = null
-const tampilkan = ($: EngineInterface, menyapa = false, langsung = false): Promise<void> =>
-  detak && tirai?.arah !== 'keluar' ? Promise.resolve() : (membuka ??= bukaTirai($, menyapa, langsung).finally(() => (membuka = null)))
+// Rejects (NotHere) when he cannot leave the terminal or the desktop yet; the owner has been told then.
+const tampilkan = ($: EngineInterface, menyapa = false, langsung = false, urgent = false): Promise<void> => {
+  if (detak && tirai?.arah !== 'keluar') return Promise.resolve()
+  hurry ||= urgent
+  return (membuka ??= bukaTirai($, menyapa, langsung).finally(() => (membuka = null, hurry = arriving = false)))
+}
 async function bukaTirai($: EngineInterface, menyapa: boolean, langsung: boolean) {
+  if (!langsung) await comeOver($)
   const kini = await $.clock.now()
   await sibuk?.catch(() => {})
   await ingat($, kini)
-  tanggal = rapikanTanggal(await $.store.get('tanggal').catch(() => tanggal))
+  await joinShared($)
   const id = (await read($, sesi)) || Math.random().toString(36).slice(2, 12)
   await update($, sesi, () => id)
   kemudi ??= buatKemudi(
@@ -254,6 +442,7 @@ async function bukaTirai($: EngineInterface, menyapa: boolean, langsung: boolean
   )
   antrean = null
   sesudahMasuk = null
+  fetching = null // called back on his way out
   direbut = false
   beritaSampai = 0
   if (giliran) giliran.tahap = tahapTunggu(kini - giliran.mulai) // yang sudah lewat tidak disusulkan
@@ -268,7 +457,11 @@ async function bukaTirai($: EngineInterface, menyapa: boolean, langsung: boolean
     await update($, kucing, dimunculkan)
     const { x } = await read($, kucing)
     const dari = tirai ? letak(paskan(tirai, LEBAR, kolomTerminal), kini).x : undefined
-    tirai = masuk(Math.min(x, jauhTerminal), LEBAR, kolomTerminal, kini, Math.random, dari)
+    const ke = Math.min(x, jauhTerminal)
+    // Called back half way out: he turns round where he is. Otherwise he starts from nowhere, so no old pose to let go of.
+    if (dari === undefined) peran = null
+    tirai = dari === undefined && pickWay(roomForAll, wish, Math.random) === 'far' ? comeFromAfar(ke, kini) : masuk(ke, LEBAR, kolomTerminal, kini, Math.random, dari)
+    wish = undefined
     belumKenal = menyapa && !kenal
     kataMasuk = menyapa ? ((hidup ? null : await sapa($, kini).catch(() => null)) ?? sembarang(MASUK)) : null
   }
@@ -287,14 +480,25 @@ async function sapa($: EngineInterface, kini: number): Promise<string | null> {
   return salam(await read($, kucing), kinian(kini), datang, Math.random)
 }
 // Disembunyikan: sesi lain langsung boleh menggantikan, sementara di sini dia berjalan keluar. Tempatnya baru hilang sesudah itu.
-async function sembunyikan($: EngineInterface) {
+// `to`: he goes to the terminal or the desktop, and says so.
+async function sembunyikan($: EngineInterface, to?: Place) {
   kenalan = null
   nomorTanya++ // jawaban yang belum datang dibuang
   await update($, ngobrolTerus, () => false) // dia pergi: ketikan berikutnya kembali ke Claude
   const kini = await $.clock.now()
   const x = tirai ? letak(paskan(tirai, LEBAR, kolomTerminal), kini).x : null
   const bar = tirai ? !!tirai.bar : (await read($, tick)) < intipEnergi || ((await read($, kucing)).aksi === 'tidur' && !(await read($, kucing)).kesal)
-  const semula = { ...keluar(x ?? Math.min((await read($, kucing)).x, jauhTerminal), LEBAR, kolomTerminal, kini, x === null && Math.random() < 0.5 ? sembarang(PAMIT) : undefined), bar }
+  const dari = x ?? Math.min((await read($, kucing)).x, jauhTerminal)
+  const kata = x !== null ? undefined : to ? sembarang(to === 'home' ? PLACE_LINES.toHome : PLACE_LINES.toOut) : Math.random() < 0.5 ? sembarang(PAMIT) : undefined
+  // Half way through the edge there is no room to turn and run into the distance.
+  const whole = dari >= 0 && dari <= jauhTerminal
+  const semula: Tirai = { ...(pickWay(roomForAll && whole, wish, Math.random) === 'far' ? leaveIntoDistance(dari, kini, kata) : keluar(dari, LEBAR, kolomTerminal, kini, kata)), bar }
+  wish = undefined
+  fetching = null
+  // What he is playing with goes along; going home, so does what he brought here.
+  const busyWith = needsFor(peran?.nama)
+  if (to && busyWith && atHand(busyWith)) await items?.pickUp(busyWith)
+  else if (to === 'home') await items?.bringHome()
   tirai = semula
   antrean = null
   sesudahMasuk = null
@@ -317,11 +521,26 @@ async function berjalan($: EngineInterface, ini: Tirai, kini: number) {
     return
   }
   tirai = null
+  if (ini.arah === 'keluar' && fetching) {
+    // Out of sight he picks it up, and comes back.
+    await items?.pickUp(fetching.item)
+    fetching.back = true
+    tirai = masuk(Math.min((await read($, kucing)).x, jauhTerminal), LEBAR, kolomTerminal, kini, Math.random)
+    return
+  }
   if (ini.arah === 'keluar') {
     detak?.cancel()
     detak = null
     await update($, isHidden, () => true)
+    void lookAround($) // out of sight: now he may appear somewhere else
     return
+  }
+  await items?.putDown(kini)
+  if (fetching?.back) {
+    // What was asked on the way comes first. And if it could not be written down, he does not go round in circles.
+    const { item, then } = fetching
+    fetching = null
+    if (!sesudahMasuk && atHand(item) && kini >= calmUntil && !(await read($, jawaban))) await then()
   }
   const [f, kata] = [sesudahMasuk, kataMasuk]
   sesudahMasuk = kataMasuk = null
@@ -422,9 +641,22 @@ async function ngomong($: EngineInterface, kata: string, lama = lamaTampil(kata)
 async function peragakan($: EngineInterface, nama: NamaLakon) {
   if (nanti(() => peragakan($, nama))) return
   pegang()
+  const item = needsFor(nama)
+  if (item && !atHand(item)) return fetch($, item, () => peragakan($, nama))
   const sampai = (await $.clock.now()) + lamaKegiatan(nama) * 100
   await update($, kucing, bubar)
   await update($, sesaat, () => ({ gerak: nama, sampai }))
+}
+
+async function fetch($: EngineInterface, item: Item, then: () => Promise<void>) {
+  if (!items || tirai || !detak) return
+  const kini = await $.clock.now()
+  if (kini < calmUntil) return
+  nomorTanya++
+  await update($, jawaban, () => null)
+  await update($, sesaat, () => null)
+  fetching = { item, then }
+  tirai = keluar(Math.min((await read($, kucing)).x, jauhTerminal), LEBAR, kolomTerminal, kini, fetchLine(item, items.where(item), bahasa))
 }
 
 // Disuruh pindah: jawaban yang masih tampil dibuang supaya dia bisa langsung jalan.
@@ -437,6 +669,34 @@ async function pindah($: EngineInterface, ke: Arah, jauh: number) {
   await update($, sesaat, () => null)
   const s = kinian(await $.clock.now())
   await update($, kucing, k => disuruh(k, ke, s, Math.random, jauh))
+}
+
+// Asked in so many words (asked.ts). Petting and waking are what a click on him does; his bowls are what /manul feed does.
+async function obey($: EngineInterface, asked: Asked) {
+  if ('act' in asked) return peragakan($, asked.act)
+  const { care } = asked
+  if (care === 'pet' || care === 'wake') {
+    if (nanti(() => obey($, asked))) return
+    const s = kinian(await $.clock.now())
+    pegang()
+    return void (await update($, kucing, v => (v.aksi === 'tidur' ? bangunkan(v, s, Math.random) : care === 'pet' ? elus(v, s, Math.random) : v)))
+  }
+  for (const need of care === 'both' ? (['food', 'water'] as const) : [care]) {
+    if (!nanti(async () => void (await given($, need)))) await given($, need)
+  }
+}
+
+// The same words as in the other two places, carried out right away. `named` = the text must call him; /lex already does.
+async function ordered($: EngineInterface, teks: string, named = false): Promise<boolean> {
+  const t = named ? teks : `lex ${teks}`
+  const ke = suruhan(t)
+  if (ke) return void pindah($, ke, jauhTerminal).catch(() => {}), true
+  const act = peragaan(t)
+  const asked: Asked | null = act ? { act } : minta(t)
+  if (!asked) return false
+  nomorTanya++
+  void tampilkan($).then(() => update($, jawaban, () => null)).then(() => obey($, asked)).catch(() => {})
+  return true
 }
 
 // Ambil berita kalau yang tersimpan sudah lewat JEDA_AMBIL. Topik 'mati' = tidak ambil apa-apa.
@@ -461,6 +721,7 @@ async function ambilBerita($: EngineInterface): Promise<Berita | null> {
   if (!kata.length) return berita
   berita = { topik, waktu: kini, judul, kata, bahasa }
   await $.store.set('berita', berita)
+  await saveNews($, berita).catch(() => {}) // for the terminal and the desktop, which stay offline
   return berita
 }
 
@@ -546,6 +807,7 @@ async function kejadianOtomatis($: EngineInterface, kini: number, aktif: boolean
   }
   if (!memimpin()) return false // sisanya sekali untuk semua sesi, jadi urusan pemimpinnya
   if (harian) {
+    if (await lookAfterHimself($, kini)) return true
     const d = new Date(kini).toDateString()
     if (aktif && acaraHariIni(tanggal, kini) !== null && (await $.store.get('dirayakan')) !== d) {
       await $.store.set('dirayakan', d)
@@ -569,11 +831,13 @@ async function kejadianOtomatis($: EngineInterface, kini: number, aktif: boolean
 
 // `/manul tanggal ...`: daftar hari yang dirayakan. Daftarnya dibaca ulang dulu karena sesi lain bisa mengubahnya.
 async function aturTanggal($: EngineInterface, isi: string): Promise<string> {
-  tanggal = rapikanTanggal(await $.store.get('tanggal'))
+  await joinShared($)
   const hasil = perintahTanggal(isi, tanggal, bahasa)
   if (hasil.baru) {
+    if (places?.elsewhere()) await tampilkan($) // the list belongs to whoever has him
     tanggal = hasil.baru
     await $.store.set('tanggal', tanggal)
+    await keepShared($, () => ({ tanggal }))
     // Yang didaftarkan ternyata hari ini: rayakan (lagi).
     if (acaraHariIni(tanggal, await $.clock.now()) !== null) await $.store.set('dirayakan', '')
   }
@@ -581,10 +845,18 @@ async function aturTanggal($: EngineInterface, isi: string): Promise<string> {
   return hasil.teks
 }
 
+// Remembered as part of the chat, so a follow-up question still makes sense to the model.
+let lastOrigin: string | null = null
+function answerOrigin(language: Bahasa, question: string): string {
+  lastOrigin = originAnswer(language, lastOrigin, Math.random)
+  obrolan = [...obrolan, `${pemilik.nama || (language === 'en' ? 'Boss' : 'Bos')}: ${question}\nAlexander: ${lastOrigin}`].slice(-10)
+  return lastOrigin
+}
+
 async function jawab($: EngineInterface, tanya: string, jauh: number) {
   const nomor = ++nomorTanya
   const baruMuncul = !detak || tirai !== null
-  await tampilkan($, !tanya)
+  await tampilkan($, !tanya, false, await noteSerious($, tanya))
   if (!tanya && baruMuncul) return // sapaannya sambil datang
   pegang()
   await update($, kucing, dipanggil)
@@ -593,6 +865,11 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
     return ngomong($, sembarang(NYAUT))
   }
   await update($, sesaat, () => null) // gerakan sebelumnya berhenti supaya tidak menutupi *aksi* di balonnya
+  void talked($).catch(() => {})
+  const need = feeds(tanya)
+  if (need) return void (await given($, need))
+  const origin = asksOrigin(tanya)
+  if (origin) return ngomong($, answerOrigin(origin, tanya))
   // Selagi mikir, gerakannya ikut *aksi* di balonnya. Obrolan biasa: balonnya kosong dulu, jawabannya langsung muncul.
   await ngomong($, berbobot(tanya) ? sembarang(MIKIR) : '', 20_000)
   const riwayat = obrolan.length ? `Earlier chat:\n${obrolan.join('\n')}\n\n` : ''
@@ -610,10 +887,19 @@ async function jawab($: EngineInterface, tanya: string, jauh: number) {
 // Obrolan panjang (`/lex`, `/alex`): jawaban lengkap untuk transkrip, balon dan badannya ikut versi pendeknya.
 async function ngobrol($: EngineInterface, pesan: string, jauh: number): Promise<string> {
   const nomor = ++nomorTanya
-  await tampilkan($)
+  await tampilkan($, false, false, await noteSerious($, pesan)).catch(() => {}) // still busy elsewhere: the answer is in the transcript
   pegang()
   await update($, kucing, dipanggil)
   await update($, sesaat, () => null)
+  void talked($).catch(() => {})
+  const need = feeds(pesan)
+  if (need) return `Alex: ${sapaDia(terjemah(await given($, need), bahasa), pemilik.panggil).replace(/"/g, '')}`
+  const origin = asksOrigin(pesan)
+  if (origin) {
+    const answer = answerOrigin(origin, pesan)
+    await ngomong($, answer)
+    return `Alex: ${answer}`
+  }
   await ngomong($, sembarang(MIKIR), 30_000)
   const riwayat = obrolan.length ? `Earlier chat:\n${obrolan.join('\n')}\n\n` : ''
   const kini = await $.clock.now()
@@ -634,7 +920,7 @@ async function ngobrol($: EngineInterface, pesan: string, jauh: number): Promise
 
 // `/lex` tanpa pesan: nyalakan atau matikan mode ngobrol.
 async function modeNgobrol($: EngineInterface, nyala: boolean): Promise<string> {
-  if (nyala) await tampilkan($, true)
+  if (nyala) void tampilkan($, true).catch(() => {})
   await update($, ngobrolTerus, () => nyala)
   return nyala
     ? bahasa === 'en' ? 'Chat mode on: everything you type goes to Alex, not Claude. Type /lex or bye to stop.' : 'Mode ngobrol nyala: semua yang lu ketik ke Alex, bukan ke Claude. Ketik /lex atau udahan buat berhenti.'
@@ -673,7 +959,8 @@ async function berdetak($: EngineInterface, hitung: number) {
   const harian = hitung % 100 === 0
   if (harian) {
     await ingat($, kini)
-    tanggal = rapikanTanggal(await $.store.get('tanggal').catch(() => tanggal))
+    await readShared($).then(s => (shared = s ?? shared))
+    await loadDates($)
     await kenaliPemilik($)
     if (await aturBahasa($)) await daftarkan($)
   }
@@ -742,6 +1029,9 @@ function bacaBash(perintah: string, hasil: { isError?: boolean | undefined; text
   }
 }
 
+const GOES = new Map<string, Place>([['terminal', 'home'], ['rumah', 'home'], ['home', 'home'], ['pulang', 'home'], ['desktop', 'out'], ['claude', 'claude']])
+const FEEDS = new Map<string, Need>([['makan', 'food'], ['feed', 'food'], ['food', 'food'], ['minum', 'water'], ['water', 'water'], ['drink', 'water']])
+
 export const register: Register = on => {
 
   on('session.start', async ($, e, next) => {
@@ -758,12 +1048,13 @@ export const register: Register = on => {
       $.ui.log(bahasa === 'en' ? 'Alex now starts hidden. Type /manul to bring him out.' : 'Alex sekarang mulai sembunyi. Ketik /manul buat manggil dia.')
     }
     await ingat($, dibuka)
-    tanggal = rapikanTanggal(await $.store.get('tanggal').catch(() => []))
+    await loadDates($)
     await ubahBuddy($, {}).catch(() => {})
     const datang = kedatangan(kebiasaan, dibuka)
     sudahDisapa = kebiasaan.terakhir
     if (datang) sapaan = { datang, saat: dibuka }
     $.clock.after(3000, () => void cekUpdate($).catch(() => null)) // sekali saja, supaya tidak menahan pembukaan sesinya
+    if (e.isInteractive) await openPlaces($, dibuka)
     // Mod-nya dimuat ulang di tengah sesi selagi dia tampil: lanjutkan di tempat.
     if (!(await read($, isHidden))) await tampilkan($, false, true)
     return next(e)
@@ -774,6 +1065,7 @@ export const register: Register = on => {
       const kini = await $.clock.now()
       await kemudi?.pamit({ ...(await tampilan($, kini)), jawaban: null }, kini, jauhTerminal) // jawabannya tidak ditinggal di disk
     }
+    await places?.leave().catch(() => {}) // the terminal or the desktop takes him back
     return next(e)
   })
 
@@ -781,6 +1073,9 @@ export const register: Register = on => {
     const pesan = e.args.trim()
     if (!pesan) return { text: await modeNgobrol($, !(await read($, ngobrolTerus))) }
     if (UDAHAN.test(pesan)) return { text: await modeNgobrol($, false) }
+    const to = placeWish(pesan, true)
+    if (to) return { text: await goTo($, to) }
+    if (await ordered($, pesan)) return { text: TEKS[bahasa].nurut }
     void listen($, pesan).catch(() => {})
     return { text: await ngobrol($, pesan, jauhTerminal) }
   })
@@ -789,11 +1084,15 @@ export const register: Register = on => {
     const pesan = e.args.trim()
     if (!pesan) return { text: await modeNgobrol($, !(await read($, ngobrolTerus))) }
     if (UDAHAN.test(pesan)) return { text: await modeNgobrol($, false) }
+    const to = placeWish(pesan, true)
+    if (to) return { text: await goTo($, to) }
+    if (await ordered($, pesan)) return { text: TEKS[bahasa].nurut }
     void listen($, pesan).catch(() => {})
     return { text: await ngobrol($, pesan, jauhTerminal) }
   })
 
-  on('command.run', { command: 'manul' }, async ($, e) => {
+  on('command.run', { command: 'manul' }, ($, e) => inTime((async () => {
+    places?.used(await $.clock.now())
     const [perintahnya = '', nama] = e.args.trim().toLowerCase().split(/\s+/)
     // `/manul lang en`: ganti bahasa dan ingat pilihannya. `auto` kembali ikut perangkat.
     if (perintahnya === 'lang' || perintahnya === 'bahasa') {
@@ -843,6 +1142,7 @@ export const register: Register = on => {
       const en = bahasa === 'en'
       if (nama === 'mati' || nama === 'off') {
         await $.store.set('topikBerita', 'mati')
+        await saveNews($, null).catch(() => {})
         berita = null
         return { text: en ? 'Fine, no more news.' : 'Oke, gua berhenti baca berita.' }
       }
@@ -865,6 +1165,21 @@ export const register: Register = on => {
       if (!b.ada) return { text: bahasa === 'en' ? 'No buddy: Alex keeps to himself.' : 'Ga ada buddy: Alex main sendiri.' }
       return { text: bahasa === 'en' ? `Buddy: ${b.nama ?? 'name not known yet'}` : `Buddy: ${b.nama ?? 'namanya belum ketahuan'}` }
     }
+    // `/manul terminal`, `/manul desktop`: he goes there. `/manul feed`, `/manul water`. `/manul about`: closeness and what he knows.
+    const to = GOES.get(perintahnya)
+    if (to) return { text: await goTo($, to) }
+    const need = FEEDS.get(perintahnya)
+    if (need) {
+      await tampilkan($)
+      if (!nanti(async () => void (await given($, need)))) await given($, need)
+      return { text: bahasa === 'en' ? 'Bowl filled.' : 'Mangkuknya udah diisi.' }
+    }
+    if (['about', 'tentang', 'dekat', 'bond'].includes(perintahnya)) {
+      shared = (await readShared($)) ?? shared
+      await kenaliPemilik($)
+      for (const line of aboutLines({ ...shared, tanggal: shared?.tanggal ?? tanggal }, pemilik, levels(shared?.needs, await $.clock.now()), bahasa)) $.ui.log(line) // not sent to Claude
+      return { text: bahasa === 'en' ? 'That is what he knows.' : 'Segitu yang dia tau.' }
+    }
     // `/manul gelinding`: gelinding sampai kejedot.
     if (perintahnya === 'gelinding') {
       await pindah($, 'gelinding', jauhTerminal)
@@ -874,7 +1189,7 @@ export const register: Register = on => {
     // `/manul ngulet` sama dengan `/manul gerak ngulet`, supaya tidak malah menyembunyikan dia.
     const lewatGerak = perintahnya === 'gerak' || perintahnya === 'gesture'
     const aksi = lewatGerak ? e.args.trim().replace(/^\S+\s*/, '') : perintahnya
-    const gerakan = kenali(GERAK_EN, aksi)
+    const gerakan = kenaliGerak(aksi) ?? kenaliGerak(e.args.trim()) // some names are two words: `/manul sikat gigi`
     const lakon = gerakan ?? (lewatGerak ? cocokkan(aksi) : null)
     if (lakon) {
       await tampilkan($)
@@ -917,16 +1232,19 @@ export const register: Register = on => {
       const isi = e.args.trim().replace(/^\S+\s*/, '')
       const namanya = perintahnya === 'nama' || perintahnya === 'name'
       if (isi) {
+        if (places?.elsewhere()) await tampilkan($)
         await simpanPemilik($, namanya ? { nama: isi } : { panggil: isi })
         kenalan = null
       } else await kenaliPemilik($)
       if (bahasa === 'en') return { text: `Your name: ${pemilik.nama || 'not known yet'}. He calls you ${pemilik.panggil || 'boss'}.` }
       return { text: `Nama lu: ${pemilik.nama || 'belum tau'}. Gua panggil lu ${pemilik.panggil || 'bos'}.` }
     }
+    // `/manul far`, `/manul side`: the same coming and going, but he does not choose the way himself.
+    wish = ['far', 'jauh'].includes(perintahnya) ? 'far' : ['side', 'samping'].includes(perintahnya) ? 'side' : undefined
     const sembunyi = !(await read($, isHidden)) && tirai?.arah !== 'keluar'
     await (sembunyi ? sembunyikan($) : tampilkan($, true))
     return { text: sembunyi ? teks.pergi : teks.datang }
-  })
+  })()))
 
   on('ui.render', { component: 'BesidePromptList' }, async ($, e, next) => {
     if (adaDiDaftar(e.props.plugins)) dilihat = true // tidak terdaftar belum tentu tidak ada
@@ -939,20 +1257,15 @@ export const register: Register = on => {
     void catatNgoding($, kini).catch(() => {})
     // Hanya yang benar-benar diketik orangnya, bukan notifikasi atau tugas terjadwal. Tidak ditunggu supaya prompt tidak tertahan.
     const diketik = !e.isMeta && (e.origin.kind === 'composer' || e.origin.kind === 'bridge')
+    if (diketik) places?.used(kini)
     if (diketik) void hadir($, kini).catch(() => {})
     const polos = diketik && !e.command && !e.attachments
-    const ke = polos ? suruhan(samakan(e.text, efektif(buddy).nama)) : null
-    if (ke) {
-      void pindah($, ke, jauhTerminal).catch(() => {})
+    const to = polos ? placeWish(samakan(e.text, efektif(buddy).nama), (await read($, ngobrolTerus)) || (detak !== null && !claudeBertanya)) : null
+    if (to) {
       void kosongkan($, e.text).catch(() => {})
-      return { drop: TEKS[bahasa].nurut }
+      return { drop: await goTo($, to) }
     }
-    const tingkahnya = polos ? peragaan(samakan(e.text, efektif(buddy).nama)) : null
-    if (tingkahnya) {
-      nomorTanya++
-      await tampilkan($)
-      await update($, jawaban, () => null)
-      void peragakan($, tingkahnya).catch(() => {})
+    if (polos && (await ordered($, samakan(e.text, efektif(buddy).nama), true))) {
       void kosongkan($, e.text).catch(() => {})
       return { drop: TEKS[bahasa].nurut }
     }
@@ -1033,6 +1346,7 @@ export const register: Register = on => {
     const jauh = Math.max(0, kolom - LEBAR)
     jauhTerminal = jauh
     kolomTerminal = kolom
+    roomForAll = pilihBentuk(kolom, ruangBaris(e.props.maxRows, e.viewport?.isFullscreen, tetangga)) === 'penuh'
     if (e.props.hasSurvey || (await read($, isHidden))) return next(e)
 
     const m = await read($, mood)
@@ -1048,8 +1362,6 @@ export const register: Register = on => {
     const posisi = adegan.x
     const galak = await read($, marah)
     const drama = galak ? BABAK[galak.babak]!.gambar : null
-    // [frame, berapa tik per frame]
-    const [frames, tempo] = drama === 'tatap' ? [TATAPAN, 1] : drama === 'lirik' ? [LIRIK, 2] : [TERIAK, 1]
     const kilat = await read($, sesaat)
     const kata = adegan.ucapan ?? ucapan
     // Gayanya sama dengan balon sobat: garis tegak di kiri, teks miring.
@@ -1058,7 +1370,7 @@ export const register: Register = on => {
     // Selagi memperagakan sesuatu, celetukan biasa disembunyikan supaya gerak dan kalimatnya tidak bertabrakan.
     const bicaranya = balasan ? balasan.kata : galak ? galak.kata : k.tampil === 0 || kilat ? '' : gaya === 'tidur' && !k.kesal ? DENGKUR : kata
     const mentah = layar ? (langkahnya!.pamit ? layar.kata! : '') : bicaranya
-    const ucap = omongan(isiLabel(sapaDia(namai(terjemah(mentah, bahasa), efektif(buddy).nama), pemilik.panggil), mentah.includes('{l}') ? acaraHariIni(tanggal, await $.clock.now()) : null))
+    const ucap = omongan(isiLabel(sapaDia(namai(withoutAway(terjemah(mentah, bahasa), atHand, bahasa), efektif(buddy).nama), pemilik.panggil), mentah.includes('{l}') ? acaraHariIni(tanggal, await $.clock.now()) : null))
     // Bar-nya cuma tampil waktu tidur (atau diminta); selain itu muncul kalau pointer di atas dia.
     const lelap = !layar && gaya === 'tidur' && !k.kesal
     const tampilBar = !layar && (lelap || t < intipEnergi)
@@ -1071,12 +1383,18 @@ export const register: Register = on => {
       bingkai = tata.bentuk === 'kepala' ? gambarKepala(raut, t) : [gambarMuka(raut, t)]
     } else if (layar) {
       ;({ peran, gambar: bingkai } = pentas(peran, langkahnya!.pamit ? sesuaiTempat(pilihLakon({ gaya: 'duduk', mood: 'santai', kata: mentah }), posisi, jauh) : langkah(layar), adegan.kiri, t))
-    } else if (drama || (gaya === 'gelinding' && !kilat)) {
-      peran = null
-      bingkai = drama ? frames[Math.floor(t / tempo) % frames.length]! : bingkaiGelinding(t, posisi, jauh, k.arah, k.jedot && (k.arah === 1 ? posisi < jauh : posisi > 0) ? Math.min(12, k.jedot) : k.jedot, DASAR)
+      const carried = items?.carrying()
+      if (carried) bingkai = withItem(bingkai, carried, keKiri(layar))
     } else {
-      const lakon = pilihLakon({ gaya, mood: m, kata: mentah, kesal: !!k.kesal, selimut: !!k.selimut, bengong: !!k.bengong, menjawab: !!balasan, kilat: kilat && adaLakon(kilat.gerak) ? kilat.gerak : undefined, pose: k.pose && adaLakon(k.pose) ? k.pose : undefined })
-      ;({ peran, gambar: bingkai } = pentas(peran, sesuaiTempat(lakon, posisi, jauh), adegan.kiri, t, kemudi?.lewat(await $.clock.now()) ?? 0))
+      // Everything goes through the stage, scolding and rolling included, so there is always an in-between.
+      const jedot = k.jedot && (k.arah === 1 ? posisi < jauh : posisi > 0) ? Math.min(DIZZY, k.jedot) : k.jedot
+      const roll = !drama && !kilat && gaya === 'gelinding' && !(jedot && jedot <= DIZZY)
+      const lakon = drama ? SCOLDING[drama] : gaya === 'gelinding' && !kilat && !roll ? 'puyeng' : pilihLakon({ gaya, mood: m, kata: mentah, kesal: !!k.kesal, selimut: !!k.selimut, bengong: !!k.bengong, menjawab: !!balasan, kilat: kilat && adaLakon(kilat.gerak) ? kilat.gerak : undefined, pose: k.pose && adaLakon(k.pose) ? k.pose : undefined })
+      const live = roll ? { gambar: bingkaiGelinding(t, posisi, jauh, k.arah, jedot, DASAR), at: ballCentre(posisi, jauh) } : undefined
+      const kini = kemudi ? await $.clock.now() : null
+      const jam = kini === null ? undefined : new Date(kini).getHours()
+      const wants = needsFor(lakon)
+      ;({ peran, gambar: bingkai } = pentas(peran, sesuaiTempat(wants && !atHand(wants) ? 'siul' : lakon, posisi, jauh, jam), adegan.kiri, t, kini === null ? 0 : (kemudi?.lewat(kini) ?? 0), live))
     }
     // Bagian yang di luar tepi layar dipotong.
     const terlihat = potong(bingkai, tata.x, kolom)
@@ -1095,11 +1413,15 @@ export const register: Register = on => {
       </Box>
     )
 
+    const full = shared && tata.bentuk === 'penuh' ? levels(shared.needs, t * 100) : null
+    const need = (name: string, level: number) => <Text key={name} color={level < 35 ? '#f7768e' : '#565f89'}> {name} {Math.round(level)}</Text>
     const barisEnergi = (
       <Box flexDirection="row">
         <Text color={bar.warna}>⚡{bar.isi}</Text>
         <Text color="#565f89">{bar.kosong}</Text>
         <Text color={bar.warna}> {bar.persen}</Text>
+        {full && need(bahasa === 'en' ? 'food' : 'makan', full.food)}
+        {full && need(bahasa === 'en' ? 'water' : 'minum', full.water)}
       </Box>
     )
 

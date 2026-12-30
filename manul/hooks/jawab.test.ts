@@ -79,8 +79,9 @@ test('diusir ke sobat harus pakai nama, boleh di tengah', () => {
   for (const t of ['udah sono main sama sobat', 'udah sono ke sobat gua mau kerja', 'tambahin pas gua usir lex ke sobat', 'sobat nya ga muncul', 'udah sono', 'pergi ke halaman sobat itu gimana?', 'lex sono lu']) expect(suruhan(t)).toBe(t === 'lex sono lu' ? 'sono' : null)
 })
 
-test('disuruh rebahan pakai namanya', () => {
-  for (const t of ['lex rebahan', 'lex coba rebahan', 'rebahan gih lex', 'alex tidur dulu']) expect(suruhan(t)).toBe('rebah')
+test('lying about is awake, sleeping is sleeping; his name is needed', () => {
+  for (const t of ['lex rebahan', 'lex coba rebahan', 'rebahan gih lex', 'lex selonjoran', 'selonjoran dong lex', 'lex tiduran', 'lex santai', 'lex santai dulu', 'lex rebahan santai', 'lex rebahan di sofa', 'lex lie down', 'lex lie down on the couch', 'lounge lex', 'alex relax', 'chill out lex', 'lex take a rest']) expect([t, suruhan(t)]).toEqual([t, 'santai'])
+  for (const t of ['alex tidur dulu', 'lex tidur', 'lex bobo gih']) expect([t, suruhan(t)]).toEqual([t, 'rebah'])
   for (const t of ['coba rebahan', 'lex udah tidur belum', 'lex rebahan itu apa?']) expect(suruhan(t)).toBe(null)
 })
 
@@ -94,7 +95,7 @@ test('suruhan bahasa Inggris, namanya wajib', () => {
   for (const t of ['come here lex', 'lex, come here!', 'lex over here', 'over here alex', 'come over here please lex', 'lex get closer']) expect(suruhan(t)).toBe('sini')
   for (const t of ['go away lex', 'lex move', 'shoo alex', "lex you're in the way", 'lex you\u2019re in my way', 'move over lex', "go away lex you're in the way", "go away lex, i'm working", 'lex leave me alone']) expect(suruhan(t)).toBe('sono')
   for (const t of ['go play with pal lex', 'lex go play with pal', 'go lex, play with your pal', 'go play with pal lex, i need to work', 'lex go to pal']) expect(suruhan(t)).toBe('sobat')
-  for (const t of ['lex lie down', 'take a nap lex', 'alex go to sleep', 'lex, take a nap please']) expect(suruhan(t)).toBe('rebah')
+  for (const t of ['take a nap lex', 'alex go to bed', 'alex go to sleep', 'lex, take a nap please']) expect(suruhan(t)).toBe('rebah')
   for (const t of ['come here', 'over here', 'go away', 'move', "you're in the way", 'go play with pal', 'take a nap']) expect(suruhan(t)).toBe(null)
 })
 
@@ -127,4 +128,13 @@ test('perintah model ikut bahasa', () => {
   expect(en.includes('default language is English') && en.includes('"boss"')).toBe(true)
   expect(en.includes('always address the owner as "bos"')).toBe(false)
   expect(perintah(false, 0, 'biasa').includes('always address the owner as "bos"')).toBe(true)
+})
+
+test('the character prompt has the bite and its limits, in every mode', () => {
+  for (const dumb of [true, false]) for (const long of [true, false]) for (const lang of ['id', 'en'] as const) {
+    const p = perintah(dumb, 0, 'biasa', lang, long)
+    for (const part of ["devil's advocate", 'hugely vain', 'gossip', 'ENTP', 'Aries', 'never cruel', 'take their side first', 'never badmouth a real named person']) expect([part, p.includes(part)]).toEqual([part, true])
+    // The serious-talk rule has the last word.
+    expect(p.lastIndexOf('drop the act') > p.lastIndexOf('Aries')).toBe(true)
+  }
 })

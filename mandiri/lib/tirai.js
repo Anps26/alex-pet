@@ -1,10 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.langkah = exports.keKiri = exports.paskan = exports.LAMA_PAMIT = exports.PALING_LAMA = void 0;
+exports.langkah = exports.keKiri = exports.paskan = exports.dashFrame = exports.deepen = exports.LAMA_PAMIT = exports.PALING_LAMA = void 0;
 exports.masuk = masuk;
 exports.keluar = keluar;
 exports.letak = letak;
 exports.potong = potong;
+// Masuk dan keluar layar: dia berjalan menembus tepi, dan bagian yang di luar layar dipotong. Hanya gambar di sesi ini; jadwalnya tidak ikut berubah.
+const dash_1 = require("./dash");
 exports.PALING_LAMA = 28; // tik: 2,8 detik; layar lebar ditempuh lebih cepat, bukan lebih lama
 const LAJU = 1.6; // kolom per tik
 const JEDA_BALIK = 3;
@@ -24,17 +26,23 @@ function keluar(dari, lebar, kolom, kini, kata) {
     const ke = luar(sisi, lebar, kolom);
     return { arah: 'keluar', sisi, dari, ke, mulai: kini, jeda: kata ? exports.LAMA_PAMIT : JEDA_BALIK, tik: lamanya(Math.abs(ke - dari)), ...(kata ? { kata } : {}) };
 }
-// Lebar layarnya berubah di tengah jalan: tepi yang dituju ikut tepi yang sekarang.
-const paskan = (t, lebar, kolom) => ({ ...t, ke: t.arah === 'keluar' ? luar(t.sisi, lebar, kolom) : Math.min(t.ke, Math.max(0, kolom - lebar)) });
+// The same arrival or exit through the distance: he stays in his column and gets bigger or smaller.
+const deepen = (t) => ({ ...t, deep: true, jeda: t.kata ? t.jeda : 0, tik: t.arah === 'masuk' ? dash_1.DASH_TICKS - dash_1.BACK_FROM : dash_1.GONE_FROM + 4 });
+exports.deepen = deepen;
+// The frame of the dash an arrival has reached.
+const dashFrame = (t, kini) => Math.min(dash_1.DASH_TICKS - 1, dash_1.BACK_FROM + Math.max(0, Math.floor((kini - t.mulai) / 100)));
+exports.dashFrame = dashFrame;
+// Lebar layarnya berubah di tengah jalan: tepi yang dituju ikut tepi yang sekarang. `roomy` = he fits in full; without that room there is no distance either.
+const paskan = (t, lebar, kolom, roomy = true) => ({ ...t, deep: !!t.deep && roomy, ke: t.arah === 'keluar' ? luar(t.sisi, lebar, kolom) : Math.min(t.ke, Math.max(0, kolom - lebar)) });
 exports.paskan = paskan;
 function letak(t, kini) {
     const n = Math.max(0, (kini - t.mulai) / 100);
     const maju = Math.min(1, Math.max(0, n - t.jeda) / t.tik);
-    return { x: Math.round(t.dari + (t.ke - t.dari) * maju), pamit: !!t.kata && n < t.jeda - 2, selesai: n >= t.jeda + t.tik };
+    return { x: t.deep ? (t.arah === 'masuk' ? t.ke : t.dari) : Math.round(t.dari + (t.ke - t.dari) * maju), pamit: !!t.kata && n < t.jeda - 2, selesai: n >= t.jeda + t.tik };
 }
-const keKiri = (t) => t.ke < t.dari;
+const keKiri = (t) => !t.deep && t.ke < t.dari;
 exports.keKiri = keKiri;
-const langkah = (t) => (Math.abs(t.ke - t.dari) / t.tik > 3 ? 'lari' : 'lariKecil');
+const langkah = (t) => (t.deep ? 'dash' : Math.abs(t.ke - t.dari) / t.tik > 3 ? 'lari' : 'lariKecil');
 exports.langkah = langkah;
 // Bagian gambar yang ada di dalam layar. Tidak dilipat dan tidak dipepet; yang di luar tepi memang tidak kelihatan.
 function potong(gambar, x, kolom) {

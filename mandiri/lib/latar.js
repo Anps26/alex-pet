@@ -1,10 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.adaLangit = exports.malamkah = exports.NAMA_LATAR = exports.LATAR_SAH = void 0;
+exports.FADE = exports.adaLangit = exports.deskFrom = exports.malamkah = exports.NAMA_LATAR = exports.LATAR_SAH = void 0;
 exports.latarOtomatis = latarOtomatis;
 exports.kolomMeja = kolomMeja;
 exports.gambarLatar = gambarLatar;
 exports.taruhDia = taruhDia;
+exports.pudar = pudar;
 exports.LATAR_SAH = ['kamar', 'taman', 'kerja', 'atap', 'auto', 'polos'];
 exports.NAMA_LATAR = {
     kamar: { id: 'kamar', en: 'bedroom' }, taman: { id: 'taman', en: 'garden' }, kerja: { id: 'meja kerja', en: 'desk' }, atap: { id: 'atap', en: 'rooftop' },
@@ -487,6 +488,9 @@ function kolomMeja(lebar, tinggi) {
     const s = (n) => Math.max(1, Math.round(n * skala({ k: { lebar, tinggi } }, 84, 44, 0.52)));
     return batas(lebar - s(44) + s(8) + (s(21) >> 1) - 15, 0, Math.max(0, lebar - 40));
 }
+// The column where the desk begins: his own bed and sofa stay left of it.
+const deskFrom = (lebar, tinggi) => lebar - Math.round(44 * skala({ k: { lebar, tinggi } }, 84, 44, 0.52));
+exports.deskFrom = deskFrom;
 function kerja(g, m) {
     const { lebar: l, tinggi: t } = g.k;
     const k = skala(g, 84, 44, 0.52);
@@ -792,7 +796,7 @@ function taman(g, m) {
             }
     };
 }
-function atap(g, m) {
+function atap(g, m, own = false) {
     const { lebar: l, tinggi: t } = g.k;
     const k = skala(g, 90, 44);
     const s = (n) => Math.max(1, Math.round(n * k));
@@ -908,17 +912,17 @@ function atap(g, m) {
             g.kotak(x + s(1) + j * 2, y - 1 - j, s(13) - j * 4, 1, c('#6bb4d8', '#4d7195'));
     }
     jejer(s(20), l - s(3), s(6), [
-        [s(32), x => {
-                const y = alas - s(17);
-                for (const a of [0, 31])
-                    g.kotak(x + s(a), y - s(1), s(1), s(18), besi);
-                for (let i = 0; i < s(31); i++)
-                    g.titik(x + i, y + Math.sin((i / s(31)) * 3.14) * s(1.4), c('#f2f2f2', '#6d7090'));
-                for (const [a, w, h, d, n] of [[3, 6, 8, '#ff7a7a', '#a35a68'], [11, 7, 6, '#ffffff', '#a8a4c0'], [20, 4, 9, '#ffd25e', '#a08a58'], [25, 5, 7, '#58b0e0', '#4f7aa0']]) {
-                    g.kotak(x + s(a), y + s(1), s(w), s(h), c(d, n));
-                    g.kotak(x + s(a), y + s(1), s(1), s(h), campur(c(d, n), 0, 0.12));
-                }
-            }],
+        ...(own ? [] : [[s(32), x => {
+                    const y = alas - s(17);
+                    for (const a of [0, 31])
+                        g.kotak(x + s(a), y - s(1), s(1), s(18), besi);
+                    for (let i = 0; i < s(31); i++)
+                        g.titik(x + i, y + Math.sin((i / s(31)) * 3.14) * s(1.4), c('#f2f2f2', '#6d7090'));
+                    for (const [a, w, h, d, n] of [[3, 6, 8, '#ff7a7a', '#a35a68'], [11, 7, 6, '#ffffff', '#a8a4c0'], [20, 4, 9, '#ffd25e', '#a08a58'], [25, 5, 7, '#58b0e0', '#4f7aa0']]) {
+                        g.kotak(x + s(a), y + s(1), s(w), s(h), c(d, n));
+                        g.kotak(x + s(a), y + s(1), s(1), s(h), campur(c(d, n), 0, 0.12));
+                    }
+                }]]),
         [s(18), x => {
                 g.kotak(x, alas - s(9), s(18), s(9), c('#dfe3e6', '#555a78'));
                 g.kotak(x, alas - s(9), s(18), s(1), c('#f5f7f8', '#6b7090'));
@@ -927,15 +931,15 @@ function atap(g, m) {
                 for (const a of [6.5, 4.5, 2.5])
                     g.kotak(x + s(11), alas - s(a), s(5), s(0.6), c('#9aa3ab', '#3a3e5a'));
             }],
-        [s(12), x => {
-                g.kotak(x + s(6), alas - s(13), s(1), s(13), besi);
-                g.kotak(x + s(3), alas - s(1), s(7), s(1), besi);
-                for (let j = 0; j < s(8); j++) {
-                    const w = Math.sin((j / s(8)) * 3.14) * s(3);
-                    g.kotak(x + s(5) - w * 0.6, alas - s(17) + j, w + 1, 1, c('#f1f3f4', '#8388a6'));
-                }
-                g.garis(x + s(5), alas - s(13), x + s(1), alas - s(15), besi);
-            }],
+        ...(own ? [] : [[s(12), x => {
+                    g.kotak(x + s(6), alas - s(13), s(1), s(13), besi);
+                    g.kotak(x + s(3), alas - s(1), s(7), s(1), besi);
+                    for (let j = 0; j < s(8); j++) {
+                        const w = Math.sin((j / s(8)) * 3.14) * s(3);
+                        g.kotak(x + s(5) - w * 0.6, alas - s(17) + j, w + 1, 1, c('#f1f3f4', '#8388a6'));
+                    }
+                    g.garis(x + s(5), alas - s(13), x + s(1), alas - s(15), besi);
+                }]]),
         [s(20), x => { tanaman(g, x + s(4), alas + s(1), k * 0.85, m, 0); tanaman(g, x + s(14), alas + s(1), k * 0.8, m, 1); }],
         [s(24), x => {
                 const y = alas - s(20);
@@ -1114,13 +1118,13 @@ function gambarLatar(tempat, malam, lebar, tinggi, t, o = {}) {
     const f = Math.floor(t / TEMPO);
     const cepat = Math.floor(t / TEMPO_CEPAT);
     const terbuka = tempat === 'taman' || tempat === 'atap';
-    const dasar = `${tempat} ${malam} ${lebar} ${tinggi} ${!!o.cuaca} ${o.tahun} ${o.ultah}`;
+    const dasar = `${tempat} ${malam} ${lebar} ${tinggi} ${!!o.cuaca} ${o.tahun} ${o.ultah} ${!!o.own}`;
     const kunci = `${dasar} ${o.cuaca} ${o.api} ${o.cuaca || o.api ? cepat : f}`;
     if (akhir?.kunci === kunci)
         return akhir.k;
     if (diam?.kunci !== dasar) {
         const g = new Kuas(lebar, tinggi, undefined, o.cuaca ? W(malam ? '#1d2338' : '#8794a3') : null);
-        const gerak = GAMBAR[tempat](g, malam);
+        const gerak = GAMBAR[tempat](g, malam, o.own);
         if (o.cuaca && terbuka)
             for (let p = 0; p < g.k.px.length; p++)
                 if (g.depan[p])
@@ -1154,7 +1158,7 @@ const adaLangit = () => !!diam && (/^(?:taman|atap)/.test(diam.kunci) || diam.g.
 exports.adaLangit = adaLangit;
 // Dia ditaruh di atas latarnya, dengan garis tepi terang supaya tidak pernah menyatu.
 const TEPI = { siang: W('#fffaf0'), malam: W('#aab4d4') };
-function taruhDia(latar, dia, x, y, warna, malam) {
+function taruhDia(latar, dia, x, y, warna, malam, tepi = true) {
     const { lebar, tinggi } = latar;
     const px = latar.px.slice();
     const isi = (i, j) => { const h = dia[j]?.[i]; return h !== undefined && warna[h] !== undefined; };
@@ -1165,8 +1169,24 @@ function taruhDia(latar, dia, x, y, warna, malam) {
                 continue;
             if (isi(i, j))
                 px[b * lebar + a] = W(warna[dia[j][i]]);
-            else if (isi(i - 1, j) || isi(i + 1, j) || isi(i, j - 1) || isi(i, j + 1))
+            else if (tepi && (isi(i - 1, j) || isi(i + 1, j) || isi(i, j - 1) || isi(i, j + 1)))
                 px[b * lebar + a] = malam ? TEPI.malam : TEPI.siang;
         }
     return { lebar, tinggi, px };
+}
+// Another place, or day into night: the picture fades over instead of flipping.
+exports.FADE = 8; // ticks
+let shown = null;
+function pudar(k, key, t) {
+    if (shown && shown.key !== key && shown.k.px.length === k.px.length && shown.k.lebar === k.lebar)
+        shown = { key, k, from: shown.k, since: t };
+    else
+        shown = { key, k, from: shown?.key === key && shown.k.px.length === k.px.length ? shown.from : null, since: shown?.since ?? t };
+    const u = (t - shown.since + 1) / exports.FADE;
+    const { from } = shown;
+    if (!from || u >= 1 || u < 0) {
+        shown.from = null;
+        return k;
+    }
+    return { ...k, px: k.px.map((c, i) => { const a = from.px[i]; return a === c ? c : a < 0 || c < 0 ? ((i * 7919) % 97) / 97 < u ? c : a : campur(a, c, u); }) }; // -1 = the colour of the terminal: that one can only be dotted in
 }

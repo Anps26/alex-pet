@@ -5,21 +5,14 @@ exports.pilihMomen = pilihMomen;
 exports.pilihCerita = pilihCerita;
 const tempat_1 = require("./tempat");
 const ucapan_1 = require("./ucapan");
-const MOMEN_UMUM = ['celingukan', 'garuk', 'napas', 'ngelamun', 'nengok', 'kedip', 'kedipPelan', 'kumis', 'dagu', 'kupingNaik', 'senyum', 'geserDuduk', 'denger', 'usapMuka'];
-const MOMEN_WAKTU = {
-    subuh: ['merinding', 'kucekMata', 'meremMelek', 'liatJendela', 'roti'],
-    pagi: ['pemanasan', 'jemur', 'liatBurung', 'kucekMata', 'liatJendela'],
-    siang: ['kipas', 'lapJidat', 'gepeng', 'meremMelek', 'liatBurung'],
-    sore: ['liatLangit', 'siul', 'pamerEkor', 'selonjor', 'liatBurung'],
-    malam: ['liatBulan', 'mataNyala', 'mataBulet', 'roti', 'selonjor'],
-    tengahMalam: ['liatBulan', 'mataNyala', 'meremMelek', 'denger', 'liatJam'],
-};
+const schedule_1 = require("./schedule");
+const MOMEN_UMUM = ['celingukan', 'garuk', 'napas', 'ngelamun', 'nengok', 'kedip', 'kedipPelan', 'kumis', 'dagu', 'kupingNaik', 'senyum', 'geserDuduk', 'denger', 'usapMuka', 'sneeze'];
 const MOMEN_HATI = {
     biasa: [],
-    males: ['gepeng', 'selonjor', 'nyender', 'napas', 'merem', 'dagu'],
-    caper: ['pose', 'lambai', 'ketokLayar', 'nempel', 'dudukManis'],
-    ceria: ['siul', 'senyum', 'nyengir', 'pamerEkor', 'pose'],
-    jutek: ['sinis', 'dengus', 'buangMuka', 'nyipit', 'lirik'],
+    males: ['gepeng', 'selonjor', 'nyender', 'napas', 'merem', 'dagu', 'melt', 'readBook'],
+    caper: ['pose', 'lambai', 'ketokLayar', 'nempel', 'dudukManis', 'mirror', 'crown', 'faint'],
+    ceria: ['siul', 'senyum', 'nyengir', 'pamerEkor', 'pose', 'guitar'],
+    jutek: ['sinis', 'dengus', 'buangMuka', 'nyipit', 'lirik', 'eyeRoll', 'slowClap'],
 };
 const MOMEN_KHUSUS = {
     senin: ['gepeng', 'nyender', 'meremMelek', 'napas'],
@@ -44,7 +37,7 @@ const CAPEK = ['meremMelek', 'napas', 'kucekMata'];
 // Satu momen yang belum lama ini dipakai. Lamanya dari tabel di durasi.ts.
 function pilihMomen(d, lalu, acak) {
     const grup = [
-        { bobot: 40, isi: MOMEN_WAKTU[d.bagian] },
+        { bobot: 40, isi: schedule_1.SLOTS[d.bagian].moments },
         { bobot: 45, isi: d.waktu ? (d.ditemani ? MOMEN_DITEMANI : MOMEN_IRAMA)[d.waktu] : [] },
         { bobot: 30, isi: MOMEN_HATI[d.hati ?? 'biasa'] },
         { bobot: 30, isi: MOMEN_UMUM },
@@ -54,7 +47,7 @@ function pilihMomen(d, lalu, acak) {
         { bobot: 15, isi: d.lapar > 45 ? LAPAR : [] },
         { bobot: 20, isi: d.energi < 40 ? CAPEK : [] },
     ];
-    return timbang(grup.map(g => ({ bobot: g.bobot, isi: g.isi.filter(n => !lalu.includes(n) && (0, tempat_1.cocok)(n, d.di)) })), acak);
+    return timbang(grup.map(g => ({ bobot: g.bobot, isi: g.isi.filter(n => !lalu.includes(n) && !d.away?.includes(n) && (0, tempat_1.cocok)(n, d.di) && (0, schedule_1.fits)(n, d.bagian)) })), acak);
 }
 function timbang(semua, acak) {
     const grup = semua.filter(g => g.isi.length);
@@ -80,6 +73,13 @@ exports.CERITA = {
     silat: { bobot: 2, energi: 50, babak: [{ pose: 'pemanasan' }, { pose: 'kudaKuda' }, { pose: 'gedebuk', kata: ucapan_1.CERITA_KATA.silat }, { pose: 'usapBenjol' }] },
     bulan: { bobot: 3, waktu: ['malam', 'tengahMalam'], babak: [{ pose: 'liatBulan' }, { pose: 'ngelamun' }, { pose: 'napas' }, { pose: 'senyum' }] },
     ngantuk: { bobot: 2, waktu: ['malam', 'tengahMalam', 'subuh'], babak: [{ pose: 'nguap' }, { pose: 'meremMelek' }, { pose: 'kucekMata' }, { pose: 'roti' }] },
+    // The genius slips out, and is wiped away before anyone can ask.
+    genius: { bobot: 2, waktu: ['malam', 'tengahMalam'], babak: [{ pose: 'dagu' }, { pose: 'formula' }, { pose: 'celingukan' }, { pose: 'chess', kata: ucapan_1.CERITA_KATA.genius }] },
+    // Looks in the mirror, crowns himself, and faints from his own beauty.
+    diva: { bobot: 2, babak: [{ pose: 'mirror' }, { pose: 'crown' }, { pose: 'faint', kata: ucapan_1.CERITA_KATA.diva }] },
+    dinner: { bobot: 2, kenyang: 15, waktu: ['malam'], babak: [{ pose: 'cook' }, { pose: 'kunyah' }, { pose: 'hiccup' }] },
+    bedtime: { bobot: 2, waktu: ['tengahMalam'], babak: [{ pose: 'brushTeeth' }, { pose: 'phone', kata: ucapan_1.CERITA_KATA.bedtime }, { pose: 'nguap' }, { pose: 'roti' }] },
+    dusk: { bobot: 2, waktu: ['sore'], babak: [{ pose: 'readBook' }, { pose: 'eyeRoll' }, { pose: 'guitar' }] },
     // Dipicu kejadian (lihat kerja.ts dan register.tsx).
     joget: { babak: [{ pose: 'joget' }] },
     kaget: { babak: [{ pose: 'kaget' }] },
@@ -102,7 +102,7 @@ exports.RUTIN = Object.keys(exports.CERITA).filter(n => exports.CERITA[n].bobot)
 function pilihCerita(d, lalu, acak) {
     const boleh = exports.RUTIN.filter(n => {
         const c = exports.CERITA[n];
-        return n !== lalu && c.babak.every(b => (0, tempat_1.cocok)(b.pose, d.di)) && (!c.waktu || c.waktu.includes(d.bagian)) && d.energi >= (c.energi ?? 0) && !(c.energi && (d.hati === 'males' || (d.waktu !== undefined && d.waktu !== 'aktif')));
+        return n !== lalu && c.babak.every(b => !d.away?.includes(b.pose) && (0, tempat_1.cocok)(b.pose, d.di) && (0, schedule_1.fits)(b.pose, d.bagian)) && (!c.waktu || c.waktu.includes(d.bagian)) && d.energi >= (c.energi ?? 0) && !(c.energi && (d.hati === 'males' || (d.waktu !== undefined && d.waktu !== 'aktif')));
     });
     return timbang(boleh.map(n => ({ bobot: exports.CERITA[n].bobot, isi: [n] })), acak);
 }

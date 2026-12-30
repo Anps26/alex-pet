@@ -57,14 +57,21 @@ class Mischief {
   async plan(area, only) {
     const list = await this.look()
     if (!list) return null
-    const inside = p => p.x > area.x + 50 && p.x < area.x + area.width - 50 && p.y > area.y + 50 && p.y < area.y + area.height - 60
+    const cell = this.icons.cell?.() // only where icons sit on a grid (Windows)
+    const inside = cell
+      // Positions are a cell's top left corner, and the first column and row are ordinary places there.
+      ? p => p.x >= 0 && p.x <= area.width - cell.x && p.y >= 0 && p.y <= area.height - cell.y
+      : p => p.x > area.x + 50 && p.x < area.x + area.width - 50 && p.y > area.y + 50 && p.y < area.y + area.height - 60
     const known = new Set(this.notes.moved.map(m => m.name))
     const twice = name => list.filter(i => i.name === name).length > 1
     const free = list.filter(i => inside(i) && !known.has(i.name) && !twice(i.name) && (!only || i.name === only))
     for (let i = 0; i < 12 && free.length; i++) {
       const icon = free[Math.floor(this.random() * free.length)]
       const way = this.random() < 0.5 ? -1 : 1
-      const to = { x: Math.round(icon.x + way * (50 + this.random() * 20)), y: Math.round(icon.y + (this.random() - 0.5) * 16) }
+      // On a grid: the next cell, sideways or up and down.
+      const to = !cell
+        ? { x: Math.round(icon.x + way * (50 + this.random() * 20)), y: Math.round(icon.y + (this.random() - 0.5) * 16) }
+        : this.random() < 0.5 ? { x: icon.x + way * cell.x, y: icon.y } : { x: icon.x, y: icon.y + way * cell.y }
       if (inside(to) && list.every(o => o === icon || Math.hypot(o.x - to.x, o.y - to.y) >= ROOM)) return { name: icon.name, from: { x: icon.x, y: icon.y }, to }
     }
     this.why = `no free icon among ${list.length}, screen ${area.width}x${area.height}`

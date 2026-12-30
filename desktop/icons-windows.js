@@ -5,6 +5,8 @@ const TESTED = false
 
 const HELPER = `
 $ErrorActionPreference = 'Stop'
+# Say why, instead of failing silently.
+trap { Write-Output ('error' + [char]9 + $_.Exception.GetBaseException().Message); exit 0 }
 Add-Type -TypeDefinition @'
 using System; using System.Runtime.InteropServices; using System.Text;
 public static class AlexIcons {
@@ -44,6 +46,7 @@ public static class AlexIcons {
     Console.OutputEncoding = Encoding.UTF8;
     IFolderView view = View(); if (view.GetAutoArrange() == 0) { Console.WriteLine("arranged"); return; }
     Guid id = typeof(IShellFolder).GUID; object raw; view.GetFolder(ref id, out raw); var folder = (IShellFolder)raw; int count; view.ItemCount(2, out count);
+    if (name == null) { POINT cell; view.GetSpacing(out cell); Console.WriteLine("cell\\t" + cell.x + "\\t" + cell.y); }
     for (int i = 0; i < count; i++) {
       IntPtr pidl; view.Item(i, out pidl);
       try {
@@ -62,22 +65,37 @@ function powershell(env = {}) {
   const encoded = Buffer.from(HELPER, 'utf16le').toString('base64')
   return new Promise((done, fail) => execFile('powershell.exe', ['-NoProfile', '-STA', '-EncodedCommand', encoded], { timeout: 60_000, windowsHide: true, env: { ...process.env, ...env } }, (e, out) => (e ? fail(e) : done(String(out)))))
 }
+// Windows keeps icons on a grid: a small nudge snaps back, so he moves one whole cell. `cell` is its size, filled by list().
+function read(out) {
+  const rows = out.split(/\r?\n/).map(l => l.split('\t'))
+  const failed = rows.find(r => r[0] === 'error')
+  if (failed) return { error: failed.slice(1).join(' ') }
+  if (out.trim() === 'arranged') return { blocked: 'arranged' }
+  const size = rows.find(r => r[0] === 'cell')
+  return { cell: size ? { x: Number(size[1]), y: Number(size[2]) } : null, list: rows.filter(r => r.length === 3 && r[0] !== 'cell').map(([x, y, name]) => ({ name, x: Number(x), y: Number(y) })) }
+}
 const windowsIcons = () => (!TESTED ? null : {
+  grid: null,
+  cell() { return this.grid },
   async list() {
-    const out = await powershell()
-    if (out.trim() === 'arranged') return { blocked: 'arranged' }
-    return out.split(/\r?\n/).map(l => l.split('\t')).filter(l => l.length === 3).map(([x, y, name]) => ({ name, x: Number(x), y: Number(y) }))
+    let out
+    try { out = await powershell() } catch (e) { return { error: `powershell ${e.code ?? e.signal ?? 'failed'}` } }
+    const found = read(out)
+    if (!found.list) return found
+    this.grid = found.cell
+    return found.list
   },
   async move(name, x, y) {
     await powershell({ ALEX_ICON: name, ALEX_X: String(Math.round(x)), ALEX_Y: String(Math.round(y)) })
     return true
   },
-  // Each step starts PowerShell again, which is slow; a helper that stays running would be the next thing to make.
+  // Each call starts PowerShell again (seconds), and small steps would snap back to the grid: the icon jumps once, when he lets go.
   async hold(name) {
     const find = async () => (await this.list()).find?.(i => i.name === name)
     const at = await find()
-    return at && { at, to: (x, y) => this.move(name, x, y), letGo: find }
+    let last = null
+    return at && { at, to: async (x, y) => { last = { x, y } }, letGo: async () => { if (last) await this.move(name, last.x, last.y); return find() } }
   },
 })
 
-module.exports = { windowsIcons }
+module.exports = { windowsIcons, read }

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.tanpaPengisi = exports.dikenal = exports.pangkal = exports.dasar = exports.bakuSlang = exports.PENGISI = void 0;
+exports.tanpaPengisi = exports.dikenal = exports.pangkal = exports.dasar = exports.bakuSlang = exports.UMUM = exports.PENGISI = void 0;
 exports.daftarkan = daftarkan;
 exports.jarak = jarak;
 exports.katakan = katakan;
@@ -8,149 +8,12 @@ exports.bacaKunci = bacaKunci;
 exports.nilai = nilai;
 exports.bacaTopik = bacaTopik;
 // Memahami ketikan: singkatan, slang, huruf dipanjangkan, dan salah ketik. Modul murni, tanpa AI.
-// Menambah slang: `baku: varian varian`, satu per baris. Yang di kiri dipakai di semua kata kunci.
-const SLANG = `
-gua: gue gw gwe w aku ak saya sy ane gwa akoh aq
-lu: lo loe elo elu kamu km kau anda kmu lw luh ente
-ga: gak nggak ngga enggak engga tidak tdk gk kagak kaga ndak gx tak nda kgk ngak g
-apa: ap ape apaan apakah apkh
-kenapa: knp knapa napa ngapa mengapa kenape knpa kenapah
-gimana: gmn gmna bagaimana bgmn gimna gmana bagaimanakah gimane pegimana
-siapa: sp spa sapa siapakah sape
-berapa: brp brapa berapakah brpa
-di mana: dimana dmn dmna dimanakah
-ke mana: kemana kmn
-kapan: kpn kapankah
-yang: yg yng
-udah: sudah dah udh sdh uda
-belum: blm belom blom blum
-banget: bgt bngt bngtt bgtt
-aja: saja aj doang
-kalo: kalau klo kl klau
-pengen: pgn pingin ingin kepengen pengin pngn kepingin
-mau: mo mw
-bisa: bs bsa
-tau: tahu
-sama: ama sm
-buat: bwt untuk utk
-dengan: dgn dg
-jangan: jgn jngn
-makasih: mksh makasi mksih makaci maacih trims timakasih mkasih
-terima kasih: terimakasih trimakasih trima
-thanks: thx thanx ty tysm tq thnx tks
-males: malas mls mager
-laper: lapar lpr lapeer
-capek: cape cpk lelah letih capee cpek
-bosan: bosen bsn gabut
-temen: teman tmn kawan tmen
-orang: org orng
-kayak: kyk seperti
-besok: bsk besuk
-kemarin: kmrn kemaren kmaren
-malam: malem mlm mlem
-pagi: pgi
-sore: sre
-makan: mkn maem mam
-minum: mnm
-tidur: tdr bobo bobok turu tdur
-karena: krn krna soalnya
-cuma: cm cuman cmn
-emang: emg memang mmg
-gitu: gt gtu begitu
-gini: gni begini
-sekarang: skrg skrng skg skrang
-lagi: lg lgi sedang
-kerjaan: pekerjaan krjaan
-kerja: krja bekerja
-cewek: cewe cwe
-cowok: cowo cwo
-sayang: syg sayank yank
-cinta: cintaa cnta
-semangat: smangat smngt semngat
-selamat: slmt met slamat
-hai: hay haii hy hei
-halo: hallo helo alo haloo hlo
-stres: stress stresss setres
-sedih: sdih syedih
-nangis: menangis
-bagus: bgs
-ganteng: gntng tampan cakep
-bodoh: bego bloon oon goblok goblog tolol dongo idiot pea
-lucu: lutju lcu
-gemes: gemas gumush gemoy
-hari: hri
-hidup: idup
-jawab: jwb jawabin
-tolong: tlg tlong
-kakak: kaka kk
-baru: br
-terus: trus trs truss
-lama: lm
-ibu: mama mamah emak nyokap bunda mamak umi
-ayah: bapak bokap papa papah abi
-sakit: skit atit
-dokter: dkter
-inget: ingat ingt
-lupain: lupakan lupaen
-cerita: crita critain ceritain
-tanggal: tgl
-bulan: bln
-tahun: thn taun
-minggu: mnggu mgg
-menit: mnt
-kota: kta
-ibu kota: ibukota
-apa kabar: apakabar
-nama: nma nm
-pake: pakai pakek
-bikin: bkin bkn
-selamat pagi: selamatpagi
-bunuh diri: bundir bunuhdiri
-percaya diri: pede
-you: u yu
-your: ur yer
-you are: youre ur3
-are: r
-i am: im iam
-i have: ive
-do not: dont
-can not: cant cannot
-does not: doesnt
-did not: didnt
-is not: isnt aint
-what is: whats wats
-who is: whos
-where is: wheres
-how is: hows
-that is: thats
-it is: its
-going to: gonna
-want to: wanna wana
-got to: gotta gtg
-what are you doing: wyd
-how about you: hbu wbu
-do not know: idk dunno
-please: pls plz plis pliss
-because: cuz bcs bc
-really: rly srsly
-tonight: tonite
-tomorrow: tmr tmrw tomorow
-love: luv lov
-good: gud
-night: nite
-people: ppl
-about: abt
-something: smth
-favorite: favourite fave
-color: colour
-mom: mum mommy mother momma
-dad: daddy father
-wkwk: lol lmao rofl lmfao xixixi ngakak
-`;
+// Slang dan singkatannya ada di chat-vocabulary.ts.
+const chat_vocabulary_1 = require("./chat-vocabulary");
 // Kata tempelan yang tidak mengubah maksud kalimat.
-exports.PENGISI = new Set('bos boss lex alex alexander dong deh sih nih tuh kok lah ya yah eh oi woi woy weh bro sis guys kan mah the a an so well hey um uh just then very too banget aja coba nah dah duh si bang min gan cuy cuk coy bray jir lho loh please maaf'.split(' '));
+exports.PENGISI = new Set('bos boss lex alex alexander dong deh sih nih tuh kok lah ya yah eh oi woi woy weh bro sis guys kan mah the a an so well hey um uh just then very too banget aja coba nah dah duh si bang min gan cuy cuk coy bray jir anjir cok lho loh please maaf'.split(' '));
 // Kata umum yang tidak boleh "diperbaiki" menjadi kata kunci. Kata di semua balasan otomatis ikut dikenal.
-const UMUM = `kuning kunci kurang makin masih malah malang mahal murah mulai musim mudah salah sabar sadar sampe sampai sebab sebelum sesudah selalu selesai semua sendiri sering suatu surat susah tangan tanah teman tempat tinggi tinggal
+exports.UMUM = `kuning kunci kurang makin masih malah malang mahal murah mulai musim mudah salah sabar sadar sampe sampai sebab sebelum sesudah selalu selesai semua sendiri sering suatu surat susah tangan tanah teman tempat tinggi tinggal
 rendah besar kecil panjang pendek berat ringan cepat lambat keras lembut bersih kotor kering basah kosong penuh benar bener betul balik bantu batas bawah bayar belakang belajar belum berani berhasil beri bersama biasa bicara bikin boleh buang
 buka bukan butuh cari cukup dalam dapat datang depan dekat dengar diri dulu dunia erat gagal ganti gerak hadir hampir hanya harap harga harus hati hidup hilang hitam ikut jadi jalan janji jatuh jauh jelas jual juga kabar kalah kamar kanan karya
 kasih kebun kecuali keluar kembali kena kenal kepala ketemu kira kiri kirim lagian lahir lain langsung lanjut lari lebih lemah lengkap lepas lewat lihat luar luas lupa main maju mana marah masuk mati menang mirip muda muka muncul naik nama nanti
@@ -167,17 +30,34 @@ short should show side simple since sing size sleep slow small snow some song so
 there these they thing think this those though thought three through time together told took toward town travel tree true turn under until upon usual voice wait walk want warm watch week weight went were west wheel when where which while
 white whole will wind with woman wonder wood word work world would write wrong year yellow yesterday young bored hugs hungry angry funny sunny honey monkey poetry pottery app apps`;
 const peta = new Map();
-for (const baris of SLANG.trim().split('\n')) {
-    const [baku, varian] = baris.split(': ');
-    for (const v of varian.split(' '))
-        peta.set(v, baku.split(' '));
-}
+const phrases = []; // variants of more than one word
+for (const [standard, variants] of chat_vocabulary_1.SPELLING)
+    for (const v of variants)
+        peta.set(v, standard.split(' '));
+for (const w of chat_vocabulary_1.WORDS)
+    for (const v of w.variants) {
+        if (/[^a-z0-9]/.test(v))
+            phrases.push([new RegExp(`\\b${v}\\b`, 'g'), w.as]);
+        else if (!peta.has(v))
+            peta.set(v, w.as.split(' '));
+    }
+for (const w of chat_vocabulary_1.WORDS)
+    if (w.as !== w.base && !peta.has(w.base) && !w.base.includes(' '))
+        peta.set(w.base, w.as.split(' '));
 // Ganti singkatan saja, tanpa menebak salah ketik.
-const bakuSlang = (k) => peta.get(k)?.join(' ') ?? k;
+const tested = new Map();
+for (const [standard, variants] of chat_vocabulary_1.TESTED_SPELLING)
+    for (const v of variants)
+        tested.set(v, standard);
+for (const w of chat_vocabulary_1.WORDS)
+    for (const v of [...w.variants, ...(w.as !== w.base ? [w.base] : [])])
+        if (!/[^a-z0-9]/.test(v) && !tested.has(v))
+            tested.set(v, w.as);
+const bakuSlang = (k) => tested.get(k) ?? k;
 exports.bakuSlang = bakuSlang;
 // Kata penting yang tidak boleh ditebak jadi kata lain.
-const PENTING = 'salon mango mourning chest choking bleach punch bully bullied pecat dipecat hutang kehilangan perceraian overdose noose wrist wrists slit swallowed pills abused beaten threatened stalker blackmail miscarriage funeral pemakaman keguguran sekarat ditampar dipukul dicekik dicekek diperas diancam selamanya nyawa gantung loncat racun pemutih baygon depresi trauma pregnant apartemen bacon bagel bakar bandeng basil bedak berak besan bidan blender boxer bujang busuk casino copet drunk emping ferry hijab hostel jambu kadas kasbon kecamatan kembung keponakan kerang kolak kolor komedo korset kostan kukus kutang lamar lebam mahar manggis mantel melon merak mules onion panggang pastel pastor pede perawat pertamax pijet pusar rawat salat salep sampo sarung sereh shore sprain strangle stroke suster tahu teased terong tilang tumor widow'.split(' ');
-const kenal = new Set([...PENTING, ...UMUM.split(/\s+/), ...exports.PENGISI, ...peta.keys(), ...[...peta.values()].flat()]);
+const PENTING = 'melting melted salon mango mourning chest choking bleach punch bully bullied pecat dipecat hutang kehilangan perceraian overdose noose wrist wrists slit swallowed pills abused beaten threatened stalker blackmail miscarriage funeral pemakaman keguguran sekarat ditampar dipukul dicekik dicekek diperas diancam selamanya nyawa gantung loncat racun pemutih baygon depresi trauma pregnant apartemen bacon bagel bakar bandeng basil bedak berak besan bidan blender boxer bujang busuk casino copet drunk emping ferry hijab hostel jambu kadas kasbon kecamatan kembung keponakan kerang kolak kolor komedo korset kostan kukus kutang lamar lebam mahar manggis mantel melon merak mules onion panggang pastel pastor pede perawat pertamax pijet pusar rawat salat salep sampo sarung sereh shore sprain strangle stroke suster tahu teased terong tilang tumor widow'.split(' ');
+const kenal = new Set([...chat_vocabulary_1.OWN_WORDS.map(w => w.word), ...PENTING, ...exports.UMUM.split(/\s+/), ...exports.PENGISI, ...peta.keys(), ...[...peta.values()].flat(), ...chat_vocabulary_1.WORDS.flatMap(w => [w.base, w.as].flatMap(x => x.split(' ')))]);
 const sasaran = new Map(); // kata kunci yang boleh jadi hasil perbaikan, dikelompokkan menurut huruf depannya
 const dasar = (t) => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019'`]/g, '');
 exports.dasar = dasar;
@@ -215,6 +95,19 @@ function jarak(a, b, batas) {
     }
     return lalu[b.length];
 }
+// "gamager" = "ga mager", "di-ghosting" = "ghosting": the stem must be a known slang word and the whole must not be a word.
+const STEMS = new Set(chat_vocabulary_1.WORDS.filter(w => w.role !== 'filler' && !w.base.includes(' ')).flatMap(w => [w.base, ...w.variants]));
+const stemOf = (k) => {
+    const m = /^(?:di|nge|ng|ke|se)-?([a-z]{3,}?)(?:-?(?:in|an|nya|ku|mu))?$/.exec(k) ?? /^([a-z]{3,}?)-?(?:in|an|nya|ku|mu)$/.exec(k);
+    return m && STEMS.has(m[1]) ? m[1] : null;
+};
+function affixed(k) {
+    const no = /^(?:ga|gak|ngga|nggak)([a-z]{4,})$/.exec(k)?.[1];
+    if (no && (peta.has(no) || kenal.has(no)))
+        return ['ga', ...(peta.get(no) ?? [no])];
+    const stem = stemOf(k);
+    return stem ? peta.get(stem) ?? [stem] : null;
+}
 function satu(k) {
     if (/^\d/.test(k))
         return [k];
@@ -232,6 +125,11 @@ function satu(k) {
     for (const c of coba)
         if (kenal.has((0, exports.pangkal)(c)))
             return [c];
+    for (const c of coba) {
+        const a = affixed(c);
+        if (a)
+            return a;
+    }
     const inti = coba[2];
     if (inti.length >= 5) {
         const batas = inti.length >= 9 ? 2 : 1;
@@ -249,7 +147,7 @@ function satu(k) {
 }
 // Ketikan menjadi kata-kata baku.
 function katakan(teks) {
-    return (0, exports.dasar)(teks).replace(/\b(?:ur|your) ((?:so |very |such a |a |too )*(?:annoying|cute|fat|lazy|stupid|dumb|smart|funny|ugly|weird|boring|mean|cool|nice|adorable|silly|useless|welcome|right|wrong|amazing|awesome|the best))(?= *(?:$|[!.?,]|lol|lex|alex|boss|bro|haha|tho|man))/g, 'you are $1').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean).slice(0, 60).flatMap(satu);
+    return phrases.reduce((t, [p, as]) => t.replace(p, as), (0, exports.dasar)(teks)).replace(/\b(di|nge|ng|se|ke)-([a-z]{3,})/g, (m, _, stem) => (STEMS.has(stem) ? stem : m)).replace(/\b(?:ur|your) ((?:so |very |such a |a |too )*(?:annoying|cute|fat|lazy|stupid|dumb|smart|funny|ugly|weird|boring|mean|cool|nice|adorable|silly|useless|welcome|right|wrong|amazing|awesome|the best))(?= *(?:$|[!.?,]|lol|lex|alex|boss|bro|haha|tho|man))/g, 'you are $1').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean).slice(0, 60).flatMap(satu);
 }
 const tanpaPengisi = (kata) => {
     const isi = kata.filter(k => !exports.PENGISI.has(k));

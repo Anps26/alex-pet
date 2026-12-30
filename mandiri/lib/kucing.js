@@ -15,6 +15,9 @@ exports.teruskan = teruskan;
 exports.mendekat = mendekat;
 exports.kegiatanTempat = kegiatanTempat;
 exports.jalanSantai = jalanSantai;
+exports.toSpot = toSpot;
+exports.lounge = lounge;
+exports.errand = errand;
 exports.pilih = pilih;
 exports.salam = salam;
 exports.sambut = sambut;
@@ -33,6 +36,10 @@ const cerita_1 = require("./cerita");
 const durasi_1 = require("./durasi");
 Object.defineProperty(exports, "DETIK", { enumerable: true, get: function () { return durasi_1.DETIK; } });
 const aksi_1 = require("./aksi");
+const dash_1 = require("./dash");
+const home_1 = require("./home");
+const pieces_1 = require("./pieces");
+const schedule_1 = require("./schedule");
 const panggung_1 = require("./panggung");
 const tempat_1 = require("./tempat");
 const tanggal_1 = require("./tanggal");
@@ -77,7 +84,7 @@ function mulai(k, aksi, detik, kata) {
     const baru = berkata({ ...k, ...TANPA_CERITA, aksi }, kata);
     const gerakan = baru.sisaPose ?? 0;
     const sisa = aksi === 'duduk' ? Math.max(detik * durasi_1.DETIK, gerakan && gerakan + 3 * durasi_1.DETIK) : detik * durasi_1.DETIK + gerakan;
-    return { ...baru, sisa, spesial: undefined, bengong: undefined, jedot: undefined, target: undefined, rencana: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-ucapan_1.INGAT) };
+    return { ...baru, sisa, spesial: undefined, bengong: undefined, jedot: undefined, target: undefined, rencana: undefined, nanti: undefined, riwayat: [...(k.riwayat ?? []), kata].slice(-ucapan_1.INGAT) };
 }
 // Kegiatan selain duduk dan jalan: lamanya dari tabel di durasi.ts.
 const berkegiatan = (k, aksi, kata, acak) => mulai(k, aksi, (0, durasi_1.lamaKegiatan)(aksi, acak) / durasi_1.DETIK, kata);
@@ -147,7 +154,8 @@ function sampaiTujuan(k, s, acak) {
     const jenis = kesobat ? 'sampaisobat' : diusir ? (acak() < 0.5 ? 'bete' : 'dumel') : acak() < 0.3 ? 'sampaiSini' : 'penasaran';
     // Disuruh main ke buddy padahal tidak ada: main sendiri di sana.
     if (k.tujuan === 'sobat' && s.buddy === false) {
-        const main = acak() < 0.5 ? 'bola' : 'kardus';
+        const mine = ['bola', 'kardus'].filter(n => !s.away?.includes(n));
+        const main = mine[Math.floor(acak() * mine.length)] ?? 'joget';
         return { ...berkegiatan(k, main, (0, ucapan_1.pilihKata)([{ bobot: 1, isi: ucapan_1.TINGKAH[main] }], s.bagian, k.riwayat ?? [], acak), acak), spesial: k.spesial, tujuan: undefined, tengah: undefined, tampil: exports.LAMA_BALON };
     }
     // Disuruh ke sobat: nongkrong di sana 2 menit, biar yang punya bisa kerja.
@@ -155,16 +163,19 @@ function sampaiTujuan(k, s, acak) {
     return diusir ? { ...baru, kesal: hati_1.WATAK[s.hati ?? 'biasa'].bete * durasi_1.DETIK } : baru;
 }
 // "sini lex" jalan ke kiri, "sono lu" dan "sono ke sobat" jalan ke kanan.
-function disuruh(k, ke, s, acak, jauh) {
+function disuruh(k, ke, s, acak, jauh, deep = false) {
     if (ke === 'gelinding')
         return gelinding(k, s, acak, jauh);
-    // Disuruh rebahan: langsung rebah di tempat, semenit.
+    // Told to sleep. Lying about awake is `lounge`.
     if (ke === 'rebah')
         return { ...mulai(k, 'tidur', 60, 'z z Z'), kesal: undefined, tujuan: undefined, tengah: undefined, tampil: undefined, selimut: false, spesial: k.spesial };
     const sudah = ke === 'sini' ? k.x <= 0 : k.x >= jauh;
     const awal = { ...k, tujuan: ke, target: undefined, kesal: undefined, x: Math.min(k.x, jauh) };
     if (sudah)
         return sampaiTujuan(awal, s, acak);
+    // Off into the distance and back out of it at the other place (see `maju`).
+    if (deep && ke !== 'sobat')
+        return { ...mulai(awal, 'duduk', 0, kataSuruhan(k, ke === 'sini' ? 'dashHere' : 'dashAway', s, acak)), spesial: k.spesial, pose: 'dash', sisaPose: dash_1.DASH_TICKS, sisa: dash_1.DASH_TICKS + durasi_1.DETIK, tampil: exports.LAMA_BALON };
     return { ...mulai(awal, 'jalan', 1, kataSuruhan(k, ke, s, acak)), spesial: k.spesial, arah: ke === 'sini' ? -1 : 1, tampil: exports.LAMA_BALON, tengah: Math.round((awal.x + (ke === 'sini' ? 0 : jauh)) / 2) };
 }
 // Kecenderungan per bagian waktu. lapar = ambang mulai makan (makin kecil makin gampang), sisanya peluang.
@@ -201,7 +212,7 @@ function lanjutGelinding(k, s, acak, jauh) {
 function tingkah(k, s, acak, jauh) {
     const ngopi = s.bagian === 'pagi' || s.situasi.includes('begadang');
     const semua = ['bola', 'ngintip', 'kupu', 'kardus', 'joget', 'injak', 'kepentok', 'flip', ...(jauh > 0 ? ['gelinding'] : []), ...(s.hari === 5 ? ['joget', 'joget'] : []), ...(ngopi ? ['kopi', 'kopi'] : [])];
-    const daftar = semua.filter(n => (0, tempat_1.cocok)(n, s.di));
+    const daftar = semua.filter(n => (0, tempat_1.cocok)(n, s.di) && !s.away?.includes(n));
     const t = daftar[Math.min(daftar.length - 1, Math.floor(acak() * daftar.length))];
     if (t === 'gelinding')
         return gelinding(k, s, acak, jauh);
@@ -209,7 +220,7 @@ function tingkah(k, s, acak, jauh) {
 }
 const tertidur = (k, s) => ({ ...k, ...TANPA_CERITA, aksi: 'tidur', sisa: 5 * 60 * durasi_1.DETIK, kata: 'z z Z', spesial: undefined, tampil: undefined, bengong: undefined, selimut: s.bagian === 'tengahMalam' || s.bagian === 'subuh' });
 // ---------- cerita dan momen ----------
-const keadaan = (k, s) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, dekat: s.dekat, di: s.di, energi: k.energi, lapar: k.lapar });
+const keadaan = (k, s) => ({ waktu: s.waktu, ditemani: s.ditemani, bagian: s.bagian, hati: s.hati, khusus: s.khusus, dekat: s.dekat, di: s.di, away: s.away, energi: k.energi, lapar: k.lapar });
 // Benar-benar menganggur: duduk, tidak sedang ngomong, bergerak, atau menunggu diklik.
 // Kejadian otomatis hanya boleh masuk di sini; kegiatan lain, apalagi tidur, tidak pernah dipotong.
 const menganggur = (k) => k.aksi === 'duduk' && k.tampil === 0 && !k.cerita && !k.pose && !k.kesal && !k.tujuan && k.spesial === undefined;
@@ -326,6 +337,77 @@ exports.IRAMA = {
 };
 const iramanya = (s) => exports.IRAMA[s.ditemani && s.waktu !== 'aktif' ? 'ditemani' : s.waktu];
 exports.iramanya = iramanya;
+// ---------- his furniture ----------
+const shownAct = (k) => (0, panggung_1.pilihLakon)({ gaya: k.aksi, mood: 'santai', kata: k.tampil === 0 ? '' : k.kata, pose: k.pose, selimut: !!k.selimut, bengong: !!k.bengong });
+const line = (k, s, isi, acak) => (0, ucapan_1.pilihKata)([{ bobot: 1, isi }], s.bagian, k.riwayat ?? [], acak);
+// Something that needs a piece of furniture: he walks there first and does it there. `next` is what he would have done on the spot.
+function toSpot(k, next, s, acak = Math.random) {
+    if (!s.spots?.length || next === k || next.aksi === 'jalan' || next.spesial !== undefined)
+        return next;
+    if (next.aksi === k.aksi && next.pose === k.pose && next.kata === k.kata && next.cerita?.ke === k.cerita?.ke)
+        return next;
+    const act = shownAct(next);
+    const spot = home_1.LOUNGES.has(act) ? (0, home_1.loungeSpot)(s.spots, s.bagian, next.x, acak) : (0, home_1.spotFor)(act, s.bagian, s.spots) ?? (0, home_1.spotFor)(next.aksi, s.bagian, s.spots);
+    return goTo(k, next, spot, s, acak);
+}
+function goTo(k, next, spot, s, acak) {
+    if (!spot || spot.x === next.x)
+        return next;
+    const kata = next.aksi === 'tidur' && spot.kind === 'nest' ? line(k, s, ucapan_1.PERABOT.toBed, acak) : '';
+    return { ...mulai(k, 'jalan', 1, kata), ...(kata ? {} : { riwayat: k.riwayat, tampil: 0 }), target: spot.x, arah: spot.x > k.x ? 1 : -1, nanti: next };
+}
+// One act at a piece of furniture, for as long as it takes, with a line that goes with it.
+function having(k, act, s, kind, acak, kata = line(k, s, ucapan_1.PERABOT[kind], acak)) {
+    const lama = (0, durasi_1.lamaKegiatan)(act, acak);
+    const said = (0, aksi_1.lakonUntuk)(kata);
+    const baru = mulai(k, 'duduk', 0, said && said !== act ? '' : kata);
+    return { ...baru, ...(baru.kata ? {} : { tampil: 0 }), pose: act, sisaPose: lama, sisa: lama + 3 * durasi_1.DETIK };
+}
+const EATS = [null, 'makan', 'kunyah', 'ngemil', 'ngomong'];
+// At his bowl he says something that goes with a bowl: no fridge, no crackling bags.
+function mealLine(k, s, acak) {
+    const kata = ucap(k, 'makan', s, acak);
+    return EATS.includes((0, aksi_1.lakonUntuk)(kata)) && acak() < 0.6 ? kata : line(k, s, ucapan_1.PERABOT.food, acak);
+}
+// Stretched out and awake, for half a minute or longer, with something to say now and then (see `maju`). Asked for or by himself.
+function lounge(k, s, acak, where, act = 'selonjor', kata) {
+    const next = { ...having(k, act, s, 'couch', acak, kata ?? line(k, s, ucapan_1.PERABOT.lounge, acak)), spesial: k.spesial };
+    return goTo(k, next, (0, home_1.loungeSpot)(s.spots ?? [], s.bagian, k.x, acak, where), s, acak);
+}
+const CHATTY = 1 / 300; // chance per tick that he says something while he lies there
+const hasSpot = (s, kind) => !!s.spots?.some(p => p.kind === kind);
+// Asked or decided elsewhere: `act` with these words, at its place.
+function errand(k, act, kind, s, acak, kata) {
+    return toSpot(k, having(k, act, s, kind, acak, kata), s, acak);
+}
+// Something from the table of this part of the day (USES in schedule.ts).
+function habit(k, s, acak) {
+    const list = schedule_1.USES[s.bagian].flatMap(([kind, weight, acts]) => {
+        if (kind === 'here')
+            return k.energi < 35 ? [] : s.spots.flatMap(p => {
+                const can = (0, pieces_1.isLocal)(p.kind) ? home_1.HERE[p.kind].filter(a => (0, schedule_1.fits)(a, s.bagian) && !s.away?.includes(a) && (0, tempat_1.cocok)(a, s.di)) : [];
+                return can.length ? [{ kind: p.kind, n: 0, can }] : [];
+            }).map((u, _, all) => ({ ...u, n: weight / all.length }));
+        const can = hasSpot(s, kind) || (kind === 'couch' && (hasSpot(s, 'nest') || hasSpot(s, 'beanbag'))) || (kind === 'nest' && hasSpot(s, 'couch')) ? acts.filter(a => (0, schedule_1.fits)(a, s.bagian) && !s.away?.includes(a) && (0, tempat_1.cocok)(a, s.di)) : [];
+        const n = kind === 'food' ? (k.lapar > 25 ? weight * ((0, schedule_1.mealTime)(s.jam) ? 3 : 1) : 0) : (kind === 'toy' || kind === 'ball') && k.energi < 35 ? 0 : weight;
+        return can.length && n ? [{ kind, n, can }] : [];
+    });
+    let r = acak() * list.reduce((n, u) => n + u.n, 0);
+    const u = list.find(x => (r -= x.n) < 0);
+    if (!u)
+        return null;
+    const act = u.can[Math.floor(acak() * u.can.length)];
+    if (s.empty?.includes(u.kind))
+        return having(k, u.kind === 'food' ? 'pourFood' : 'pourWater', s, u.kind, acak, line(k, s, ucapan_1.PERABOT.pour, acak));
+    if (u.kind === 'food')
+        return berkegiatan(k, 'makan', mealLine(k, s, acak), acak);
+    const sofa = u.kind === 'couch' && hasSpot(s, 'beanbag') && (!hasSpot(s, 'couch') || acak() < 0.4) ? 'beanbag' : u.kind === 'couch' && !hasSpot(s, 'couch') ? 'nest' : u.kind === 'nest' && !hasSpot(s, 'nest') ? 'couch' : u.kind;
+    // Lazy anywhere: now and then simply on the floor.
+    if (home_1.LOUNGES.has(act) && !(0, pieces_1.isLocal)(u.kind) && acak() < 0.25)
+        return lounge(k, s, acak, 'floor', act);
+    const baru = goTo(k, having(k, act, s, sofa, acak, acak() < 0.6 ? undefined : ''), s.spots.find(p => p.kind === sofa), s, acak);
+    return u.kind === 'toy' || u.kind === 'ball' || (0, pieces_1.isLocal)(u.kind) ? { ...baru, iseng: batas(baru.iseng - 25) } : baru;
+}
 function pilih(k, s, acak, jauh) {
     const selera = SELERA[s.bagian];
     const irama = (0, exports.iramanya)(s);
@@ -343,8 +425,11 @@ function pilih(k, s, acak, jauh) {
     if (k.aksi !== 'duduk' || k.cerita)
         return { ...k, ...TANPA_CERITA, aksi: 'duduk', sisa: (0, durasi_1.lamaDuduk)(acak(), watak.diam, 25), kata: '', tampil: 0, bengong: undefined };
     // Kebutuhan dulu.
-    if (k.lapar > selera.lapar)
-        return berkegiatan(k, 'makan', kata('makan'), acak);
+    if (k.lapar > selera.lapar) {
+        if (hasSpot(s, 'food') && s.empty?.includes('food'))
+            return having(k, 'pourFood', s, 'food', acak, line(k, s, ucapan_1.PERABOT.pour, acak));
+        return berkegiatan(k, 'makan', hasSpot(s, 'food') ? mealLine(k, s, acak) : kata('makan'), acak);
+    }
     const ngantuk = k.energi < irama.lelah ||
         (k.energi < irama.kantuk && acak() < irama.tidur) ||
         (s.hati === 'males' && s.waktu !== 'aktif' && !s.ditemani && k.energi < 80 && acak() < 0.3);
@@ -355,6 +440,11 @@ function pilih(k, s, acak, jauh) {
         const nama = (0, cerita_1.pilihCerita)(keadaan(k, s), k.ceritaLalu, acak);
         if (nama)
             return bercerita(k, nama);
+    }
+    if (s.spots?.length && acak() < 0.55) {
+        const baru = habit(k, s, acak);
+        if (baru)
+            return baru;
     }
     if (s.di && acak() < PELUANG_TEMPAT)
         return kegiatanTempat(k, s, acak, jauh);
@@ -428,6 +518,15 @@ function maju(lama, s, acak, jauh) {
     if (baru.aksi === 'gelinding')
         return lanjutGelinding(baru, s, acak, jauh);
     if (baru.aksi === 'jalan') {
+        if (baru.nanti && s.spots) { // the furniture may have moved: another room, another window size
+            const act = shownAct(baru.nanti);
+            const spot = s.spots.find(p => p.x === baru.target) ?? (0, home_1.spotFor)(act, s.bagian, s.spots) ?? (0, home_1.spotFor)(baru.nanti.aksi, s.bagian, s.spots);
+            if (!spot)
+                return { ...baru.nanti, x: baru.x };
+            if (spot.x === baru.x)
+                return { ...baru.nanti, x: baru.x, energi: baru.energi, lapar: baru.lapar, iseng: baru.iseng, jedaCerita: baru.jedaCerita ?? 0 };
+            baru = { ...baru, target: spot.x, arah: spot.x > baru.x ? 1 : -1 };
+        }
         const x = Math.max(0, Math.min(jauh, baru.x + baru.arah));
         baru = { ...baru, x };
         const ujung = (0, exports.ujungJalan)(baru, jauh);
@@ -439,6 +538,8 @@ function maju(lama, s, acak, jauh) {
             const kata = kataSuruhan(baru, baru.tujuan === 'sono' ? 'dumel' : baru.tujuan, s, acak);
             return { ...berkata(baru, kata), tampil: exports.LAMA_BALON, tengah: undefined, riwayat: [...(baru.riwayat ?? []), kata].slice(-ucapan_1.INGAT) };
         }
+        if (baru.nanti)
+            return { ...baru.nanti, x, energi: baru.energi, lapar: baru.lapar, iseng: baru.iseng, jedaCerita: baru.jedaCerita ?? 0 };
         if (baru.tujuan)
             return sampaiTujuan(baru, s, acak);
         if (baru.rencana && s.di?.meja !== undefined)
@@ -450,10 +551,23 @@ function maju(lama, s, acak, jauh) {
             return { ...mulai(baru, 'duduk', DUDUK, ''), riwayat: baru.riwayat, tampil: 0 };
         return mulai(baru, 'duduk', DUDUK, ucapsobat(baru, baru.arah === 1 ? 'sampai' : 'nyampe', s, acak));
     }
+    // The dash he was sent on: his column changes while he is out of sight, and he has arrived when it is over.
+    if (lama.pose === 'dash' && baru.tujuan) {
+        if (!baru.pose)
+            return sampaiTujuan(baru, s, acak);
+        return baru.sisaPose <= dash_1.DASH_TICKS - dash_1.GONE_FROM - 4 ? { ...baru, x: baru.tujuan === 'sini' ? 0 : jauh } : baru;
+    }
+    // Poured himself something: now he has it.
+    if (!baru.pose && (lama.pose === 'pourFood' || lama.pose === 'pourWater') && !baru.cerita)
+        return lama.pose === 'pourFood' ? berkegiatan(baru, 'makan', mealLine(baru, s, acak), acak) : having(baru, 'minum', s, 'water', acak);
     baru = { ...baru, sisa: baru.sisa - 1 };
+    if (baru.sisa > 30 && baru.pose && home_1.LOUNGES.has(baru.pose) && baru.aksi === 'duduk' && !baru.tampil && !baru.cerita && s.waktu !== 'lelap' && acak() < CHATTY) {
+        const kata = line(baru, s, ucapan_1.PERABOT.lounge, acak);
+        return { ...baru, kata, tampil: exports.LAMA_CELETUK, riwayat: [...(baru.riwayat ?? []), kata].slice(-ucapan_1.INGAT) };
+    }
     if (baru.sisa > 0)
-        return momen(baru, s, acak);
-    return lanjutCerita(baru, s) ?? pilih(baru, s, acak, jauh);
+        return toSpot(baru, momen(baru, s, acak), s, acak);
+    return toSpot(baru, lanjutCerita(baru, s) ?? pilih(baru, s, acak, jauh), s, acak);
 }
 // ---------- pengingat istirahat ----------
 exports.MENIT_SEBELUM_NGOMEL = 60;

@@ -7,12 +7,12 @@ import { expect, test } from 'claude-code/testing'
 import type { Kondisi } from '../types'
 import { BABAK, LAHIR, SPESIAL, elus, maju, pilih, suasana } from './kucing'
 import type { Bagian } from './ucapan'
-import { ACARA, MASUK, KENAL, PAMIT, CERITA_KATA, HARI_KHUSUS, KERJA, BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, GAGAL, HARIAN, MIKIR, NYAUT, LEBAR_TEKS, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UCAPAN, UMUM, VINYL, VINYL_MALAM, bagian, bungkus } from './ucapan'
+import { NEED_LINES, PLACE_LINES, LOUNGE, ANTIC_LINE, BITE, ACARA, MASUK, KENAL, PAMIT, CERITA_KATA, HARI_KHUSUS, KERJA, BOLA_TERKINI, BOLA_UMUM, GELINDING, BENGONG, GAGAL, HARIAN, MIKIR, NYAUT, LEBAR_TEKS, PER_SITUASI, PER_WAKTU, SAMBUTAN, SURUHAN, TINGKAH, UCAPAN, UMUM, VINYL, VINYL_MALAM, bagian, bungkus } from './ucapan'
 
 const semua = (x: unknown): string[] => (typeof x === 'string' ? [x] : typeof x === 'object' && x !== null ? Object.values(x).flatMap(semua) : [])
 const dadu = (benih = 7) => () => (benih = (benih * 48271) % 2147483647) / 2147483647
 
-const KALIMAT = semua([ACARA, MASUK, KENAL, PAMIT, CERITA_KATA, HARI_KHUSUS, KERJA, KABAR_UPDATE, BOLA_TERKINI, BOLA_UMUM, HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
+const KALIMAT = semua([NEED_LINES, PLACE_LINES, LOUNGE, ANTIC_LINE, BITE, ACARA, MASUK, KENAL, PAMIT, CERITA_KATA, HARI_KHUSUS, KERJA, KABAR_UPDATE, BOLA_TERKINI, BOLA_UMUM, HARIAN, PER_WAKTU, UMUM, VINYL, VINYL_MALAM, PER_SITUASI, SAMBUTAN, SPESIAL.map(s => [s.kata, s.balas]), BABAK.map(b => b.kata), NYAUT, MIKIR, GAGAL, TINGKAH, SURUHAN, BENGONG, GELINDING, UCAP_HATI, UCAPAN, LAHIR.kata])
 
 test('semua kalimat muat di balon dan gayanya sama', () => {
   const kalimat = KALIMAT
@@ -97,4 +97,16 @@ test('pagi lebih sering sarapan, tengah malam jarang guling', () => {
     return Array.from({ length: 1000 }, () => pilih({ ...LAHIR, iseng: 90 }, suasana(jam, 2), acak, 60).aksi).filter(a => a === 'guling').length
   }
   expect(hitung(1) < hitung(16) / 2).toBe(true)
+})
+
+test('his bite comes out in idle talk, never in the comforting lines, and stays within its limits', { timeoutMs: 30_000 }, () => {
+  const bite = semua(BITE)
+  const said = new Set<string>()
+  const acak = dadu(3)
+  for (let i = 0; i < 6000; i++) said.add(pilih({ ...LAHIR, iseng: 0, lapar: 0, energi: 100 }, suasana(14, 3), acak, 0).kata)
+  for (const [kind, lines] of Object.entries(BITE)) expect([kind, lines.some(s => said.has(s))]).toEqual([kind, true])
+  expect(semua([KERJA.temani, UMUM.elus]).filter(s => bite.includes(s))).toEqual([])
+  // Habits and code are fair game; bodies and beliefs are not.
+  const offLimits = /\b(?:gendut|gemuk|kurus|jelek|pendek|botak|agama|kafir|banci|gila|autis|cacat|fat|ugly|skinny|bald|crazy|religion)\b/i
+  expect([...bite, ...bite.map(s => EN[s]!)].filter(s => offLimits.test(s))).toEqual([])
 })

@@ -2,7 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import { DUDUK } from './gambar'
 import { LAKON } from './lakon'
-import { PALING_LAMA, keKiri, keluar, langkah, letak, masuk, paskan, potong } from './tirai'
+import { PALING_LAMA, comeFromAfar, leaveIntoDistance, pickWay, keKiri, keluar, langkah, letak, masuk, paskan, potong } from './tirai'
 import type { Tirai } from './tirai'
 
 const LEBAR = DUDUK[0]!.length
@@ -70,4 +70,13 @@ test('lebar layar berubah di tengah jalan: tetap keluar lewat tepi yang sekarang
     const m = masuk(60, LEBAR, 100, 0, () => 0.9)
     expect([baru, letak(paskan(m, LEBAR, baru), 99_000).x]).toEqual([baru, Math.min(60, Math.max(0, baru - LEBAR))])
   }
+})
+
+test('the distance: same column all the way, holds its last frame, and only where the whole body fits', () => {
+  for (const t of [comeFromAfar(30, 1000), leaveIntoDistance(30, 1000), leaveIntoDistance(30, 1000, '"bye"')]) {
+    expect([t.arah, langkah(t) in LAKON, new Set(urut(t)).size, letak(t, 1000 + (t.jeda + t.tik) * 100).selesai]).toEqual([t.arah, true, 1, true])
+    expect(letak(paskan(t, LEBAR, 60), 1000).x).toBe(20) // the terminal got narrower
+    expect(t.jeda + t.tik >= LAKON[langkah(t)].n).toBe(true)
+  }
+  expect([pickWay(false, 'far', () => 0), pickWay(true, 'far', () => 0.9), pickWay(true, 'side', () => 0), pickWay(true, undefined, () => 0.1), pickWay(true, undefined, () => 0.9)]).toEqual(['side', 'far', 'side', 'far', 'side'])
 })

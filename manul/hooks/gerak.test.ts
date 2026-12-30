@@ -1,13 +1,15 @@
 import { expect, test } from 'claude-code/testing'
 
-import { GERAK, gerak, kibas } from './gerak'
-import { DASAR } from './panggung'
+import { GERAK } from './gerak'
+import { LAKON } from './lakon'
+import { bingkai } from './panggung'
+import { sittingTail } from './rangka'
 import { LAHIR, pilih, suasana } from './kucing'
 
 test('semua animasi ukurannya pas dan warnanya dikenal', () => {
   for (const nama of GERAK)
-    for (let t = 0; t < 120; t += 7) {
-      const b = gerak(nama, t, DASAR)
+    for (let i = 0; i < LAKON[nama].n; i += 3) {
+      const b = bingkai(nama, i, 1, 0, false)
       expect(b.length).toBe(20)
       expect(b.filter(r => r.length !== 40 || !/^[.odglwykpbrmcens]+$/.test(r))).toEqual([])
     }
@@ -25,12 +27,15 @@ test('tingkah iseng muncul sendiri, kopi hanya pagi', () => {
   expect(pilih({ ...LAHIR, aksi: 'nguap' }, suasana(8, 2), () => 0.5, 60).aksi).toBe('ngulet')
 })
 
-test('ekornya ikut bergerak, badannya tidak', () => {
-  const ekor = Array.from({ length: 20 }, (_, y) => (y >= 7 && y <= 13 ? 'g'.repeat(29) + '..ooo......' : 'g'.repeat(29).padEnd(40, '.')))
-  expect(kibas(ekor, 0)).toEqual(ekor)
-  expect([kibas(ekor, 2)[7]!.slice(29), kibas(ekor, -2)[7]!.slice(29)]).toEqual(['....ooo....', 'ooo........'])
-  // Makin dekat pangkal makin sedikit gesernya, dan selisih antarbaris paling banyak satu.
-  const geser = kibas(ekor, 2).slice(7, 14).map(r => r.slice(29).indexOf('o') - 2)
-  expect(geser.every((n, i) => i === 0 || (geser[i - 1]! - n >= 0 && geser[i - 1]! - n <= 1))).toBe(true)
-  expect(kibas(ekor, 2)[8]!.slice(0, 29)).toBe(ekor[8]!.slice(0, 29))
+test('the sitting tail swings in one piece: the base never moves and no row is torn off', () => {
+  const swings = [-2, -1, 0, 1, 2].map(sittingTail)
+  for (const tail of swings) {
+    // Every row of the tail touches the row below it.
+    const rows = tail.map(r => [...r].flatMap((c, x) => (c === '.' ? [] : [x])))
+    const top = rows.findIndex(r => r.length)
+    for (let y = top; y < 18; y++) expect(rows[y]!.some(x => rows[y + 1]!.some(z => Math.abs(z - x) <= 1))).toBe(true)
+    expect(tail.map(r => r.slice(0, 27))).toEqual(swings[2]!.map(r => r.slice(0, 27)))
+  }
+  const tip = (tail: readonly string[]) => tail.find(r => r.includes('k'))!.indexOf('k')
+  expect(tip(swings[4]!) - tip(swings[0]!)).toBeGreaterThan(2)
 })

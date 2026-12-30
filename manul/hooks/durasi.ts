@@ -28,12 +28,13 @@ const JENIS: Partial<Record<NamaLakon, Jenis>> = {
   jilat: 'dandan', usapMuka: 'dandan',
   bola: 'main', tendangBola: 'main', sundulBola: 'main', ekor: 'main', kejarEkor: 'main', kupu: 'main',
   guling: 'guling', breakdance: 'guling', muter: 'guling', gelinding: 'guling',
+  phone: 'rebah', hiccup: 'singkat', eyeRoll: 'singkat', slowClap: 'singkat', umbrella: 'singkat',
   nguap: 'singkat', ngulet: 'singkat', loncat: 'singkat', lompat: 'singkat', cap: 'singkat', lambai: 'singkat', tos: 'singkat', kupingNaik: 'singkat', balikBadan: 'singkat',
 }
 export const jenisDurasi = (nama: NamaLakon): Jenis => JENIS[nama] ?? 'momen'
 
 export const DETIK = 10 // tik
-export const PERALIHAN = 4 // tik: melepas pose sebelumnya lalu membentuk yang baru (lihat TAHAP di panggung.ts)
+export const PERALIHAN = 6 // tik: melepas pose sebelumnya lalu membentuk yang baru (lihat TAHAP di panggung.ts)
 export const satuPutaran = (nama: NamaLakon) => (LAKON[nama] as Lakon).n * (LAKON[nama] as Lakon).tempo
 
 // Lama satu kegiatan dalam tik. Lelucon sekali jadi: satu putaran apa adanya. Tanpa `acak`: yang paling singkat.

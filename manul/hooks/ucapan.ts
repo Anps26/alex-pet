@@ -1,6 +1,7 @@
 // Semua kalimat Wingman. Tambah atau ubah di sini, lalu tulis terjemahannya di en.ts.
 // Gayanya: *aksi* "ucapan", pendek, paling banyak dua baris balon (dijaga oleh ucapan.test.ts).
 import type { Mood } from '../types'
+import type { Antic } from './antics'
 import type { Kedatangan, Situasi } from './kebiasaan'
 
 export const LEBAR_TEKS = 21 // lebar isi balon
@@ -48,7 +49,7 @@ export const HARIAN: readonly Record<'sapa' | 'santai' | 'makan' | 'bersih' | 'g
   },
   {
     sapa: ['*regang* "selasa, gas"', '*pasang kuda-kuda* "selasa!"'],
-    santai: ['"ngawasin lu nih"', '"selasa, mode serius"', '*manggut* "progres oke"'],
+    santai: ['"gua awasin. gua nilai"', '"selasa serius? coba buktiin"', '*manggut* "lumayan, buat lu"'],
     makan: ['*nyam* "bekal enak"', '*nyam* "bekal selasa"'],
     bersih: ['*slurp* "biar fokus"', '*slurp* "kinclong selasa"'],
     guling: ['*wuss* "jurus manul!"', '*gedebuk* "latihan selasa"'],
@@ -99,10 +100,34 @@ const HANYA: Record<string, readonly Bagian[]> = {
   '"elus sampe sore"': ['pagi', 'siang'],
 }
 
+// One line for each of the newer routines; the *action* is what makes him perform it. Same names and lines as the terminal edition.
+export const ANTIC_LINE = {
+  melt: '*meleleh* "gua cair. bukan males"',
+  faint: '*pingsan* "lanjutin tanpa gua"',
+  chess: '*main catur* "skakmat. bosen"',
+  formula: '*nulis rumus* "apa? gua ga nulis apa2"',
+  readBook: '*baca buku* "udah tau endingnya"',
+  phone: '*main hp* "satu video lagi"',
+  fireflies: '*kejar kunang-kunang* "lampu kok terbang"',
+  sneeze: '*bersin* "ada yg ngomongin gua"',
+  hiccup: '*cegukan* "hik. diem lu"',
+  mirror: '*ngaca* "masih yg terganteng"',
+  crown: '*pake mahkota* "sujud secukupnya"',
+  umbrella: '*pake payung* "gua ga larut, cuma ogah"',
+  brushTeeth: '*sikat gigi* "taring itu investasi"',
+  telescope: '*neropong* "itu bintang apa kulkas"',
+  meditate: '*meditasi* "kosongin pikiran. gampang"',
+  iceCream: '*makan es krim* "aw. otak gua beku"',
+  guitar: '*main gitar* "lagu galau buat pika"',
+  slowClap: '*tepuk pelan* "wow. hebat. banget"',
+  eyeRoll: '*muter mata* "iya. terserah lu"',
+  cook: '*masak* "chef bintang tujuh"',
+} as const satisfies Record<Antic, string>
+
 export const PER_WAKTU: Record<Bagian, Record<Topik, Isi>> = {
   subuh: {
     sapa: ['*kucek mata* "subuh, bos"', '*ngulet* "ayam aja belum"', '*bisik* "pagi buta nih"', '*melek sebelah* "udah bangun?"'],
-    santai: ['*merinding* "dingin ya"', '"sepi, enak buat mikir"', '*nengok jendela* "masih gelap"', '"ayam belum kerja, lu udah"', '*meringkuk* "selimut mana"', '*nunggu* "matahari mana"'],
+    santai: ['*merinding* "dingin ya"', '"sepi, enak buat mikir"', '*nengok jendela* "masih gelap"', '"ayam belum kerja, lu udah"', '*meringkuk* "selimut mana"', '*nunggu* "matahari mana"', ANTIC_LINE.meditate],
     makan: ['*nyam* "sarapan curi start"', '*nyam* "pemanasan perut"', '*kunyah pelan* "ssst, subuh"', '*nyam* "pika embun"', '*nyam* "duluan dari ayam"'],
     bersih: ['*slurp* "brr, dingin"', '*slurp* "mandi subuh"', '*slurp* "biar melek"', '*slurp* "siap-siap dulu"'],
     guling: ['*guling* "olahraga subuh"', '*gedebuk* "ups, pada tidur"', '*muter* "ngangetin badan"', '*guling* "senam dulu"'],
@@ -113,9 +138,9 @@ export const PER_WAKTU: Record<Bagian, Record<Topik, Isi>> = {
   },
   pagi: {
     sapa: ['*ngulet* "pagi, bos"', '*melambai* "pagi! gas?"', '*nguap* "pagi.. kopi mana"', '*duduk manis* "siap, pagi"', '*kedip* "cerah nih, bos"'],
-    santai: ['*jemur badan* "anget~"', '"udah sarapan belum?"', '*ngitung burung* "tiga.."', '"kopi dulu, baru ngoding"', '*nengok* "rencana hari ini?"', '"otak masih seger, gas"', '*nyender* "matahari enak"'],
+    santai: ['*jemur badan* "anget~"', '"udah sarapan belum?"', '*ngitung burung* "tiga.."', '"kopi dulu, baru ngoding"', '*nengok* "rencana? palingan wacana"', '"otak masih seger, gas"', '*nyender* "matahari enak"', ANTIC_LINE.mirror, ANTIC_LINE.sneeze],
     makan: ['*nyam* "sarapan dulu"', '*nyam* "lu sarapan juga ya"', '*lahap* "pika pagi, seger"', '*nyam* "modal buat hari ini"', '*kunyah* "bubur pika, diaduk"', '*nyam* "nambah, masih pagi"'],
-    bersih: ['*slurp* "mandi pagi"', '*slurp* "dandan dulu"', '*slurp* "bekas bantal nih"', '*slurp* "biar seger"', '*usap muka* "belek ilang"'],
+    bersih: ['*slurp* "mandi pagi"', '*slurp* "dandan dulu"', '*slurp* "bekas bantal nih"', '*slurp* "biar seger"', '*usap muka* "belek ilang"', ANTIC_LINE.brushTeeth],
     guling: ['*guling* "senam pagi"', '*gedebuk* "pemanasan"', '*muter* "semangat pagi!"', '*guling* "peregangan, bos"', '*gelinding* "kena matahari"'],
     ekor: ['*HAP* "olahraga pagi"', '*muter* "pagi, ekor!"', '*kejar* "kardio dulu"', '"ekor gua udah bangun"'],
     nguap: ['*nguaaap* "pagi, bos"', '*ngulet* "enak tidurnya"', '*hoahm* "udah pagi ya"', '*nguap* "lima menit.. eh"', '*melek* "sarapan mana?"'],
@@ -124,7 +149,7 @@ export const PER_WAKTU: Record<Bagian, Record<Topik, Isi>> = {
   },
   siang: {
     sapa: ['*kipas-kipas* "siang, bos"', '*melek dikit* "udah siang"', '*angkat paw* "siang! makan?"', '*nyender* "halo, siang"'],
-    santai: ['*kipas-kipas* "gerah"', '"makan siang jangan skip"', '*nyari adem* "lantai enak"', '*merem melek* "jam ngantuk"', '"minum air, jangan kopi"', '*ngelamun* "es batu.."', '"AC-nya gedein dong"'],
+    santai: ['*kipas-kipas* "gerah"', '"makan siang jangan skip"', '*nyari adem* "lantai enak"', '*merem melek* "jam ngantuk"', '"minum air, jangan kopi"', '*ngelamun* "es batu.."', '"AC-nya gedein dong"', ANTIC_LINE.iceCream, ANTIC_LINE.melt],
     makan: ['*nyam* "makan siang!"', '*nyam* "lu udah makan?"', '*lahap* "pika bakar siang"', '*nyam* "istirahat makan"', '*nyam* "warteg manul buka"', '*kunyah* "abis ini ngantuk"'],
     bersih: ['*slurp* "lap keringet"', '*slurp* "bulu gua lepek"', '*slurp* "ngadem dulu"', '*slurp* "touch up siang"'],
     guling: ['*guling* "ngusir ngantuk"', '*gelinding* "nyari adem"', '*gedebuk* "lantai adem~"', '*muter* "jadi kipas"'],
@@ -135,7 +160,7 @@ export const PER_WAKTU: Record<Bagian, Record<Topik, Isi>> = {
   },
   sore: {
     sapa: ['*ngulet* "sore, bos"', '*lompat* "sore! main yuk"', '*melambai* "sore, masih kuat?"', '*nyengir* "eh, udah sore"'],
-    santai: ['*liat langit* "jingga~"', '"ngopi sore, yuk"', '*nengok* "progres aman?"', '"commit dulu, udah sore"', '*nunggu* "tukang bakso mana"', '*selonjoran* "adem ya sore"', '"regangin punggung, bos"'],
+    santai: ['*liat langit* "jingga~"', '"ngopi sore, yuk"', '*nengok* "progres? ada?"', '"commit dulu, udah sore"', '*nunggu* "tukang bakso mana"', '*selonjoran* "adem ya sore"', '"regangin punggung, bos"', ANTIC_LINE.guitar, ANTIC_LINE.readBook],
     makan: ['*nyam* "cemilan sore"', '*nyam* "gorengan pika"', '*nyomot* "satu lagi, sore kok"', '*nyam* "bakso pika lewat"', '*nyam* "ganjel sampe malem"'],
     bersih: ['*slurp* "mandi sore"', '*slurp* "biar ganteng sore"', '*slurp* "debu seharian"', '*slurp* "wangi lagi"'],
     guling: ['*guling* "main sore!"', '*wuss* "jamnya lari-lari"', '*gedebuk* "smackdown sore"', '*gelinding* "wiii~"', '*muter* "tenaga sisa nih"'],
@@ -146,9 +171,9 @@ export const PER_WAKTU: Record<Bagian, Record<Topik, Isi>> = {
   },
   malam: {
     sapa: ['*mata nyala* "malem, bos"', '*ngintip* "malem, lembur?"', '*duduk rapi* "gua temenin"', '*melambai* "udah makan malem?"'],
-    santai: ['*mata bulet* "gelap, asik"', '"makan malem jangan lupa"', '*denger jangkrik* "krik"', '"redupin layar, bos"', '*nemenin* "santai, ada gua"', '*liat bulan* "gede ya"', '"besok juga bisa, loh"'],
-    makan: ['*nyam* "makan malem"', '*nyam* "pika bakar, wangi"', '*nyam* "nasi goreng pika"', '*lahap* "seharian laper"', '*nyam* "lu makan juga sana"', '*kunyah* "pecel manul"'],
-    bersih: ['*slurp* "bersih sebelum bobo"', '*slurp* "cuci kaki dulu"', '*slurp* "skincare malem"', '*slurp* "hari yang panjang"'],
+    santai: ['*mata bulet* "gelap, asik"', '"makan malem jangan lupa"', '*denger jangkrik* "krik"', '"redupin layar, bos"', '*nemenin* "santai, ada gua"', '*liat bulan* "gede ya"', '"besok juga bisa, loh"', ANTIC_LINE.chess, ANTIC_LINE.telescope, ANTIC_LINE.fireflies],
+    makan: ['*nyam* "makan malem"', '*nyam* "pika bakar, wangi"', '*nyam* "nasi goreng pika"', '*lahap* "seharian laper"', '*nyam* "lu makan juga sana"', '*kunyah* "pecel manul"', ANTIC_LINE.cook],
+    bersih: ['*slurp* "bersih sebelum bobo"', '*slurp* "cuci kaki dulu"', '*slurp* "skincare malem"', '*slurp* "hari yang panjang"', ANTIC_LINE.brushTeeth],
     guling: ['*guling* "energi malem!"', '*wuss* "ninja manul"', '*gedebuk* "maaf, tetangga"', '*muter* "disko dikit"'],
     ekor: ['*ngendap* "mangsa malem"', '*HAP* "kena dalam gelap"', '*kejar* "ronde malem"', '"ekor gua nyala, sumpah"'],
     nguap: ['*nguaaap* "udah malem ya"', '*hoahm* "gua kelewat apa?"', '*ngulet* "shift malem mulai"', '*nguap* "bulan udah nongol"'],
@@ -157,7 +182,7 @@ export const PER_WAKTU: Record<Bagian, Record<Topik, Isi>> = {
   },
   tengahMalam: {
     sapa: ['*bisik* "belum tidur, bos?"', '*mata nyala* "shift malem ya"', '*ngintip* "jam segini?"', '*pelan-pelan* "ssst, pada bobo"'],
-    santai: ['*bisik* "sepi banget"', '"tidur gih, besok lanjut"', '*denger suara* "itu apa?"', '*ngeronda* "aman, bos"', '"bug-nya ga kabur kok"', '*liat jam* "waduh"', '"yang bangun kita doang"', '*nyender* "jangan maksain ya"'],
+    santai: ['*bisik* "sepi banget"', '"tidur gih, besok lanjut"', '*denger suara* "itu apa?"', '*ngeronda* "aman, bos"', '"bug-nya ga kabur kok"', '*liat jam* "waduh"', '"yang bangun kita doang"', '*nyender* "jangan maksain ya"', ANTIC_LINE.phone, ANTIC_LINE.formula],
     makan: ['*nyam* "ngemil tengah malem"', '*kresek* "ssst, ngemil"', '*buka kulkas* "ada pika?"', '*nyam* "indomie rasa pika"', '*nyam* "diet mulai besok"', '*ngunyah pelan* "jangan bilang"', '*nyam* "laper malem, wajar"', '*jilat bibir* "sahur kecepetan"'],
     bersih: ['*slurp* "mandi tengah malem"', '*slurp pelan* "ssst"', '*slurp* "nunggu ngantuk"', '*slurp* "biar mimpi indah"'],
     guling: ['*guling pelan* "ssst"', '*gedebuk* "ups, berisik"', '*wuss* "zoomies malem!"', '*guling* "ga bisa bobo"'],
@@ -168,15 +193,68 @@ export const PER_WAKTU: Record<Bagian, Record<Topik, Isi>> = {
   },
 }
 
+// What makes him him: vain, gossipy, argues for sport, full of half-baked ideas, hot-headed for a second. Jabs go to habits,
+// choices and code, never to bodies, looks, beliefs, illness or real people. Idle talk only, never comfort or health lines.
+export const BITE = {
+  vain: [
+    '*pose* "bintang acaranya: gua"',
+    '"cermin aja kagum"',
+    '*kedip* "jangan naksir ya"',
+    '"pujiannya mana? gua tunggu"',
+    '*pamer ekor* "karya seni"',
+    '"cukup soal lu. soal gua?"',
+    '*ngaca* "kasian yg bukan gua"',
+    '"gua bukan sombong. akurat"',
+  ],
+  gossip: [
+    '*bisik* "tu orang rapat mulu"',
+    '*lirik* "nama variabel apaan tuh"',
+    '"final_v3_fix? serius?"',
+    '*nyengir* "gua ga gosip. gua arsip"',
+    '*ngitung jari* "tab lu 40, bos"',
+    '*natap sinis* "commit kok isinya asdf"',
+    '*bisik* "yg review pasti pasrah"',
+    '*geleng* "todo dari taun lalu"',
+    '*lirik* "gua ga ngomong apa2"',
+  ],
+  debate: [
+    '"tapi kalo kebalikannya gimana?"',
+    '*miring* "setuju. makanya gua bantah"',
+    '"mending A? gua bela B"',
+    '*nopang dagu* "argumen lu bolong"',
+    '"yakin? gua bisa debat dua2nya"',
+    '*nyengir* "gua cuma nanya. kok panik"',
+  ],
+  ideas: [
+    '*mata berbinar* "startup kardus!"',
+    '*mikir* "sewa bayangan. jenius"',
+    '"ide gua 12. kelar 0"',
+    '*nulis rumus* "proyek baru! ..bosen"',
+    '"rutinitas? gua alergi"',
+    '*melamun* "kalo ikan bisa ngoding?"',
+    '*pose* "manul: makhluk unggul"',
+    '*mikir* "eh, tadi bahas apa"',
+  ],
+  fire: [
+    '*ketuk kaki* "lama bgt sih"',
+    '*kuda-kuda* "tanding ulang!"',
+    '"gua duluan. titik"',
+    '*hiss* "kesel! ..udah lupa"',
+    '"gas dulu, mikir belakangan"',
+    '"kalah? itu pemanasan"',
+    '*jaga pos* "ganggu bos? lawan gua"',
+  ],
+} as const satisfies Record<string, Isi>
+
 // Pantas kapan saja.
 export const UMUM: Record<Exclude<Topik, 'sapa'>, Isi> = {
-  santai: ['*selonjoran* "santai~"', '*ngeliatin kursor* "lucu"', '*kedip pelan* "aman kok"', '*pasang kuping* "ngetik apa?"', '"gua bantu doa ya"', '*duduk bulet* "gua roti"', '*bengong* "mikirin pika"', '"tesnya ijo ga tuh?"'],
+  santai: ['*selonjoran* "santai~"', '*ngeliatin kursor* "lucu"', '*kedip pelan* "aman kok"', '*pasang kuping* "ngetik apa?"', '"gua bantu doa ya"', '*duduk bulet* "gua roti"', '*bengong* "mikirin pika"', '"tes ijo? kebetulan kali"'],
   makan: ['*nyam* "pika emang juara"', '*lahap* "jangan minta ya"', '*nyam* "resep rahasia"', '*nyodorin pika* "mau?"'],
-  bersih: ['*slurp* "bulu itu aset"', '*slurp* "ganteng maksimal"', '*slurp* "jangan ngintip"', '*slurp* "dikit lagi rapi"'],
+  bersih: ['*slurp* "bulu itu aset"', '*slurp* "ganteng itu beban"', '*slurp* "jangan ngintip"', '*slurp* "dikit lagi rapi"'],
   guling: ['*gelinding* "wuhuu"', '*guling* "gua donat"', '*gedebuk* "gapapa, sengaja"', '*muter* "liat gua, bos"'],
   ekor: ['"sini lu, ekor!" *HAP*', '*muter* "ekor siapa ini"', '*ngintai* "dikit lagi.."', '*HAP* "meleset, tes doang"', '*gigit pelan* "aduh, ekor gua"'],
   nguap: ['*nguaaap* "hoaahm~"', '*ngulet* "mimpi pika tadi"', '*nguap* "gua kelewat apa"'],
-  elus: ['*purr* "gua suka ini"', '*merem* "terusin, bos"', '*nyundul* "lu baik deh"'],
+  elus: ['*purr* "gua suka ini"', '*merem* "terusin, bos"', '*nyundul* "selera lu bagus"'],
   gerutu: ['*hiss* "apaan sih!"', '"ganggu aja" *cakar*', '"lagi mimpi pika!" *grr*', '*tutup kuping* "5 menit lagi"', '*buang muka* "males ah"'],
 }
 
@@ -213,14 +291,14 @@ export const PER_SITUASI: Record<Situasi, Partial<Record<Topik, Isi>>> = {
     guling: ['*guling* "contoh nih, gerak"'],
   },
   begadang: {
-    santai: ['*geleng* "begadang mulu lu"', '"tim begadang, hadir"', '*nyodorin bantal* "nih"', '"kantung mata lu, bos"', '"kebiasaan deh lu"'],
+    santai: ['*geleng* "begadang mulu lu"', '"tim begadang, hadir"', '*nyodorin bantal* "nih"', '"begadang bukan prestasi"', '"kebiasaan deh lu"'],
     makan: ['*nyam* "bekal begadang"', '*nyam* "ngemil lagi, begadang"'],
     bersih: ['*slurp* "ritual begadang"'],
   },
   tumben: {
-    santai: ['*liat jam* "tumben lu"', '"ga biasanya jam segini"', '*heran* "jadwal baru, bos?"', '*nengok* "kok ada lu"'],
+    santai: ['*liat jam* "tumben lu"', '"ga biasanya jam segini"', '*heran* "jadwal baru, bos?"', '*nengok* "tumben. ada maunya?"'],
     makan: ['*nyam* "tumben ada temen"'],
-    bersih: ['*slurp* "ga nyangka ada tamu"'],
+    bersih: ['*slurp* "tamu? gua dandan dulu"'],
   },
   awal: {
     santai: ['*ngecap absen* "on time"', '"jam mulai lu nih, gas"', '*pemanasan* "yuk mulai"'],
@@ -231,7 +309,7 @@ export const PER_SITUASI: Record<Situasi, Partial<Record<Topik, Isi>>> = {
     makan: ['*nyam* "hadiah mau kelar"'],
   },
   jamnya: {
-    santai: ['*manggut* "jam rajin lu nih"', '"gua hafal jadwal lu"', '*duduk manis* "kayak biasa"', '"jam segini pasti ada lu"'],
+    santai: ['*manggut* "jam rajin lu nih"', '"jadwal lu ketebak, bos"', '*duduk manis* "kayak biasa"', '"jam segini pasti ada lu"'],
     bersih: ['*slurp* "rutinitas kita"'],
   },
 }
@@ -239,10 +317,10 @@ export const PER_SITUASI: Record<Situasi, Partial<Record<Topik, Isi>>> = {
 // Menyambut yang baru datang. {n} = berapa hari tidak ketemu.
 export const SAMBUTAN: Record<Exclude<Kedatangan['jenis'], 'hariBaru'>, Isi> = {
   lama: ['*lari* "{n} hari ke mana aja!"', '*nyundul* "kangen, {n} hari"', '*pura-pura lupa* "siapa ya"', '*ngambek dikit* "lama amat"', '*lompat* "balik juga lu!"'],
-  kurangTidur: ['*nengok* "semalem begadang ya"', '*nyodorin kopi* "melek, bos"', '"tidur berapa jam lu?"', '*nyipit* "mata panda tuh"'],
+  kurangTidur: ['*nengok* "semalem begadang ya"', '*nyodorin kopi* "melek, bos"', '"tidur berapa jam lu?"', '*nyipit* "maraton serial ya"'],
   telat: ['*liat jam* "telat nih, bos"', '*ketok meja* "baru dateng?"', '"gua udah nungguin tau"'],
-  kepagian: ['*kaget* "cepet amat hari ini"', '*kucek mata* "lebih awal ya"', '"wih, rajin lu"'],
-  habisIstirahat: ['*tepuk tangan* "gitu dong"', '*manggut* "istirahat, pinter"', '*nyengir* "udah seger lu?"', '"nah, baru sehat"'],
+  kepagian: ['*kaget* "cepet amat hari ini"', '*kucek mata* "lebih awal ya"', '"rajin? pencitraan nih"'],
+  habisIstirahat: ['*tepuk tangan* "gitu dong"', '*manggut* "istirahat, pinter"', '*nyengir* "seger? kodenya belum"', '"nah, baru sehat"'],
   balik: ['*nengok* "eh, udah balik"', '*melambai* "lanjut, bos?"', '*geser* "kursi lu gua jagain"', '"gua jaga pos tadi"'],
 }
 
@@ -265,22 +343,28 @@ export const TINGKAH = {
   kopi: ['*seruput* "ahh, kopi"', '*niup* "panas, bos"', '"kopi dulu, mikir nanti"'],
 } as const satisfies Record<string, Isi>
 
+// Lying about, awake: "selonjoran" is not sleeping. `more` comes while he lies there, so it brings no gesture of its own.
+export const LOUNGE = {
+  start: ['*selonjoran* "melek kok ini"', '*selonjoran* "badan libur"', '*selonjoran* "sini, sebelahan"'],
+  more: ['"gua ga tidur ya"', '"cerita dong, bos"', '"posisi buat mikir"', '"manajemen energi"'],
+} as const satisfies Record<string, Isi>
+
 // Disuruh pindah: waktu berangkat, sesampainya, dan betenya kalau diusir.
 export const SURUHAN = {
   // Waktu berangkat: ngedumel.
-  sini: ['*lari kecil* "iya iya"', '*nyamperin* "otw, bos"', '*jalan* "apa lagi nih"', '*dumel* "baru juga pw"', '*ngos-ngosan* "jauh amat"', '"manggil mulu lu"', '*nyeret kaki* "males.."', '"awas kalo ga penting"'],
+  sini: ['*lari kecil* "iya iya"', '*nyamperin* "otw, bos"', '*jalan* "apa lagi nih"', '*dumel* "baru juga pw"', '*ngos-ngosan* "jauh amat"', '"manggil mulu lu"', '*nyeret kaki* "males.."', '"awas kalo receh"'],
   sampaiSini: ['*duduk* "nih, udah sini"', '*nyender* "kangen ya?"', '*nengok* "kenapa, bos?"', '*napas* "nyampe juga"'],
   // Sesampainya: penasaran kalau dipanggil, bete kalau diusir.
   penasaran: ['*ngintip* "lagi apa sih?"', '*nyipit* "ada pika ya?"', '"mau curhat ya lu?"', '*ngendus* "bau snack nih"', '"error lagi ya, bos?"', '*miring* "ada gosip apa?"', '"kok diem? ngomong"', '*nunggu* "trus apa?"', '"jangan bilang iseng"'],
   sono: ['*manyun* "iya, minggir"', '*mendengus* "galak amat"', '*jalan lesu* "ya udah.."', '*dumel* "diusir lagi"', '"salah gua apa coba"', '*nendang kerikil* "huh"', '"tadi manggil, skrg.."', '"ngalangin apaan sih"'],
-  sobat: ['*lari kecil* "oke, sobat!"', '"ya udah, kerja sono"', '*dumel* "gua ke sobat"', '*manyun* "sobat lebih asik"', '"awas kangen ya"'],
+  sobat: ['*lari kecil* "oke, sobat!"', '"ya udah, kerja sono"', '*dumel* "gua ke sobat"', '*manyun* "sobat lebih paham seni"', '"awas kangen ya"'],
   sampaisobat: ['"sobat, gua diusir"', '*nyender* "gosip yuk"', '"sobat, bos sibuk"', '*duduk* "main yuk, sobat"'],
   bete: ['*buang muka* "bete gua"', '*manyun* "jahat lu, bos"', '*hmph* "males sama lu"'],
   dumel: ['"awas nanti manggil"', '*ngedumel* "dasar.."', '"gua aduin sobat nih"', '*lirik* "nyesel kan lu"', '"gua mogok lucu"', '*gerutu* "bos galak"', '"ga usah elus2 gua"'],
 } as const satisfies Record<string, Isi>
 
 // Bengong natap yang punya sambil ngomong sendiri.
-export const BENGONG: Isi = ['"gitu doang, bos?"', '*lirik* "yakin tuh kode?"', '"gua sih bisa. males"', '*hela napas* "dasar manusia"', '"wow. terkesan. dikit"', '*natap* "bos lagi kerja"', '*melongo* "rajin amat"', '"liatin bos ah"', '*bengong* "serius bener"', '*natap lama* "hmm.."', '"ngetik mulu si bos"', '*kedip* "gua diliat ga?"', '*nopang dagu* "oh gitu"', '"bos keren juga ya"', '*melamun* "pika.."']
+export const BENGONG: Isi = ['"gitu doang, bos?"', '*lirik* "yakin tuh kode?"', '"gua sih bisa. males"', '*hela napas* "dasar manusia"', '"wow. terkesan. dikit"', '*natap* "bos lagi kerja"', '*melongo* "rajin amat"', '"liatin bos ah"', '*bengong* "serius bener"', '*natap lama* "hmm.."', '"ngetik mulu si bos"', '*kedip* "gua diliat ga?"', '*nopang dagu* "oh gitu"', '"bos keren juga. dikit"', '*melamun* "pika.."']
 
 // Cadangan menurut apa yang sedang dikerjakan Claude.
 export const UCAPAN: Record<Mood, string> = { santai: '*selonjoran* "santai~"', kerja: '*sok sibuk* "bentar.."', senang: '*tos* "beres!" \\o/' }
@@ -316,7 +400,7 @@ export const CERITA_KATA = {
   kupu: '*buang muka* "ga niat kok"',
   gelas: '*siul* "bukan gua"',
   kopi: '*pemanasan* "oke, gas"',
-  gaya: '*pose* "cakep kan"',
+  gaya: '*pose* "museum mana nih"',
   silat: '*gedebuk* "jurus baru"',
 } as const satisfies Record<string, string>
 
@@ -354,6 +438,22 @@ export const KENAL = {
   panggil: ['*garuk* "gua panggil lu apa?"', '*natap* "mau dipanggil apa?"'],
   beres: ['*angguk* "oke, bos. gua inget"', '*nyengir* "sip, bos. dicatet"', '*angkat paw* "salam kenal, bos"'],
   lewat: ['*angguk* "yaudah, bos aja"'],
+} as const
+// Between here, the terminal and the desktop (places.ts), and his bowls (needs.ts).
+export const PLACE_LINES = {
+  toHome: ['*melambai* "pulang dulu, bos"', '*nguap* "ke terminal ah. kasur"'],
+  toOut: ['*melambai* "main di desktop ah"', '*pemanasan* "ke desktop dulu, bos"'],
+  noHome: ['*angkat bahu* "terminal lagi tutup"'],
+  noOut: ['*angkat bahu* "desktop lagi tutup"'],
+  here: ['*celingukan* "lah, gua udah di sini"'],
+} as const
+export const NEED_LINES = {
+  emptyFood: ['"mangkuk gua bunyi. kosong"', '*ngendus* "mangkuknya kosong"'],
+  emptyWater: ['"air gua nguap semua, bos"', '"mangkuk minum gua gurun"'],
+  selfFood: ['*nyam* "isi sendiri. mandiri"'],
+  selfWater: ['*glek* "ambil sendiri. as usual"'],
+  thanksFood: ['*nyam* "nah, gitu dong bos"', '*nyam* "lu boleh tinggal di sini"'],
+  thanksWater: ['*glek* "makasih, bos"', '*glek* "pelayanan bintang lima"'],
 } as const
 export const PAMIT = ['*melambai* "cabut dulu"', '"dadah, bos"', '"gua ngumpet ya"'] as const
 

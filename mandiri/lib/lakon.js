@@ -1,9 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.adaLakon = exports.SEKALI = exports.LAKON = exports.IKAN = void 0;
-exports.langkahGaya = langkahGaya;
 // Lakon untuk *aksi* di balon: tiap petunjuk gerak punya animasinya sendiri. Pemetaannya ada di aksi.ts.
 // Aturannya: bingkai terakhir menyambung ke yang pertama, dan bagian yang bergerak pindah sedikit demi sedikit.
+const acts_1 = require("./acts");
+const dash_1 = require("./dash");
+const homeacts_1 = require("./homeacts");
+const playacts_1 = require("./playacts");
+const body_1 = require("./body");
+const gambar_1 = require("./gambar");
 const rangka_1 = require("./rangka");
 const gerak_1 = require("./gerak");
 // ---------- benda ----------
@@ -16,6 +21,7 @@ const BATU = ['..oooo..', '.odggdo.', 'odggllgo', 'oddddggo', '.oooooo.'];
 const JAM = ['..ooooo..', '.owwwwwo.', 'owwwowwwo', 'owwwowwwo', 'owwwooowo', 'owwwwwwwo', '.owwwwwo.', '..ooooo..'];
 const JAM2 = JAM.map((r, i) => (i === 4 ? 'owwwowwwo' : i === 5 ? 'owwwwowwo' : r));
 const JENDELA = ['eeeeeeeeeee', 'ennnnennyne', 'enwnnennnne', 'ennnnennnne', 'eeeeeeeeeee', 'ennnnenwnne', 'ennwnennnne', 'eeeeeeeeeee'];
+const WINDOW_DAY = JENDELA.map((r, y) => [...r].map((c, x) => (c === 'n' || c === 'w' || c === 'y' ? (y === 1 && x > 6 && x < 10 ? 'y' : (y === 2 && x > 1 && x < 5) || (y === 5 && x > 6 && x < 10) ? 'w' : 's') : c)).join(''));
 const BULAN = ['..yyy..', '.yyyyy.', 'yyyyoyy', 'yoyyyyy', 'yyyyyyy', '.yyoyy.', '..yyy..'];
 const MATAHARI = [['...y...', '.......', '..yyy..', 'y.yyy.y', '..yyy..', '.......', '...y...'], ['y.....y', '.......', '..yyy..', '..yyy..', '..yyy..', '.......', 'y.....y']];
 const AWAN = ['....llll....', '..llllllll..', 'llllllllllll'];
@@ -79,49 +85,15 @@ const tendang = (benda, lantai, muka) => lakon(28, 1, (i, s) => {
     const b = (0, rangka_1.rakit)({ ...muka, kanan: i > 2 && i < 13 ? antara([22, 17], [28, 14], u) : undefined, condong: -2 * u, mata: i > 6 && i < 24 ? 'kanan' : 'bawah' }, s);
     return (0, rangka_1.tambah)(b, [x, lantai - y + (0, gerak_1.masuk)(s, 6), benda(i)]);
 });
-// Jalan di tempat dengan gaya sendiri; kepala bingkai jalan bisa diturunkan dan matanya disayu.
-const TUTUP_SAYU = { yyy: 'ooo' };
-function langkahGaya(b, turun, sayu, rendah) {
-    let k = b;
-    if (sayu)
-        k = k.map(r => (r.slice(23).includes('gyyygggyyyg') ? r.slice(0, 23) + r.slice(23).replace(/yyy/g, m => TUTUP_SAYU[m]) : r));
-    if (turun) {
-        // Kepala (kolom 23 ke kanan, di atas kaki) turun; lehernya diisi garis punggung.
-        k = k.map((r, y) => {
-            const atas = (k[y - turun] ?? '').slice(23, 40);
-            const sisa = r.slice(23);
-            const isi = y < 15 ? [...atas.padEnd(17, '.')].map((c, x) => (c !== '.' ? c : y < 3 + turun ? '.' : y > 12 ? sisa[x] : '.')).join('') : sisa;
-            return r.slice(0, 23) + isi;
-        });
-    }
-    // Merendah: dua baris kaki dilipat, badannya turun.
-    if (rendah)
-        k = [...Array.from({ length: rendah }, () => '.'.repeat(40)), ...k.slice(0, 15 - rendah), ...k.slice(15)].slice(0, 20);
-    return k;
-}
-const melangkah = (tempo, gaya) => lakon(8, tempo, (i, s) => (s.e < 1 ? (0, gerak_1.menoleh)(s) : gaya(gerak_1.KEGIATAN.jalan.gambar(i, s), i, s)));
-const larian = (b, i) => (0, rangka_1.tambah)((0, gerak_1.geser)(b, i % 2 ? -1 : 0), [0 + (i % 3), 6, ['lll']], [1 - (i % 2), 10, ['lllll']], [0 + (i % 2), 14, ['llll']], [4 - (i % 4), 18, DEBU_KECIL]);
-// Berputar di tempat lewat samping dan belakang.
-const PUTAR = (i, s) => {
-    const samping = s.jalan[0];
-    if (i === 0 || s.e < 1)
-        return (0, rangka_1.rakit)({ fx: 1, hy: 1 }, s);
-    if (i === 1)
-        return (0, rangka_1.rakit)({ fx: 3, hx: 2, hy: 1 }, s);
-    if (i === 2)
-        return (0, gerak_1.geser)(samping, 0);
-    if (i === 3)
-        return (0, rangka_1.rakit)({ belakang: true, hx: 2, bx: 1 }, s);
-    if (i === 4)
-        return (0, rangka_1.rakit)({ belakang: true }, s);
-    if (i === 5)
-        return (0, rangka_1.rakit)({ belakang: true, hx: -1 }, s);
-    if (i === 6)
-        return (0, rangka_1.cermin)(samping);
-    return (0, rangka_1.rakit)({ fx: -3, hx: -1, hy: 1 }, s);
-};
+const melangkah = (cara, hias, n = body_1.WALK) => ({ n, tempo: 1, posture: 'side', gambar: (i, s) => (s.e < 1 ? (0, gerak_1.menoleh)(s) : hias ? (0, rangka_1.tambah)(cara(i), ...hias(i)) : cara(i)) });
+const ANGIN = i => [[0 + (i % 3), 6, ['lll']], [1 - (i % 2), 10, ['llll']], [0 + (i % 2), 14, ['lll']], [4 - (i % 4), 18, DEBU_KECIL]];
+const JEJAK = i => [[2 - (i % 4 >> 1), 18, i % 4 < 2 ? DEBU_KECIL : ['l..l']]];
 exports.LAKON = {
     ...gerak_1.KEGIATAN,
+    ...acts_1.ACTS,
+    dash: dash_1.dash,
+    ...homeacts_1.HOME_ACTS,
+    ...playacts_1.PLAY_ACTS,
     // ---------- makan dan minum ----------
     kunyah: lakon(16, 2, (i, s) => {
         const gigit = i < 3;
@@ -198,13 +170,21 @@ exports.LAKON = {
     nyender: bersantai({ condong: -6, bx: 5, miring: -1 }, s => [-(0, gerak_1.masuk)(s, 4), 0, TEMBOK]),
     nyenderKanan: bersantai({ condong: 6, bx: 5, miring: 1 }, s => [36 + (0, gerak_1.masuk)(s, 4), 0, TEMBOK_KANAN]),
     nyantai: bersantai({ hy: 1, miring: -1 }),
-    selonjor: { n: 48, tempo: 1, gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, gerak_1.rebahan)(s, (0, gerak_1.di)([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: i > 30 && i < 34 ? 'tutup' : 'setengah', mulut: 'senyum' }, i > 38 && i % 4 < 2 ? 1 : 0)) },
+    // Stretched out and wide awake: front legs forward, he looks around, has something to say, blinks. Not to be mixed up with `tidur`.
+    selonjor: { n: 96, tempo: 1, posture: 'lie', gambar: (i, s) => {
+            if (s.e < 1)
+                return (0, gerak_1.jongkok)(s);
+            const talks = (i > 14 && i < 34) || (i > 62 && i < 78);
+            const mata = i === 10 || i === 52 || i === 88 ? 'tutup' : i > 38 && i < 50 ? 'kiri' : i > 54 && i < 60 ? 'atas' : 'biasa';
+            const b = (0, gerak_1.rebahan)(s, (0, gerak_1.di)([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata, mulut: talks && i % 6 < 3 ? 'bicara' : 'senyum', kuping: i > 38 && i < 42 ? -1 : 0 }, i % 24 > 19 ? 1 : 0);
+            return (0, rangka_1.tambah)(b, [13, 16, gerak_1.PAW], [i > 62 && i < 78 && i % 8 < 4 ? 30 : 31, i > 62 && i < 78 && i % 8 < 4 ? 14 : 16, gerak_1.PAW]);
+        } },
     gepeng: lakon(36, 2, (i, s) => {
         const k = s.e < 0.5 ? 1 : 3;
         const b = (0, rangka_1.rakit)({ hy: 4, mata: i === 18 ? 'tutup' : 'setengah', mulut: 'datar', kuping: (0, gerak_1.di)([1, 1, 2, 2, 2, 1], Math.floor(i / 6)) }, s);
         return (0, gerak_1.tanda)(s, (0, rangka_1.tambah)(b, [3 - k, 16, gerak_1.PAW], [20 + k, 16, gerak_1.PAW]), ...(i > 11 && i < 24 ? [[7 - ((i - 12) >> 2), 18 - ((i - 12) >> 3), ['ll']]] : []));
     }),
-    meringkuk: { n: 16, tempo: 1, gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, rangka_1.tambah)((0, gerak_1.rebahan)(s, 0, { mata: 'rapat', kuping: 1, hx: i % 4 < 2 ? 0 : -1, mulut: i % 4 < 2 ? 'datar' : 'biasa' }), [6 + (i % 2), 2, ['s.s', '.s.', 's.s']], [20 - (i % 2), 1, ['.s.', 'sss', '.s.']])) },
+    meringkuk: { n: 16, tempo: 1, posture: 'lie', gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, rangka_1.tambah)((0, gerak_1.rebahan)(s, 0, { mata: 'rapat', kuping: 1, hx: i % 4 < 2 ? 0 : -1, mulut: i % 4 < 2 ? 'datar' : 'biasa' }), [6 + (i % 2), 2, ['s.s', '.s.', 's.s']], [20 - (i % 2), 1, ['.s.', 'sss', '.s.']])) },
     merinding: lakon(8, 1, (i, s) => (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ hx: i % 2, hy: 1, mata: 'rapat', alis: 'sedih', mulut: i % 4 < 2 ? 'nyengir' : 'datar', kuping: 1, ekor: i % 2 }, s), [30 + (i % 2), 0, ['s.s', '.s.', 's.s']], [35 - (i % 2), 3, ['.s.', 'sss', '.s.']])),
     selimutan: lakon(36, 2, (i, s) => {
         const u = fase(i, 2, 12, 26, 34);
@@ -214,8 +194,8 @@ exports.LAKON = {
         return (0, rangka_1.tambah)(b, [1, y, kain], [4, y - 1, gerak_1.PAW], [20, y - 1, gerak_1.PAW]);
     }),
     roti: lakon(24, 2, (i, s) => (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ kaki: 'lipat', hy: (0, gerak_1.di)([1, 1, 2, 2, 2, 1], i >> 2), mata: i > 9 && i < 13 ? 'setengah' : 'senang', mulut: 'senyum' }, s), [9, 0, gerak_1.UAP[(i >> 1) % 4]], [16, -1, gerak_1.UAP[((i >> 1) + 2) % 4]])),
-    jemur: { n: 48, tempo: 1, gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, rangka_1.tambah)((0, gerak_1.rebahan)(s, (0, gerak_1.di)([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: 'senang', mulut: 'senyum' }), [1, -1 + 0, MATAHARI[Math.floor(i / 8) % 2]])) },
-    telentang: { n: 36, tempo: 1, gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, gerak_1.telentang)(i, s, { mata: i < 24 ? 'senang' : 'tutup', mulut: 'senyum' })) },
+    jemur: { n: 48, tempo: 1, posture: 'lie', arrives: true, gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, rangka_1.tambah)((0, gerak_1.rebahan)(s, (0, gerak_1.di)([0, 0, 0.5, 1, 1, 0.5], Math.floor(i / 8)), { mata: 'senang', mulut: 'senyum' }), [1, -1 - Math.round((1 - (s.tiba ?? 1)) * 8), MATAHARI[Math.floor(i / 8) % 2]])) },
+    telentang: { n: 48, tempo: 1, posture: 'belly', gambar: (i, s) => (s.e < 1 ? (0, gerak_1.jongkok)(s) : (0, body_1.bellyUp)(i, s, { mata: i < 28 ? 'senang' : i === 28 || i === 47 ? 'setengah' : 'tutup', mulut: 'senyum' }, i < 26 ? 1 : 0)) },
     // Duduk: berdiri tinggi, lalu pantatnya dijatuhkan, debu sedikit, diam sebentar.
     duduk: lakon(24, 1, (i, s) => {
         const hy = (0, gerak_1.di)([-1, -2, -2, -2, -1, 1, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i);
@@ -258,6 +238,7 @@ exports.LAKON = {
     }),
     liatJam: lihat(i => (i % 10 < 5 ? JAM : JAM2), 30),
     liatJendela: lihat(() => JENDELA, 29),
+    windowDay: lihat(() => WINDOW_DAY, 29),
     celingukan: lakon(24, 1, (i, s) => {
         const a = Math.max(-1, Math.min(1, 1.5 * Math.sin((2 * Math.PI * i) / 24)));
         return (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ fx: Math.round(3 * a), hx: Math.round(a), mata: a > 0.5 ? 'kanan' : a < -0.5 ? 'kiri' : 'biasa', kuping: -1 }, s), [32, 1, ['.yyy.', 'y...y', '...y.', '..y..', '.....', '..y..']]);
@@ -340,12 +321,17 @@ exports.LAKON = {
         return (0, rangka_1.tambah)((0, rangka_1.rakit)({ kanan: [24, y], mata: 'biasa', mulut: 'datar', alis: 'galak' }, s), [1, 17 + (0, gerak_1.masuk)(s, 3), MEJA], ...(y === 14 && i < 10 && s.e === 1 ? [[28, 13, ['.y', 'y.']], [18, 13, ['y.', '.y']]] : []));
     }),
     // Di meja kerja, menghadap monitornya: telapaknya bergantian di atas meja, lalu menoleh memastikan ada yang lihat.
-    ngetikMeja: lakon(56, 1, (i, s) => {
-        if (i > 41)
-            return (0, rangka_1.rakit)({ fx: i < 44 || i > 53 ? 3 : 1, hx: 1, mata: i === 49 ? 'tutup' : i < 44 || i > 53 ? 'kanan' : 'sipit', mulut: 'datar' }, s);
-        const ketik = (j) => (0, gerak_1.di)([0, -2, -1, 0, 0, 0], i + j);
-        return (0, rangka_1.rakit)({ belakang: true, kiri: [4, 6 + ketik(0)], kanan: [25, 6 + ketik(3)], hy: i % 12 < 6 ? 0 : 1, kuping: i % 20 < 3 ? -1 : 0 }, s);
-    }),
+    ngetikMeja: {
+        n: 60, tempo: 1, posture: i => (i < 36 ? 'back' : i > 41 && i < 54 ? 'sit' : null),
+        gambar: (i, s) => {
+            if (i > 41 && i < 54)
+                return (0, rangka_1.rakit)({ fx: i < 44 || i > 51 ? 2 : 1, hx: 0, mata: i === 48 ? 'tutup' : i === 47 || i === 49 ? 'setengah' : 'sipit', mulut: 'datar' }, s);
+            if (i > 35)
+                return (0, gerak_1.PUTAR)(i < 42 ? (41.5 - i) / 3 : (i - 53.5) / 3, s);
+            const ketik = (j) => (0, gerak_1.di)([0, -2, -1, 0, 0, 0], i + j);
+            return (0, rangka_1.rakit)({ belakang: true, kiri: [4, 6 + ketik(0)], kanan: [25, 6 + ketik(3)], hy: i % 12 < 6 ? 0 : 1, kuping: i % 20 < 3 ? -1 : 0 }, s);
+        },
+    },
     // Mengetuk kaca layar dari dalam: telapaknya ke arah penonton.
     ketokLayar: lakon(16, 1, (i, s) => {
         const u = (0, gerak_1.di)([0, 0.5, 1, 0.5, 0, 0.5, 1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0], i);
@@ -399,38 +385,38 @@ exports.LAKON = {
     pose: lakon(32, 2, (i, s) => (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ kanan: [26, 5], hx: -1, miring: -1, mata: 'biasa', mataKanan: i > 7 && i < 20 ? 'senang' : i === 7 || i === 20 ? 'setengah' : 'biasa', mulut: 'senyum', pipi: true }, s), ...(i % 16 < 8 ? [[31, 0, gerak_1.BINTANG], [35, 3, ['y']]] : [[33, 2, gerak_1.BINTANG], [30, 0, ['y']]]))),
     ngendus: lakon(20, 1, (i, s) => (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ hx: (0, gerak_1.ayun)(i, 20, 2), hy: 2 + (i % 4 < 2 ? 0 : 1), fy: 1, mata: i % 20 < 10 ? 'setengah' : 'bawah', mulut: i % 4 < 2 ? 'biasa' : 'datar' }, s), [29, 2 + ((i >> 1) % 2), ['.l..', 'l...', '.l..', '..l.', '.l..']], [34, 2 - ((i >> 1) % 2), ['.l..', '..l.', '.l..', 'l...', '.l..']])),
     // ---------- pindah dan akrobat ----------
-    muter: lakon(8, 2, PUTAR),
-    balikBadan: lakon(28, 1, (i, s) => PUTAR(i < 2 ? 0 : i < 4 ? 1 : i < 6 ? 2 : i < 8 ? 3 : i < 22 ? 4 : i < 24 ? 5 : i < 26 ? 6 : 7, s)),
+    muter: { n: 24, tempo: 1, posture: i => (i < 1 || i > 22 ? 'sit' : i > 10 && i < 14 ? 'back' : null), gambar: (i, s) => (i < 1 || s.e < 1 ? (0, rangka_1.rakit)({ fx: 1, hy: 1 }, s) : i > 10 && i < 14 ? (0, rangka_1.rakit)({ belakang: true, hy: 1 }, s) : (0, gerak_1.PUTAR)(i / 6, s)) },
+    balikBadan: { n: 40, tempo: 1, posture: i => (i < 1 || i > 38 ? 'sit' : i > 9 && i < 30 ? 'back' : null), gambar: (i, s) => (i < 1 || s.e < 1 ? (0, rangka_1.rakit)({ fx: 1, hy: 1 }, s) : i < 10 ? (0, gerak_1.PUTAR)(i / 5, s) : i < 30 ? (0, rangka_1.rakit)({ belakang: true, hy: i % 10 < 5 ? 0 : 1, kuping: i > 17 && i < 21 ? -1 : 0 }, s) : (0, gerak_1.PUTAR)(2 + (i - 30) / 5, s)) },
     // Jatuh telentang ke samping: melayang sedikit, BUK, gepeng, lalu mengembang lagi.
     gedebuk: lakon(32, 1, (i, s) => {
         if (i < 6)
             return (0, rangka_1.rakit)({ naik: (0, gerak_1.di)([0, -1, -2, -2, -1, 0], i), mata: 'bulat', condong: (0, gerak_1.di)([0, 0, 1, 2, 3, 3], i), kuping: -1 }, s);
         const j = i - 6;
         const f = (0, gerak_1.di)([0.75, 0.55, 0.5, 0.55, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1, 1, 1, 1, 1], j);
-        const b = (0, gerak_1.gepeng)((0, rangka_1.rakit)({ mata: j < 14 ? 'pusing' : j < 22 ? 'setengah' : 'biasa', mulut: 'datar' }, s), f);
+        const b = (0, gerak_1.gepeng)((0, rangka_1.rakit)({ mata: j < 14 ? 'pusing' : j < 22 ? 'setengah' : 'biasa', mulut: 'datar' }, s), 1 - (1 - f) * s.e);
         return (0, gerak_1.tanda)(s, b, ...(j < 6 ? [[2 - (j >> 1), 16 - (j >> 1), DEBU_KECIL], [25 + (j >> 1), 16 - (j >> 1), DEBU_KECIL], [4, 6 - (j >> 1), gerak_1.BINTANG], [24, 6 - (j >> 1), gerak_1.BINTANG]] : []));
     }),
     // Berputar di atas punggung.
-    breakdance: { n: 24, tempo: 1, gambar: (i, s) => {
+    breakdance: { n: 24, tempo: 1, posture: i => (i % 12 < 2 || i % 12 > 10 ? 'belly' : null), gambar: (i, s) => {
             if (s.e < 1)
                 return (0, gerak_1.jongkok)(s);
             const c = Math.cos((2 * Math.PI * i) / 12);
             const b = (0, gerak_1.telentang)(i, s);
             const lebar = Math.max(0.25, Math.abs(c));
-            const putar = b.map(r => Array.from({ length: 40 }, (_, x) => { const u = (x + 0.5 - 17) / lebar * (c < 0 ? -1 : 1) + 15; return u >= 0 && u < 30 ? r[Math.floor(u)] : '.'; }).join(''));
+            const putar = b.map(r => Array.from({ length: 40 }, (_, x) => { const u = (x + 0.5 - 20) / lebar * (c < 0 ? -1 : 1) + 20; return u >= 0 && u < 40 ? r[Math.floor(u)] : '.'; }).join(''));
             return (0, rangka_1.tambah)(putar, [34, 1 + (i % 8 < 4 ? 0 : 1), gerak_1.NADA], [1, 17, i % 4 < 2 ? DEBU_KECIL : ['l..l', '.ll.']]);
         } },
-    lari: melangkah(1, larian),
-    lariKecil: melangkah(1, (b, i) => (0, rangka_1.tambah)(b, [2 - (i % 3), 17, DEBU_KECIL])),
-    lesu: melangkah(3, b => langkahGaya(b, 2, true, 0)),
-    ngendap: melangkah(3, b => langkahGaya(b, 1, false, 2)),
+    lari: melangkah(i => (0, body_1.gallop)(i), ANGIN, body_1.GALLOP * 2),
+    lariKecil: melangkah(i => (0, body_1.trot)(i), JEJAK, body_1.TROT),
+    lesu: melangkah(i => (0, body_1.walk)(i, { eye: 'half', head: [0, 2], low: 1, lift: 1.4, tail: [0, 4] })),
+    ngendap: melangkah(i => (0, body_1.walk)(i, { low: 2, head: [0, 1], lift: 3, tail: [0, 3] })),
     // Ronda: jalan pelan sambil menggigit lentera yang berayun.
-    ronda: melangkah(3, (b, i) => (0, rangka_1.tambah)(b, [33 + (0, gerak_1.di)([0, 0, 1, 1, 0, 0, -1, -1], i), (i % 2 ? 12 : 13), ['..e..', '.eee.', 'eyyye', 'eywye', '.eee.']])),
+    ronda: melangkah(i => (0, body_1.walk)(i), i => [[33 + (0, gerak_1.ayun)(i, 12, 1), i % 6 < 3 ? 13 : 12, ['..e..', '.eee.', 'eyyye', 'eywye', '.eee.']]]),
     // Sambil jalan: ngos-ngosan, ngedumel, menendang kerikil, menguap.
-    jalanNgos: melangkah(2, (b, i) => (0, rangka_1.tambah)(b, [30, 13, i % 4 < 2 ? ['ppp', '.p.'] : ['ppp']], [20 - (i >> 1), 1 + (i >> 1), ['b', 'b']], [15 - (((i + 4) % 8) >> 1), 1 + (((i + 4) % 8) >> 1), ['b', 'b']])),
-    jalanDumel: melangkah(2, (b, i) => (0, rangka_1.tambah)(langkahGaya(b, 1, true, 0), [17, 0 + (i < 4 ? 0 : 1), AWAN_KESAL[(i >> 1) % 2]])),
-    jalanTendang: melangkah(2, (b, i) => (0, rangka_1.tambah)(langkahGaya(b, 1, true, 0), [33 + (0, gerak_1.di)([0, 1, 2, 3, 3, 2, 1, 0], i), 17 - (0, gerak_1.di)([0, 2, 3, 2, 0, 0, 0, 0], i), ['.ll.', 'lggd', '.dd.']])),
-    jalanNguap: lakon(24, 2, (i, s) => (s.e < 1 ? (0, gerak_1.menoleh)(s) : (0, rangka_1.tambah)(langkahGaya(gerak_1.KEGIATAN.jalan.gambar(i % 8, s), 0, i > 3 && i < 20, 0), ...(i > 5 && i < 18 ? [[29, 10 - (i % 2), i > 7 && i < 16 ? ['.kkk.', 'kpppk', '.kkk.'] : ['.....', '.kkk.']]] : [])))),
+    jalanNgos: melangkah(i => (0, body_1.walk)(i, { mouth: 'tongue', eye: 'half', head: [0, 1] }), i => [[20 - (i >> 1), 1 + (i >> 1), ['b', 'b']], [14 - (((i + 6) % 12) >> 1), 1 + (((i + 6) % 12) >> 1), ['b', 'b']]]),
+    jalanDumel: melangkah(i => (0, body_1.walk)(i, { eye: 'half', head: [0, 1], mouth: i % 6 < 3 ? 'plain' : 'open' }), i => [[17, i < 6 ? 0 : 1, AWAN_KESAL[Math.floor(i / 3) % 2]]]),
+    jalanTendang: melangkah(i => (0, body_1.walk)(i, { eye: 'half', head: [0, 1] }), i => [[34 + (0, gerak_1.di)([0, 1, 1, 2, 2, 2, 2, 1, 1, 0, 0, 0], i), 17 - (0, gerak_1.di)([0, 1, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0], i), ['.ll.', 'lggd', '.dd.']]]),
+    jalanNguap: melangkah(i => (0, body_1.walk)(i % body_1.WALK, { eye: i > 5 && i < 40 ? (i < 9 || i > 36 ? 'half' : 'shut') : 'open', mouth: i > 11 && i < 34 ? (i < 15 || i > 30 ? 'open' : 'wide') : 'plain' }), undefined, body_1.WALK * 4),
     // Pose lain dengan kupu-kupu yang tetap terbang di tempatnya.
     kupuLirik: { n: 32, tempo: 2, serempak: true, gambar: (i, s) => (0, gerak_1.kupuKupu)((0, rangka_1.rakit)({ mata: i === 20 ? 'tutup' : 'kanan', fx: i % 16 < 8 ? 1 : 2, mulut: 'datar' }, s), i, s) },
     kupuIncar: { n: 32, tempo: 2, serempak: true, gambar: (i, s) => (0, gerak_1.kupuKupu)((0, rangka_1.rakit)({ hy: 3, bx: (0, gerak_1.ayun)(i, 4, 1), hx: -(0, gerak_1.ayun)(i, 4, 1), fx: 1, mata: 'bulat', kuping: 1 }, s), i, s) },
@@ -466,17 +452,17 @@ exports.LAKON = {
         return (0, rangka_1.tambah)((0, rangka_1.rakit)({ hy: (0, gerak_1.di)([3, 2, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 3], i), mata: 'atas', mulut: i < 6 ? 'senyum' : 'biasa', kuping: i < 3 ? 1 : 0 }, s), [12 + (0, gerak_1.ayun)(i, 16, 1), y - (0, gerak_1.masuk)(s, 6), gerak_1.BOLA[(i >> 1) % 2]]);
     }),
     puyeng: { n: 18, tempo: 1, gambar: (i, s) => (0, gerak_1.pening)(i, s) },
-    gelinding: { n: 48, tempo: 1, gambar: (i, s) => {
+    gelinding: { n: 48, tempo: 1, posture: i => (i < 6 || i > 42 ? 'ball' : null), gambar: (i, s) => {
             if (s.e < 1)
                 return (0, gerak_1.jongkok)(s);
-            const x = 19 - 10 * Math.cos((2 * Math.PI * i) / 48);
-            return (0, rangka_1.tambah)((0, gerak_1.bola)(x, (x - 9) / 7.5, 1, 12), [x - (i < 24 ? 13 : -9), 18, i % 4 < 2 ? DEBU_KECIL : ['l..l', '.ll.']]);
+            const x = 21 - 7 * Math.cos((2 * Math.PI * i) / 48);
+            return (0, rangka_1.tambah)((0, gerak_1.bola)(x, (x - 14) / 7.5, 1, 12), [x - (i < 24 ? 13 : -9), 18, i % 4 < 2 ? DEBU_KECIL : ['l..l', '.ll.']]);
         } },
     // ---------- permainan (lihat games.ts) ----------
     // Membawa bola pulang di mulutnya.
-    bawaBola: melangkah(1, (b, i) => (0, rangka_1.tambah)(b, [31, 11 - (i % 4 < 2 ? 0 : 1), gerak_1.BOLA[0]], [2 - (i % 3), 17, DEBU_KECIL])),
+    bawaBola: melangkah(i => (0, body_1.trot)(i), i => [[31, 12 + (i % 4 === 1 ? 1 : i % 4 === 3 ? -1 : 0), gerak_1.BOLA[0]], ...JEJAK(i)], body_1.TROT),
     // Mengendap ke titik laser: badan rendah, pantatnya goyang.
-    intaiLaser: melangkah(2, (b, i) => langkahGaya(b, 1, false, i % 4 < 2 ? 2 : 3)),
+    intaiLaser: melangkah(i => (0, body_1.walk)(i, { low: 3, head: [0, 1], lift: 2, tail: [Math.round(Math.sin(i)), 4], eye: 'wide' })),
     // Bola datang melambung, dia lompat dan menangkapnya di udara.
     tangkepBola: lakon(26, 1, (i, s) => {
         const naik = (0, gerak_1.di)([0, 0, 0, 0, 0, -1, -2, -2, -2, -2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i);
@@ -499,15 +485,17 @@ exports.LAKON = {
     // Mengibarkan bendera putih.
     kalah: lakon(24, 1, (i, s) => (0, gerak_1.tanda)(s, (0, rangka_1.rakit)({ hy: 3, kuping: 2, mata: i === 12 || i === 13 ? 'tutup' : 'bawah', alis: 'sedih', mulut: 'manyun', kanan: [27, 13] }, s), [27, 1, Array.from({ length: 11 }, () => 'e')], [28, 1, i % 8 < 4 ? ['wwwwww..', 'wwwwwwww', 'wwwwwwww', '..wwwwww'] : ['..wwwwww', 'wwwwwwww', 'wwwwwwww', 'wwwwww..']])),
     // Muncul mendadak dari bawah: BA!
-    nongol: lakon(30, 1, (i, s) => {
-        const turun = (0, gerak_1.di)([10, 12, 13, 13, 12, 8, 4, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 6, 8, 9], i);
-        if (s.e < 1)
-            return (0, gerak_1.geser)((0, rangka_1.rakit)({}, s), Math.round(10 * s.e));
-        const atas = i > 6 && i < 24;
-        return (0, gerak_1.geser)((0, rangka_1.rakit)({ kiri: atas ? [3, 7] : undefined, kanan: atas ? [27, 7] : undefined, mata: atas ? 'bulat' : 'biasa', mulut: atas ? 'lebar' : 'senyum', kuping: atas ? -1 : 0 }, s), turun);
-    }),
+    nongol: { ...lakon(30, 1, (i, s) => {
+            const turun = (0, gerak_1.di)([10, 12, 13, 13, 12, 8, 4, 0, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 6, 8, 9], i);
+            const atas = i > 6 && i < 24;
+            return (0, gerak_1.geser)((0, rangka_1.rakit)({ kiri: atas ? [3, 7] : undefined, kanan: atas ? [27, 7] : undefined, mata: atas ? 'bulat' : 'biasa', mulut: atas ? 'lebar' : 'senyum', kuping: atas ? -1 : 0 }, s), Math.round(turun * s.e));
+        }), posture: i => (i < 1 || i > 28 ? 'away' : i > 8 && i < 24 ? 'sit' : null) },
+    // ---------- so close that only his face fits (the break reminder) ----------
+    stare: { n: gambar_1.TATAPAN.length, tempo: 1, posture: 'close', gambar: i => gambar_1.TATAPAN[i] },
+    teary: { n: gambar_1.LIRIK.length, tempo: 2, posture: 'close', gambar: i => gambar_1.LIRIK[i] },
+    scream: { n: gambar_1.TERIAK.length, tempo: 1, posture: 'close', gambar: i => gambar_1.TERIAK[i] },
 };
 // Kejadian sekali jadi: dimainkan satu putaran, lalu dia duduk biasa walau masih ada sisa waktu (diatur di panggung.ts).
-exports.SEKALI = new Set(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi', 'tangkepBola', 'tangkepCamilan']);
+exports.SEKALI = new Set(['kepentok', 'injak', 'flip', 'gedebuk', 'kaget', 'hap', 'nongol', 'selebrasi', 'tangkepBola', 'tangkepCamilan', 'faint', 'dash', 'slide']);
 const adaLakon = (n) => Object.hasOwn(exports.LAKON, n);
 exports.adaLakon = adaLakon;

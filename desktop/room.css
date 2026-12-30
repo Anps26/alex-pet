@@ -1,0 +1,46 @@
+/* The chat, small (in the panel) and in its own window. Same paper, ink and square corners as the buttons. */
+.room, .room * { box-sizing: border-box; }
+.room [hidden] { display: none !important; }
+.full { height: 100vh; margin: 0; overflow: hidden; background: #f2ede2; }
+.full .room { height: 100%; }
+.room { display: flex; flex-direction: column; background: #f2ede2; color: #2f3236; font: 13px/1.45 -apple-system, "Segoe UI", sans-serif; user-select: none; }
+.room button { border: 0; border-radius: 0; padding: 4px 9px; background: #e3dccb; color: inherit; font: 600 11px/1.4 -apple-system, "Segoe UI", sans-serif; box-shadow: inset 0 -2px #cfc7b6; cursor: pointer; transition: transform 0.35s var(--spring); }
+.room button:hover { background: #f7d9a4; box-shadow: inset 0 -2px #d9a95a; }
+.room button:active { transform: scale(0.92); transition-duration: 0.08s; }
+.room button:focus-visible, .room .log:focus-visible { outline: 2px solid #a3661a; outline-offset: -2px; }
+
+.room header { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #d8cfba; border-bottom: 2px solid #2f3236; }
+.room .face { width: 58px; height: 30px; margin-right: 4px; image-rendering: pixelated; }
+.room header div { flex: 1; min-width: 0; }
+.room header b, .room header span { display: block; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.room .status { font-size: 11px; color: #4a4d52; }
+.room header .icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; }
+.room .icon canvas { width: 18px; height: 18px; image-rendering: pixelated; }
+.full .small, body:not(.full) .large { display: none !important; }
+.room .sure { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: #f7d9a4; border-bottom: 2px solid #2f3236; }
+.room .sure span { flex: 1; font-weight: 600; }
+.room .yes { background: #a12a42; color: #fffdf7; box-shadow: none; }
+.room .yes:hover { background: #862036; box-shadow: none; }
+
+/* Messages fade out at both edges. The system does the momentum. */
+.room .log { flex: 1; min-height: 0; overflow: hidden auto; overflow-anchor: none; overscroll-behavior: contain; outline: none; -webkit-mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+.room .clip { overflow: hidden; padding: 12px 12px 10px; } /* so that what slides inside does not count as something to scroll to */
+.room .log p { width: fit-content; max-width: 80%; margin: 2px 0; padding: 5px 9px; background: #fffdf7; box-shadow: inset 0 0 0 2px #cfc7b6; overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; cursor: text; transform-origin: 0 100%; }
+.room .log .you { margin-left: auto; background: #dcb27a; box-shadow: none; transform-origin: 100% 100%; }
+/* Someone else's turn starts a little lower. */
+.room .log .you + .alex, .room .log .alex + .you { margin-top: 10px; }
+.room .log .list { max-width: 100%; font-size: 12px; }
+.room .log h2, .room .log .plain { max-width: none; width: auto; margin: 12px 0 8px; padding: 0; background: none; box-shadow: none; text-align: center; font-size: 11px; font-weight: 600; color: #5d5a52; user-select: none; }
+.room .typing { display: flex; gap: 4px; width: fit-content; margin: 10px 0 2px; padding: 10px; background: #fffdf7; box-shadow: inset 0 0 0 2px #cfc7b6; transform-origin: 0 100%; }
+.room .typing i { width: 5px; height: 5px; background: #6d6a62; animation: hop 1.2s ease-in-out infinite; }
+.room .typing i:nth-child(2) { animation-delay: 0.15s; }
+.room .typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes hop { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.room footer { flex: none; padding: 6px 10px 8px; }
+.room .input { width: 100%; padding: 7px 9px; border: 2px solid #2f3236; border-radius: 0; background: #fffdf7; color: inherit; font: inherit; outline: none; user-select: text; }
+.room .input:focus { border-color: #a3661a; }
+.room .input::placeholder { color: #6d6a62; }
+.room .call { width: 100%; padding: 8px; font-size: 13px; }
+.room .kept { display: block; margin-top: 4px; font-size: 11px; color: #5d5a52; }
+@media (prefers-reduced-motion: reduce) { .room button { transition: none; } .room button:active { transform: none; } .room .typing i { animation: none; opacity: 1; } }

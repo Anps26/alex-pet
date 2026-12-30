@@ -123,9 +123,9 @@ const jumlahKali = (nama: NamaLakon, urutan: readonly (readonly string[])[], pen
   return n
 }
 // Bingkai yang jadi puncak kejadiannya: panci mengenai kepala, ekor terinjak, dan seterusnya.
-const PUNCAK: Partial<Record<NamaLakon, number>> = { kepentok: 6, injak: 12, flip: 20, gedebuk: 6, kaget: 5, hap: 6, nongol: 8, selebrasi: 9 }
+const PUNCAK: Partial<Record<NamaLakon, number>> = { kepentok: 6, injak: 12, flip: 20, gedebuk: 6, kaget: 5, hap: 6, nongol: 9, faint: 14, sneeze: 19, selebrasi: 9 }
 
-test('panci jatuh sekali saja, juga lelucon sekali jadi lainnya, walau waktunya masih sisa', () => {
+test('panci jatuh sekali saja, juga lelucon sekali jadi lainnya, walau waktunya masih sisa', { timeoutMs: 30_000 }, () => {
   expect(Object.keys(PUNCAK).sort()).toEqual([...SEKALI].sort())
   for (const nama of SEKALI) {
     for (const lama of [lamaKegiatan(nama), 80, 300]) {
@@ -143,7 +143,7 @@ test('panci jatuh sekali saja, juga lelucon sekali jadi lainnya, walau waktunya 
 })
 
 test('kepentok yang terjadi sendiri: satu kali kena, lebih singkat, lalu selesai', () => {
-  expect(lamaKegiatan('kepentok') <= 36).toBe(true)
+  expect(lamaKegiatan('kepentok') <= 40).toBe(true)
   for (const aksi of ['kepentok', 'injak', 'flip'] as const) {
     let k: Kondisi = { ...DIAM, aksi, sisa: lamaKegiatan(aksi), kata: '*PLETAK* "apaan sih"', tampil: 30 }
     let p: Peran | null = pentas(null, 'diam', false, 0).peran

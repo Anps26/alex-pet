@@ -20,11 +20,18 @@ const FLOOR = 15; // top row of a ball on the floor
 const far = (s) => Math.max(0, s.width - BODY);
 const length = (n) => lakon_1.LAKON[n].n * lakon_1.LAKON[n].tempo + 2;
 function* hold(x, act, ticks = length(act), props) {
-    for (let i = 0; i < ticks; i++)
+    let j = 0;
+    for (let wait = 0; wait < 24 && (yield { x, act, props: props?.(j) }) === false; wait++)
+        j = 1;
+    for (let i = 1; i < ticks; i++)
         yield { x, act, props: props?.(i) };
 }
 function* walk(from, to, speed, act, props) {
     let x = from;
+    // Turning first, on the spot.
+    if (Math.abs(to - x) > speed)
+        for (let wait = 0; wait < 24 && (yield { x, act, left: to < from, props: props?.(0, x) }) === false; wait++)
+            ;
     for (let i = 0; Math.abs(to - x) > speed; i++) {
         x += Math.sign(to - x) * speed;
         yield { x, act, left: to < from, props: props?.(i, x) };
@@ -57,9 +64,9 @@ function* throwBall(s) {
     let i = 5;
     const run = walk(x, at, 3, 'lari');
     let there = x;
-    for (let r = run.next(); !r.done; r = run.next()) {
+    for (let r = run.next(); !r.done;) {
         there = r.value.x;
-        yield { ...r.value, left: way < 0, props: [flight(i++)] };
+        r = run.next(yield { ...r.value, left: way < 0, props: [flight(i++)] });
     }
     if (lost) {
         yield* hold(there, 'celingukan', 14, () => [flight(i++)]);

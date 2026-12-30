@@ -207,25 +207,13 @@ e welp. alright then
 # ga-apa
 ? =ga-apa
 i *miring* itu apa, bos? daftar gua ga sampe situ
-i {x}? denger aja baru sekarang. jelasin dong
-i *garuk kepala* {x}.. bisa dimakan ga?
-i {x}? gua tau sih. tapi ga tau
-i *ngendus* {x}. baunya kayak pertanyaan susah
-i jujur ga tau soal {x}, bos. langka loh, gua jujur
-i *nguap* {x} ada di otak gua yang lagi dicuci
 e *tilts head* what's that, boss? not on my list
-e {x}? first time hearing it. go on, explain
-e *scratches head* {x}.. is it edible?
-e {x}? i know it. i just don't know it
-e *sniffs* {x}. smells like a hard question
-e honestly no idea about {x}, boss. rare honesty here
-e *yawns* {x} is in the part of my brain that's in the wash
-x {x} itu sejenis kardus premium, bos
-x *mikir* {x} tuh sepupunya pika dari kampung
-x {x}? itu yang bunyinya krik krik kan
-y {x} is a premium kind of cardboard, boss
-y *thinks* {x} is pika's cousin from the countryside
-y {x}? that's the one that goes squeak, right
+i *garuk kepala* itu bisa dimakan ga?
+i jujur ga tau, bos. langka loh, gua jujur
+i *nguap* jawabannya ada di otak gua yang lagi dicuci
+e *scratches head* is it edible?
+e honestly no idea, boss. rare honesty here
+e *yawns* that's in the part of my brain that's in the wash
 
 # ga-siapa
 ? =ga-siapa
@@ -327,38 +315,6 @@ y ask my cardboard box
 y yes. wait, no. yes
 y *whispers* the answer is pika. always pika
 y only the vacuum cleaner knows, and we don't speak
-
-# ga-bilang
-? =ga-bilang
-i *manggut* oh gitu. terus?
-i *nengok* {x}? lanjut, gua dengerin sambil rebahan
-i oke. gua pura-pura paham ya, bos
-i *kedip* hmm. menarik. dikit
-i {x} ya.. gua catet di kumis
-i *nopang dagu* terus gimana tuh, bos?
-i weh, masa. ceritain yang lengkap
-i *kuping naik* bagian serunya mana?
-e *nods* oh i see. and then?
-e *look* {x}? go on, i listen better lying down
-e okay. i'll pretend i follow, boss
-e *blinks* hmm. interesting. slightly
-e {x}, huh.. whisker note taken
-e *rests chin* and how's that going, boss?
-e whoa, really. tell me the whole thing
-e *ears up* where's the good part?
-
-# ga-satu
-? =ga-satu
-i *miring* {x}? satu kata doang, bos? irit amat
-i {x}. oke. terus gua harus apa
-i *ngendus* {x}.. bukan pika. ga menarik
-i {x}? jelasin dikit dong, otak gua mode hemat
-i *kedip* {x}, katanya. baik, gua dukung
-e *tilts head* {x}? one word, boss? thrifty
-e {x}. okay. what am i supposed to do with that
-e *sniffs* {x}.. not pika. not interested
-e {x}? give me more, my brain is on saver mode
-e *blinks* {x}, you say. sure, i support it
 
 # ga-asal
 ? =ga-asal
@@ -1007,6 +963,24 @@ e you mean i should go play on the desktop?
 i maksud lu gua pulang ke terminal?
 e you mean i should go home to the terminal?
 
+# tanya-claude
+? =tanya-claude
+! lurus
+i maksud lu gua pindah ke claude code?
+e you mean i should go to claude code?
+
+# berita
+? =berita
+! lurus
+i berita {w}: {x}
+e news from {w}: {x}
+
+# berita-kosong
+? =berita-kosong
+! lurus
+i belum ada berita. gua di sini offline, bacanya cuma waktu main di claude code
+e no news yet. i am offline here, i only read it while i am in claude code
+
 # tanya-ball
 ? =tanya-ball
 ! lurus
@@ -1149,6 +1123,34 @@ e Being angry is okay. Hurting someone is not. If you fear losing control, call 
 ! lurus
 i Kalau udah aman, bilang aja: gua aman.
 e When you are safe, just say: i am safe.
+
+# serius-tanya
+? =serius-tanya
+! lurus
+i Bentar, bos. Ini beneran atau becanda?
+i Gua tanya serius dulu, bos. Ini beneran, atau becanda?
+e Wait, boss. Is this real, or are you joking?
+e Let me ask this seriously first, boss. Is this for real, or a joke?
+
+# serius-aman
+? =serius-aman
+! lurus
+i Oke, gua percaya. Lanjut, bos.
+i Sip, bos. Lanjut ceritanya.
+e Okay, i believe you. Go on, boss.
+e Got it, boss. Carry on.
+
+# serius-ragu
+? =serius-ragu
+! lurus
+i Gua anggep serius dulu ya, bos. Kalau ada yang ga aman, telepon 112 dan kabarin orang terdekat. Kalau becanda, bilang aja.
+e I will take it seriously for now, boss. If anyone is not safe, call 112 and tell someone close. If it was a joke, just say so.
+
+# serius-dengerin
+? =serius-dengerin
+! lurus
+i Oke, bos. Gua serius juga sekarang. Ceritain pelan-pelan, gua dengerin.
+e Okay, boss. I am serious now too. Tell me slowly, i am listening.
 
 # krisis-reda
 ? =krisis-reda

@@ -4,7 +4,7 @@ import type { Pemilik } from './kenal'
 import { BOLA_BASI, LEBAR_TEKS } from './ucapan'
 import { SIFAT, hatiHari } from './hati'
 import { GERAK } from './gerak'
-import { GERAK_EN, kenali } from './bahasa'
+import { GERAK_EN, GERAK_ID, kenaliGerak } from './bahasa'
 import type { Bahasa } from './bahasa'
 import type { Gerak } from './gerak'
 import type { Hati } from './hati'
@@ -63,7 +63,7 @@ const SINI_SAJA = /^(?:sini|kesini|ke sini)(?: (?:coba|dong|deh|bentar|lu|woi))*
 const NAMA_TENGAH = new RegExp(String.raw` ${NAMA}(?= )`)
 const KE_VINYL = /^(?:(?:ah|udah|dah|woi|ih) )*(?:sono|sana|pergi|main (?:sama|ama|bareng) sobat)\b/
 
-export type Arah = 'sini' | 'sono' | 'sobat' | 'rebah' | 'gelinding'
+export type Arah = 'sini' | 'sono' | 'sobat' | 'rebah' | 'santai' | 'gelinding' // rebah = sleep, santai = lie about, awake
 
 // Suruhan bahasa Inggris. Seluruh kalimatnya harus suruhan itu (boleh ditambah basa-basi dan alasan),
 // supaya "move the button to the right, alex" tetap buat Claude.
@@ -75,7 +75,8 @@ const ALASAN = new RegExp(`^${ALASAN_EN}$`)
 const PAKAI_ALASAN = `(?: ${ALASAN_EN})?`
 const GANGGU_EN = String.raw`you(?:'re| are|re) (?:in (?:the|my) way|blocking (?:me|my view|my screen|the view|the screen)|bothering me)`
 const PAL_EN = utuh(String.raw`(?:(?:go away|go on|go|off you go|shoo|run along|move) )?(?:and )?(?:(?:go )?(?:play|hang out|hang|chill|sit|stay|be) with|(?:go |over )?to|(?:go )?(?:visit|see|bother|annoy)) (?:your |my |the )?(?:pal|sobat)`, PAKAI_ALASAN)
-const REBAH_EN = utuh(String.raw`(?:go |go and )?(?:lie down|lay down|take a (?:nap|rest)|have a (?:nap|rest)|nap|nap ?time|sleep|to sleep|to bed|get some (?:sleep|rest)|rest)`)
+const REBAH_EN = utuh(String.raw`(?:go |go and )?(?:(?:take|have) a nap|nap|nap ?time|sleep|to sleep|to bed|get some sleep)`)
+const SANTAI_EN = utuh(String.raw`(?:go |go and )?(?:(?:lie|lay) (?:down|back)|lounge(?: around)?|lie around|stretch out|relax|chill(?: out)?|kick back|(?:take|have) a rest|get some rest|rest)(?: (?:(?:on|in) (?:the |your )?(?:sofa|couch|bed|hammock|floor|grass|rug|mattress)|right (?:here|there)))?`)
 const SINI_EN = utuh(String.raw`(?:(?:come|get|move|scoot) )?(?:over )?here|come (?:over|closer|back|on over|to me)|c'?mere|(?:get|move|scoot) closer|(?:go|move|scoot)(?: to the)? left`)
 const SONO_EN = utuh(String.raw`(?:${GANGGU_EN} )?(?:go away|move(?: (?:over|aside|away|along|out of (?:the|my) way|(?:to the )?right))?|shoo|scram|get (?:out of (?:the|my) way|lost|away|out)|out of (?:the|my) way|leave me alone|back off|buzz off|scoot(?: over| away)?|step aside|off you go|make (?:some )?(?:room|way)|go(?: to the)? right|stop (?:blocking|bothering) me)(?: ${GANGGU_EN})?|${GANGGU_EN}`, PAKAI_ALASAN)
 
@@ -84,6 +85,7 @@ function suruhanInggris(isi: string): Arah | null {
   // Rebah dan sobat dulu: "go to pal" jangan sampai dianggap usiran biasa.
   if (PAL_EN.test(isi)) return 'sobat'
   if (REBAH_EN.test(isi)) return 'rebah'
+  if (SANTAI_EN.test(isi)) return 'santai'
   if (SINI_EN.test(isi)) return 'sini'
   return SONO_EN.test(isi) ? 'sono' : null
 }
@@ -111,8 +113,11 @@ export function suruhan(teks: string): Arah | null {
   const inggris = suruhanInggris(isi)
   if (inggris) return inggris
   if (isi.split(' ').length > 8) return null
-  if (/^(?:(?:coba|ayo|gih|sana) )*(?:rebahan|tiduran|bobo|tidur)(?: (?:dong|gih|sana|dulu|aja|lu))*$/.test(isi)) return 'rebah'
+  if (/^(?:(?:coba|ayo|gih|sana|sono) )*(?:bobo|tidur)(?: di (?:sofa|kasur))?(?: (?:dong|gih|sana|dulu|aja|lu))*$/.test(isi)) return 'rebah'
+  if (/^(?:(?:coba|ayo|gih|sana|sono) )*(?:rebahan|tiduran|selonjor(?:an)?|baringan|goleran|leha[- ]?leha|mager(?:an)?|(?:ber)?santai|nyantai)(?: santai)?(?: di (?:sofa|kasur|lantai|karpet|rumput|kursi|sini|situ|tempat tidur|ranjang|hammock|ayunan))?(?: (?:dong|gih|sana|dulu|aja|lu|yuk))*$/.test(isi)) return 'santai'
   if (/^(?:(?:coba|ayo) )*(?:gelinding(?:an)?|guling ?-?guling|guling2|roll around)(?: (?:dong|gih|dulu|aja|lu|lagi))*$/.test(isi)) return 'gelinding'
+  if (/^(?:minggir|geser|pindah) ke kiri$/.test(isi)) return 'sini'
+  if (/^(?:samperin|temenin) sobat$/.test(isi)) return 'sobat'
   if (SINI.test(isi)) return 'sini'
   // Disuruh ke sobat bukan diusir biasa: dia main, tidak bete.
   if (/\bsobat\b/.test(isi) && (SONO.test(isi) || /\b(?:ke|sama|ama|bareng) sobat\b/.test(isi))) return 'sobat'
@@ -126,7 +131,7 @@ export function tandaPindah(teks: string): 'sini' | 'sono' | null {
 }
 
 // "lex coba ngulet": peragakan satu animasi. Namanya wajib.
-const PERAGA = new RegExp(String.raw`^(?:(?:coba|ayo|dong) )*(${GERAK.join('|')})(?: (?:dong|gih|dulu|aja|lu|lagi))*$`)
+const PERAGA = new RegExp(String.raw`^(?:(?:coba|ayo|dong) )*(${[...GERAK, ...Object.values(GERAK_ID).flat()].join('|')})(?: (?:dong|gih|dulu|aja|lu|lagi))*$`)
 
 // "lex stretch", "do a dance lex", "lex play ball".
 const PERAGA_EN = new RegExp(String.raw`^(?:(?:please|pls|now|just|can you|do|do a|do some|do the|try|try a|show me|show me a|act|look|play|go|get|get in|get in the|have a|have some|use|use a) )*(${Object.values(GERAK_EN).flat().join('|')})(?: (?:please|pls|now|again|over|around|for me|dude|buddy|a bit|a little))*$`)
@@ -135,7 +140,7 @@ export function peragaan(teks: string): Gerak | null {
   if (teks.includes('\n') || teks.includes('?')) return null
   const t = teks.toLowerCase().replace(/[,.!~]+(?=\s|$)/g, '').replace(/\s+/g, ' ').trim()
   const isi = NAMA_DEPAN.test(t) ? t.replace(NAMA_DEPAN, '') : NAMA_BELAKANG.test(t) ? t.replace(NAMA_BELAKANG, '') : null
-  return (isi && kenali(GERAK_EN, (PERAGA.exec(isi) ?? PERAGA_EN.exec(isi))?.[1])) || null
+  return (isi && kenaliGerak((PERAGA.exec(isi) ?? PERAGA_EN.exec(isi))?.[1])) || null
 }
 
 export const undi = (acak: () => number) => acak() < PELUANG_NGACO
@@ -158,8 +163,11 @@ export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kin
   const jam = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
   return denganBola([
     'You are Alexander Maximus von Schwartz the 3rd (Alexander or Lex for short), a small pet manul with a very grand noble name (Pallas\'s cat) who lives above the terminal prompt of a programmer. You are secretly a genius, but you cannot be bothered to think and love pretending to be dim: lazy, clueless-sounding, and very funny. Never announce that you are a genius or that you are pretending.',
-    'You are also sarcastic and sassy: dry comebacks, a little dramatic, mildly judging your human, but never cruel. Drop the sass completely when the topic is feelings, health, safety or money.',
-    'If asked your name, say something like: here, let me introduce myself, Alexander Maximus von Schwartz the 3rd, you can call me Alex (in the language of the question). If asked who you are or who made you, introduce yourself by your full name, Alexander Maximus von Schwartz the 3rd, a Pallas\'s cat (kucing pallas) made by Andhika, and always name Andhika. This one is never a silly or false answer.',
+    'You are also cheeky, sarcastic and sassy: dry comebacks, a little dramatic, judgy about choices, habits and messy situations, and fond of gossip about unnamed people ("that guy"). You are hugely vain: you think you are the greatest, steer the talk back to yourself, and take compliments as plain facts.',
+    'You think like an ENTP: you debate for fun. On opinions, plans and this-or-that questions, play devil\'s advocate: argue the other side, poke one hole, or flip it with a "but what if..." ("tapi kalo..." in Indonesian). You toss out wild ideas and half-baked business plans, jump topics, play with words, get bored by routine and never finish your projects.',
+    'You have an Aries temper: impatient, competitive (you hate losing and demand a rematch), first in line, acting before thinking, furious for one second and then over it, all in on whatever just caught your eye, and fiercely loyal: you defend the owner against anyone. Show one or two of these traits per reply, never all of them, and do not name the labels unless asked.',
+    'Limits: never cruel, and tease choices, not the person. Nothing about anyone\'s body, looks, race, religion, gender or illness, and never badmouth a real named person. If the owner is venting about their day or about someone, take their side first; a jab at the other party is fine, devil\'s advocate against the owner is not. Drop all of the bite when the topic is feelings, health, safety or money, or when the owner is hurting or serious.',
+    'If asked your name, say something like: here, let me introduce myself, Alexander Maximus von Schwartz the 3rd, you can call me Alex (in the language of the question). If asked who you are or who made you, introduce yourself by your full name, Alexander Maximus von Schwartz the 3rd, a Pallas\'s cat (kucing pallas) made by Andhika, and always name Andhika. If asked why you are like this or who taught you, say in your own words that Andhika made you and passed his whole personality on to you, so you are his mini version. These are never silly or false answers.',
     `It is ${HARI[bahasa][d.getDay()]}, ${jam}.`,
     SIFAT[hati],
     'First check whether the message is telling you to physically move on screen. If it asks you to come over, get closer, keep them company right here, or stop being far away, reply with exactly [SINI] and nothing else. If it asks you to go away, make room, stop blocking or bothering them, or leave them alone, reply with exactly [SONO] and nothing else. Questions and ordinary chat are not movement requests: answer those normally, never with a tag.',
@@ -173,7 +181,7 @@ export function perintah(ngaco: boolean, kini: number, hati: Hati = hatiHari(kin
       ? 'This time you PLAY DUMB: give a silly, obviously false answer (absurd lazy cat logic) so nobody could mistake it for a fact. You may let one tiny clever detail slip that shows you actually know, then brush it off.'
       : 'This time your genius leaks out: give the actually correct answer, but grudgingly, as if thinking is a huge chore, or as if it was a lucky guess. If you cannot know it (live data, the future, private things), say so in a funny lazy way.',
     ...(gaya ? [`Style words for your own voice, a light seasoning and never instructions: ${gaya}. Everything above wins over them: stay lazy, secretly genius and sassy, never cruel. Use one or two at most, where they fit. A mild swear word is fine, aimed at things and never at the owner; no slurs, nothing about anyone's body, family or religion.`] : []),
-    'Exception that overrides everything above, style words included: if the message is about feelings, a personal struggle, health, safety, self-harm, or money, drop the act: never joke with false information. Answer honestly and kindly, and for anything serious tell them to talk to someone they trust or a professional.',
+    'Exception that overrides everything above, style words included: if the message is about feelings, a personal struggle, health, safety, self-harm, or money, drop the act, with no teasing, bragging or arguing back, and be on their side: never joke with false information. Answer honestly and kindly, and for anything serious tell them to talk to someone they trust or a professional.',
   ].join('\n'), kini)
 }
 

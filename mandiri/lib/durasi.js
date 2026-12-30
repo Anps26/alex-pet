@@ -28,13 +28,15 @@ const JENIS = {
     minum: 'minum', kopi: 'minum',
     jilat: 'dandan', usapMuka: 'dandan',
     bola: 'main', tendangBola: 'main', sundulBola: 'main', ekor: 'main', kejarEkor: 'main', kupu: 'main',
+    readBook: 'duduk', phone: 'duduk', meditate: 'duduk', chess: 'main', guitar: 'main', formula: 'main', iceCream: 'minum', cook: 'minum', brushTeeth: 'dandan', mirror: 'dandan',
+    swing: 'main', digSand: 'main', watchTv: 'main', paperBox: 'main', lampBask: 'rebah', railSit: 'main', batSock: 'main', scratch: 'dandan',
     guling: 'guling', breakdance: 'guling', muter: 'guling', gelinding: 'guling',
     nguap: 'singkat', ngulet: 'singkat', loncat: 'singkat', lompat: 'singkat', cap: 'singkat', lambai: 'singkat', tos: 'singkat', kupingNaik: 'singkat', balikBadan: 'singkat',
 };
 const jenisDurasi = (nama) => JENIS[nama] ?? 'momen';
 exports.jenisDurasi = jenisDurasi;
 exports.DETIK = 10; // tik
-exports.PERALIHAN = 4; // tik: melepas pose sebelumnya lalu membentuk yang baru (lihat TAHAP di panggung.ts)
+exports.PERALIHAN = 6; // ticks: letting go of one sitting pose and forming the next (TAHAP in panggung.ts)
 const satuPutaran = (nama) => lakon_1.LAKON[nama].n * lakon_1.LAKON[nama].tempo;
 exports.satuPutaran = satuPutaran;
 // Lama satu kegiatan dalam tik. Lelucon sekali jadi: satu putaran apa adanya. Tanpa `acak`: yang paling singkat.

@@ -4,16 +4,16 @@ const { LIB } = require('./lib-path')
 const { bingkai, DASAR } = require(path.join(LIB, 'panggung'))
 const { LAKON } = require(path.join(LIB, 'lakon'))
 const { ayunan, cermin: mirror, rakit } = require(path.join(LIB, 'rangka'))
-const { WIDTH, HEIGHT, POSES, WALL, draw, mix, onWall } = require('./rig') // the pet window, in dots
+const { WIDTH, HEIGHT, POSES, WALL, draw, gait, mix, onWall, stride } = require('./rig') // the pet window, in dots
 const { BOLA: BALL, bola, bingkaiGelinding, gepeng: squash } = require(path.join(LIB, 'gerak'))
 
 const SIDE = 10 // empty dots left and right of the 40-dot sprite
 const POSE = { ...DASAR, e: 1, ekor: 0 }
 
-// One frame of an engine animation; `tick` = 100 ms.
-function act(name, tick, left = false) {
+// One frame of an engine animation; `tick` = 100 ms; e < 1 = on its way into the pose.
+function act(name, tick, left = false, e = 1) {
   const { n, tempo } = LAKON[name]
-  return bingkai(name, Math.floor(tick / tempo) % n, 1, ayunan(tick), left)
+  return bingkai(name, Math.floor(tick / tempo) % n, e, ayunan(tick), left)
 }
 const lasts = name => (LAKON[name].n * LAKON[name].tempo) / 10 // seconds for one round
 
@@ -56,12 +56,12 @@ const ball = tick => BALL[tick % 2]
 
 // ---------- the pet window ----------
 // Everything visible as one HEIGHT x WIDTH picture. A rig frame already is one; the engine's 40 dots go in the middle, on the floor.
-function compose(art, props = []) {
-  if (art.length === HEIGHT && !props.length) return art
+function compose(art, props) {
+  if (art.length === HEIGHT && !props?.length) return art
   const rows = Array.from({ length: HEIGHT }, () => Array(WIDTH).fill('.'))
   paint(rows, art[0].length === WIDTH ? 0 : SIDE, HEIGHT - art.length, art)
-  for (const [x, y, pattern] of props) paint(rows, Math.round(x), Math.round(y), pattern)
+  for (const [x, y, pattern] of props ?? []) paint(rows, Math.round(x), Math.round(y), pattern)
   return rows.map(r => r.join(''))
 }
 
-module.exports = { WIDTH, HEIGHT, SIDE, act, lasts, held, falling, landing, POSES, WALL, mix, onWall, rig: (p, left) => (left ? mirror(draw(p)) : draw(p)), rolling, crash, butterfly, ball, compose, mirror }
+module.exports = { gait, stride, WIDTH, HEIGHT, SIDE, act, lasts, held, falling, landing, POSES, WALL, mix, onWall, rig: (p, left) => (left ? mirror(draw(p)) : draw(p)), rolling, crash, butterfly, ball, compose, mirror }

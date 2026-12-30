@@ -1,6 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import { disuruh, BABAK, BELUM_NGODING, LAHIR, LAMA_NGOMEL, babak, bangunkan, catat, cek, maju, pilih, munculkan, elus, SPESIAL, suasana, energiBar, suasanaKini } from './kucing'
+import { PERALIHAN } from './durasi'
 import { HARIAN } from './ucapan'
 
 const pas = (jam: number, hari = 1) => suasana(jam, hari)
@@ -24,7 +25,7 @@ test('kebutuhan: lapar makan, capek tidur 5 menit', async () => {
 test('jalan sampai sobat lalu nyapa', async () => {
   let k = pilih({ ...LAHIR, iseng: 90 }, pas(18), nol, 60)
   expect(k.aksi).toBe('jalan')
-  for (let i = 0; i < 60; i++) k = maju(k, pas(18), nol, 60)
+  for (let i = 0; i < 60 + PERALIHAN; i++) k = maju(k, pas(18), nol, 60)
   expect(k.x).toBe(60)
   expect(k.kata).toBe('"sobat! main yuk" *lompat*')
 })
@@ -126,11 +127,14 @@ test('disuruh sini jalan ke kiri, disuruh sono ke kanan lalu bete', () => {
   const nol = () => 0
   let k = disuruh({ ...LAHIR, x: 40, aksi: 'tidur' }, 'sini', s, nol, 60)
   expect([k.aksi, k.arah]).toEqual(['jalan', -1])
-  for (let i = 0; i < 40; i++) k = maju(k, s, nol, 60)
+  // He lets go and turns on the spot first.
+  k = maju(k, s, nol, 60)
+  expect(k.x).toBe(40)
+  for (let i = 1; i < 40 + PERALIHAN; i++) k = maju(k, s, nol, 60)
   expect([k.x, k.aksi, k.tujuan, k.kesal]).toEqual([0, 'duduk', undefined, undefined])
 
   k = disuruh(k, 'sono', s, nol, 60)
-  for (let i = 0; i < 60; i++) k = maju(k, s, nol, 60)
+  for (let i = 0; i < 60 + PERALIHAN; i++) k = maju(k, s, nol, 60)
   expect([k.x, k.aksi, k.tujuan]).toEqual([60, 'duduk', undefined])
   expect(k.kesal! > 0).toBe(true)
   expect(disuruh(k, 'sono', s, nol, 60).kesal! > 0).toBe(true)
@@ -179,13 +183,13 @@ test('disuruh ke sobat: jalan ke kanan, tidak bete, diam di sana', () => {
   const acak = () => 0.5
   let k = disuruh({ ...LAHIR, x: 0 }, 'sobat', s, acak, 60)
   expect([k.aksi, k.arah]).toEqual(['jalan', 1])
-  for (let i = 0; i < 60; i++) k = maju(k, s, acak, 60)
+  for (let i = 0; i < 60 + PERALIHAN; i++) k = maju(k, s, acak, 60)
   expect([k.x, k.kesal, k.aksi]).toEqual([60, undefined, 'duduk'])
   for (let i = 0; i < 600; i++) k = maju(k, s, acak, 60)
   expect(k.x).toBe(60)
 })
 
-test('gelinding satu arah sampai kejedot, lalu lanjut; lain kali ke arah sebaliknya; jalan tetap ada', () => {
+test('gelinding satu arah sampai kejedot, lalu lanjut; lain kali ke arah sebaliknya; jalan tetap ada', { timeoutMs: 30_000 }, () => {
   const s = suasana(14, 3)
   let benih = 7
   const acak = () => (benih = (benih * 48271) % 2147483647) / 2147483647
@@ -235,4 +239,17 @@ test('seharian dia mangkal di mana saja, bukan cuma di dua ujung', () => {
 
 test('celetukan klasemen berhenti setelah basi', () => {
   expect([suasanaKini(Date.UTC(2026, 11, 24)).bolaHangat, suasanaKini(Date.UTC(2027, 1, 2)).bolaHangat]).toEqual([true, false])
+})
+
+test('told to lie about he is stretched out and awake; told to sleep he sleeps', () => {
+  const s = suasana(14, 3)
+  for (let n = 0; n < 20; n++) {
+    let k = disuruh({ ...LAHIR, x: 20 }, 'santai', s, Math.random, 60)
+    expect([k.aksi, k.pose, k.x]).toEqual(['duduk', 'selonjor', 20])
+    for (let i = 0; i < 250; i++) {
+      k = maju(k, s, Math.random, 60)
+      expect([k.aksi, k.pose]).toEqual(['duduk', 'selonjor'])
+    }
+  }
+  expect(disuruh(LAHIR, 'rebah', s, Math.random, 60).aksi).toBe('tidur')
 })

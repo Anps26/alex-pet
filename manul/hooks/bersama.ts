@@ -73,10 +73,11 @@ export function tampak(p: Potret, kini: number, jauh: number): Tampilan {
   }
   if (p.jalan) {
     const { ke, tik } = p.jalan
-    const x = Math.round((p.posisi + (ke - p.posisi) * (tik > 0 ? Math.min(1, m / tik) : 1)) * jauh)
-    k = { ...k, x, ...(q.aksi === 'jalan' ? { target: Math.round(ke * jauh) } : {}) }
+    const moved = Math.max(0, m - (q.ancang ?? 0)) // he turns on the spot first
+    const x = Math.round((p.posisi + (ke - p.posisi) * (tik > 0 ? Math.min(1, moved / tik) : 1)) * jauh)
+    k = { ...k, x, ancang: Math.max(0, (q.ancang ?? 0) - m), ...(q.aksi === 'jalan' ? { target: Math.round(ke * jauh) } : {}) }
     // Sudah sampai, tinggal menunggu kabar berikutnya.
-    if (n > 0 && m >= tik) k = q.aksi === 'jalan' ? { ...k, aksi: 'duduk', target: undefined, tujuan: undefined, kata: '', tampil: 0, pose: undefined, sisaPose: undefined } : { ...k, jedot: Math.max(1, LAMA_JEDOT - (m - tik)) }
+    if (n > 0 && moved >= tik && !k.ancang) k = q.aksi === 'jalan' ? { ...k, aksi: 'duduk', target: undefined, tujuan: undefined, kata: '', tampil: 0, pose: undefined, sisaPose: undefined } : { ...k, jedot: Math.max(1, LAMA_JEDOT - (moved - tik)) }
   } else if (q.jedot) k.jedot = Math.max(1, q.jedot - m)
   return { jawaban: masih(p.jawaban, kini), sesaat: masih(p.sesaat, kini), omel: masih(p.omel, kini), mood: p.mood, hati: p.hati, kucing: k }
 }

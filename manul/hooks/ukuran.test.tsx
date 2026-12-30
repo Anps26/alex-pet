@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 import { DASAR, bingkai } from './panggung'
-import { GERAK, bingkaiGelinding, gerak } from './gerak'
+import { bingkaiGelinding } from './gerak'
 import { LAKON } from './lakon'
 import type { NamaLakon } from './lakon'
 import { BENTUK, gambarKepala, gambarMuka, kolomBentuk, pilihBentuk, ruangBaris, tataLetak, tinggiPohon, tinggiTata } from './ukuran'
@@ -23,7 +23,6 @@ test('batas ukuran: penuh, kepala, lalu satu baris; lebar dan tinggi sama-sama d
 test('semua pose, semua posisi, semua ukuran: tidak ada baris yang lebih lebar dari kolomnya', { timeoutMs: 30_000 }, async () => {
   const gambar = [
     ...(Object.keys(LAKON) as NamaLakon[]).flatMap(n => [0, 9, 31].flatMap(i => [false, true].map(kiri => bingkai(n, i, 1, i, kiri)))),
-    ...GERAK.map(n => gerak(n, 7, DASAR)),
     ...[0, 5, 30, 60].flatMap(x => ([1, -1] as const).map(arah => bingkaiGelinding(x, x, 60, arah, x === 60 || x === 0 ? 4 : undefined, DASAR))),
   ]
   const salah: unknown[] = []

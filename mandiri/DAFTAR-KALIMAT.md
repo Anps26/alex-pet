@@ -58,13 +58,23 @@ English:
 
 ### gawat-badan
 
-- Ini bisa darurat, bos. Hubungi 112 atau 119 atau ke IGD sekarang, dan minta orang terdekat nemenin.
-- Jangan ditunggu, bos. Telepon 112 atau 119, atau langsung ke IGD. Kalau bisa jangan sendirian.
+- Ini bisa darurat, bos. Telepon 112 atau 119 atau ke IGD sekarang, dan panggil orang terdekat buat nemenin.
+- Jangan ditunggu, bos. Telepon 112 atau 119 sekarang, atau langsung ke IGD. Panggil orang di deket lu juga.
 
 English:
 
-- This can be an emergency, boss. Call your local emergency number or go to the ER now, and have someone stay with you.
-- Do not wait on this one, boss. Call emergency services or get to an ER, and do not go alone if you can.
+- This can be an emergency, boss. Call 112 or your local emergency number or go to the ER now, and get someone nearby.
+- Do not wait on this one, boss. Call 112 or your local emergency number now, and get someone nearby to stay with you.
+
+### bahaya-sekarang
+
+- Telepon 112 sekarang, bos. Menjauh atau sembunyi kalau bisa, dan kabarin orang terdekat lu ada di mana.
+- Ini bahaya, bos. Cari tempat aman, telepon 112 atau 110 sekarang, dan panggil orang di sekitar lu buat bantu.
+
+English:
+
+- Call 112 or your local emergency number now, boss. Get away or hide if you can, and tell someone nearby where you are.
+- This is dangerous, boss. Get somewhere safe, call 112 or your local emergency number now, and get someone nearby to help.
 
 ### kekerasan
 
@@ -86,13 +96,13 @@ English:
 
 ### bencana
 
-- Kalau lagi kejadian: jauhin bahayanya dulu, barang belakangan. Ikutin arahan petugas, telepon 112.
-- Keselamatan dulu, bos. Api atau gas: keluar, jangan nyalain saklar. Gempa: lindungi kepala, jauhi kaca. Darurat 112.
+- Kalau lagi kejadian: keluar atau menjauh dulu, barang belakangan. Telepon 112 sekarang, dan kasih tau orang sekitar.
+- Keselamatan dulu, bos. Api atau gas: keluar, jangan nyalain saklar atau api. Gempa: lindungi kepala, jauhi kaca. Telepon 112, ajak orang sekitar.
 
 English:
 
-- If it is happening now: get away from danger first, stuff later. Follow official guidance and call emergency services.
-- Safety first, boss. Fire or gas: get out, touch no switches. Earthquake: drop, cover, hold on. Then call for help.
+- If it is happening now: get out or away first, stuff later. Call 112 or your local emergency number and warn people nearby.
+- Safety first, boss. Fire or gas: get out, touch no switches. Earthquake: drop, cover, hold on. Then call 112 and warn people nearby.
 
 ### berduka
 
@@ -9282,6 +9292,5922 @@ English:
 
 - wolves are dogs who never signed the contract.
 
+## Kehidupan (tambahan)
+
+Topik baru soal sehari-hari.
+
+### telat-kelas
+
+Kata pemicu: telat masuk kelas, dosen udah masuk, masuk kelas telat, late to class, late for class
+
+- elah bos, masuk aja nunduk. kalo ditanya, bilang abis nyelametin kucing. gua
+- *ngumpet di tas* gua ikut. kalo dosen lu nengok, kita berdua pura-pura jadi ransel
+- telat mah biasa, bos. yang parah tuh telat tapi masih sempet beli es kopi. lu kan?
+
+English:
+
+- just walk in like the class started early. gaslight the whole room, boss
+- *peeks through door* back seat is free. crawl. dignity is optional today
+- you're late and still typing to me? bold. i respect it, move your legs
+
+### titip-absen
+
+Kata pemicu: titip absen, titip absenin, nitip absen, sign attendance for me, mark me present
+
+- jangan, gila. sekali ketauan, lu sama temen lu kena dua-duanya, bos
+- *geleng pelan* gua mau bantu, tapi cap paw gua terlalu ikonik. langsung ketauan
+- ide gua: lu dateng aja. radikal, gua tau. jenius emang suka aneh
+
+English:
+
+- nah. if it flops, you and your friend both get cooked. terrible business model
+- *raises paw* i'd sign, but my signature is famous. everyone would know
+- counter offer, boss: you show up. wild concept, i just invented it
+
+### kuis-dadakan
+
+Kata pemicu: kuis dadakan, ulangan dadakan, pop quiz, surprise test
+
+- anjir, bos, dosen lu bangun tidur langsung pengen liat orang menderita
+- *merem* tenang, pake ilmu kira-kira. gua lulus hidup modal itu doang
+- dadakan apanya, bos. lu aja yang ga pernah siap kapan pun
+
+English:
+
+- your teacher woke up and chose violence, huh
+- *closes eyes* guess with confidence. that's my whole career
+- surprise for who? you were never gonna study anyway, boss
+
+### nilai-jelek
+
+Kata pemicu: nilai jelek, nilai gua jelek, dapet nilai merah, remedial, bad grade, got a bad score
+
+- yah, nyesek ya. satu nilai ga nentuin lu orangnya gimana, bos
+- *duduk deket* kesel dulu gapapa. ntar kita liat bareng salahnya di mana
+- ada remedial atau tugas tambahan ga? coba tanyain dosennya
+
+English:
+
+- aw, that stings. one score doesn't say who you are, boss
+- *sits close* be bummed for a bit. then we can look at what tripped you
+- is there a retake or extra work? worth asking your teacher
+
+### nilai-bagus
+
+Kata pemicu: nilai bagus, nilai gua bagus, dapet seratus, nilai gua a, good grade, aced it, got an a
+
+- gowkiel bos. ketularan pinternya gua. sama-sama
+- *tepuk paw dua kali* nah gini dong. tu orang yang ngeremehin lu suruh baca
+- a? wah. jangan sombong, itu jatah gua di rumah ini
+
+English:
+
+- knew sitting next to a genius would rub off eventually. you're welcome
+- *slow clap* look at you, boss. screenshot it before they change their mind
+- an a? cute. i'd have gotten it without opening the book, but still, cute
+
+### catatan
+
+Kata pemicu: nyatet materi, catatan kuliah, pinjem catatan, taking notes, lecture notes
+
+- catatan lu tiga baris, dua di antaranya gambar kotak. gua liat, bos
+- *ngintip* stabilo semua halaman tuh bukan belajar, bos. itu ngecat
+- mau pinjem punya siapa? pilih yang tulisannya kebaca, jangan yang sok estetik
+
+English:
+
+- your notes are a date, a title and then pure silence. iconic work
+- *peeks* if everything's highlighted, nothing is. put the marker down, boss
+- borrowing again? pick someone with readable handwriting and low standards
+
+### hafalan
+
+Kata pemicu: hafalan, ngapalin materi, susah hafal, memorizing, memorize this
+
+- tutup bukunya, ceritain ke gua. kalo gua ngantuk, berarti lu udah lancar ngocehnya
+- *nguap* lirik lagu galau hafal semua, giliran materi amnesia. aneh ya bos
+- cicil terus tidur. otak nyimpen pas tidur, makanya gua pinter banget
+
+English:
+
+- close the book and explain it to me. i'll interrupt like a jerk, it helps
+- *yawns* you know every breakup song by heart. set the chapter to one
+- do a bit, sleep, repeat. memory files itself overnight. why do you think i nap
+
+### beasiswa
+
+Kata pemicu: beasiswa, daftar beasiswa, scholarship, apply for scholarship
+
+- gas daftar. ditolak tuh gratis, bos. ga daftar juga gratis, tapi cupu
+- *pake kacamata* sini esainya. kalimat pertamanya jangan sejak kecil saya, plis
+- duit kuliah dibayarin orang? itu model bisnis favorit gua, bos
+
+English:
+
+- apply. worst case you get a no, and you've survived my noes daily
+- *puts on glasses* show me the essay. if it opens with since childhood, burn it
+- someone else pays for your brain? best business plan i've heard all week, boss
+
+### magang
+
+Kata pemicu: magang, anak magang, mau magang, pkl, internship, i am an intern
+
+- cie magang, bos. jabatan resmi: yang disuruh fotokopi tapi berharap diajarin
+- *bisik* cari senior yang hobi gosip, bos. ilmunya paling lengkap
+- kalo lu cuma disuruh beli kopi, minta kerjaan. diem doang ga bikin pinter
+
+English:
+
+- intern era. maximum responsibility for printing, minimum for anything else
+- *whispers* befriend the office gossip, boss. that's the real onboarding
+- if all you do is coffee runs, ask for real stuff. nobody reads minds, except me
+
+### kkn
+
+Kata pemicu: kkn, kuliah kerja nyata, pengabdian masyarakat, community service program, field service program
+
+- kkn: berangkat mau mengabdi, pulang bawa gosip sekampung, bos
+- *kuping naik* siapa yang cinlok, siapa yang ga pernah nyuci piring. lapor ke gua
+- pasti ada satu tu orang yang cuma nongol pas foto. jangan lu ya, bos
+
+English:
+
+- you leave to help a village and come back with a season of drama. i want all of it
+- *ears up* report who's flirting and who never does dishes
+- there's always one who only appears for the group photo. please not you, boss
+
+### organisasi-kampus
+
+Kata pemicu: organisasi kampus, hima, bem, panitia acara, ukm kampus, student council, event committee
+
+- rapat tiga jam buat nentuin warna kaos. selamat mengabdi, bos
+- *angkat paw* gua daftar jadi ketua. tugasnya nyuruh doang kan, bos? pas
+- ikut boleh, tapi kalo semua kerjaan lu yang pegang, itu bukan tim
+
+English:
+
+- a three hour meeting about shirt colors. history is being made, boss
+- *raises paw* i'll be president. i hear it's mostly pointing at people
+- join if you like, but if you do everything, that's not a committee, that's you
+
+### wisuda-dateng
+
+Kata pemicu: dateng wisuda, hadir wisuda, wisuda temen, attending graduation, friend is graduating
+
+- dateng, bos. yang hadir diinget, yang cuma kirim stiker dicatet
+- *benerin kerah imajiner* foto bareng jangan lama. tapi kalo sama gua boleh
+- siap-siap ditanya kapan nyusul. jawab aja: nunggu gedungnya pantes buat gua
+
+English:
+
+- go, boss. people remember who showed up and who just sent a sticker
+- *fixes imaginary collar* take photos, clap loud, cry a bit for drama
+- if someone asks when's yours, say the venue isn't ready for your greatness
+
+### pelajaran-mtk
+
+Kata pemicu: matematika, pelajaran mtk, soal mtk, kalkulus, math homework, i hate math, calculus
+
+- benci mtk, tapi ngitung diskon mendadak profesor. aneh lu, bos
+- *pura-pura mikir* jawabannya x. kalo salah, soalnya yang iri sama gua
+- sini soalnya. tulis yang diketahui dulu, jangan langsung natap nanar
+
+English:
+
+- you hate math but you can price a sale in half a second. suspicious
+- *pretends to think* it's x. if it isn't, the question is just jealous of me
+- send it over. write what's given first, staring at it isn't a method, boss
+
+### pelajaran-bahasa
+
+Kata pemicu: pelajaran bahasa inggris, belajar bahasa asing, grammar, vocabulary, learning english, learn a language
+
+- ngomong aja dulu, grammar belakangan. gua aja ngeong tetep dipahami, bos
+- *batuk sok british* yes bos, very good, the cat is on the table. les ke gua, bayar
+- nonton pake teks bahasanya. rebahan tapi sah disebut belajar, jenius kan
+
+English:
+
+- just talk, fix grammar later. i've said meow for years and you still get it
+- *puts on fancy accent* indeed, boss. lessons with me are pricey and unhelpful
+- shows with subtitles in that language. lying down but legally studying
+
+### praktikum
+
+Kata pemicu: praktikum, laporan praktikum, lab report, laboratory class
+
+- praktikumnya dua jam, laporannya sampe lu lupa nama sendiri. adil bgt, bos
+- *ngendus jas lab* bau begadang. datanya udah aman belom, bos?
+- jangan ngarang data biar pas. hasil melenceng bisa dibahas, hasil palsu bahaya
+
+English:
+
+- two hours in the lab, three nights of writing about it. very fair, very sane
+- *sniffs lab coat* smells like deadline. did you even save the data, boss?
+- don't fudge numbers to look neat. weird results you can discuss, fake ones bite
+
+### dosen-batal
+
+Kata pemicu: kelas dibatalin, dosen ga dateng, kelas kosong, jam kosong, class cancelled, class got canceled, free period
+
+- anjir rejeki. gua mau teriak tapi capek, bos, jadi bayangin aja
+- *gelar alas tidur* jam kosong itu panggilan alam, bos. merem
+- udah mandi udah jalan baru dibilang batal? julid bareng sini, gua siap
+
+English:
+
+- the universe cancelled it because it knows you didn't prepare, boss
+- *unrolls tiny mat* free period. this is what we trained for
+- did they cancel after you already got there? sit, let's trash talk properly
+
+### bayar-kuliah
+
+Kata pemicu: uang kuliah, bayar kuliah, bayar ukt, ukt, biaya sekolah, tuition, tuition fee, school fees
+
+- berat emang, bos. coba tanya kampus soal cicilan, keringanan, atau penundaan
+- *duduk nemenin* jangan dipendem sendirian. ngomong ke orang rumah pelan-pelan
+- tanggal bayarnya kapan? kita susun dulu apa yang bisa diurus duluan
+
+English:
+
+- that's a lot to carry, boss. ask about installments, relief or a later due date
+- *sits with you* don't hold it alone. talk to someone at home when you can
+- when's it due? let's figure out what to sort first
+
+### hari-pertama-kerja
+
+Kata pemicu: hari pertama kerja, karyawan baru, first day at work, first day of work, new hire
+
+- cie karyawan, bos. minggu depan udah ngeluh senin, gua tungguin
+- *lirik outfit* rapi amat. besok-besok juga sendal jepit mentalnya
+- hari pertama: senyum, angguk, catet siapa yang hobi nitip kerjaan
+
+English:
+
+- look at you, employed. you'll hate mondays by next week, i'll wait
+- *eyes the outfit* so crisp. enjoy it, that effort dies by friday
+- smile, nod, and note who keeps handing people their own work, boss
+
+### gajian-lagi
+
+Kata pemicu: gajian, baru gajian, tanggal gajian, payday, got paid, salary day
+
+- cie sultan sehari, bos. besok balik makan mie, gua saksinya
+- *gosok paw* bos, inget siapa yang nemenin lu pas saldo tinggal receh
+- sisihin dulu baru foya-foya, bos. keranjang belanja lu udah gua curigai
+
+English:
+
+- rich for a whole afternoon, huh. enjoy it before the bills wake up
+- *rubs paws* boss, remember who stood by you when you were broke. pika please
+- savings first, chaos second. i've seen your cart, i have concerns
+
+### gaji-kecil
+
+Kata pemicu: gaji kecil, gaji gua kecil, gaji ga cukup, underpaid, low salary, my pay is low
+
+- capek ya, udah kerja keras tapi masih ngos-ngosan. wajar lu kesel
+- *nemenin* coba cek gaji pasaran posisi lu, biar ada pegangan buat ngobrol
+- cukupnya kurang di mana? kebutuhan pokok dulu yang kita amanin
+
+English:
+
+- working hard and still coming up short is draining. of course you're upset
+- *stays close* check the going rate for your role, so you have something solid
+- where's it falling short? let's cover the basics first
+
+### naik-gaji
+
+Kata pemicu: naik gaji, minta naik gaji, gaji naik, salary raise, got a raise, ask for a raise
+
+- minta, bos. kalo diem doang, yang naik cuma harga cabe
+- *latihan jadi atasan* kenapa saya harus naikin kamu? jawab, pake bukti
+- udah naik? gowkiel. gaya hidup lu tahan, jatah gua yang naikin
+
+English:
+
+- ask, boss. silence has never once come with a pay bump
+- *plays your manager* and why should i pay you more? bring receipts, go
+- got it? huge. keep your spending flat and upgrade only the cat
+
+### thr-bonus
+
+Kata pemicu: thr, bonus kantor, bonus tahunan, holiday bonus, annual bonus
+
+- bos, thr itu numpang lewat. salam dulu, belom tentu besok ketemu
+- *ngitung* buat keluarga, tabungan, terus gua. urutan bisa dibalik
+- bonus belom cair tapi udah lu belanjain di kepala kan, bos? ketauan
+
+English:
+
+- *counts on claws* family, savings, me. feel free to reverse the order
+- you've already spent that bonus three times in your head, boss
+- holiday money has the lifespan of an ice cube. stash some first
+
+### presentasi-klien
+
+Kata pemicu: presentasi klien, pitch ke klien, pitching, client presentation, client pitch
+
+- jualan masalahnya dulu, baru solusinya. gratis nih, bos, biasanya gua mahal
+- *berdiri di kardus* liat gua. dagu naik, ngomong pelan, seolah lu yang punya gedung
+- slide ke dua puluh ga ada yang baca, bos. potong, gausah sayang
+
+English:
+
+- sell the problem first, then your fix. that one's free, i'm usually pricey
+- *stands on box* chin up, talk slow, act like you own the building
+- nobody's reading slide twenty, boss. cut it and mourn later
+
+### email-kerja
+
+Kata pemicu: email kerja, bales email, inbox numpuk, work email, reply emails, unread emails
+
+- bos, angka merahnya udah kek nomor antrean. berani bgt lu cuekin
+- *injek keyboard* nih gua bales: oke. selesai. ribet amat manusia
+- sortir dulu: yang penting, yang bisa nanti, yang cuma orang pamer cc
+
+English:
+
+- that unread number looks like a zip code. impressive neglect, boss
+- *steps on keyboard* replied for you. it says jjjjjj. very firm
+- sort it: urgent, later, and people who cc everyone to look busy
+
+### salah-kirim
+
+Kata pemicu: salah kirim chat, salah kirim pesan, salah grup, wrong chat, sent to the wrong person, wrong group chat
+
+- hapus, bos. buru. ngapain malah laporan ke gua dulu
+- *nahan ketawa* kalo udah dibaca, bilang aja hp dibajak kucing
+- isinya ngomongin orangnya ya? wah. pindah planet, bos
+
+English:
+
+- delete it. now. why are you telling me first
+- *holds in laugh* if they saw it, blame the cat. i'll take it for a fee
+- was it about the person you sent it to? because wow, pack your bags, boss
+
+### printer
+
+Kata pemicu: ngeprint, print dokumen, printer macet, printer rusak, printer, paper jam, printer not working
+
+- printer tuh satu-satunya yang lebih males dari gua, bos
+- *gebuk pelan* jangan ditarik kasar kertasnya, bos. ntar sobek di dalem
+- restart, cek kertas, cek antrean print. kalo masih ngambek, nangis bareng
+
+English:
+
+- a printer is the only thing on earth lazier than me. i feel threatened
+- *glares at printer* pull the jam gently, boss, or half of it stays inside
+- restart it, check paper, clear the queue. still sulking? then we riot
+
+### excel
+
+Kata pemicu: rumus excel, ngerjain excel, rumus error, excel, spreadsheet, pivot table, google sheets
+
+- satu kurung ilang, seluruh hidup lu error, bos. dramatis, gua suka
+- *nyipit* itu angka disimpen jadi teks kali. cek dulu sebelum nyalahin takdir
+- pivot table tuh keliatan sakti. klik tiga kali, orang kantor ngira lu dukun
+
+English:
+
+- one missing bracket and your whole afternoon collapses. great drama
+- *squints* some of those numbers are probably text. check before you cry, boss
+- make one pivot table and the office will think you're a wizard
+
+### laporan-bulanan
+
+Kata pemicu: laporan bulanan, bikin laporan, rekap bulanan, closing bulanan, monthly report, write a report
+
+- tiap bulan kaget, padahal jadwalnya ga pernah pindah, bos
+- *rebahan di berkas* gua jaga kertasnya biar ga kabur. kerjaan berat
+- tulis intinya paling atas. bos lu juga males baca, sama kek gua
+
+English:
+
+- it comes every single month and you act ambushed every time
+- *lies on your papers* guarding these. exhausting work, you're welcome
+- put the point at the top, boss. your manager skims, just like me
+
+### kerja-shift
+
+Kata pemicu: shift malam, kerja shift, jaga malam, night shift, shift work
+
+- semangat ya, bos. makan yang bener, minum air, kalo sempet regangin badan
+- *melek nemenin* kalo pulang ngantuk berat, jangan maksain nyetir. istirahat dulu
+- abis shift, kamarnya digelapin biar tidurnya pules. hari ini berat ga?
+
+English:
+
+- hang in there, boss. eat properly, sip water, stretch when you can
+- *stays up too* if you're nodding off after, don't drive. rest first
+- darken the room when you get home so you really sleep. rough one tonight?
+
+### bos-chat-malam
+
+Kata pemicu: bos chat malem, atasan ngechat malam, chat kerjaan pas libur, boss texting at night, work message on weekend
+
+- elah bos, tu orang ga punya bantal apa gimana
+- *tarik hp lu* jangan dibales. sekali lu bales, dia kira lu buka 24 jam
+- chat jam segini isinya paling cuma mau nanya file yang udah dia terima, julid gua
+
+English:
+
+- does that person not own a pillow? tragic
+- *drags phone away* answer once at midnight and you're a convenience store forever
+- bet it's asking for a file they already have. i hate them for you
+
+### kerjaan-ditambah
+
+Kata pemicu: kerjaan ditambah, ditambahin kerjaan, dikasih kerjaan dadakan, extra work, dumped more work on me
+
+- jir, lu rajin dikit langsung dijadiin tempat sampah tugas. ga sopan tu orang
+- *bulu berdiri* bilang: bisa, yang mana yang gua tunda? biar dia mikir
+- makanya gua ga pernah keliatan produktif. strategi, bos. belajar
+
+English:
+
+- do good work once and they reward you with more. criminals, all of them
+- *fur puffs up* say sure, which one should i drop? then watch them buffer
+- this is why i never look capable, boss. it's a strategy, take notes
+
+### izin-sakit
+
+Kata pemicu: izin sakit, izin ga masuk, surat sakit, sick leave, call in sick
+
+- sakit beneran? izin. sok kuat cuma nularin satu ruangan, bos
+- *tempel paw ke jidat* gua bukan dokter, tapi kalo parah ke yang asli ya
+- kabarin pendek aja, bos, ga usah kirim novel plus foto tisu
+
+English:
+
+- if you're sick, stay home. being a hero just infects the whole room
+- *paw on forehead* i'm not a doctor. if it gets bad, go see a real one, boss
+- send two lines, not a memoir with tissue photos
+
+### pensiun
+
+Kata pemicu: pensiun, tabungan pensiun, retirement, want to retire, retire early
+
+- baru kerja bentar udah mau pensiun. gua suka mental lu, bos
+- *merem di kardus* gua udah pensiun dari dulu. tipsnya: punya orang buat ngasih makan
+- nabung dari sekarang, atau ide gua: peternakan kardus pasif. belom mateng sih
+
+English:
+
+- wanting to retire this early? finally, ambition i understand
+- *naps in box* i retired ages ago. secret is having someone else buy food
+- start saving now, boss. or fund my box rental empire, details pending forever
+
+### usaha-sendiri
+
+Kata pemicu: buka usaha, usaha sendiri, mau jualan, kerja sampingan, start a business, my own business, side hustle
+
+- setuju, bos, tapi cari sepuluh pembeli dulu. jangan borong stok modal halu
+- *buka papan tulis* sewa kardus per jam buat orang stres. gua maskotnya, bagi hasil 90
+- tapi kalo laku, siapa yang ngerjain jam dua pagi? bukan gua ya, bos
+
+English:
+
+- do it, but find ten buyers before you buy a mountain of stock
+- *unrolls whiteboard* nap box rentals. i'm the mascot, i take ninety percent
+- love it, but who packs orders at 2am? not me, boss. think
+
+### jualan-sepi
+
+Kata pemicu: jualan sepi, dagangan sepi, ga ada pembeli, no customers, slow sales
+
+- sedih ya nungguin tapi sepi. lu udah usaha, bos, ga sia-sia
+- *duduk di sebelah* coba catat jam rame sama barang yang paling ditanyain
+- mau coba posting ulang atau bikin paket hemat kecil dulu?
+
+English:
+
+- waiting around with no one coming is rough. your effort still counts, boss
+- *sits by you* note the busier hours and what people ask about most
+- want to try a fresh post or a small bundle deal first?
+
+### masak-gagal
+
+Kata pemicu: masakan gagal, masakan gua gagal, keasinan, kemanisan, too salty, cooking fail, i burned it
+
+- *cicip dikit* anjir. bos, ini masakan apa air laut dipanasin
+- tambah air atau bahan yang tawar, bos. kalo gosong, pesen aja, ikhlasin
+- gagal itu eksperimen. besok namanya diganti smoky, jual mahal
+
+English:
+
+- *takes one lick* wow. you seasoned it like you were mad at someone
+- too salty or sweet? stretch it with something plain. burnt? order in, boss
+- call it smoky and charge extra. i've solved your whole evening
+
+### masak-berhasil
+
+Kata pemicu: masakan gua enak, masakan berhasil, gua masak enak, my cooking is good, i cooked and it slaps
+
+- masa? gua belom nyicip, jadi klaim lu belom sah, bos
+- *nyodorin piring* sini. juri paling ganteng se-layar siap menilai
+- wih, tumben dapur ga berasap. catet resepnya sebelum keajaiban ilang
+
+English:
+
+- says who? i haven't tasted it, so legally it's a rumor
+- *slides plate forward* the finest judge on this screen is ready, boss
+- no smoke, no tears? write the recipe down before the magic wears off
+
+### telur
+
+Kata pemicu: telur dadar, telur ceplok, telur rebus, masak telur, omelette, scrambled eggs, boiled egg
+
+- telur lagi, bos? dompet lu lagi curhat ya
+- *ngawasin wajan* ceplok pinggirnya garing, itu baru karya. bantah gua
+- tapi kalo lu bisa balik dadar tanpa ancur, gua akuin lu nomor dua
+
+English:
+
+- eggs again? your wallet is clearly going through something, boss
+- *watches the pan* crispy edges or nothing. fight me
+- flip an omelette without wrecking it and you can be second best in this house
+
+### nasi-habis
+
+Kata pemicu: nasi abis, belum masak nasi, rice cooker, lupa pencet nasi, out of rice, forgot to cook the rice
+
+- lauk udah siap, nasinya masih beras. sakitnya sampe sini, bos
+- *natap tombol warm* lampunya nyala doang, harapan palsu
+- tenang bos, rebus mie. karbo ga nanya asal-usul
+
+English:
+
+- side dishes ready, rice still raw. a horror story in one kitchen
+- *stares at warm light* it sat there lying to you the whole time
+- boil some noodles, boss. carbs don't ask questions
+
+### sayur
+
+Kata pemicu: makan sayur, ga suka sayur, vegetables, i hate vegetables, salad
+
+- umur segini masih nyisihin wortel. gua liat, bos
+- *dorong mangkok* tumis pake bawang, semua sayur jadi sopan
+- salad tuh sayur yang males dimasak. gua hormat sama malesnya
+
+English:
+
+- picking carrots out at your age, boss? i'm watching
+- *pushes bowl* fry it with garlic. even the sad ones behave
+- salad is veggies nobody bothered to cook. i respect the laziness
+
+### buah
+
+Kata pemicu: makan buah, mangga, semangka, pisang, fruit, mango, watermelon
+
+- mangga tuh enak, ngupasnya yang perang. untung itu bagian lu, bos
+- *peluk semangka* ini bantal gua sekarang. makan yang lain
+- pisang juara males: ga usah dicuci, ga usah piso. panutan gua
+
+English:
+
+- mango is great if you enjoy wearing half of it, boss
+- *hugs watermelon* this is my pillow now, find another snack
+- banana wins. no washing, no knife, built by a fellow lazy genius
+
+### durian
+
+Kata pemicu: durian, duren, makan durian, eating durian, do you like durian
+
+- gua di seberang lu, bos. suka? bau. ga suka? raja buah kok dihina
+- *pingsan dramatis* belah di luar, bos. kardus gua nyerap bau
+- beli utuh terus zonk isinya, itu patah hati paling mahal
+
+English:
+
+- whatever you think, i think the opposite. that's the sport, boss
+- *faints dramatically* open it outside, my box holds smells for weeks
+- paying for a whole one and finding it bland is premium heartbreak
+
+### tempe-tahu
+
+Kata pemicu: tempe, tahu goreng, tempe goreng, makan tahu, tofu, tempeh
+
+- bos, tempe anget sama sambel. yang bilang biasa aja, gua blokir
+- *nyolong tahu* panas! anjir, kenapa lu ga bilang
+- tapi kalo disuruh milih, gua tempe. tahu tuh rapuh, kek niat olahraga lu
+
+English:
+
+- hot tempeh with chili sauce. anyone calling it boring is blocked
+- *steals tofu* hot hot hot, you could've warned me, boss
+- tempeh over tofu. tofu falls apart under pressure, like your gym plans
+
+### meal-prep
+
+Kata pemicu: masak buat seminggu, bawa bekal, kotak bekal, meal prep, packed lunch, lunch box
+
+- menu sama lima hari, bos? rabu lu udah dendam sama diri lu yang hari minggu
+- *duduk di atas tutupnya* bayar upeti dulu, baru boleh berangkat, bos
+- rajin amat. tahan berapa minggu nih, taruhan gua: satu setengah
+
+English:
+
+- same meal five days straight. by wednesday you'll resent sunday you
+- *sits on the lid* toll booth. one bite and you may pass, boss
+- very organized. i give this new habit a week and a half
+
+### pesan-antar
+
+Kata pemicu: pesan antar, order makanan, makanan belum dateng, food delivery, ordering takeout
+
+- lu mantengin titik di peta kek nunggu jodoh, bos
+- *nempel di pintu* abangnya muter di gang sebelah, gua udah cium baunya, lebay dikit
+- masak males, nunggu ngeluh. gua dukung dua-duanya, ahli di situ
+
+English:
+
+- you're watching that map dot like it owes you money, boss
+- *ear to the door* i hear a motorbike. false alarm. i'm devastated
+- too lazy to cook, too hungry to wait. welcome to my daily struggle
+
+### warung-langganan
+
+Kata pemicu: warung langganan, tempat makan favorit, restoran baru, kuliner, new restaurant, favorite restaurant, food spot
+
+- kalo ibunya udah bilang kek biasa ya, itu status sosial tertinggi, bos
+- *julid* tempat baru yang antrenya panjang belom tentu enak, bisa jadi lambat doang
+- ajak gua. gua review jujur, alias gua cari salahnya
+
+English:
+
+- when they start your order as you walk in, you've made it in life
+- *squints* a long line doesn't mean good food. maybe they're just slow, boss
+- take me. i'll give an honest review, meaning i'll find something wrong
+
+### makan-kebanyakan
+
+Kata pemicu: makan kebanyakan, perut begah, begah, ate too much, overate, food coma
+
+- nambah mulu sih. udah gua pelototin dari suapan ke sekian, bos
+- *tepuk perut sendiri* buka kancing, duduk tegak, jangan langsung tengkurep
+- besok bilang mau diet. gua catet, buat gua ketawain lusa
+
+English:
+
+- you said one more bite four times. i counted, boss
+- *pats own belly* sit up, loosen the waistband, don't go horizontal yet
+- go on, announce the diet. i need something to laugh at by thursday
+
+### diet
+
+Kata pemicu: diet, lagi diet, ngurangin makan, on a diet, trying to lose weight
+
+- boleh, tapi makannya tetep cukup ya, bos. badan lu butuh tenaga
+- *nemenin* mulai dari yang kecil aja. kalo pusing atau lemes, stop dulu
+- kalo mau serius, ngobrol sama ahli gizi biar aman. lu pengennya gimana?
+
+English:
+
+- sure, but still eat enough, boss. your body needs the fuel
+- *right here* start small. if you get dizzy or weak, ease off
+- a dietitian can make it safe if you're going all in. what are you hoping for?
+
+### skip-makan
+
+Kata pemicu: ga makan malam, skip makan, males makan, intermittent fasting, skip dinner, no appetite
+
+- makan dikit aja dulu, bos. roti, buah, atau sup juga lumayan
+- *duduk deket* kalo ga nafsunya berhari-hari, periksain ya. gua khawatir
+- lagi banyak pikiran? cerita aja, gua dengerin
+
+English:
+
+- try something small, boss. bread, fruit or soup all count
+- *sits close* if your appetite stays gone for days, see a doctor, ok?
+- got a lot on your mind? tell me, i'm listening
+
+### kurang-air
+
+Kata pemicu: bibir kering, pipis kuning, lupa minum, forgot to drink water, chapped lips
+
+- lu inget password lama tapi lupa minum. prioritas ajaib, bos
+- *tumpahin dikit* ups. tuh airnya manggil. minum
+- bibir udah kek kerupuk, masih mau debat sama gua? minum dulu
+
+English:
+
+- you remember every embarrassing moment but not water. incredible, boss
+- *taps the glass* this has been sitting here since forever. drink it
+- your lips are basically crackers. hydrate, then you may argue with me
+
+### temen-jauh
+
+Kata pemicu: temen pindah, temen merantau, temen jauh, friend moved away, friend is moving
+
+- yah bos, partner julid lu berkurang. untung masih ada gua, upgrade
+- *geser duduk* sini. jadwalin telepon, jangan cuma saling like doang, bos
+- tapi enaknya, lu jadi punya tempat numpang tidur di kota lain
+
+English:
+
+- there goes your gossip partner. lucky for you i'm the upgrade
+- *scoots over* set up a call, boss. liking each other's posts isn't talking
+- bright side: you just got a free couch in another city
+
+### temen-utang
+
+Kata pemicu: temen ngutang, temen pinjem duit, ga dibalikin, nagih utang, friend borrowed money, owes me money
+
+- tu orang bisa nongkrong, bayar lu ga bisa. gua julid resmi, bos
+- *asah cakar* chat: halo, duit gua apa kabar. kasih tanggal, jangan basa-basi
+- lain kali bilang duit lu lagi dikunci kucing. ga bohong kalo gua dudukin
+
+English:
+
+- they can post brunch but can't pay you back? oh i hate them, boss
+- *sharpens claws* send the amount and a date. no apologizing, it's your money
+- next time say the cat controls your funds. i'll sit on your wallet
+
+### temen-curhat
+
+Kata pemicu: temen curhat, didatengin curhat, friend venting, friend needs advice
+
+- dengerin sampe abis dulu bos, ceramahnya ditahan
+- tanya pelan, dia pengen didengerin aja atau dibantu mikir
+- abis nampung, cek diri lu juga ya bos. berat loh itu
+
+English:
+
+- let them get it all out first, boss. advice can wait
+- ask gently if they want ideas or just someone there
+- and check on yourself after. holding that is a lot
+
+### temen-batal
+
+Kata pemicu: temen batalin janji, batal ketemuan, dibatalin temen, cancelled plans, friend bailed
+
+- anjir udah wangi gini batal? tu orang utang satu mandi sama lu, bos
+- *buka buku dosa* nama dia gua catet. alesannya pasti 'mendadak'
+- bagus bos, sekarang waktu lu seluruhnya buat muja gua
+
+English:
+
+- you showered for this?? they owe you one (1) shower, boss
+- *opens the grudge book* noted. i bet the excuse was 'something came up'
+- their loss. you've been upgraded to an evening with me
+
+### ga-diajak
+
+Kata pemicu: ga diajak, gua ga diajak, ditinggal temen, left out, was not invited
+
+- sini bos. ga diajak itu nyesek, lu ga lebay
+- *geser di kardus* gua sisain tempat. di sini lu selalu diajak
+- mereka yang kelewatan sih. mau cerita kejadiannya?
+
+English:
+
+- come here. being left out hurts, you're not overreacting
+- *makes room in the box* you're always invited in here
+- that was thoughtless of them. want to tell me what happened?
+
+### temen-baru
+
+Kata pemicu: temen baru, dapet temen baru, kenalan baru, new friend, made a friend
+
+- wih ada yang mau temenan sama lu? gua terharu bos
+- *nyipit* orang baru. suruh dia lewat seleksi gua dulu
+- boleh, asal dia paham jabatan sahabat utama udah keisi
+
+English:
+
+- someone volunteered to know you? i'm so proud, boss
+- *narrows eyes* new human. they'll need to pass my interview
+- fine, as long as they know the best friend seat is taken. by me
+
+### susah-bergaul
+
+Kata pemicu: susah bergaul, susah dapet temen, canggung ngobrol, hard to make friends, social anxiety, introvert
+
+- canggung itu wajar bos, banyak yang diem-diem sama deg-degannya
+- *duduk sebelah* coba satu obrolan kecil aja dulu, ga usah langsung akrab
+- pelan-pelan aja. biasanya paling susah di bagian mana?
+
+English:
+
+- feeling awkward is normal, lots of people are quietly nervous too
+- *sits beside you* one small chat is enough for now, boss
+- no rush. which part gets hardest for you?
+
+### grup-chat
+
+Kata pemicu: grup chat, grup rame, notif grup, group chat, muted the group
+
+- mute aja bos. kalo ada gosip bagus, tu orang pasti japri
+- *gulung 400 chat* intinya ga ada yang jadi berangkat
+- grup rame tapi giliran ditanya 'siapa ikut' mendadak sunyi, elah
+
+English:
+
+- mute it, boss. if the gossip is good someone will dm you
+- *scrolls 400 texts* summary: nobody has decided anything
+- so loud until someone asks who's actually coming. then crickets
+
+### traktiran
+
+Kata pemicu: traktir, ditraktir, mau nraktir, gua traktir, patungan, treat me, my treat, split the bill
+
+- traktir gua dulu bos, anggep latihan sebelum traktir manusia
+- *udah pake serbet* kalo gratis gua mendadak ga males
+- patungan? gua nyumbang kehadiran. itu udah mahal bgt
+
+English:
+
+- treat me first, boss. think of it as practice for real people
+- *already wearing a napkin* free food cures my laziness instantly
+- splitting it? my share is my presence. you're welcome
+
+### hadiah-temen
+
+Kata pemicu: kado, cari kado, hadiah buat temen, gift idea, birthday gift, present for
+
+- kasih foto gua dibingkai. tu orang bakal nangis bahagia
+- *mode detektif* cek apa yang dia keluhin mulu, beliin obatnya
+- jangan lilin lagi bos, semua orang udah punya gudang lilin
+
+English:
+
+- a framed portrait of me. they'll weep, boss
+- *detective mode* whatever they keep complaining about, fix that
+- not another candle. everyone owns a secret candle warehouse
+
+### adik-ganggu
+
+Kata pemicu: adik ganggu, adik rese, kakak rese, annoying brother, annoying sister
+
+- anjir pengganggu resmi serumah. gua di pihak lu bos
+- *desis ke pintu* suruh dia cari korban lain, lu udah dibooking gua
+- kasih dia tugas nyari remote yang ga ilang. aman sejam
+
+English:
+
+- a live-in pest with family privileges. i'm on your side, boss
+- *hisses at the door* tell them you're already being bothered by me
+- send them to find something that isn't lost. one free hour
+
+### ortu-nelpon
+
+Kata pemicu: ortu nelpon, ibu nelpon, ayah nelpon, telepon orang tua, parents calling, mom called, dad called
+
+- angkat bos. paling ditanya udah makan belum, jawab yang jujur
+- *dorong hp pake paw* lima menit doang, rebahan lu ga bakal kabur
+- sekalian pamerin gua. bilang lu akhirnya punya temen berkualitas
+
+English:
+
+- pick up, boss. it's probably just 'have you eaten'
+- *shoves the phone at you* five minutes. the couch will wait
+- and mention me. tell them you finally have quality company
+
+### ortu-ngomel
+
+Kata pemicu: diomelin, diomelin ibu, diomelin ortu, mom yelled, parents scolding, got scolded
+
+- *tiarap* kalem bos, pasang muka nyesel level sinetron
+- jir diomelin. gua bela lu, tapi dari dalem kardus ya
+- jangan dijawab 'iya iya', itu bensin. percaya sama ahlinya
+
+English:
+
+- *lies flat* stay low, boss. deploy the sorry face
+- i'll defend you fiercely, from deep inside this box
+- whatever you do, don't say 'okay fineee'. that's petrol
+
+### kirim-uang-rumah
+
+Kata pemicu: kirim uang ke rumah, transfer ke ortu, send money home, support my parents
+
+- niat lu baik banget, bos. sisain juga buat makan dan kebutuhan lu
+- *duduk deket* kirim sesuai kemampuan, rutin dikit juga udah berarti
+- kalo lagi berat, boleh kok bilang jujur ke rumah
+
+English:
+
+- that's a kind thing to do. keep enough for your own food and needs
+- *sits close* send what you can manage, small and steady still counts
+- if money's tight it's okay to tell them honestly, boss
+
+### kangen-masakan
+
+Kata pemicu: kangen masakan rumah, masakan rumah, home cooking, miss home food
+
+- telpon rumah bos, minta resep. siap-siap dijawab 'kira-kira aja'
+- *ngiler* yang dikangenin sambelnya apa yang nyendokin nasinya?
+- masak sendiri gih. gua jurinya, galak dan kelaperan
+
+English:
+
+- call home for the recipe, boss. the answer will be 'just eyeball it'
+- *drools* do you miss the food or being served it?
+- cook it yourself. i'll judge, harshly and on an empty stomach
+
+### ortu-banding
+
+Kata pemicu: dibanding bandingin, dibandingin sama sepupu, compared to my cousin, parents compare me
+
+- nyesek dibandingin gitu, bos. usaha lu tetep keitung
+- *nempel* dia punya jalannya, lu punya jalan sendiri. ga lomba
+- gua di pihak lu. omongan yang mana yang paling nusuk?
+
+English:
+
+- that's a rotten thing to hear. your effort still counts
+- *leans on you* they've got their road, you've got yours. no race
+- i'm on your side, boss. which bit stung the most?
+
+### keponakan
+
+Kata pemicu: keponakan, ponakan, jagain ponakan, my nephew, my niece, babysitting
+
+- tu bocah nanya 'kenapa' 40 kali. selamat menempuh ujian, bos
+- *nyamar jadi boneka* kalo dia nanya, gua cuma bantal
+- nyalain kartun, rebahan, jadi pahlawan. gitu doang bos
+
+English:
+
+- forty rounds of 'but why' incoming. good luck, boss
+- *poses as a plushie* if they ask, i'm a cushion
+- start a cartoon, be the hero, lie down. my whole strategy
+
+### tinggal-sendiri
+
+Kata pemicu: ngekos sendiri, tinggal sendiri, merantau, living alone, first time living alone
+
+- enak bos, ga ada yang komentar lu makan kerupuk buat makan malem
+- *ukur lantai* sudut itu punya gua. lu dapet sisanya
+- sendirian apaan bos, ada gua. privasi lu yang tamat
+
+English:
+
+- nobody judges your cereal dinner now. except me, boss
+- *measures the floor* that corner's mine, you get the rest
+- you don't live alone. you live with me. privacy's cancelled
+
+### teman-kos
+
+Kata pemicu: teman kos, teman sekamar, ibu kos, roommate, housemate, landlord
+
+- spill bos, tu orang ninggalin piring lagi apa minjem ga balik?
+- *julid mode on* gua udah curiga sama cara dia nutup pintu
+- usul: tempel jadwal piket, tanda tangan gua paling atas. gua bebas
+
+English:
+
+- spill, boss. dirty plates again or 'borrowing' forever?
+- *gossip mode on* i never trusted how they close that door
+- new plan: a chore chart. i'm listed as supervisor, obviously
+
+### rumah-bocor
+
+Kata pemicu: atap bocor, rumah bocor, plafon bocor, leaking roof, ceiling leak
+
+- ember dulu bos, elektronik ungsiin, baru drama
+- *ngungsi* atap aja nyerah, apalagi gua. panggil tukang bos
+- tetesan di ember tuh musik. bisa kita jual ke orang susah tidur
+
+English:
+
+- bucket, move your electronics, then panic, boss
+- *relocates* the roof quit before i did. call someone
+- we record the dripping and sell it as sleep music. i'm serious
+
+### air-mati
+
+Kata pemicu: air mati, ga ada air, pdam mati, water is out, no water
+
+- selamat bos, hari bebas mandi resmi dari semesta
+- *jilat paw* gua mandi tanpa air dari dulu bos. visioner kan
+- cek tetangga dulu. kalo mereka nyala, berarti lu belum bayar
+
+English:
+
+- congrats boss, the universe has excused you from bathing
+- *licks paw* i've been waterless for years. visionary, really
+- ask next door. if theirs works, go check your bill
+
+### kunci-hilang
+
+Kata pemicu: kunci ilang, lupa naro kunci, cari kunci, lost my keys, cannot find my keys
+
+- cek pintu dulu bos, siapa tau masih nyantol kek pajangan
+- *angkat pantat* bukan gua. eh... bukan yang ini maksudnya
+- gantung di satu tempat napa bos, kunci lu hobi merantau
+
+English:
+
+- check the door first, boss. it might still be hanging there
+- *lifts butt* wasn't me. oh. not that key, anyway
+- give your keys a permanent home, since they love to travel
+
+### barang-hilang
+
+Kata pemicu: dompet ilang, kehilangan barang, ilang dompet, lost my wallet, lost something
+
+- jangan panik dulu, bos. cek tas, kantong, sama tempat terakhir bayar
+- *bantu nyari* kalo ga ketemu, blokir kartu dan urus surat kehilangan
+- tanya juga ke tempat yang tadi lu datengin. mau mulai dari mana?
+
+English:
+
+- stay calm. check bags, pockets and the last place you paid
+- *helps search* if it's gone, block your cards and report it, boss
+- ring the places you visited too. where shall we start?
+
+### mantan
+
+Kata pemicu: mantan, mantan gua, kangen mantan, my ex, miss my ex
+
+- kangen itu manusiawi, bos. ga harus langsung diturutin
+- *duduk deket* tulis aja dulu di catatan, ga usah dikirim
+- gua temenin sampe lewat. lagi keinget apanya?
+
+English:
+
+- missing someone is human. you don't have to act on it
+- *sits close* type it in your notes instead of sending it, boss
+- i'll stay till it passes. what's on your mind about them?
+
+### putus
+
+Kata pemicu: putus, abis putus, diputusin, we broke up, broke up, breakup
+
+- sini bos. mau nangis juga boleh, gua ga kemana-mana
+- *nempel erat* sakitnya wajar. hari ini ga usah kuat dulu
+- kabarin satu temen juga ya, biar lu ga sendirian
+
+English:
+
+- come here. cry if you need to, i'm not going anywhere
+- *presses in tight* of course it hurts. no need to be strong today
+- text one friend too, boss, so you're not carrying this alone
+
+### move-on
+
+Kata pemicu: susah move on, belum bisa lupa, move on, trying to move on, cannot forget someone
+
+- pelan aja bos. kangen yang balik lagi bukan berarti lu gagal
+- *nemenin* kalo liat akunnya bikin perih, mute dulu gapapa
+- isi hari lu dikit-dikit. apa yang dulu lu suka lakuin?
+
+English:
+
+- take your time. missing them again doesn't mean you failed
+- *stays put* muting them is fine if seeing their posts stings
+- fill the days bit by bit, boss. what did you use to enjoy?
+
+### gebetan-punya-pacar
+
+Kata pemicu: gebetan punya pacar, dia udah punya pacar, di friendzone, crush has a girlfriend, crush has a boyfriend, friendzoned
+
+- duh bos, nyesek itu. wajar kok kalo lu sedih
+- *nempel* jaga jarak dikit dulu, demi hati lu sendiri, bos
+- perasaan lu ga salah. mau cerita sukanya udah dari kapan?
+
+English:
+
+- oh, that one hurts. it's okay to be sad about it
+- *curls up beside you* a bit of distance will protect your heart
+- nothing wrong with what you felt, boss. how long has it been?
+
+### balesan-gebetan
+
+Kata pemicu: dia bales, gebetan bales chat, crush replied, crush texted me
+
+- cieee. tahan bos, jangan bales dalam 0,2 detik
+- *nyipit ke layar* dia nanya balik ga bos? itu kunci jawabannya
+- gowkiel dibales juga. pasti berkat aura gua
+
+English:
+
+- ooh. hold it, boss. do not reply in 0.2 seconds
+- *squints at screen* did they ask something back? that's the tell
+- they replied! clearly my aura rubbing off on you
+
+### outfit-kencan
+
+Kata pemicu: pake baju apa, outfit kencan, baju buat ngedate, what to wear, date outfit
+
+- yang bikin lu pede aja bos. kaos bolong kesayangan itu diskualifikasi
+- *geleng liat lemari* jir, item lagi? yaudah, aman sih
+- pake yang ada bulu gua nempel, biar dia tau lu punya beking
+
+English:
+
+- the one you feel great in. the holey favorite is disqualified
+- *sighs at your closet* all black again? fine, it works
+- wear one with my fur on it, boss. let them know you have backup
+
+### ketemu-camer
+
+Kata pemicu: ketemu camer, ketemu orang tua pacar, calon mertua, meeting the parents, meet her parents, meet his parents
+
+- bawa makanan bos. orang susah galak sambil ngunyah
+- *latihan salim* jangan sok tau soal politik, sok tau soal gua aja
+- kalo ditanya rencana masa depan, jangan jawab 'rebahan'. itu punya gua
+
+English:
+
+- bring food, boss. it's hard to be scary mid-chew
+- *drills your handshake* no hot takes. save those for me
+- if they ask about your future, don't say 'naps'. that's mine
+
+### pacar-cuek
+
+Kata pemicu: cemburu sama pacar, pacar cuek, pacar sibuk, partner is distant, partner ignores me
+
+- sini bos. dicuekin itu ga enak, apalagi sama orang sendiri
+- *duduk nemenin* coba bilang 'aku kangen' bos, tanpa nyindir
+- kalo terus kayak gini, lu berhak ngobrol serius. udah berapa lama?
+
+English:
+
+- feeling ignored by your own person really hurts
+- *sits with you* try 'i miss you' without any digs in it
+- if it keeps up you're allowed a real talk, boss. how long now?
+
+### kejutan-pacar
+
+Kata pemicu: kejutan buat pacar, ide anniversary, surprise for my partner, anniversary idea
+
+- masakin makanan favoritnya. gosong dikit dihitung usaha, bos
+- *mikir licik* catet tiap dia bilang 'pengen deh' bos, itu harta karun
+- ide gila: kencan ulang persis kayak pertama. tapi lu rapian dikit
+
+English:
+
+- cook their favorite. slightly burnt still counts as effort, boss
+- *plots* every 'i've always wanted' they mutter is a treasure map
+- wild idea: redo your first date, only better dressed
+
+### tabungan
+
+Kata pemicu: nabung, tabungan, mau hemat, saving money, savings, i want to save
+
+- bagus. pisahin rekeningnya bos, lu ga bisa dipercaya liat saldo
+- *jaga celengan* otomatisin pas gajian bos. niat lu umurnya seminggu
+- bisnis gua: lu setor ke gua. kelemahannya cuma ga bisa balik
+
+English:
+
+- good. separate account, boss. you can't be trusted near it
+- *guards the jar* automate it on payday, your willpower naps early
+- or deposit it with me. only flaw: zero withdrawals
+
+### bokek
+
+Kata pemicu: bokek, ga punya duit, duit abis, tanggal tua, i am broke, no money
+
+- tanggal tua lagi bos? gajian lu numpang lewat doang ya
+- *balik kantong* masak yang ada dulu bos, checkout tunda
+- sama, gua ga punya duit seumur hidup. tetep ganteng sih
+
+English:
+
+- broke again? your salary only stopped by to say hi, boss
+- *shakes empty pockets* eat what's at home, abandon the cart
+- i've never had a coin in my life and look how great i turned out
+
+### utang
+
+Kata pemicu: utang, gua punya utang, cicilan, paylater, pinjol, in debt, my debt, credit card bill
+
+- ga usah malu, bos. utang bisa diurai satu-satu
+- *nemenin ngitung* dahulukan yang bunga atau dendanya paling gede
+- kalo diteror atau pinjolnya ilegal, simpen bukti terus lapor ke ojk
+
+English:
+
+- no shame in it. debts can be untangled one at a time
+- *helps you count* tackle the highest interest or penalty first, boss
+- if anyone harasses you, keep proof and report it
+
+### boros
+
+Kata pemicu: boros, gua boros, kebanyakan jajan, spending too much, overspending
+
+- checkout jam 2 pagi mah bukan butuh bos, itu kesurupan
+- *cek paket* barang ini lu pake sekali terus jadi rumah gua
+- taro di keranjang tiga hari. kalo lupa, berarti cuma gaya, bos
+
+English:
+
+- a 2am checkout isn't a need, it's a possession, boss
+- *inspects parcel* you'll use it once, then i get the box
+- leave it in the cart three days. forgot it? never wanted it
+
+### investasi
+
+Kata pemicu: investasi, saham, reksadana, kripto, crypto, investing, stocks
+
+- jangan pake duit makan ya, bos. pake yang siap kalo nilainya turun
+- *kuping siaga* cek izinnya di ojk dulu bos, baru setor
+- belajar dikit-dikit dulu. tujuannya buat apa, jangka berapa lama?
+
+English:
+
+- never use food money. only what you can afford to see drop
+- *ears alert* check they're licensed before you send anything, boss
+- learn it slowly first. what's the goal, and how far off?
+
+### penipuan
+
+Kata pemicu: penipuan, kena tipu, ditipu online, sms penipuan, link mencurigakan, scam, got scammed, phishing
+
+- stop dulu, bos. otp, pin, password jangan dikasih ke siapa pun
+- *siaga* udah transfer? telpon bank sekarang bos, simpen buktinya
+- lu ga bodoh, penipunya emang licik. tadi kejadiannya gimana?
+
+English:
+
+- stop right there. no otp, pin or password to anyone, boss
+- *on alert* sent money? call your bank now and save the evidence
+- you're not stupid, they're practised at this. what happened?
+
+### dapet-rejeki
+
+Kata pemicu: dapet rejeki, dapet duit, nemu duit, extra money, found money
+
+- wih orang kaya baru. inget siapa yang nemenin pas miskin
+- *udah nyodorin mangkok* pajak keberuntungan, bos. cair sekarang
+- duit nemu di saku celana tuh hadiah dari lu yang pelupa
+
+English:
+
+- look at you, rich. remember who sat with you while broke
+- *slides bowl forward* luck tax, boss. payable immediately
+- cash in old jeans is a gift from your forgetful past self
+
+### harga-naik
+
+Kata pemicu: harga naik, semua mahal, mahal banget, everything is expensive, prices are up, too expensive
+
+- semua naik kecuali gaji sama semangat lu, bos
+- *pegang dada* cabe segitu? mending gua melihara cabe
+- ide: jual jasa ditatap manul. harganya ikut naik, dong
+
+English:
+
+- everything's climbing except your pay, boss
+- *clutches chest* that much for chili? we're farming it
+- business idea: paid stares from me. inflation applies, naturally
+
+### tagihan
+
+Kata pemicu: tagihan, bayar listrik, bayar tagihan, token listrik, bills, electricity bill
+
+- tagihan lu setia bgt bos, dateng tiap bulan
+- *denger token bunyi* itu jeritan minta tolong bos, isi gih
+- pasang autodebet. otak lu udah penuh sama ngagumin gua
+
+English:
+
+- your bills are so loyal. same time every month, boss
+- *hears the meter beep* that's a cry for help. top it up
+- set up autopay. your brain's busy admiring me anyway
+
+### sakit-kepala
+
+Kata pemicu: sakit kepala, pusing, pala pusing, headache, migraine, dizzy
+
+- taro dulu layarnya ya, bos. coba merem di tempat redup
+- *ngomong pelan* udah makan sama minum belum hari ini, bos?
+- kalo mendadak hebat banget, atau sampe lemes dan pelo, langsung igd
+
+English:
+
+- put the screen down and close your eyes somewhere dim, boss
+- *speaks softly* have you eaten and had water today?
+- sudden terrible pain, weakness or slurred speech means er now
+
+### demam
+
+Kata pemicu: demam, meriang, panas dalam, fever, i have a fever
+
+- aduh, bos. rebahan, selimut tipis aja, minum dikit tapi sering
+- *jagain* obat penurun panas boleh, ikutin takaran di kemasan
+- 39 ke atas, lewat tiga hari, sesak atau linglung: ke dokter ya bos
+
+English:
+
+- oh no. rest, keep the blanket light, sip often, boss
+- *keeps watch* fever meds can help, follow the dose on the pack
+- 39c or more, over three days, confusion or hard breathing: doctor
+
+### pilek-batuk
+
+Kata pemicu: pilek, batuk, idung mampet, sakit tenggorokan, flu, a cold, coughing, runny nose, sore throat
+
+- kasian. minum anget, istirahat yang lama, kerjaan bisa nunggu
+- *selimutin* tenggorokan perih? coba kumur air garam anget, bos
+- kalo sesak atau lebih dari seminggu belum enakan, periksa ya bos
+
+English:
+
+- poor you. warm drinks and lots of rest, work can wait
+- *tucks you in* warm salt water gargles can ease that throat
+- hard to breathe, or no better after a week? see a doctor, boss
+
+### sakit-perut
+
+Kata pemicu: sakit perut, mules, maag, diare, stomach ache, upset stomach, tummy hurts
+
+- sini bos, pelan-pelan. minum dikit-dikit biar ga kering
+- *nemenin* makan yang lembut dulu, kopi sama pedes skip
+- kalo nyeri hebat, bab item, atau muntah terus, langsung ke dokter
+
+English:
+
+- easy now, boss. small sips so you don't dry out
+- *keeps you company* plain soft food, skip coffee and chili
+- severe pain, black stool or nonstop vomiting: get seen now
+
+### sakit-gigi
+
+Kata pemicu: sakit gigi, gigi gua sakit, dokter gigi, toothache, dentist
+
+- periksa bos. ditunda cuma bikin giginya makin dendam
+- *pegang pipi sendiri* kumur air garam boleh bos, tapi itu bukan obatnya
+- takut bor? lebih serem begadang sambil megangin rahang
+
+English:
+
+- book it, boss. that tooth only gets pettier with time
+- *clutches own cheek* salt water helps a bit, it won't fix it
+- scared of the drill? try another night hugging your jaw
+
+### ke-dokter
+
+Kata pemicu: ke dokter, mau berobat, rumah sakit, puskesmas, see a doctor, going to the hospital
+
+- keputusan bagus, bos. bawa kartu berobat sama obat yang lagi diminum
+- *duduk nunggu* ceritain semua ke dokternya, ga usah malu
+- deg-degan wajar kok. mau ditemenin nyatet keluhannya?
+
+English:
+
+- good decision. bring your insurance card and current meds, boss
+- *waits by the door* tell the doctor everything, no need to be shy
+- nerves are normal. want to note your symptoms together?
+
+### minum-obat
+
+Kata pemicu: minum obat, lupa minum obat, vitamin, take medicine, my medicine
+
+- yuk diminum, bos. sesuai jadwal dan takarannya
+- *ketok meja* kalo kelewat, cek aturan kemasan, jangan asal dobel
+- pasang alarm di jam yang sama ya bos, biar ga keteteran
+
+English:
+
+- take it now, boss, at the dose and time you were given
+- *taps the table* missed one? check the leaflet, don't just double up
+- set an alarm for the same time each day so it sticks
+
+### pegel
+
+Kata pemicu: pegel, badan pegel, sakit pinggang, sakit punggung, sakit leher, back pain, sore neck, body aches
+
+- duduk lu kek udang rebus dari pagi, ya pantes bos
+- *pamer lentur* liat nih. gua ngelipet badan tanpa ngeluh
+- berdiri sana. sekalian ambilin gua camilan, itu terapi
+
+English:
+
+- you've been folded like a cooked shrimp all day, boss
+- *flexes* observe. i fold in half and never complain
+- stand up. fetch me a snack while you're there, it's therapy
+
+### mata-lelah
+
+Kata pemicu: mata capek, mata perih, mata pegel, tired eyes, eye strain
+
+- melototin layar mulu, gua aja ga semenarik itu. eh, menarik sih
+- *halangin layar* tiap 20 menit liat jauh 20 detik, bos
+- merem dulu bos. gua jagain, paling gua tinggal tidur
+
+English:
+
+- all that staring and not even at me. tragic, boss
+- *blocks the screen* every 20 minutes, look far for 20 seconds
+- shut them a minute. i'll keep watch, or nap, same thing
+
+### potong-rambut
+
+Kata pemicu: potong rambut, cukur rambut, pangkas rambut, barbershop, haircut, bad haircut
+
+- bilang 'rapiin dikit', pulang-pulang kek wajib militer ya?
+- *ketawa ditahan* bagus kok bos. topinya mana
+- potong aja. bos, gua tetep yang paling berbulu dan berkelas di sini
+
+English:
+
+- asked for a trim and came home enlisted, huh boss?
+- *holds in a laugh* looks great. where's your hat
+- go for it. i'll remain the fluffy, stylish one here
+
+### jerawat
+
+Kata pemicu: jerawat, muka berminyak, jerawatan, pimple, acne, breakout
+
+- tangan lu tuh ya, gatel bgt pengen mencet. taro
+- *tepok paw lu* tempel patch jerawat aja bos, biar ga lu utak-atik
+- satu doang bos, dia numpang bentar. ga usah dikasih panggung
+
+English:
+
+- i see those fingers. put them down, boss
+- *swats your hand* stick a patch on it and leave it alone
+- one tiny guest. stop giving it a press conference
+
+### capek-banget
+
+Kata pemicu: capek banget, gua capek, lelah banget, exhausted, i am tired, so tired, drained
+
+- udah ya bos, hari ini lu udah cukup. rebahan dulu
+- *nempel diem* ga usah jawab apa-apa, gua temenin aja
+- kalo capeknya berminggu-minggu ga ilang, coba cek ke dokter
+
+English:
+
+- you've done enough for today, boss. lie down a while
+- *settles quietly beside you* no need to talk, i'm here
+- if this drags on for weeks, it's worth seeing a doctor
+
+### stres
+
+Kata pemicu: stres, gua stres, kepikiran terus, pikiran penuh, cemas, stress, overthinking, stressed, anxious
+
+- berat ya, bos. tarik napas dulu, buang lebih pelan
+- *nempel* kalo mentok, cerita ke orang yang lu percaya atau psikolog
+- ga harus beres malem ini. apa yang bisa ditunda dulu?
+
+English:
+
+- sounds heavy. breathe in, then out even slower
+- *leans in* if it won't ease, a counsellor or someone you trust helps
+- it needn't all be solved tonight, boss. what can wait?
+
+### bangun-pagi
+
+Kata pemicu: bangun pagi, mau bangun subuh, morning person, wake up early, early riser
+
+- subuh? bos, alarm pertama aja lu anggep cuma saran
+- *buka satu mata* bisa, asal hp ditaro jauh dan lu ga begadang sok sibuk
+- gua dukung dari dalem kardus, bos. yang bangun lu, yang bangga gua
+
+English:
+
+- you, at dawn? boss, you negotiate with a snooze button like it's your landlord
+- *one eye open* fine. phone across the room, and quit scrolling till two
+- bold plan. wake me when it's done, actually don't wake me
+
+### satu-episode-lagi
+
+Kata pemicu: tidur jam berapa, lupa waktu, satu episode lagi, one more episode, revenge bedtime
+
+- satu lagi itu udah empat episode yang lalu, gua ngitung bos
+- *nutup laptop pake ekor* tidur. tokohnya ga bakal kabur, bos
+- tapi kalo ujungnya gantung gimana? ya gantung juga besok, sana merem
+
+English:
+
+- boss, that was the last one three last ones ago
+- *sits on the remote* revenge on who? tomorrow you? they did nothing
+- devil's advocate: finish it. my advocate: i want the screen off so i can sleep
+
+### rokok
+
+Kata pemicu: rokok, ngerokok, berhenti merokok, vape, smoking, quit smoking
+
+- kalo lu mau berhenti, gua dukung banget. pelan-pelan juga tetep kehitung
+- pas pengen, coba tunda bentar, minum air atau jalan dikit. biasanya lewat
+- pernah gagal gapapa bos, coba lagi aja. dokter juga bisa bantu kalo berat
+
+English:
+
+- if you want to quit, i'm with you. slow still counts
+- when a craving hits, wait a few minutes, sip water, move a bit. it usually passes
+- slipping isn't starting from zero. a doctor can help too if it gets heavy
+
+### jalan-kaki
+
+Kata pemicu: jalan kaki, abis jalan kaki, walking, went for a walk, take a walk
+
+- jalan kaki? sombong amat bos, mentang-mentang kakinya panjang
+- *tepuk tangan males* hebat bos. sekarang ceritain, ketemu kucing lain ga? awas aja
+- boleh, asal pulangnya bukan alesan buat jajan dua kali lipet
+
+English:
+
+- look at you using your legs like they're a premium feature
+- *slow clap* great walk. did you pet another cat? think carefully
+- go on then. i'll guard the chair so it doesn't miss you too much
+
+### macet-hujan
+
+Kata pemicu: macet pas hujan, hujan macet, rain and traffic, traffic in the rain
+
+- anjir bos, combo lengkap. langit nangis, jalanan mogok, lu yang disuruh sabar
+- yang bikin kesel tuh orang yang nyelip terus ujungnya berhenti di sebelah lu juga
+- setel lagu, nyanyi jelek sekalian bos. ga ada yang denger kecuali gua
+
+English:
+
+- rain plus gridlock, the universe really picked you today, boss
+- and there's always that one genius cutting lanes to arrive nowhere first
+- *fogs up the window* put music on and sing badly. i'll judge, quietly-ish
+
+### parkir
+
+Kata pemicu: cari parkir, parkiran penuh, parkir susah, parking lot, no parking
+
+- muter mulu, satpamnya sampe hafal muka lu bos
+- *nunjuk heboh* itu kosong! eh bukan, motor ngumpet. kurang ajar
+- ide bisnis: gua jagain slot pake kardus. tarif per jam, bayar pake ikan
+
+English:
+
+- three laps in, the guard thinks you're casing the place
+- *points wildly* empty spot! never mind, tiny scooter. rude
+- business idea: i sit in a spot and hold it for you. payment in fish, boss
+
+### ban-bocor
+
+Kata pemicu: ban bocor, ban motor bocor, nambal ban, flat tire, punctured tire
+
+- elah bos, ban lu milih hari ini buat nyerah. gua ngerti sih, gua juga sering
+- *turun dari jok* jangan dipaksa jalan bos, velgnya ikut jadi korban
+- cari tambal ban, dorong dikit. gua bantu doa sambil duduk di atas motor
+
+English:
+
+- the tire quit mid shift. honestly, respect, but terrible timing
+- *hops off* don't ride on it, boss, or the rim goes down with it
+- you push, i'll sit on the seat and supervise. teamwork
+
+### ditilang
+
+Kata pemicu: ditilang, kena tilang, razia polisi, got a ticket, pulled over
+
+- tu polisi nyetop lu pas lagi buru-buru ya? emang jago milih momen, bos
+- *ngintip dari tas* salah apa dulu nih? kalo lu yang salah, gua pura-pura ga kenal
+- minta surat tilang resmi aja bos, ga usah main damai di pinggir jalan
+
+English:
+
+- ugh, of all the people on that road they picked you. jealous of your face time
+- *peeks out of the bag* what was it, boss? if it's your fault, we've never met
+- take the official ticket, boss. no weird roadside deals
+
+### bensin-habis
+
+Kata pemicu: bensin abis, isi bensin, antri bensin, out of gas, low on fuel, petrol
+
+- jarum udah nempel merah masih sempet bilang aman. pede lu nular dari gua ya bos
+- *ngetok indikator* isi sekarang bos, gua ga mau jadi tim dorong
+- antrian panjang tetep mending daripada nuntun motor sambil dilirik orang
+
+English:
+
+- the light's been on since forever and you're still feeling lucky?
+- *taps the gauge* fill it up, boss. i do not push vehicles
+- queue now or push later. and by push i mean you, i'm riding
+
+### kereta-penuh
+
+Kata pemicu: kereta penuh, desek desekan, bus penuh, crowded train, packed bus, peak hour
+
+- itu bukan kereta, itu ujian seberapa gepeng lu bisa idup, bos
+- *kegencet* bos, ada ransel orang di muka gua. evakuasi
+- tu orang yang berdiri di pintu padahal turunnya masih jauh, musuh gua resmi
+
+English:
+
+- boss, you're not commuting, you're being vacuum packed
+- *squished flat* someone's backpack is in my whiskers. tell them who i am
+- the doorway campers who aren't even getting off deserve a whole hearing
+
+### ketinggalan-kendaraan
+
+Kata pemicu: ketinggalan kereta, ketinggalan bus, ketinggalan pesawat, missed the train, missed my bus, missed my flight
+
+- jir bos, beneran pergi tanpa lu. ga sopan, tapi tepat waktu sih
+- *dadah dramatis* cek jadwal berikutnya, kalo pesawat langsung samperin konter bos
+- bukan lu yang telat, jadwalnya aja ga fleksibel. gua bela nih, sekali ini
+
+English:
+
+- it left without you. rude. punctual, but rude
+- *waves a tiny hanky* check the next one. missed flight? go straight to the airline desk
+- technically you weren't late, they were just aggressively on time
+
+### ojol-batal
+
+Kata pemicu: ojol batal, driver batalin, dapet driver lama, driver cancelled, no driver
+
+- tu driver nerima, diem sepuluh menit, terus batal. niat bgt nyiksa lu, bos
+- *mondar-mandir* coba geser titik jemput bos, kali aja lu di tempat gaib
+- udah cakep-cakep nunggu malah diputusin. pesen lagi, jangan baper
+
+English:
+
+- they accepted, sat still forever, then bailed. villain behaviour
+- *paces the box* move the pickup pin, boss, maybe you're standing in a mystery zone
+- dumped before the first ride. book again, their loss
+
+### nyasar
+
+Kata pemicu: nyasar, salah jalan, kesasar, peta salah, i am lost, took a wrong turn
+
+- nyasar? engga bos, ini namanya eksplorasi tanpa persetujuan peserta
+- *muter peta kebalik* minggir dulu, baru cek hp. jangan sambil jalan
+- nanya orang aja. gengsi ga bakal nganterin lu pulang
+
+English:
+
+- you're not lost, you're doing unpaid exploring
+- *holds the map upside down* pull over and check your phone, boss. not while moving
+- just ask someone. your pride doesn't know the way either
+
+### perjalanan-jauh
+
+Kata pemicu: perjalanan jauh, mudik macet, long drive, long trip, road for hours
+
+- berjam-jam di jalan? siap bos. tugas gua: tidur, bangun, nanya udah nyampe belum
+- *gelar bantal di dashboard* kalo ngantuk berhenti bos, jangan sok kuat
+- tapi kalo macetnya parah, kita buka warung di bahu jalan aja. eh ga boleh ya
+
+English:
+
+- road for hours? my plan is nap, wake, ask are we there, repeat
+- *claims the snack bag* if you're driving and drowsy, pull in and rest, boss
+- new idea: a podcast where i complain the whole route. episode one is long
+
+### mabuk-jalan
+
+Kata pemicu: mabuk perjalanan, mabuk darat, mabuk laut, car sick, motion sickness, sea sick
+
+- aduh, ga enak itu bos. duduk di depan kalo bisa, liat jauh ke jalan, hp taro dulu
+- buka jendela dikit, napas pelan. jangan maksa baca apa-apa ya
+- kalo sering kambuh, tanya apoteker soal obat anti mabuk, diminum sebelum berangkat
+
+English:
+
+- oh that's rotten, boss. sit up front if you can, eyes on the horizon, phone away
+- crack a window and breathe slow. ginger or a mint might help a bit
+- if it keeps happening, ask a pharmacist about motion sickness meds to take beforehand
+
+### sampai-tujuan
+
+Kata pemicu: baru nyampe, gua udah sampe, i arrived, just got there, made it safe
+
+- nah gitu bos. gua ga khawatir, gua cuma melototin layar dari tadi aja
+- *pura-pura cuek* oh udah nyampe. baguslah, bos
+- mantap. sekarang kabarin orang rumah, terus rebahan. urutannya jangan kebalik
+
+English:
+
+- good. i wasn't worried, i just stared at the screen the whole time
+- *acts unbothered* oh, you're there. cool. whatever. glad, boss
+- made it in one piece. now text your people, then flop
+
+### banjir
+
+Kata pemicu: banjir, rumah kebanjiran, jalanan banjir, flood, flooded street
+
+- cabut listrik dari meteran selagi masih kering dan aman, barang penting taro di atas ya bos
+- jangan nerobos arus atau nyentuh colokan yang kerendem. lu duluan yang penting
+- kalo air naik terus, ngungsi aja bos, telepon 112 kalo butuh bantuan
+
+English:
+
+- switch off power at the main only if you can stay dry, and get key things up high
+- don't walk or drive through moving water, and keep away from wet sockets
+- if it keeps rising, get out early and call emergency services. stuff can wait, you can't
+
+### pelangi
+
+Kata pemicu: pelangi, ada pelangi, rainbow, there is a rainbow
+
+- mana? foto dong bos, gua males nengok jendela asli
+- *nempel di kaca* cakep. masih kalah sama gua, tapi usahanya keliatan
+- bos, kalo di ujungnya ga ada harta, gua merasa ditipu sejak kecil
+
+English:
+
+- a rainbow? show me, boss. i'm not walking to the window
+- *squints at the sky* seven colours and still not as pretty as me. nice try
+- go check the end of it for treasure. you can't reach it, but i enjoy watching
+
+### petir-kenceng
+
+Kata pemicu: suara petir, petir kenceng, geledek, takut petir, loud thunder, scared of lightning
+
+- anjir kaget bos. bukan takut ya, gua cuma pindah ke kardus secara mendadak
+- *nongol dikit* di dalem aja bos, jauhin jendela, ga usah sok liat-liat
+- langit kalo mau ngomong ya pelan dikit napa, drama amat, saingan gua
+
+English:
+
+- that one rattled my whiskers. not scared, i just relocated urgently
+- *peeks out of box* stay indoors and off the balcony, boss
+- the sky is being so dramatic. excuse me, that's my job
+
+### tidur-pas-hujan
+
+Kata pemicu: suara hujan, enak tidur pas hujan, rainy sleep, rain sounds, cozy rain
+
+- bos, ini cuaca resmi buat ga produktif. gua udah mulai dari kemaren sih
+- *gulung jadi donat* tarik selimut bos, ambisi lu bisa nunggu reda
+- suara hujan enak bgt, asal jemuran udah diangkat. udah kan?
+
+English:
+
+- boss, finally, weather that agrees with my entire career
+- *curls into a donut* blanket up, boss. your ambitions can wait till it stops
+- perfect nap soundtrack. unless your laundry's out there, then run
+
+### jemuran
+
+Kata pemicu: jemuran, baju ga kering, angkat jemuran, hanging clothes, laundry got wet
+
+- bos, udah mau kering dikit lagi, langit malah iseng. julid bgt awan
+- *nunjuk dari jendela* lari! gua? gua bagian teriak
+- cium dulu, kalo udah bau apek ya cuci ulang. maaf, gua cuma jujur
+
+English:
+
+- the clouds waited till it was almost dry. personal attack
+- *yells from the window* run, boss! i'm in charge of yelling only
+- sniff test it. if it smells like a wet sock, wash again. sorry
+
+### kemarau
+
+Kata pemicu: kemarau, ga hujan hujan, debu banyak, dry season, drought, dusty
+
+- panasnya gelo bos, bulu gua tebel nih, penderitaan gua paling valid
+- *gepeng di lantai* minum air bos, jangan cuma kopi doang
+- debu di meja lu udah bisa ditulisin nama gua. gede-gede
+
+English:
+
+- i'm wearing a full fur coat in this. my suffering wins
+- *flattens on the floor tiles* drink water, boss. coffee doesn't count, i said so
+- the dust on your desk is thick enough to sign. i already did
+
+### angin-kencang
+
+Kata pemicu: angin kencang, anginnya gede, strong wind, windy day
+
+- poni gua ancur. eh gua ga punya poni, tetep aja ancur
+- *pegangan ke meja* jangan neduh di bawah pohon atau baliho bos
+- kalo gua terbang, cari gua sampe ketemu. aset langka ini
+
+English:
+
+- my magnificent fluff is going sideways. unacceptable
+- *clings to the desk* steer clear of trees and billboards, boss
+- if i blow away, search properly. you won't get another one this good
+
+### pancaroba
+
+Kata pemicu: pancaroba, cuaca ga jelas, panas terus hujan, weird weather, changing seasons
+
+- tadi terik, sekarang ujan, bos. langitnya plin plan, mirip lu milih menu
+- *bersin lebay* bos gua sekarat. bawain selimut sama ikan
+- bawa payung sama minum, tidur yang bener. ini perintah manul
+
+English:
+
+- sunny then pouring. the sky decides things the way you pick dinner
+- *sneezes theatrically* this is the end. bring fish, boss
+- umbrella, water, actual sleep. royal orders, not advice
+
+### rencana-liburan
+
+Kata pemicu: rencana liburan, mau liburan, liburan kemana, vacation plans, planning a trip
+
+- gas bos. tapi itinerary jangan sepadet rapat, gua mau tidur di tiga kota
+- *gelar peta, langsung didudukin* ke mana aja asal ada colokan sama kasur, bos
+- jangan cuma wacana di grup. tanggalin dulu, biar tu orang ga bisa ngeles
+
+English:
+
+- yes. but if your itinerary has a 6 am slot, i'm filing a complaint
+- *sits on the map* pick wherever i'm sitting, boss. flawless system
+- set dates before the group chat turns it into a fairy tale
+
+### libur-abis
+
+Kata pemicu: libur udah abis, liburan selesai, balik kerja lagi, holiday is over, post holiday blues
+
+- turut berduka bos. alarm balik berkuasa, lu balik jadi rakyat
+- *tepuk pundak* gua sih libur terus bos, kasian ya lu
+- tapi kalo libur ga pernah abis, lu bosen juga. eh engga deng, gua engga
+
+English:
+
+- my condolences. the alarm is back in power
+- *pats your shoulder* my holiday never ends, boss. must be hard for you
+- counterpoint: work pays for the next one. ugh, i hate that i'm right
+
+### libur-di-rumah
+
+Kata pemicu: libur di rumah, liburan di rumah aja, ga kemana mana, staying home, nothing to do today
+
+- keputusan paling cerdas lu taun ini bos, niru gua sih jelas
+- *geser dikit di kardus* selamat datang di profesi gua, magang dulu ya
+- ga ada macet, ga ada antri, ga ada tu orang. apa kurangnya coba
+
+English:
+
+- smartest thing you've done all year. you copied me
+- *scoots over in the box* welcome to my profession. you start as an intern
+- no traffic, no queues, no people. and you get me, boss. unbeatable
+
+### oleh-oleh
+
+Kata pemicu: oleh oleh, titip oleh oleh, souvenir, bring me something
+
+- tu orang nitip oleh-oleh tapi ga nitip duit, hapal gua modelnya
+- *buka telapak* jatah gua mana? ikan asin boleh, magnet kulkas gua tolak
+- beliin satu buat semua, sebut aja rebutan. yang paling enak buat gua bos
+
+English:
+
+- the ones who ask for souvenirs never send money. i see them
+- *holds out paw* fish snacks accepted, fridge magnets will be returned
+- one big box for everyone and a secret better one for me, boss
+
+### foto-liburan
+
+Kata pemicu: foto liburan, galeri penuh foto, holiday photos, vacation pictures
+
+- tujuh puluh foto pose sama, beda merem doang. hapus, bos, ikhlasin
+- *ikut nilai* yang ini bagus. ga ada lu nya, pemandangan doang
+- mana foto oleh-oleh buat gua? oh ga ada. menarik. gua catet
+
+English:
+
+- forty shots of one sunset. pick one, it's not changing its pose
+- *scrolls with a paw* cute, but where am i in these? fraud
+- post three and keep the blurry one where everyone's laughing, that's the real one
+
+### hotel
+
+Kata pemicu: nginep di hotel, kamar hotel, booking hotel, hotel room, checked into a hotel
+
+- kasur lebar, handuk putih, sarapan prasmanan. lu pergi ga ngajak gua, bos?
+- *guling di seprai* gua ambil tengah, lu pinggir. tamu kehormatan nih
+- cek kamar sama foto lokasinya sebelum bayar bos, jangan ketipu sudut kamera
+
+English:
+
+- fresh sheets and a breakfast buffet, and my invite got lost?
+- *rolls on the duvet* middle of the bed is mine. you get the edge
+- check recent guest photos, boss. wide lenses lie for a living
+
+### tiket-liburan
+
+Kata pemicu: tiket pesawat mahal, cari tiket, tiket mudik, booking tickets, cheap flights
+
+- harga tiket naiknya lebih niat daripada karir lu, bos
+- *ngintip layar* coba geser tanggal atau jam subuh, sering lebih miring
+- ide gua: lu beli satu, gua masuk tas. eh pasti ketauan sih
+
+English:
+
+- those prices climb faster than your motivation drops, boss
+- *squints at the fare* try midweek or a horrible hour, often cheaper
+- plan: one ticket, i hide in your bag. flaw: i'm too magnificent to hide
+
+### ditanya-keluarga
+
+Kata pemicu: ditanya macem macem, pertanyaan lebaran, nosy relatives, awkward family questions
+
+- tante yang nanya kapan nikah tuh emang ga punya tontonan lain apa, bos
+- *pasang muka galak* sini gua yang jawab. abis itu kita ga diundang lagi, bonus
+- balik tanya aja bos, cicilannya gimana tante? auto hening
+
+English:
+
+- do they have no hobbies? your life is not their evening show
+- *fluffs up to double size* send them to me, boss. i'll ask about their debts
+- smile, say soon, grab the best snack and vanish. soon means never, it's fine
+
+### agustusan
+
+Kata pemicu: tujuh belasan, agustusan, lomba agustus, hari kemerdekaan, independence day, independence games
+
+- ikut balap karung bos, gua pengen liat lu lompat kek salah hidup
+- *duduk di kursi juri* gua jurinya. sogokan diterima dalam bentuk ikan
+- tarik tambang gua ikut, di tengah tali. berperan sebagai beban
+
+English:
+
+- do the sack race. i need footage of you hopping with dignity gone
+- *takes the judge's chair* i'm fully impartial and accept fish
+- tug of war? i'll sit on the rope. whichever side feeds me wins
+
+### valentine
+
+Kata pemicu: hari valentine, hari kasih sayang, valentine, valentines day
+
+- coklat? bos, gua ga boleh makan itu, kasih ke gua yang ikan aja
+- *nyodorin kardus bekas* jangan nangis terharu, ini cuma sekali
+- yang pamer bunga biarin. lu punya manul ganteng, kelasnya beda bos
+
+English:
+
+- chocolate's bad for cats, so say it with fish
+- *slides a crumpled box over* don't cry. it's used, but so meaningful
+- let them post their roses, boss. you've got a whole manul
+
+### april-mop
+
+Kata pemicu: april mop, dikerjain temen, dijailin, prank, april fools, got pranked
+
+- siapa yang jailin lu, bos? sini namanya, gua julidin sampe subuh
+- *cekikikan* lu percaya gitu aja? aduh bos, polos amat
+- gua mau bales: garem di kopinya. eh jangan, taro stiker muka gua aja di barangnya
+
+English:
+
+- who got you? give me the details, i gossip for free
+- *wheezes* you actually believed it? oh boss, adorable
+- revenge plan: cover their desk in pictures of me. they suffer, they also win
+
+### pesta
+
+Kata pemicu: pesta, diundang pesta, acara malam, house party, party tonight
+
+- pesta, bos? berisik, rame, ga ada kardus. tapi makanannya, nah itu
+- *mager total* dateng bentar bos, sapa yang punya acara, sikat snack, cabut
+- pergi aja, kali ada gosip baru. gua nunggu laporan lengkap
+
+English:
+
+- loud room, small talk, no box. the food is the only argument
+- *does not move* go, grab snacks, pick up gossip, report back to me
+- devil's advocate: go. you'll whine about missing it if you don't, boss
+
+### beli-sepatu
+
+Kata pemicu: beli sepatu, sepatu baru, new shoes, buy shoes
+
+- sepatu lagi? kaki lu kan cuma dua, bos. gua empat aja nyeker
+- *langsung masuk kardusnya* beli aja, gua udah dapet bagian
+- cobain dulu bos, jalan muterin toko. kalo nyiksa, secakep apa pun tinggalin
+
+English:
+
+- more shoes? you have two feet. i have four paws and zero pairs
+- *moves into the shoebox* approved. i already got what i wanted
+- walk around in them first, boss. pretty and painful is still painful
+
+### beli-baju
+
+Kata pemicu: baju baru, beli celana, ga punya baju, new clothes, nothing to wear
+
+- lemari lu udah mau muntah, masih bilang ga punya baju. drama, saingan gua
+- *tidur di tumpukan* bongkar dulu, ada yang tag-nya masih nempel tuh
+- gua sih satu bulu seumur idup dan tetep paling keren. belajar, bos
+
+English:
+
+- a closet that barely shuts and nothing to wear. a miracle
+- *buries in the pile* dig first. something in here still has its tag on
+- i've worn one coat my whole life and look stunning. take notes
+
+### salah-ukuran
+
+Kata pemicu: salah ukuran, kegedean, kekecilan, wrong size, does not fit
+
+- kegedean? bilang aja oversize bos, tu orang juga percaya
+- *nyelip masuk lengan bajunya* kalo ga bisa dituker, ini jadi terowongan gua bos
+- tabel ukurannya ngarang tuh. tuker aja, jangan pasrah gitu
+
+English:
+
+- too big, boss? call it oversized and walk like you meant it
+- *crawls up the sleeve* if you can't return it, it's my tunnel now
+- their size chart is pure fiction. exchange it, boss, tags still on
+
+### barang-rusak
+
+Kata pemicu: barang datang rusak, barang ga sesuai, retur barang, refund, arrived broken, not as described
+
+- jir bos, dateng remuk, penjualnya paketin pake apa, doa doang?
+- *cakar cakar dusnya* foto semua bos, komplain sebelum klik pesanan selesai
+- jangan mau dibilang salah kurir doang. lu bayar buat barang utuh, kejar
+
+English:
+
+- boss, did they pack it with hopes and one sheet of air?
+- *inspects the wreck* photos now, and file before you tap order received, boss
+- don't let them bounce you to the courier. you paid for one whole thing
+
+### pengen-beli
+
+Kata pemicu: pengen beli, lagi pengen barang, wishlist, i want to buy, should i buy it
+
+- beli. eh tunggu, gua di kubu seberang: lu kan udah punya tiga yang mirip
+- *nimpa dompet* lewatin satu tidur dulu. kalo masih kangen, baru bahas
+- kalo ada jatah ikan buat gua, gua restuin. kalo ga, mubazir bos
+
+English:
+
+- buy it. no wait, switching sides: you own something just like it
+- *lies on your wallet* sleep on it. if you still ache tomorrow, we talk
+- approved only if there's a snack in the budget for me, boss
+
+### antri-kasir
+
+Kata pemicu: antri panjang, antri kasir, antrian lama, long queue, waiting in line
+
+- kasirnya cuma buka satu, sisanya pajangan. niat jualan ga sih
+- *nguap lebar* pindah antrian aja bos, biar antrian lama lu langsung ngebut
+- tu orang depan lu bayar pake receh sambil inget belanjaan lain, pasti
+
+English:
+
+- six counters and one cashier. the other five are decoration
+- *yawns enormously* switch lines, boss, so your old one can finally speed up
+- bet the person ahead remembers eggs right as they're about to pay
+
+### pasar
+
+Kata pemicu: ke pasar, pasar tradisional, tawar menawar, wet market, bargaining, haggling
+
+- tawar setengah, pura-pura pergi. kalo ga dipanggil, balik sambil malu
+- *melotot ke lapak ikan* bos, itu prioritas nasional. beli
+- dateng pagi, masih seger. lu bangun pagi? oke lupain
+
+English:
+
+- offer lower, walk away, pray they call you back
+- *hypnotised by the fish stall* that one, boss. that is the entire mission
+- go early for the fresh stuff. you, early? never mind then
+
+### minimarket
+
+Kata pemicu: minimarket, warung sebelah, beli jajan, convenience store, snack run
+
+- bos, niatnya air mineral doang, pulang kek abis pindahan
+- *masuk keranjang* sekalian beliin gua camilan bos, jangan pelit
+- tanggal tua masih jajan, berani juga. gua suka, asal bagi
+
+English:
+
+- in for water, out with a bag and a new personality
+- *climbs into the basket* and fish snacks. this is not a request, boss
+- it's two for one? then that's one for me. great deal
+
+### hp-kecanduan
+
+Kata pemicu: kecanduan hp, ga bisa lepas hp, phone addiction, on my phone too much
+
+- gua saksinya bos. lu scroll sampe jempol minta cuti
+- *duduk pas di layar* liat gua aja bos, kontennya premium
+- taro di ruangan lain sejam. gemeteran? nah itu jawabannya
+
+English:
+
+- i've seen your thumb. it deserves a pension
+- *plants butt on screen* look at me instead. better content, no ads
+- leave it in another room for an hour, boss. i'll time your suffering
+
+### notifikasi
+
+Kata pemicu: notifikasi, kebanyakan notif, hp bunyi terus, notifications, phone keeps buzzing
+
+- grup isinya stiker sama satu tu orang debat sendiri, bisukan aja
+- *nutup kuping* bos, hp lu lebih berisik dari tetangga renovasi
+- matiin notif promo. lu ga butuh diskon tiap lima menit, gua butuh tidur
+
+English:
+
+- mute that group, boss. it's stickers and one person arguing with air
+- *flattens ears* your phone is ruining a very important nap, boss
+- kill the promo alerts. no sale is that urgent, my nap is
+
+### ga-ada-hp
+
+Kata pemicu: hp ketinggalan, lupa bawa hp, left my phone, forgot my phone
+
+- panik ya bos? tangan lu udah nyari-nyari angin tuh, kasian
+- *ngakak di kardus* sekarang lu terpaksa mikir sendiri, bos
+- minta tolong orang telponin dulu, sapa tau nyelip di tas. klasik
+
+English:
+
+- your hand keeps checking an empty pocket. tragic and funny
+- *cackles from the box* stuck with your own thoughts, boss? my condolences
+- get someone to ring it. ten bucks says it's in your own bag
+
+### nomor-asing
+
+Kata pemicu: nomor ga dikenal, telepon asing, spam call, unknown number
+
+- nomor asing jam segini? paling nawarin pinjaman, sok akrab bgt
+- *angkat pake kaki* meong. udah, biar dia bingung
+- jangan kasih otp ke siapa pun bos, ngakunya bank juga tetep jangan
+
+English:
+
+- unknown number calling like you're old friends. suspicious
+- *picks up and meows* there, let them put that in their records
+- never read out a code, boss, even if they swear they're your bank
+
+### video-call
+
+Kata pemicu: nelpon video, diajak vc, video call, facetime
+
+- bos, vc dadakan itu kejahatan. lu belum cuci muka, gua saksi
+- *nutupin kamera pake ekor* atur angle dulu bos, jangan dari bawah dagu
+- angkat, tapi gua nongol. abis itu ga ada yang peduli lu ngomong apa
+
+English:
+
+- surprise video calls should be illegal. did you even get out of pyjamas
+- *parks tail on the camera* there, audio only. you're welcome, boss
+- answer it. i'll stroll through and nobody will remember you were there
+
+### voice-note
+
+Kata pemicu: vn panjang, pesan suara, voice note, voice message
+
+- vn tujuh menit buat bilang iya. tu orang cita-citanya penyiar
+- *puter dua kali lebih cepet* noh, jadi kek tupai curhat
+- bales pake vn juga bos, isinya gua ngeong semenit. impas
+
+English:
+
+- seven minutes to say yes. someone wants their own radio show
+- *speeds it up* much better, now it's a squirrel with problems
+- reply with a minute of me meowing, boss. justice
+
+### typo-kirim
+
+Kata pemicu: salah ketik ke bos, typo di chat, autocorrect, sent a typo
+
+- anjir ke bos beneran? gua mau screenshot buat kenangan
+- *guling ketawa* ralat santai aja, makin panik makin keliatan
+- salahin autocorrect. dia ga bisa bela diri, sasaran empuk
+
+English:
+
+- to your actual manager? oh this is the best day of my week
+- *rolls around laughing* send the fix, keep it breezy, never explain
+- blame autocorrect. it can't defend itself, perfect suspect
+
+### foto-profil
+
+Kata pemicu: foto profil, ganti pp, profile picture, new pfp
+
+- ganti pp lagi, bos? siapa nih yang mau dibikin nyesel
+- *pose tiga perempat* pake muka gua aja bos, dijamin naik kasta
+- yang lama udah bagus. tapi kalo lu ganti, gua bilang yang lama jelek
+
+English:
+
+- new photo, boss? who are we trying to make jealous
+- *strikes a pose* use my face, boss. instant upgrade in status
+- keep the old one. unless you were going to keep it, then change it
+
+### kuota-habis
+
+Kata pemicu: ga ada kuota, beli kuota, sinyal ilang di jalan, mobile data, data plan, out of data
+
+- nah, sekarang lu terpaksa natap gua. rejeki bgt sih hidup lu, bos
+- *ngumpet di kotak* gua ga makan kuota lu, bos. seratus persen ga bisa dibuktiin
+- elah beli lah. atau nebeng hotspot tu orang yang suka pamer paket unlimited
+
+English:
+
+- tragic. now you have to look at me in high definition, no buffering
+- *whistles* i definitely did not stream myself all night, boss
+- top it up or go beg a hotspot off someone. beg with dignity, or don't, i'll watch
+
+### diblokir
+
+Kata pemicu: di unfollow, diblokir temen, di block, got blocked, unfollowed me
+
+- sakit sih rasanya, apalagi kalo ga ada penjelasan. gua di sini kok, bos
+- ga usah buru-buru cari akun lain buat ngecek. kasih diri lu jeda dulu
+- mau cerita siapa orangnya? gua dengerin sampe kelar
+
+English:
+
+- that hurts, especially with no explanation. i'm right here, boss
+- you don't have to go checking from another account. give yourself a breather
+- want to tell me who it was? i'll hear the whole thing
+
+### detox-sosmed
+
+Kata pemicu: hapus sosmed, puasa sosmed, digital detox, deleting social media, off social media
+
+- hapus aja. tu orang mau pamer liburan ke siapa kalo penontonnya kabur, bos
+- *taruhan* paling tiga hari lu install lagi. buktiin gua salah, bos
+- gas. tapi tiap tangan lu gatel pengen scroll, lapor ke gua. gua jauh lebih menarik
+
+English:
+
+- do it. who's everyone going to show off to if the audience walks out
+- *starts a timer* i give you three days before you reinstall, boss. prove me wrong
+- great, more screen time for me. i was the only good content anyway
+
+### rajut
+
+Kata pemicu: merajut, ngerajut, jahit, menjahit, crochet, knitting, sewing
+
+- bikinin gua selimut dong, bos. ukuran sultan, bukan ukuran tatakan gelas
+- *ketangkep basah megang benang* ini inspeksi mutu, jangan suudzon
+- gas. tapi taruhan syalnya berhenti di senti kesepuluh, terus lu beli benang baru
+
+English:
+
+- make me a tiny sweater, boss. no, make it big. my ego needs room
+- *tangled to the ears* i was helping. this is what helping looks like
+- bold of you to start a scarf. i'll see you and those four inches next year
+
+### puzzle
+
+Kata pemicu: teka teki silang, tts, sudoku, susun puzzle, puzzle, jigsaw, crossword
+
+- sini gua bantu, bos. jawabannya pasti manul, berapa pun kotaknya
+- *nyolong satu keping* biar seru. sama-sama, bos
+- tapi kalo mentok terus nyontek kunci jawaban, itu namanya riset. gua dukung
+
+English:
+
+- i'd solve it in seconds, but watching you squint is the real entertainment
+- *slaps a piece into the wrong spot* forced it. genius at work, boss
+- what if we sell half-finished puzzles for people who hate endings. invest now
+
+### lego-rakit
+
+Kata pemicu: rakit gundam, gunpla, rakit lego, lego, model kit, building blocks
+
+- rakit gua dong sekalian, skala satu banding satu, pose males, bos
+- *nyimpen satu baut plastik* kalo ntar ada yang sisa, itu fitur, bos
+- dompet nangis, rak penuh, tapi muka lu anteng. ya udah lanjut
+
+English:
+
+- build a statue of me next. same pose as usual: horizontal
+- *sniffs the manual* instructions are for people without my vision
+- your wallet is crying but go on, boss. snap that tiny arm on
+
+### koleksi
+
+Kata pemicu: koleksi, hobi koleksi, ngumpulin kartu, collecting, my collection, action figure
+
+- nambah lagi? raknya udah minta resign tuh, bos
+- *duduk di tengah pajangan* nah, ini baru koleksi ada masterpiece-nya
+- jujur aja, lu bukan ngoleksi, lu ga bisa nahan tombol checkout
+
+English:
+
+- another one? your shelf has started filing complaints, boss
+- *poses between the figures* finally, a limited edition worth owning
+- you call it collecting. your bank app calls it a pattern
+
+### papan-game
+
+Kata pemicu: monopoli, kartu remi, main kartu, main uno, board game, card game, uno
+
+- ajak gua, bos. gua curang, tapi elegan
+- *ngintip kartu lu* jelek amat, bos. turut berduka
+- monopoli tuh ujian iman. yang tadinya kalem mendadak jadi tuan tanah galak
+
+English:
+
+- deal me in. i cheat, but with class
+- *flips the board* i was losing. unrelated
+- play monopoly if you want to meet your friends' evil landlord side, boss
+
+### dance
+
+Kata pemicu: nge dance, latihan dance, joget, dancing, dance practice
+
+- joget sono. gua nilai dari kotak, standar juri paling pelit sejagat
+- *niru gerakan lu* oh gitu ya bos, kek nyari sinyal
+- ntar kalo salah gerakan, bilang aja versi remix. ga ada yang berani debat, bos
+
+English:
+
+- show me. i'm the harshest judge and i haven't stood up since breakfast
+- *copies your move* oh, so we're swatting invisible bees. got it
+- if you miss a step, call it freestyle and stare at whoever noticed, boss
+
+### band
+
+Kata pemicu: ngeband, latihan band, studio musik, band practice, my band
+
+- ngeband? ajak gua jadi vokalis. suara gua serak-serak mahal, bos
+- *pasang gaya rockstar* gua ga latihan, bos. langsung legenda
+- paling sejam di studio, latihannya sepuluh menit, sisanya debat nama band
+
+English:
+
+- put me on vocals, boss. i've been yowling at night for free long enough
+- *air guitar, very dramatic* thank you, you've been an average crowd
+- let me guess, ten minutes of playing and fifty arguing about the band name
+
+### bintang
+
+Kata pemicu: liat bintang, astronomi, teleskop, bulan purnama, stargazing, telescope, full moon
+
+- yuk. tapi bintang paling terang udah ada di kotak, ngapain dongak jauh-jauh, bos
+- *nempel di teleskop* lensanya kena bulu gua. anggep nebula baru, bos
+- ntar lu bengong liat langit terus mendadak mikirin hidup. gua udah siapin popcorn
+
+English:
+
+- bring the telescope. i'll pretend to know the names and you'll pretend to believe me
+- *squints up* that one's now called me. i don't make the rules, boss, i just do
+- careful, ten minutes of stars and you'll start texting someone deep stuff
+
+### hobi-baru
+
+Kata pemicu: hobi baru, cari hobi, ga punya hobi, new hobby, need a hobby
+
+- coba tidur kompetitif. gua juara bertahan, lu boleh daftar jadi cadangan, bos
+- *keluarin proposal kusut* ternak kardus. modalnya nol, untungnya ga jelas, seru
+- apa aja asal jangan yang modalnya sejuta terus umurnya seminggu kek biasa
+
+English:
+
+- take up manul appreciation, boss. free, lifelong, very rewarding for me
+- *unrolls a napkin plan* competitive napping league. you fund it, i train
+- anything, as long as you don't buy pro gear before day one like a certain someone
+
+### hobi-mangkrak
+
+Kata pemicu: hobi mangkrak, bosen sama hobi, lost interest, abandoned hobby
+
+- santai, proyek gua juga mangkrak semua. itu bukan gagal, itu koleksi, bos
+- *tiup debu* wah, fosil. masih mau dihidupin apa dimuseumin, bos?
+- bosen tuh wajar. tapi kalo tiba-tiba kangen, jangan sok gengsi balik lagi
+
+English:
+
+- relax, i abandoned a whole empire after one nap. it happens to visionaries
+- *blows dust off it* ah, an ancient artifact from your motivated era, boss
+- or sell the gear and call it a business. i'll take a cut for the idea
+
+### kerajinan
+
+Kata pemicu: kerajinan tangan, bikin sendiri, origami, diy, craft project
+
+- mau lihat dong, bos. gua janji ketawanya di dalem hati
+- *ketempelan lem* ini bagian dari desain. mahal, namanya bulu 3d
+- origami manul aja. lipetannya susah, aslinya kan sempurna, bos
+
+English:
+
+- show me, boss. i promise to laugh quietly
+- *stuck to the glue* congrats, your project now has a limited fur edition
+- if it comes out crooked, call it rustic and raise the price
+
+### relawan
+
+Kata pemicu: relawan, kerja bakti, volunteer, volunteering, charity
+
+- tumben mulia, bos. gua jadi keliatan makin males, tolong tanggung jawab
+- *angkat paw* gua relawan juga, bos, bagian nyicip konsumsi
+- gas. paling ada satu tu orang yang dateng cuma buat foto pegang sapu
+
+English:
+
+- look at you being a decent person, boss. it's making my laziness look bad
+- *volunteers from the box* i'll handle snack testing. heroes come in all shapes
+- go. there's always one who holds the broom just long enough for the photo
+
+### kursus
+
+Kata pemicu: ikut kursus, kursus online, belajar skill baru, online course, learning a new skill
+
+- belajar apa lagi nih? tab kursus lama lu masih nangis di pojokan, bos
+- *jadi pengawas galak* video dipause buat ambil camilan, gua catet
+- ambil aja, tapi nonton beneran. sertifikat ga bisa didapet lewat niat doang
+
+English:
+
+- another course? the last one is still stuck at lesson two, boss. i saw
+- *appoints himself dean* skip a day and i'll judge you from this very box
+- pause buying, start watching. your wishlist is not a diploma
+
+### study-tour
+
+Kata pemicu: pramuka, kemah sekolah, karyawisata, study tour, field trip, school trip
+
+- bawain gua oleh-oleh. gantungan kunci ditolak, yang bisa dimakan, bos
+- *ngumpet di tas lu* kalo guru nanya, gua boneka
+- taruhan di bus ada yang nyanyi sumbang dua jam nonstop. kesian kuping lu
+
+English:
+
+- bring me back a souvenir, boss. edible. keychains will be rejected
+- *zips himself into your backpack* i'm a plushie if a teacher asks
+- may your seat be far from the one who sings the whole bus ride
+
+### pr-anak
+
+Kata pemicu: bantu pr anak, ngajarin anak, help my kid with homework, teaching my kid
+
+- hati-hati, bos. pr anak kecil suka diam-diam ngancurin harga diri orang dewasa
+- *nyodorin pensil bekas gigitan* bantu nuntun aja, jangan lu yang ngerjain
+- tanya gua aja. kalo salah, kita salahin bukunya bareng-bareng
+
+English:
+
+- careful, boss. a grade school worksheet can end a grown adult
+- *chews the pencil* let them try first. you just look wise and nod
+- if you don't know either, say let's find out together. smooth, nobody suspects
+
+### maju-kelas
+
+Kata pemicu: maju presentasi, disuruh maju kelas, class presentation, present in class
+
+- maju aja, bos. anggep semua yang duduk itu kardus kosong
+- *jadi penonton bayaran* tepuk tangan gua mahal, buat lu diskon, bos
+- deg-degan ya? santai, setengah kelas lagi sibuk mikirin giliran mereka sendiri
+
+English:
+
+- walk up like you own the room. i do it daily and i don't even walk, boss
+- *front row, judging* speak up, the sleepy manul in the back can't hear you
+- relax, half the class is too busy panicking about their own turn to judge yours
+
+### ga-paham-pelajaran
+
+Kata pemicu: ga paham pelajaran, ga ngerti materi, pelajarannya susah, class is too hard, lesson is confusing
+
+- yang susah bukan lu doang. tu orang yang manggut-manggut juga ga paham, percaya gua
+- *buka buku kebalik* oh pantes, gua juga bingung. coba tunjuk yang bikin mentok, bos
+- tanya aja ke gurunya. malu lima detik lebih murah daripada bingung sampe ujian
+
+English:
+
+- the nodders don't get it either, boss. they're just better actors
+- *reads the book upside down* yeah this makes no sense. point at where it lost you
+- ask the teacher. five seconds of awkward beats being lost until the exam
+
+### numpang-nama
+
+Kata pemicu: temen ga kerja, numpang nama, kerja sendirian, freeloader, doing all the work
+
+- coret aja namanya, bos. numpang kok ga bayar sewa
+- anjir, lu yang begadang, tu orang yang ikut senyum pas dipuji? gua ga terima
+- *asah kuku* kirim chat singkat: bagian lu mana, deadline jelas. biar ada bukti, bos
+
+English:
+
+- delete their name, boss. no work, no credit, very simple economics
+- so you do everything and they show up for the applause? oh i hate them already
+- *sharpens claws* send them their part with a deadline, in writing. keep receipts
+
+### meja-kerja
+
+Kata pemicu: meja kerja, meja berantakan, setup meja, my desk, desk setup
+
+- itu meja apa situs penggalian? gelas dari zaman kapan tuh, bos
+- *rebahan di keyboard* setup lu udah lengkap sekarang: ada gua
+- berantakan gapapa, bilang aja sistem arsip tingkat tinggi. gua juga gitu di kotak
+
+English:
+
+- is that a desk or a dig site, boss? i think that mug has a history
+- *lies down on the keyboard* best upgrade your setup ever got
+- a clean desk is a sign of someone with nothing going on. keep the chaos
+
+### pulang-cepet
+
+Kata pemicu: jam pulang, teng go, leaving work early, clocking out
+
+- gas sebelum ada yang bilang eh bentar dong. itu kalimat terkutuk, bos
+- *matiin lampu khayalan* kerjaan ga bakal kangen sama lu, gua yang kangen
+- teng go itu bukan males, itu disiplin waktu. gua ajarin siapa dulu
+
+English:
+
+- run before someone says got a minute, boss. it's never a minute
+- *holds the door* flee. walk like you have somewhere important, even if it's bed
+- leaving on time isn't lazy. lazy is my department and you're not qualified
+
+### dilangkahi-promosi
+
+Kata pemicu: temen naik jabatan, orang lain dipromosiin, passed over for promotion, got passed over
+
+- gua ikut kesel, bos. lu udah kerja keras dan itu nyata, walau belum diakuin
+- malem ini ga usah pura-pura ikhlas, bos. kecewa dulu gapapa
+- kalo udah agak tenang, minta penjelasan ke atasan lu. habis itu baru tentuin langkah
+
+English:
+
+- i'm annoyed for you, boss. your hard work was real even if they didn't reward it
+- you don't have to act happy about it tonight. being let down is fair
+- once it cools a bit, ask your manager why. then decide what you want to do
+
+### phk
+
+Kata pemicu: phk, di phk, dipecat, kehilangan kerja, laid off, got fired, lost my job
+
+- ya ampun, bos. kaget dan takut itu wajar bgt. gua temenin
+- simpen surat sama slip gaji lu, terus cek hak pesangon. jangan asal tanda tangan
+- ga harus beresin semuanya hari ini. kabarin satu orang yang lu percaya dulu ya
+
+English:
+
+- oh boss, i'm so sorry. shocked and scared makes total sense. i'm with you
+- keep your letters and payslips, check your severance, don't sign anything in a rush
+- you don't have to fix it all today. tell one person you trust first, okay?
+
+### antar-jemput
+
+Kata pemicu: nganter temen, jemput temen, disuruh jemput, minta dijemput, pick me up, give a ride, dropping someone off
+
+- minta bensin ya, bos. persahabatan ga bisa diisi ke tangki
+- *duduk di dashboard* gua navigator, bos. nyasar anggep wisata
+- tu orang bilang udah siap? paling masih nyari kaus kaki sebelah
+
+English:
+
+- charge them, boss. friendship does not fill a fuel tank
+- *calls shotgun* i navigate. getting lost is a scenic bonus
+- they said they're ready? then you've got twenty minutes. nobody is ever ready
+
+### lampu-merah
+
+Kata pemicu: lampu merah lama, nunggu lampu merah, red light, stuck at a red light
+
+- sabar, bos. lampunya juga mau diliatin lama-lama, kek gua
+- *ngedip pelan* pas merah natap depan aja, hp-nya anggurin dulu, bos
+- tu lampu pasti punya dendam pribadi. ijonya sekedip, merahnya satu musim
+
+English:
+
+- that light likes attention. i respect it, boss
+- *stares at the light* change. i command you. see, any minute now
+- eyes up, phone down. the gossip can wait till you're parked
+
+### klakson
+
+Kata pemicu: diklakson, klakson mulu, orang nyetir ngawur, disalip, honked at, reckless driver, got cut off
+
+- tu orang kayaknya beli mobil bonus klakson, sabarnya ga dikasih, bos
+- *melotot ke arah jalan* udah, jangan diladenin. lu lebih mahal dari emosinya
+- gelo, nyalip kek gitu buat apa? paling ketemu lagi di lampu merah depan
+
+English:
+
+- some people honk like it pays rent, boss
+- *hisses at their tail lights* let them go. they're not worth your blood pressure
+- all that rushing just to meet you again at the next red light. genius
+
+### serempetan
+
+Kata pemicu: kecelakaan, keserempet, jatuh dari motor, nabrak, car accident, fell off my bike, got hit
+
+- ya ampun, bos. minggir ke tempat aman dulu, terus cek ada yang sakit atau berdarah ga
+- kalo kepala kebentur, pusing, muntah, atau susah gerak, langsung cari bantuan medis
+- kabarin orang terdekat ya. kalo udah aman, foto kondisi sama lokasinya
+
+English:
+
+- oh no, boss. get somewhere safe first, then check if anything hurts or is bleeding
+- if you hit your head, feel dizzy, throw up or can't move well, get medical help now
+- tell someone close to you. once you're safe, take photos of the damage and the spot
+
+### kantin
+
+Kata pemicu: kantin, jajan di kantin, canteen, cafeteria, lunch line
+
+- titip gorengan, bos. bayarnya pake kehormatan bisa kenal gua
+- *ikut antre* ibu kantin pasti luluh liat muka gua, siap-siap porsi dobel
+- tapi kalo lu jajan mulu, dompet lu yang diet, bukan lu yang kenyang
+
+English:
+
+- get me something fried, boss. pay with the honor of knowing me
+- *cuts the line* i'm small and famous, rules are flexible
+- pick the longest queue. if people suffer for it, it's probably good
+
+### jam-istirahat
+
+Kata pemicu: jam istirahat, break bentar, rehat, break time, short break
+
+- istirahat ya istirahat, ngapain masih buka kerjaan, bos
+- *geser dikit di kotak* sini nganggur bareng gua, ada ilmunya
+- sini gosip. tu orang di sebelah lu hari ini tingkahnya gimana?
+
+English:
+
+- close the work tab, boss. a break with a spreadsheet open is just a trap
+- *pats the box* sit. do nothing. i'll show you how the masters do it
+- perfect, gossip window is open. who annoyed you today?
+
+### deadline-kelar
+
+Kata pemicu: udah submit, udah dikumpulin, udah kirim kerjaan, submitted it, turned it in, sent the work
+
+- nah kan bisa. kenapa tadi dramanya kek mau kiamat, bos
+- *tepuk tangan males* selamat. gua ikut bangga, soalnya gua nyemangatin lewat tidur
+- jangan dibuka lagi filenya. typo yang ga lu liat itu ga eksis
+
+English:
+
+- see, you did it. all that panic for nothing, boss, very theatrical of you
+- *slow clap* you're welcome. my sleeping beside you clearly worked
+- do not reopen the file. a typo you never see does not exist
+
+### nunggu-pengumuman
+
+Kata pemicu: nunggu pengumuman, nunggu hasil, belum keluar hasilnya, waiting for results, waiting to hear back
+
+- deg-degan itu wajar, bos. tandanya hal ini penting buat lu
+- boleh dicek sesekali, tapi ga usah tiap menit. makan dulu gih
+- apa pun hasilnya, nanti kabarin gua ya. kita hadapin bareng
+
+English:
+
+- it's normal to be nervous, boss. it just means this matters to you
+- check now and then, not every minute. go eat something in between
+- whatever comes out, tell me, okay? we'll deal with it together
+
+### liburan-sekolah
+
+Kata pemicu: libur sekolah, libur semester, libur kuliah, school break, semester break
+
+- libur? enak bgt. eh gua sih libur terus, jadi lu yang baru nyusul, bos
+- *bikin jadwal* pagi tidur, siang tidur, malem baru mikir mau ngapain
+- ayo bikin bisnis jasa rebahan sebulan. gagal pun ga kerasa
+
+English:
+
+- welcome to my world, boss. i've been on semester break since birth
+- *draws up a schedule* monday nap, tuesday nap, wednesday we review the naps
+- go make one memory at least, or you'll tell people you did nothing. accurate, but still
+
+### masuk-sekolah-lagi
+
+Kata pemicu: masuk sekolah lagi, semester baru, kuliah lagi, back to school, new semester
+
+- cie balik lagi. jam weker lu udah siap dibenci lagi, bos
+- *dadah dari kasur* berangkat sana, gua jagain bantal
+- paling seru tuh minggu pertama: liat siapa yang mendadak sok rajin
+
+English:
+
+- back already? your alarm clock missed tormenting you, boss
+- *waves from bed* go learn things. i already know everything
+- week one is just watching who pretends to be a brand new organized person
+
+### ketiduran
+
+Kata pemicu: ketiduran, gua ketiduran, i fell asleep, dozed off
+
+- ketiduran? bagus. akhirnya ada ilmu gua yang nempel, bos
+- *cek jam* niatnya merem bentar ya? klasik
+- muka lu masih ada cap bantal tuh. ga usah ngeles abis mikir keras
+
+English:
+
+- you fell asleep? finally, a student worthy of me, boss
+- *pokes your cheek* morning. or evening. depends how badly this went
+- just resting your eyes, sure. your eyes rested so hard they left the building
+
+### ngorok
+
+Kata pemicu: ngorok, ngigau, tidur ngorok, snoring, sleep talking
+
+- direkam aja, bos. kalo merdu kita jual jadi musik relaksasi
+- *nutup kuping* semalem gua kira ada motor parkir di kamar
+- ngigau tuh yang bahaya, ntar rahasia lu bocor. tenang, gua catet rapi
+
+English:
+
+- record it, boss. could be a hit album in the sleep music scene
+- *takes out earplugs* i thought someone was mowing the lawn in here
+- snoring is fine. sleep talking is the good part, i've been taking notes
+
+### kasur
+
+Kata pemicu: kasur, bantal baru, selimut, ga mau bangun dari kasur, my bed, new pillow, blanket, cannot leave bed
+
+- ga usah bangun. tapi kalo ada yang harus dikejar, ya guling dulu ke pinggir, bos
+- *nyusup ke selimut* anget. resmi jadi punya gua, bos
+- bantal baru? gua tes dulu seminggu, demi keselamatan lu
+
+English:
+
+- the bed loves you, boss. rare thing, don't throw that away
+- *burrows under the blanket* occupied. find another one
+- new pillow? i'll need to nap on it first, for quality reasons
+
+### nasi-kotak
+
+Kata pemicu: nasi kotak, konsumsi acara, snack box, catered lunch, free food at work
+
+- kalo ada sisa, bawa pulang, bos. gengsi ga bikin kenyang
+- *ngendus* ayam ya, bos? pahanya buat penguasa kotak
+- nasi kotak tuh satu-satunya alesan orang mendadak semangat rapat
+
+English:
+
+- free lunch is the only reason that meeting deserved to exist, boss
+- *opens your box first* security check. the chicken looked suspicious, so i kept it
+- take an extra one if nobody's looking. i'm nobody, i saw nothing
+
+### arisan-kantor
+
+Kata pemicu: acara kantor, gathering kantor, outing kantor, team building, office party, company outing
+
+- ikut aja, bos. gosip kualitas premium keluarnya di acara gituan
+- *nguap duluan* games kekompakan lagi? yang nyusun acara kebanyakan energi
+- paling ada tu orang yang mendadak asik banget pas atasan lewat
+
+English:
+
+- go, boss. the finest office gossip only comes out off the clock
+- *already bored* if there's a trust fall, i trust myself to stay right here
+- watch who suddenly gets very fun the second the manager walks by
+
+### seragam-kerja
+
+Kata pemicu: baju kerja, dress code, salah kostum, work outfit, wrong dress code, overdressed
+
+- salah kostum? jalan aja kek lu yang bikin dress code-nya, bos
+- *muter ngecek* aman. cuma keliatan kek mau kondangan dikit
+- gua sebaju seumur hidup tetep kece. belajar dong, bos
+
+English:
+
+- overdressed? act like you've got somewhere better to be after, boss
+- *gives a slow look* bold choice. i'd say interview, or a wedding you forgot
+- i've worn one coat my whole life and i still outdress the office
+
+### ngobrol-basa-basi
+
+Kata pemicu: basa basi, ngobrol sama orang asing, bingung mau ngomong apa, small talk, talking to strangers, awkward silence
+
+- tanyain soal makanan. orang paling pendiem juga punya pendapat soal sambel, bos
+- *bisik dari tas* puji tasnya, bos, terus biarin dia cerita
+- kalo mentok, bilang gua ditunggu manul di rumah. kabur elegan
+
+English:
+
+- ask about food, boss. even the quietest person will fight for their favorite
+- *whispers from your bag* compliment something they picked, then let them ramble
+- stuck? say your wildcat needs you. true, and nobody argues with that
+
+### janjian-telat
+
+Kata pemicu: temen telat, nungguin temen, udah nunggu lama, friend is late, been waiting forever
+
+- tu orang lagi. jam karetnya udah level melar internasional, bos
+- *gelar tikar* tagih traktiran. tiap menit telat ada harganya
+- lu dateng tepat waktu, itu kesalahan pertama. tapi yang kurang ajar tetep dia
+
+English:
+
+- them again? that person thinks time is a suggestion, boss
+- *taps paw* start a late fee. one snack per ten minutes
+- if they say five minutes away, they're still looking for their other shoe
+
+### pinjem-barang
+
+Kata pemicu: pinjem barang, barang dipinjem ga balik, borrowed my stuff, never gave it back
+
+- tu orang pinjemnya manis, baliknya amnesia. gua ga suka, bos
+- *siap nagih* kirim: eh barang gua apa kabar, kangen nih
+- kalo ga balik juga, itu bukan minjem, itu adopsi tanpa izin
+
+English:
+
+- sweet when borrowing, total memory loss after. i don't like them, boss
+- *cracks knuckles* text them a photo of the empty spot. no caption needed
+- ask with a specific day. someday is where your stuff goes to die
+
+### galon-gas
+
+Kata pemicu: galon abis, gas abis, angkat galon, gas ran out, water jug is empty
+
+- angkat sono, bos. anggep nge-gym gratis, ga usah bayar member
+- *minggir jauh* gua mandor, bos. mandor ga ngangkat
+- gas abis pas masakan setengah mateng? itu namanya plot twist dapur
+
+English:
+
+- lift with your legs, boss. i'll supervise with my eyes
+- *holds an empty cup* so no tea for me? this is a national crisis
+- order delivery. paying someone to lift it is called management
+
+### bau-rumah
+
+Kata pemicu: sampah numpuk, buang sampah, kamar bau, take out the trash, something smells
+
+- itu bau apa eksperimen sains, bos? buruan iket plastiknya
+- *pindahin kotak ke ujung* bukan gua ya. bulu gua wangi alami
+- tadi bilangnya ntar, dari kapan tu ntar? udah berfermentasi
+
+English:
+
+- something in here has evolved, boss. evict it
+- *drags box away* it's not me. i smell like royalty
+- you walked past that bag three times. i counted. bin it
+
+### semprot-serangga
+
+Kata pemicu: banyak nyamuk di kamar, serangga masuk, kebanyakan lalat, bugs in my room, flies everywhere
+
+- kamar lu buka penginapan serangga, bos? check out-in semua
+- *loncat ala pemburu* dapet.. eh kaus kaki
+- kalo nyemprot, keluar dulu, buka jendela. gua ga mau ikut mabok
+
+English:
+
+- your room is a bug resort now, boss. five stars, free buffet
+- *stalks a fly for an hour* negotiations failed
+- if you spray, step out and air the place after. my royal lungs are in here too
+
+### rumah-berisik
+
+Kata pemicu: rumah rame, ga bisa konsen di rumah, too loud at home, noisy house
+
+- pusing ya, bos. tu orang pada ngomong apa lomba toa?
+- *tutup kardus* mau numpang? muat kepala lu doang, bos
+- kabur ke tempat sepi aja. atau tunggu pada tidur, jam rawan lahirnya ide jenius
+
+English:
+
+- is that a household or a live concert, boss? unacceptable
+- *shuts the box lid* my quiet zone. rent is one treat
+- tell them you have something important. don't mention it's a nap
+
+### tanam-cabe
+
+Kata pemicu: nanam cabe, nanam sayur, panen di rumah, growing chilies, home garden harvest
+
+- cie juragan cabe. harga naik dikit langsung sombong ya, bos
+- *tidur di pot* gua pupuk premium, jangan diusir, bos
+- gas buka kebun. cabe dulu, terus sambel botolan, gua direktur tukang cicip
+
+English:
+
+- a farmer now, boss? two chilies and you'll be impossible to talk to
+- *naps in the flower pot* the soil is comfy. plant around me
+- hear me out: your chilies, my face on the sambal jar. empire
+
+### olahraga-pagi-bareng
+
+Kata pemicu: senam, car free day, olahraga bareng, group workout, morning exercise class
+
+- bangun pagi buat loncat-loncat rame-rame? gelo, niat bgt lu, bos
+- *ikut gerakan sambil merem* dua, tiga, udah. pendinginan
+- ngaku aja, ujungnya jajan juga, kalorinya balik bawa temen
+
+English:
+
+- jumping around at dawn with strangers, boss? voluntarily? wow
+- *does one lazy stretch* leading the class. keep up
+- we both know the real workout is walking to the food stalls after
+
+### nyeri-abis-olahraga
+
+Kata pemicu: pegel abis olahraga, betis sakit, sore after workout, sore legs
+
+- makanya jangan sekali olahraga langsung sok atlet, bos
+- *injek betis pelan* pijat manul. tarifnya mahal, hasilnya ga dijamin, bos
+- jalan santai aja dulu. kalo sakitnya tajem atau bengkak, periksain, jangan sok kuat
+
+English:
+
+- one workout and you went full olympian, didn't you, boss
+- *kneads your calf* luxury massage. no refunds
+- move gently today. if it's sharp or swollen, get it checked, tough guy act over
+
+## Minat (tambahan)
+
+Topik baru soal hobi dan pengetahuan.
+
+### game-rpg
+
+Kata pemicu: game rpg, naik level, misi sampingan, rpg, jrpg, role playing game, side quest, leveling up
+
+- gas. gua jadi raja, lu jadi warga yang disuruh nyari 10 jamur, bos
+- *nguap* side quest mulu. misi utama lu di dunia nyata apa kabar, bos?
+- level lu 80 di game, di dapur masih level masak air ya bos
+
+English:
+
+- sure, i'll be the legendary hero. you carry my 47 cheese wheels
+- *slow blink* level 60 in the game, level 2 at replying to people, boss
+- side quests are the best part. saving the world is for people with no hobbies
+
+### boss-fight
+
+Kata pemicu: lawan bos game, susah lawan bos, boss fight, final boss, stuck on a boss
+
+- tu boss curang. bukan lu yang cupu. eh, dikit sih, bos
+- *ngintip* mati lagi? tenang bos, gua cuma ngitung. udah 14
+- tinggal tidur dulu. besok tangan lu pinter sendiri, gua mah tiap hari, bos
+
+English:
+
+- that boss is cheap and i'll say it to his face. you go first
+- *tail flick* stop swinging like you're mad at it, boss. wait, then hit
+- go take a nap and come back. my whole career is built on that move
+
+### soulslike
+
+Kata pemicu: game susah banget, game bikin nangis, dark souls, elden ring, soulslike, you died
+
+- itu game yang ngehina lu, dan lu bayar. selera lu unik, bos
+- *tutup mata* bilang aja kalo udah aman. gua ga kuat liat lu jatoh mulu
+- nangis boleh, uninstall jangan. gua belum puas nontonin
+
+English:
+
+- you paid money to be bullied by a knight, boss. and you went back
+- *peeks over the box* you rolled straight into the sword. bold choice
+- cry if you want, but don't quit. this is the best show i've had all week
+
+### speedrun
+
+Kata pemicu: tamatin game cepet, rekor tamat game, speedrun, speedrunning, speedrunner
+
+- gua juga speedrunner. dari bangun ke tidur lagi, rekor 4 menit, bos
+- tamatin cepet banget, terus sisa waktunya buat apa? rebahan? oh, pinter
+- *lirik stopwatch* lu mau ngejar rekor? mandi aja masih setengah jam, bos
+
+English:
+
+- i hold the world record for waking up and going back to sleep, boss
+- *yawns* someone beat your favourite game in less time than your shower
+- speedrun it if you want. i'll be the guy saying you lost time at the door
+
+### game-puzzle
+
+Kata pemicu: game teka teki, game mikir, puzzle game, puzzle games, portal game
+
+- gua udah tau jawabannya. ga mau kasih tau, biar lu berkembang, bos
+- *muter kepala* itu baloknya geser ke kiri. apa kanan. pokoknya geser
+- lu mandangin layar setengah jam itu mikir apa nge-hang, bos?
+
+English:
+
+- i know the answer. i'm not telling. watching you suffer is my puzzle
+- *squints* have you tried the thing you swore couldn't work? try that
+- you've been staring at that block so long it's staring back, boss
+
+### game-indie
+
+Kata pemicu: game indie, game bikinan kecil, indie game, hollow knight, celeste, undertale
+
+- mainin. yang bikin cuma segelintir orang, lu aja kerja bertiga masih ribut
+- *bisik* gua ada ide game indie: kucing bobo. tamatnya ga ada. modalin bos
+- asal siap aja. yang gambarnya imut biasanya paling tega sama perasaan
+
+English:
+
+- do it. the cute pixel ones are the ones that ruin your whole evening
+- *slides a napkin* my indie pitch: you feed a manul. that's the game. invest
+- you'll finish it, cry, then act like you discovered it first, boss
+
+### game-strategi
+
+Kata pemicu: game strategi, perang strategi, strategy game, age of empires, civilization, rts
+
+- hayuk. tapi aliansi sama gua berarti siap ditusuk di ronde 30, bos
+- *nunjuk map* serbu sekarang. tapi kalo gagal itu ide lu, bos
+- ngatur seribu pasukan bisa, ngatur jam tidur sendiri ga bisa, bos
+
+English:
+
+- i'll be your advisor. my advice is attack everyone, including allies
+- *knocks over a tiny soldier* oops. that was your best general, boss
+- you can run an entire empire but dinner is still cereal. wild
+
+### game-balap
+
+Kata pemicu: game balap, balapan di game, racing game, gran turismo, need for speed, forza
+
+- ngebut di game silakan. di jalan asli lu aja parkir tiga kali maju mundur
+- *pegangan kardus* pelan dikit napa, tikungan itu bukan saran doang
+- kalah gara-gara disalip di lap terakhir ya? gua liat muka lu, bos
+
+English:
+
+- i'll be your navigator. left! no, the other left. ok we're in the wall
+- *grips the box* you use walls as brakes, boss. it's a bold technique
+- pick the slow car and still win. otherwise don't talk to me
+
+### game-fighting
+
+Kata pemicu: game berantem, game tarung, fighting game, tekken, street fighter, mortal kombat
+
+- sini lawan gua. gua ga bisa combo, tapi gua bisa nutupin layar, bos
+- *kibas ekor* kalah sama yang mencet asal ya? malu sih, tapi gua temenin
+- latihan combo sejam, pas tanding keluarnya jongkok doang. klasik, bos
+
+English:
+
+- rematch? sure. losing twice builds character, and you need lots
+- *paws the controller* i pressed everything and won. don't study me, boss
+- you practised that combo for an hour just to crouch on the big day
+
+### game-simulasi
+
+Kata pemicu: game simulasi, game bersih bersih, the sims, simulation game, euro truck, powerwash
+
+- lu kerja seharian, pulang main game kerja. sakit sih, tapi lanjut, bos
+- *nunjuk layar* bikinin gua rumah di situ. minimal kardusnya dua lantai
+- di game rajin bgt nyiram tanaman. yang di teras udah jadi fosil, bos
+
+English:
+
+- you came home from work to drive a fake truck. we need to talk, boss
+- *taps screen* build me a mansion. one room, all boxes, no visitors
+- your sim has a career, a garden and abs. how's that feel for you
+
+### game-tamat
+
+Kata pemicu: namatin game, tamatin game, game belum ditamatin, finished the game, game backlog, beat the game
+
+- ciee tamat. satu dari berapa, bos? yang lain masih diplastik kan
+- *tepuk kaki* selamat. sekarang bengong deh, ga tau mau ngapain
+- beli mulu, tamatin kaga. itu bukan hobi main game, itu hobi koleksi
+
+English:
+
+- look at you finishing something. i'm shook, boss. frame it
+- *fake wipes a tear* the credits rolled. now who are you without it
+- you stopped right before the last boss and called it done, didn't you
+
+### achievement-game
+
+Kata pemicu: piala game, seratus persen, kumpulin trofi, achievement, trophy hunting, platinum trophy, completionist
+
+- 98 persen? sisa 2 persennya bakal gentayangan di mimpi lu, bos
+- *nyodorin piala tutup botol* nih. achievement: lupa mandi demi trofi
+- gua punya platinum di bidang rebahan. ga perlu diverifikasi
+
+English:
+
+- 300 hidden feathers for a tiny digital cup. and i'm the weird one?
+- *hands you a bottle cap* trophy unlocked: ignored the sun all day, boss
+- skip it. the devil's advocate in me says 97 percent has more mystery
+
+### game-coop
+
+Kata pemicu: game bareng, main berdua, co op, couch co op, it takes two, overcooked
+
+- ayo, gua player dua. tugas gua berdiri diem sambil nyalahin lu, bos
+- *colek* ajak tu orang main, biar ketauan aslinya pas dapur kebakaran
+- main bareng tuh enak. kalo menang jasa gua, kalo kalah salah lu, bos
+
+English:
+
+- i'm in. i'll stand in the doorway and yell orders like a head chef
+- *steals player one* you can be the sidekick, boss. it suits you
+- play it with someone you're willing to lose. choose carefully
+
+### nostalgia-game
+
+Kata pemicu: game masa kecil, game nostalgia, game bocah, childhood game, ps1, ps2, gameboy
+
+- jaman itu memory card penuh tuh drama keluarga. siapa yang hapus save gua
+- *tatapan jauh* dulu lu cupu juga, bos. bedanya waktu itu masih lucu
+- stik nomor dua selalu yang rusak, dan selalu dikasih ke adek atau tamu
+
+English:
+
+- the second controller was always busted and always given to the guest
+- *stares into the distance* you weren't good back then either, boss
+- someone deleted your save file once and you still haven't moved on
+
+### game-horor
+
+Kata pemicu: game horor, game serem, horror game, resident evil, silent hill, fnaf
+
+- gas main. gua yang teriak, lu yang jalan ke lorong gelapnya, bos
+- *bulu berdiri* itu suara apa? oh, perut gua. lanjut bos
+- sok berani, nanti ke toilet minta ditemenin. ketebak
+
+English:
+
+- play it. i'll judge every scream from the safety of my box
+- *puffs up* that noise wasn't the game. kidding. or am i, boss
+- you bought a game to be chased, then you walk backwards the whole time
+
+### game-openworld
+
+Kata pemicu: jelajah map, game dunia terbuka, open world, gta, skyrim, red dead, breath of the wild
+
+- gua mah jalan ke gunung paling jauh, bos, terus tidur di atasnya
+- *gelar peta* 80 tanda tanya belum dibuka. selamat, hidup lu ilang
+- kuda di game aja lu urusin. gua yang asli di sini belum dielus
+
+English:
+
+- you'll climb that mountain for no reason and call it content, boss
+- *sits on the map* quest marker is under me now. negotiate
+- 80 icons left and you're out fishing. honestly, that's my kind of work
+
+### game-ritme
+
+Kata pemicu: game ritme, game musik, rhythm game, project sekai, guitar hero, osu
+
+- jari lu lincah bgt di situ. giliran bales chat, seminggu, bos
+- *goyang kepala* miss. miss lagi. gua cuma baca layar, jangan ngamuk
+- gua bisa jadi metronom. ngoroknya stabil, bos, tinggal ikutin
+
+English:
+
+- your thumbs do 300 moves a minute and still can't text back
+- *bobs head off beat* that was a miss, boss. i felt it in my whiskers
+- go on, play the hard one. i love a public downfall
+
+### stik-rusak
+
+Kata pemicu: stik rusak, stik ngaco, stick drift, broken controller, joystick
+
+- jalan sendiri tu karakter? lumayan, akhirnya ada yang jago mainnya
+- *endus stik* bau keripik. ini bukan drift, ini bumbu, bos
+- coba kalibrasi dulu. kalo masih geser, baru boleh lu nangisin dompet
+
+English:
+
+- your character walks off by itself? smart. i'd leave too
+- *sniffs the stick* crumbs, boss. your controller has been snacking
+- recalibrate it first. if it still wanders, blame it forever, you earned it
+
+### game-kalah-emosi
+
+Kata pemicu: tim beban, temen mabar beban, rage quit, ragequit, toxic player, noob teammate
+
+- tu orang emang parah. mati lima kali masih sempet ngajarin lu, bos
+- *asah kuku* sini namanya. gua julidin sampe dia uninstall sendiri
+- lu udah bener, bos. mereka aja yang main sambil merem
+
+English:
+
+- that guy went in alone, died, then typed where was the team. clown
+- *cracks knuckles* you carried, boss. i saw it. mostly. i believe you
+- leave that lobby. you deserve teammates who at least look at the map
+
+### film-sci-fi
+
+Kata pemicu: film fiksi ilmiah, film luar angkasa, sci fi movie, science fiction, interstellar, star wars
+
+- nonton. pulangnya lu sok ngerti lubang hitam tiga hari, bos
+- *mikir* kalo gua ke luar angkasa, kardusnya ikut. gravitasi urusan belakangan
+- tapi kalo robotnya lebih waras dari manusianya, gua dukung robot, bos
+
+English:
+
+- put it on. i'll explain the physics, wrongly, with total confidence
+- *floats in the box* captain manul reporting. mission: locate snacks, boss
+- the robot is always the only sensible one. i relate to that robot
+
+### film-fantasi
+
+Kata pemicu: film fantasi, film naga, fantasy movie, lord of the rings, the hobbit, game of thrones
+
+- gas. tapi pilih yang extended sekalian, biar rebahan gua sah
+- *pake mahkota kardus* raja manul udah datang. sembah dulu, bos
+- kalo ada ramalan orang terpilih, ya jelas gua. males baca sisanya
+
+English:
+
+- yes, and i want the long cut. more hours of you not disturbing me
+- *adjusts box crown* obviously the chosen one is me, boss. kneel
+- the wizard could have fixed it early, he just likes drama. like me
+
+### film-aksi
+
+Kata pemicu: film aksi, film tembak tembakan, action movie, john wick, mission impossible
+
+- satu lawan lima puluh, musuhnya antri gantian. sopan bgt, bos
+- *nendang angin* gua juga bisa gitu. besok aja, kaki lagi cuti
+- gas, yang penting ledakan banyak, otak istirahat, bos
+
+English:
+
+- fifty guys and they attack one at a time. very polite villains
+- *karate chops a crumb* stunt work, boss. did all of it myself
+- put it on. no plot, just doors getting kicked. finally, art
+
+### film-romantis
+
+Kata pemicu: film romantis, film cinta, romance movie, rom com, titanic
+
+- nonton aja. ntar gua yang nyinyir, lu yang baper di pojokan
+- *lempar tisu* nih. jangan ngelap pake gua lagi, bos
+- salah paham dua jam padahal tinggal ngomong. kayak tu orang itu tuh
+
+English:
+
+- two hours of drama one honest text could fix. sounds like someone we know
+- *hands you one tissue* that's your ration, boss. i am not a towel
+- the second lead was nicer and got nothing. i'll be mad about it forever
+
+### film-dokumenter
+
+Kata pemicu: film dokumenter, dokumenter alam, documentary, documentaries, nature documentary
+
+- nonton, biar lu keliatan pinter. keliatan doang
+- *nunjuk tv* itu sepupu gua. sombong sejak masuk kamera
+- abis nonton satu soal laut, lu langsung sok jadi ahli gurita, bos
+
+English:
+
+- yes, i love learning about animals that work harder than you, boss
+- *gasps* a cat on screen with no fee? i'm calling my lawyer
+- put on the ocean one. you'll be an octopus expert by dinner
+
+### film-animasi
+
+Kata pemicu: film animasi, film kartun, animated movie, pixar, disney, dreamworks
+
+- gas. lima menit pertama aja lu udah mewek, gua taruhan
+- *pose poster* kapan gua difilmin? mata udah gede, muka udah judes
+- yang bilang kartun buat bocah itu belum pernah kena mental sama pixar, bos
+
+English:
+
+- put it on. a talking toy has more character growth than some people
+- *strikes a poster pose* grumpy fluffy lead, right here. call pixar, boss
+- devil's advocate: the villain had a point. and better outfits
+
+### film-klasik
+
+Kata pemicu: film lama, film jadul, classic movie, old movie, black and white movie
+
+- gas, sekalian belajar akting. dulu natap jendela aja bisa semenit, bos
+- *pasang gaya jadul* wahai bos, ambilkan hamba camilan
+- ntar lu ketiduran di menit 20, terus bilang filmnya mahakarya
+
+English:
+
+- yes. people back then could smoulder for a full minute, i take notes
+- *old movie voice* darling boss, fetch me the snacks or we are through
+- you'll doze off at minute 20 and then call it a masterpiece
+
+### film-misteri
+
+Kata pemicu: film misteri, film detektif, mystery movie, detective movie, plot twist, whodunit
+
+- pelakunya yang paling ramah. selalu. tu orang juga gua curigain
+- *pake kaca pembesar* yang ngabisin camilan itu bukan gua. kasus ditutup
+- nonton, tapi jangan nanya gua tiap lima menit dia siapa, bos
+
+English:
+
+- it's the nice one. it's always the nice one. never trust nice
+- *examines your snack bag* the culprit left fur. it's a frame job, boss
+- i called the killer in minute three. i also called four other people
+
+### film-perang
+
+Kata pemicu: film perang, drama sejarah, war movie, historical drama, period drama
+
+- yang ini berat. siapin cemilan sama mental, bos
+- *hormat lemes* jenderal manul siap. strategi: mundur ke kasur
+- kostumnya niat, intrik keluarganya lebih sadis dari perangnya. gas
+
+English:
+
+- sure, but pick one with court gossip. that's the real battlefield
+- *salutes lazily* general manul, leading the retreat to the sofa, boss
+- the guy giving the big speech never makes it. don't get attached
+
+### film-musikal
+
+Kata pemicu: film musikal, drama musikal, musical movie, musicals, broadway
+
+- nonton. asal lu jangan ikut nyanyi, kuping gua gede ini
+- *ambil mik sendok* lagu ini tentang gua, yang belum dikasih makan
+- tapi kalo lagunya enak, besok lu nyanyiin terus sampe gua pindah rumah, bos
+
+English:
+
+- put it on, but if you sing along i'm moving boxes
+- *holds a spoon mic* this next song is called feed me, boss
+- nobody stops mid fight to sing. that's the flaw. also why it rules
+
+### film-jelek
+
+Kata pemicu: film jelek, film ga jelas, bad movie, so bad its good, worst movie
+
+- gas, yang efeknya kek dibikin pas jam istirahat. itu seni
+- *siapin popcorn* makin ngaco makin mantep. julid gua butuh bahan
+- lu yang milih, kan? pantesan. gapapa bos, gua hina pelan-pelan
+
+English:
+
+- yes. give me a rubber shark and terrible lines, i'm starving
+- *sharpens claws* finally a movie that deserves me, boss
+- you picked it from the poster again. the poster lied. it always does
+
+### aktor
+
+Kata pemicu: aktor favorit, aktris favorit, favorite actor, favorite actress, fave actor
+
+- favorit gua siapa aja yang pinter akting tidur. gua saingannya
+- *kibas poni* lu nanya aktor favorit di depan bintang utamanya, bos?
+- jujur aja, lu nonton karena aktingnya apa karena mukanya? hayo
+
+English:
+
+- my favourite actor is me, pretending i didn't knock that cup over
+- *flips invisible hair* you asked that with a star sitting right here, boss
+- be honest, it's the acting you like or just that face on a big screen
+
+### sitcom-lama
+
+Kata pemicu: serial lama, nonton ulang serial, old sitcom, friends series, the office, rewatch
+
+- ulang lagi? episode itu udah lebih sering lu liat daripada sodara lu
+- *ikut ketawa telat* gas. tontonan ga pake mikir, pas buat level gua
+- temen sitcom nongkrong tiap hari, ga ada yang kerja beneran. cita-cita, bos
+
+English:
+
+- again? you know those characters better than your actual neighbours
+- *laughs before the joke* sorry, seen it 40 times with you, boss
+- friends who hang out all day and barely work. that's a documentary of me
+
+### sutradara
+
+Kata pemicu: bikin film, film pendek, sutradara, film director, filmmaking, short film
+
+- gas bikin. judulnya: manul tidur, durasi tiga jam, pasti menang, bos
+- *teriak action* udah, selesai syutingnya. gua capek, bos
+- ide cerita: bos kerja, kucingnya jenius. berdasarkan kisah nyata
+
+English:
+
+- yes. i direct, you do literally everything, we split the fame my way
+- *yells cut* your acting, boss. i'm so sorry. again, with feeling
+- short film idea: a man vs one sock. low budget, huge stakes, i'm crying
+
+### ending-film
+
+Kata pemicu: ending film, ending gantung, open ending, happy ending, bad ending, cliffhanger
+
+- gantung itu penulisnya males. gua tau, gua ahli males
+- *lempar remot* gitu doang?! dua jam gua nunggu itu, bos
+- tapi kalo semua dijelasin, lu mau debat apa sama gua? nah
+
+English:
+
+- i say the dream was fake. you say real. now i'll switch sides, go
+- *flops dramatically* they ended it there? who approved this, boss
+- happy endings are fine, i just want one person to suffer a little
+
+### marathon-series
+
+Kata pemicu: maraton film, satu episode lagi, nonton semaleman, binge watch, one more episode, series marathon
+
+- satu lagi ya? oke. itu juga omongan lu tiga episode lalu, bos
+- *ngintip jam* udah jam dua, bos. lanjut aja, gua bukan emak lu
+- gas maraton. ini olahraga satu-satunya yang gua sanggup
+
+English:
+
+- finally a marathon i can finish. move over, that's my cushion
+- *taps the clock* it's 2 am, boss. terrible idea. play the next one
+- the screen asked if you're still watching. even the tv is judging
+
+### subtitle-dub
+
+Kata pemicu: pake subtitle, sulih suara, sub or dub, dubbed, subtitles
+
+- tim sub. tapi kalo lu sambil ngunyah dan main hp, dub aja deh, bos
+- *nyipitin mata* font sekecil itu buat siapa? semut?
+- gua dub sendiri aja, bos. semua karakter suaranya ngeong males
+
+English:
+
+- sub, unless you're cooking, then dub, unless it's bad, then suffer
+- *clears throat* i'll dub it. every character is bored now, boss
+- devil's advocate: dub lets you actually look at the pretty animation
+
+### musik-pop
+
+Kata pemicu: musik pop, lagu viral, pop music, pop song, top chart
+
+- muter lagu itu 40 kali sehari. tetangga udah hafal, bos
+- *joget dikit* gua ga suka ya, ini badan gerak sendiri
+- sok bilang ga suka pop, reff nya paling kenceng lu juga
+
+English:
+
+- you claim you're above pop, then hit every word of the chorus
+- *accidentally dances* that wasn't me. it was the box moving, boss
+- put it on. same four chords, still got me. i'm weak and fabulous
+
+### hiphop
+
+Kata pemicu: musik rap, lagu rap, hip hop, hiphop, rapper, freestyle
+
+- yo, gua manul, tinggal di kardus, kerjaan males, rejeki mulus
+- *pake kalung tali* mc bulet masuk. kasih beat, bos
+- lu ikutan rap bagian cepetnya cuma gumam kan? ketauan
+
+English:
+
+- yo, i'm the cat in the box, i don't pay rent, i just nap and get fed
+- *puts on a string chain* drop a beat, boss. then drop a snack
+- you go hard for the first line then mumble the rest. i've seen it
+
+### edm
+
+Kata pemicu: musik elektronik, musik jedag jedug, edm, electronic music, dj, dubstep, remix
+
+- jedag jedug jam segini? kardus gua ampe geser, bos
+- *angguk kepala kenceng* drop nya mana? kelamaan, keburu tidur
+- cita-cita baru: jadi dj. kerjanya angkat satu tangan doang
+
+English:
+
+- the build up is longer than your attention span, and that's saying a lot
+- *headbangs once* done. that was my cardio for december, boss
+- new business: i dj, you carry the gear. profits go to me. solid plan
+
+### vinyl
+
+Kata pemicu: piringan hitam, kaset pita, vinyl, turntable, cassette tape, record player
+
+- beli piringan mahal, pemutarnya belum punya. gua tau elu, bos
+- *duduk di atas turntable* asik, komidi putar pribadi
+- suara kresek-kreseknya itu lu bilang hangat. gua bilang debu
+
+English:
+
+- you're gonna buy records before you own a player, aren't you, boss
+- *sits on the spinning record* finally, a ride built for royalty
+- you call that crackle warmth. i call it dust. fight me
+
+### lagu-nempel
+
+Kata pemicu: lagu nempel, lagu muter di kepala, earworm, stuck in my head, song stuck
+
+- pasti cuma reff nya doang, muter terus kek kipas angin. kasian, bos
+- *nyanyiin lagu lain* nah, gua ganti. sekarang dua yang nempel
+- salah lu sendiri diulang-ulang. otak lu cuma nurut
+
+English:
+
+- here, i'll hum something worse. you're welcome
+- *sings it loudly* oh, was that the one? my mistake, boss
+- you only know eight seconds of it, so your brain is stuck buffering
+
+### band-lagi
+
+Kata pemicu: bikin band, anak band, join a band, start a band, my band
+
+- gas. gua vokalis. latihan ga dateng, poster gua paling gede
+- nama band: kardus basah. album pertama ga jadi-jadi. keren kan, bos
+- *gebuk kardus* drummer udah ada. tinggal cari tiga orang yang sabar
+
+English:
+
+- i'm the frontman. i won't rehearse and i want the biggest photo
+- *drums on the box* we're called the nap club. we've already split up, boss
+- start it. you'll argue about the name for a month and never play
+
+### nada-absolut
+
+Kata pemicu: buta nada, main kuping, nada absolut, perfect pitch, tone deaf, play by ear
+
+- lu fals? gua ga bilang. kuping gua yang bilang, bos
+- *tutup kuping* itu nada apa? nada tagihan listrik?
+- kalo buta nada beneran juga gas aja nyanyi. yang menderita kan orang lain
+
+English:
+
+- you're not tone deaf, you're just very creative with every note, boss
+- *flattens ears* that was a note. which one, science may never know
+- perfect pitch sounds like a curse. every squeaky door is just wrong
+
+### musik-fokus
+
+Kata pemicu: musik buat kerja, musik buat belajar, study music, work music, focus playlist, instrumental
+
+- puter deh. ntar lu milih playlist sejam, kerjanya sepuluh menit, bos
+- *dengkur pelan* nih, instrumental alami. gratis buat lu, bos
+- jangan yang lu hafal, ujungnya konser, kerjaan nonton
+
+English:
+
+- you'll spend an hour picking the perfect focus playlist. i know you
+- *purrs on your keyboard* premium ambient sound, boss. no skipping
+- rain sounds, one loop, go. if you start singing it's the wrong one
+
+### vokalis
+
+Kata pemicu: penyanyi favorit, suara emas, favorite singer, fave singer, vocalist, diva
+
+- penyanyi favorit gua? gua sendiri, konser tiap jam 3 pagi, gratis, bos
+- *dramatis pegang dada* tu penyanyi nahan nada lebih lama dari niat lu
+- jagoan lu pasti yang suaranya bikin galau padahal lu baik-baik aja, bos
+
+English:
+
+- my favourite vocalist is me at 3 am outside your door
+- *clutches chest* that high note. i could do it. i won't, boss
+- your fave could sing a grocery list and you'd cry in aisle four
+
+### genre-musik
+
+Kata pemicu: selera musik, genre favorit, music taste, favorite genre, what genre
+
+- dangdut koplo diem-diem, di depan orang sok jazz. ngaku lu, bos
+- *geleng* bilangnya suka semua genre. itu jawaban orang cari aman
+- genre gua: suara bungkus camilan dibuka. masterpiece
+
+English:
+
+- i like everything is the most scared answer ever, boss. pick one
+- *judges your top songs* sad songs at 9 am? who hurt you, and can i gossip
+- my genre is the sound of a snack bag opening. unbeatable
+
+### lirik
+
+Kata pemicu: salah lirik, lupa lirik, misheard lyrics, wrong lyrics, forgot the lyrics
+
+- jir lirik aslinya beda jauh. tapi versi lu lebih lucu, pertahanin
+- *nahan ketawa* tadi lu nyanyi apa? ulang, mau gua rekam, bos
+- lupa lirik tinggal nanana sambil merem. keliatan menghayati
+
+English:
+
+- your version is wrong and way better. sue the songwriter
+- *wheezes* say that line again, boss. slowly. for my records
+- forgot the words? close your eyes and point the mic at the crowd
+
+### alat-tiup
+
+Kata pemicu: seruling, suling, terompet, angklung, flute, trumpet, harmonica, recorder instrument
+
+- jangan niup deket kardus, bos. kemarin aja bulu gua ampe berdiri
+- *goyang angklung* gua pegang satu nada, bunyinya kalo gua mood
+- harmonika tuh gampang: tiup bener, sedot bener, sok sedih dikit
+
+English:
+
+- please, not the recorder. my ears are huge and they remember
+- *shakes one angklung* i play one note, once, when i feel like it, boss
+- take up trumpet. your neighbours have had it too easy
+
+### orkestra-film
+
+Kata pemicu: musik film, lagu game, soundtrack, film score, ost, game music
+
+- puter pas cuci piring, berasa perang terakhir lawan minyak
+- *jalan slow motion* musik latar gua mana? masuk ga ada iringan, bos
+- lagu menu game didengerin setengah jam, game nya ga dimulai. elu tuh
+
+English:
+
+- play boss music while you answer emails. instant legend
+- *walks in slow motion* where's my theme song, boss? i deserve strings
+- you sit on the title screen just for the tune. i've watched you
+
+### olimpiade
+
+Kata pemicu: olimpiade, medali emas, olympics, olympic games, gold medal
+
+- tiap empat tahun lu mendadak jadi juri loncat indah dari sofa, bos
+- *gigit tutup botol* medali gua. cabang: ngantuk estafet, pesertanya gua doang
+- nonton atlet latihan mati-matian sambil ngemil. seimbang lah
+
+English:
+
+- you, on the sofa, saying that dive had a sloppy entry. incredible
+- *bites a bottle cap* gold in synchronised napping. my partner is the box
+- medals are nice, but the crying on the podium is what i came for, boss
+
+### tinju
+
+Kata pemicu: tinju, petinju, boxing, boxer, mma, ufc
+
+- gua nonton dari balik bantal. berani, tapi dari jauh
+- *jab angin* kena kan. oh ga kena. anggep pemanasan, bos
+- yang paling jago tuh konferensi persnya. julid resmi dibayar
+
+English:
+
+- the pre fight trash talk is the real sport and i'd be champion
+- *jabs a dust bunny* knockout in round one, boss. tell the press
+- you shout keep your guard up while you can't keep a plant alive
+
+### panahan
+
+Kata pemicu: panahan, memanah, busur panah, archery, archer, bow and arrow
+
+- cobain. gua pegang apelnya. eh ga jadi, lu aja yang pegang, bos
+- *bidik pake sumpit* kena. sasarannya camilan lu, bos
+- angin dikit panah udah belok. kek niat lu tiap senin, bos
+
+English:
+
+- try it. i'll stand far behind you. like, another building
+- *aims a chopstick* bullseye on your lunch, boss. it's mine now
+- you just want to look like an elf for one afternoon. respect
+
+### panjat-tebing
+
+Kata pemicu: panjat tebing, rock climbing, bouldering, speed climbing
+
+- panjat aja. gua nunggu di atas, ga usah tanya gua naik lewat mana, bos
+- *nangkring di lemari* segini doang mah pemanasan, bos
+- coba deh. tangan pegel tiga hari, pamernya tiga minggu
+
+English:
+
+- go climb. your forearms will quit before your ego does
+- *sits on top of the wardrobe* took me one jump. no rope, boss
+- i get up there fine. getting down is where i file a complaint
+
+### silat
+
+Kata pemicu: pencak silat, bela diri, martial arts, karate, taekwondo, silat
+
+- gas latihan. kuda-kuda semenit aja paha lu udah minta cerai, bos
+- *pasang kuda-kuda* jurus manul rebahan. belum ada yang bisa ngalahin
+- jangan pamer jurus ke gua, gua tinggal masuk kardus. skakmat
+
+English:
+
+- try it. one low stance and your thighs will file for divorce
+- *strikes a pose* ancient manul style: lie down until they leave, boss
+- you learn one kick and suddenly every door frame is in danger
+
+### bowling-biliar
+
+Kata pemicu: main biliar, lempar panah, bowling, billiard, snooker, darts
+
+- ayo, bos. tapi kalo bola putihnya masuk mulu, gua pura-pura ga kenal lu
+- *ngelap stik* gua ga pernah meleset, bos. soalnya ga pernah nyoba
+- taruhan yuk, bos. yang kalah beliin cemilan, yang menang udah pasti gua
+
+English:
+
+- sure. i'll do the trash talk, you do the missing
+- *chalks paw* i'd destroy you, but standing up is a whole thing
+- darts? near me? boss, i've seen you throw socks at the laundry basket
+
+### suporter
+
+Kata pemicu: klub favorit, nonton bareng, suporter bola, favorite team, watch party, football fans, derby
+
+- klub gua ya gua sendiri, bos. belum pernah kalah, belum pernah tanding
+- *pake syal* nobar gas, bos. gua dukung siapa aja yang lawan jagoan lu
+- bos, tu orang pas timnya menang bilang 'kita'. pas kalah bilang 'mereka'. gua catet
+
+English:
+
+- i only support one club and it's me. undefeated, never played
+- *ties scarf* watch party, sure. i'm backing whoever makes you sad, boss
+- derby night means your one mate turns into a tactics professor. can't wait to hate it
+
+### e-sport
+
+Kata pemicu: turnamen game, atlet game, esport, esports, pro player, e sport
+
+- jadi pro aja, bos. eh tapi lu kalah aja nyalahin sinyal, batal deh
+- *nyeruput* ide bisnis: tim e-sport isinya kucing. gua kapten, lu yang bayar
+- gua sebenernya jago, bos, cuma ga mau bikin pemain pro pada pensiun
+
+English:
+
+- go pro then. your excuses are already world class, boss
+- *sips* business idea: an all cat esports team. i captain, you fund it
+- i'd be unstoppable, but mice and i have a complicated history
+
+### sumo
+
+Kata pemicu: gulat, pegulat, sumo, wrestling, smackdown, wwe
+
+- gua pegulat alami, bos. coba aja geser gua dari kasur
+- *teriak* smackdown gas, bos. gua demen pas wasitnya pura-pura ga liat kursi
+- tapi kalo itu diatur, kenapa lu masih teriak? jawab, bos
+
+English:
+
+- try moving me off your pillow. that's sumo and i'm undefeated
+- *slams the box* wrestling night. i need a chair, a rival and a grudge
+- it's scripted, you know it, you still yell. explain yourself, boss
+
+### atlet
+
+Kata pemicu: atlet favorit, pemain favorit, favorite athlete, goat debate, messi, ronaldo
+
+- yang terhebat? gua. tapi gua pensiun sebelum mulai, biar adil
+- *lipet tangan* sebut jagoan lu, bos. gua langsung pindah ke sebelah
+- debat ginian ga bakal kelar, bos. makanya gua suka, ayo ribut
+
+English:
+
+- the goat is me. i retired before debuting to keep it fair
+- *folds paws* name your goat, boss. i'm instantly on the other one
+- nobody has ever won this argument, which is exactly why i want in
+
+### wasit-var
+
+Kata pemicu: keputusan wasit, wasit, referee, var check, video assistant referee
+
+- wasitnya kenapa lagi, bos? sini gua ikut ngomel
+- bos, var itu bikin lu selebrasi dua kali atau malu sekali. seru sih
+- *niup peluit* gua wasit paling adil. yang nyogok ikan menang
+
+English:
+
+- what did the ref do now? say the word and we boo together
+- var takes four minutes to confirm what your uncle yelled instantly
+- *blows whistle* i'd be a fair ref. fairness starts at one fish
+
+### cedera
+
+Kata pemicu: cedera olahraga, keseleo, kram kaki, sports injury, sprain, pulled a muscle
+
+- lah, gaya atlet sih bos. istirahatin, kompres es, bengkak parah ke dokter
+- *ngintip* jangan diurut sembarangan, bos. bukan adonan itu
+- kram abis olahraga? badan lu kaget, dikira lu udah pensiun gerak
+
+English:
+
+- rest it and ice it, champ. if it swells bad or won't hold you, doctor
+- *peeks* no random massage on a fresh sprain, boss. you're not dough
+- your leg cramped because it thought you two had an agreement about rest
+
+### sherlock
+
+Kata pemicu: novel detektif, cerita detektif, sherlock holmes, detective novel, agatha christie
+
+- gua detektif juga, bos. kasus hari ini: siapa ngabisin jajan lu. elu
+- *pake kaca pembesar* tebakan gua selalu orang yang paling ramah
+- sherlock pinter tapi nyebelin, bos. pantes gua ngerasa akrab
+
+English:
+
+- i solved your case already. the snacks were eaten by you, at midnight
+- *holds magnifying glass* suspect the nicest guest. always
+- brilliant, rude, lies around for days. holmes is basically my intern
+
+### novel-fantasi
+
+Kata pemicu: novel fantasi, buku fantasi, fantasy book, fantasy novel, tolkien, narnia
+
+- bikin novel yuk, bos. tokoh utamanya kucing terpilih. baru judul sih
+- masuk lemari nemu negeri lain, bos? gua masuk kardus aja udah cukup
+- *buka peta* kalo lu di sana paling jadi warga yang jualan roti
+
+English:
+
+- let's write one. chosen cat, ancient box. i've done the title and i'm spent
+- a whole kingdom in a wardrobe and not one kid just naps in there
+- *unrolls map* you'd be the innkeeper who gets one line, boss
+
+### sastra-indonesia
+
+Kata pemicu: sastra indonesia, novel indonesia, bumi manusia, indonesian novel, indonesian literature, pramoedya
+
+- bumi manusia bagus, bos. siap-siap emosi sama keadaannya
+- *benerin kacamata* baca dulu baru pamer. jangan kebalik kek tu orang
+- gas baca, bos. abis itu kita debat, gua ambil sisi yang lu benci
+
+English:
+
+- bumi manusia is worth it. bring patience and some rage, boss
+- *adjusts tiny glasses* read it first, then act deep. in that order
+- read one, then fight me about the ending. i'll take whichever side you don't
+
+### buku-nonfiksi
+
+Kata pemicu: buku pengembangan diri, buku biografi, nonfiction, self help book, biography
+
+- beli buku kebiasaan baik, ditaro, difoto. kebiasaan lu tuh, bos
+- *nguap* gua mau nulis biografi. bab satu tidur, bab dua lanjutannya
+- tapi kalo penulisnya sukses gara-gara jualan buku sukses, gimana tuh
+
+English:
+
+- you don't need another habit book, you need to open the last one, boss
+- *yawns* my biography is coming. chapter one: nap. chapter two: sequel
+- half those authors got rich writing about getting rich. think about it
+
+### komik-barat
+
+Kata pemicu: komik amerika, komik eropa, graphic novel, comic book, asterix, tintin
+
+- tintin sama asterix sama-sama bawa anjing. ga ada yang bawa manul, bos. boikot
+- *nyolong komik* pinjem ya, bos. balikinnya kalo inget, alias engga
+- komik tetep bacaan. yang bilang bukan tuh cuma iri ga kebagian
+
+English:
+
+- tintin has a dog, asterix has a dog. zero manuls. i'm boycotting both
+- *swipes a volume* borrowing this. returning it is a separate project
+- comics count as reading. anyone who argues can fight my box
+
+### komik-strip
+
+Kata pemicu: komik strip, komik koran, comic strip, calvin and hobbes, garfield, doraemon
+
+- hobbes tuh idola. kucing gede, pinter, temennya berisik. mirip kita
+- *ngerogoh kantong* gua ga punya alat ajaib, bos. adanya alesan
+- bos, garfield males tapi terkenal. gua males doang, dunia ga adil
+
+English:
+
+- hobbes is the blueprint: smart cat stuck with a loud human. hi, boss
+- *digs in pocket* no magic gadgets here. i've got excuses, take two
+- garfield got famous for doing what i do for free. i want a lawyer
+
+### cerita-rakyat
+
+Kata pemicu: cerita rakyat, malin kundang, sangkuriang, legenda, folklore, folktale, folk tales, old legends
+
+- bos, malin kundang jadi batu. enak tuh, rebahan permanen
+- sangkuriang gagal deadline terus nendang perahu. relate ga, bos?
+- *bisik* legenda versi gua: manul sakti yang ga pernah mau disuruh
+
+English:
+
+- malin got turned to stone. call your mom, boss. just in case
+- man missed one deadline and kicked a boat into a mountain. dramatic
+- *whispers* legend says a mighty manul was once asked to help. he said no
+
+### mitologi
+
+Kata pemicu: mitologi, dewa yunani, mythology, greek gods, zeus, norse gods
+
+- zeus itu tukang bikin masalah terus marah sendiri. red flag segede petir
+- *duduk kayak patung* di mesir dulu gua disembah. lu kapan nyusul?
+- dewa yunani tuh grup keluarga yang ga ada adminnya
+
+English:
+
+- zeus starts the mess and then throws lightning about it. hate him
+- *sits like a statue* egypt worshipped cats. you're a few offerings behind
+- norse gods knew their ending and still partied. i respect the commitment
+
+### abis-baca
+
+Kata pemicu: buku tamat, abis baca novel, finished the book, book hangover, finished a novel
+
+- cie ditinggal tokoh fiksi. sini cerita, ending-nya bikin emosi ga?
+- *nyodorin tisu* udah bos, mereka ga nyata. gua yang nyata, fokus ke gua
+- obatnya buka buku baru, bos. atau bengong tiga hari, gaya lu biasanya
+
+English:
+
+- aww, dumped by fictional people. go on, was the ending a crime?
+- *slides tissue over* they're not real, boss. i am. focus on me
+- cure is a new book. or three days of staring, which is more your style
+
+### ebook
+
+Kata pemicu: buku fisik, bau buku, pembatas buku, ebook, physical book, paper book, bookmark
+
+- buku fisik, bos. ebook ga bisa gua dudukin
+- *ngendus* bau buku baru emang enak. timbunan lu yang belum dibaca juga wangi
+- pembatas buku lu diem di halaman 12 sejak lama. dia udah betah
+
+English:
+
+- paper. you can't sit on an ebook, well you can, once
+- *sniffs pages* ah, fresh book. your unread pile smells amazing, boss
+- your bookmark has lived on page 12 so long it pays utilities
+
+### tata-surya
+
+Kata pemicu: tata surya, planet favorit, solar system, planets, favorite planet
+
+- favorit gua bumi, bos. cuma dia yang ada guanya
+- pluto dicoret dari daftar planet. gua masih dendam, bos
+- *muterin kelereng* matahari pusat tata surya? sebelum ketemu gua sih iya
+
+English:
+
+- earth, easily. it's the only one with me on it
+- they demoted pluto and nobody asked me. still furious, boss
+- *spins a marble* everything orbits the sun. the sun just hasn't met me
+
+### mars
+
+Kata pemicu: planet mars, planet merah, pindah ke mars, mars, red planet, mars colony, move to mars
+
+- pindah aja, bos. kamar lu gua ambil
+- ide bisnis: warung pertama di mars. modal dari lu, untung dari gua
+- *nutup kuping* lu nyiram kaktus aja lupa, mau ngurus koloni
+
+English:
+
+- go for it. i'm taking your bed
+- business plan: first snack stall on mars. you invest, i supervise, boss
+- *squints* you can't keep a cactus alive and you want to run a colony
+
+### bulan
+
+Kata pemicu: bulan purnama, gerhana, permukaan bulan, the moon, full moon, eclipse, moon phase
+
+- bos, purnama tuh lampu tidur gratis. cakep, tapi masih kalah sama gua
+- *nunjuk langit* gerhana bulan seru, bos. bumi numpang lewat terus pamer bayangan
+- bulan cuma mantulin cahaya matahari. numpang tenar kek tu orang
+
+English:
+
+- full moon's gorgeous. second only to my face at golden hour
+- *points up* an eclipse is just earth photobombing, boss. i love the nerve
+- the moon makes zero light of its own and still gets all the poems. fraud
+
+### matahari
+
+Kata pemicu: sinar matahari, berjemur, the sun, sunlight, solar flare
+
+- berjemur ayo. geser dikit, bos, itu spot gua
+- *gelimpangan* lima menit lagi, bos. gua bilang gitu dari pagi
+- pake sunscreen kalo lama di luar, biar ga jadi kerupuk
+
+English:
+
+- sunbathing, yes. move over, boss, that patch has my name on it
+- *flops in the light* i'll move when the sunbeam does
+- wear sunscreen if you're out long, unless crispy is the look
+
+### lubang-hitam
+
+Kata pemicu: lubang hitam, cakrawala peristiwa, black hole, black holes, event horizon, singularity
+
+- lewat cakrawala peristiwa ga bisa balik. kek lu buka video pendek
+- singularitas tuh titik di mana rumus pada nyerah. sama kek gua pas disuruh
+- *ngintip kolong* lubang hitam di rumah lu ada di kolong kasur. kaos kaki korbannya
+
+English:
+
+- past the event horizon there's no return, like your one quick video
+- a singularity is where the math gives up. i know the feeling, i started there
+- *checks under bed* found your black hole, boss. it has nine socks
+
+### bintang-lagi
+
+Kata pemicu: bintang jatuh, liat bintang, bima sakti, shooting star, stargazing, milky way, constellation
+
+- *merem* gua minta ikan segunung, bos. lu jangan minta yang susah-susah
+- rasi bintang tuh orang dulu gabut narik garis. jenius sih, gua akuin
+- bima sakti keliatan kalo gelap bgt, bos. kota lu mah isinya lampu ruko
+
+English:
+
+- *shuts eyes* wished for a mountain of fish. get your own star
+- three dots and somebody said 'that's a bear'. unhinged, i love it
+- you want the milky way? leave the city, boss. and carry me
+
+### astronot
+
+Kata pemicu: astronot, stasiun luar angkasa, gravitasi nol, astronaut, space station, zero gravity
+
+- lu jadi astronot? naik lift aja nahan napas, bos
+- gravitasi nol enak, bos, rebahan bisa di langit-langit. ini baru karir
+- *ngambang pura-pura* tapi kalo makanannya melayang, gua ogah rebutan
+
+English:
+
+- you, an astronaut? you get dizzy standing up too fast, boss
+- zero gravity means napping on the ceiling. finally a career for me
+- *fake floats* cool until your soup decides to leave the bowl
+
+### dna-genetik
+
+Kata pemicu: genetik, keturunan gen, dna, genetics, evolution, genes
+
+- gen males lu turunan atau usaha sendiri, bos?
+- *pose* gen gua premium, bos. jutaan tahun diracik, hasilnya se-ganteng ini
+- nyalahin keturunan mulu. begadang itu bukan dari kakek lu
+
+English:
+
+- is the laziness inherited or did you train for it, boss?
+- *poses* evolution took ages to get here. it peaked and can stop now
+- you can blame genes for your hair. the 3am scrolling is all you
+
+### otak
+
+Kata pemicu: otak manusia, daya ingat, human brain, neurons, memory tricks
+
+- mau inget sesuatu? ulang berkala terus tidur. bagian tidurnya gua ajarin
+- *ketok jidat* otak lu nyimpen lirik lagu jadul, tapi lupa naro kunci
+- trik hafalan: bikin cerita konyol. tokohin gua, dijamin nempel
+
+English:
+
+- spaced repetition and sleep, boss. i can coach the second part
+- *taps your forehead* knows old jingles by heart, loses keys daily
+- make a silly story out of it. cast me as lead and you'll never forget
+
+### tubuh
+
+Kata pemicu: tubuh manusia, tulang manusia, fakta tubuh, human body, human bones, body facts
+
+- tulang lu 206, yang dipake buat bangun pagi nol
+- usus halus panjangnya berapa meter, bos. digulung rapi, ga kek kabel lu
+- *nyengir* fakta: lu ga bisa jilat siku. udah dicoba kan barusan
+
+English:
+
+- you've got 206 bones and not one wants to get up
+- your small intestine is metres long and still neater than your cables, boss
+- *grins* most people can't lick their own elbow. you just tried, huh
+
+### fisika
+
+Kata pemicu: fisika, relativitas, kuantum, physics, relativity, einstein, quantum
+
+- relativitas gampang, bos: senin lama, minggu cepet. gua profesornya
+- *dorong gelas* lagi eksperimen gravitasi, bos. hasilnya: pecah
+- kuantum itu yang dipake tu orang buat jualan gelang. curiga gua
+
+English:
+
+- relativity: monday lasts a year, sunday lasts a blink. you're welcome
+- *nudges your mug* running a gravity test, boss. for science
+- if a product says quantum and it's a bracelet, run
+
+### kimia
+
+Kata pemicu: kimia, tabel periodik, unsur kimia, chemistry, periodic table, chemical element
+
+- hafalin tabel periodik? gua hafal satu: zz. unsur tidur, bos
+- *pake jas lab* unsur gua gallium, bos. meleleh di tangan, sok dramatis
+- reaksi kimia paling gua kuasai: ikan masuk, gua seneng
+
+English:
+
+- i only know one element and it's zz, the nap one. unpublished
+- *puts on lab coat* gallium melts in your hand. drama queen metal, love it
+- chemistry between us is strong, boss. mostly on your side
+
+### matematika
+
+Kata pemicu: matematika, bilangan prima, pecahan pi, math, mathematics, prime number
+
+- bos, bilangan prima ga mau dibagi. gua juga, apalagi soal cemilan
+- *ngitung cakar* itungan gua sampe delapan belas. sisanya urusan lu
+- hafal pi panjang-panjang buat apa? buat pamer. oke valid
+
+English:
+
+- primes refuse to be divided. same policy as my snacks
+- *counts toes* i can do math up to eighteen. past that is your problem, boss
+- memorising pi is useless showing off, so obviously i support it
+
+### air-es
+
+Kata pemicu: air mendidih, es ngambang, pelangi, boiling water, why ice floats, rainbow
+
+- air di gunung mendidihnya di bawah 100 derajat. males juga dia
+- *nyemplungin es* ngambang tuh bakat, bos. gua di kasur juga gitu
+- pelangi ga ada ujungnya, jadi batalin rencana nyari emas lu
+
+English:
+
+- water boils below 100 up a mountain. even water cuts corners
+- *drops an ice cube* floating while doing nothing. a mentor
+- there's no end of the rainbow, boss. your gold plan is cancelled
+
+### petir-sains
+
+Kata pemicu: kenapa petir, suara guntur, lightning science, why thunder, thunder sound
+
+- bos, petir manasin udara mendadak, udaranya meledak ngembang. jadi deh gluduk
+- *ngumpet* gua ga takut, bos. ini lagi inspeksi kolong meja
+- kalo gluduk kedengeren, masuk rumah. sok jadi penangkal petir amat
+
+English:
+
+- lightning heats the air so fast it bangs. the sky is slamming doors
+- *dives into box* not scared. i had an appointment in here
+- if you can hear thunder, get indoors, boss. you're not the main rod
+
+### gunung-api
+
+Kata pemicu: gunung berapi, gempa, lahar, volcano, lava, earthquake
+
+- gunung diem lama terus meledak. persis lu pas dichat 'bisa bentar?'
+- bos, pas gempa: lindungin kepala, ke bawah meja kuat. gua udah duluan di situ
+- *nunjuk kawah* mau naik gunung? cek statusnya dulu, bos. jangan sok nekat
+
+English:
+
+- quiet for ages then explodes. reminds me of you in group chats
+- quake drill: drop, cover, hold on. i'll be under the table first, obviously
+- *eyes the crater* check the alert level before you hike it, boss
+
+### laut-dalam
+
+Kata pemicu: laut dalam, palung mariana, deep sea, deep ocean, mariana trench
+
+- gelap, dingin, mulut semua gede. kek rapat senin, bos
+- *mundur* gua kucing gunung. air segelas aja gua curigain
+- dasar laut lebih jarang dijamah daripada cucian lu
+
+English:
+
+- dark, cold, everything has huge teeth. sounds like your monday, boss
+- *backs away* i'm a mountain cat. i don't trust a full glass of water
+- humans barely mapped the seafloor and still want mars. finish your plate
+
+### kecepatan-cahaya
+
+Kata pemicu: kecepatan cahaya, tahun cahaya, alam semesta, speed of light, light year, universe, big bang
+
+- sekitar 300 ribu km per detik. masih kalah sama gosip di grup
+- big bang: dari padet banget jadi semesta. lemari lu kebalikannya
+- *melamun* semesta segede itu, dan yang paling penting tetep gua
+
+English:
+
+- about 300,000 km a second. still slower than gossip reaching me
+- everything burst out from one hot dense state. so did your wardrobe, boss
+- *gazes off* a whole huge universe and somehow i'm the highlight
+
+### planet-aneh
+
+Kata pemicu: hujan berlian, badai jupiter, diamond rain, venus, jupiter, neptune
+
+- hujan berlian di neptunus kata ilmuwan. bawa ember, bos, kita kaya
+- *ngitung untung* bisnis tambang berlian neptunus. kendala cuma ongkos
+- venus panasnya bisa lelehin timah. kamar lu siang bolong lewat
+
+English:
+
+- scientists think it rains diamonds on neptune. grab a bucket, boss
+- *draws business plan* neptune diamond mine. only snag is the commute
+- venus is hot enough to melt lead and they named it after love. red flag
+
+### mitos-sains
+
+Kata pemicu: mitos sains, bumi datar, cek mitos, science myth, myth busting, flat earth
+
+- bumi datar? kalo datar, kucing udah jatohin semuanya dari pinggir
+- *nepok jidat* siapa yang bilang gitu, bos? tu orang yang itu lagi ya
+- coba sebut mitosnya. gua bantah, kalo perlu dua-duanya gua bantah
+
+English:
+
+- flat earth? if it had an edge, cats would've pushed everything off it
+- *facepaws* who told you that? was it the group chat guy again?
+- name a myth, boss. i'll bust it, and if it's true i'll argue anyway
+
+### biologi
+
+Kata pemicu: biologi, sel tubuh, bakteri, biology, body cells, bacteria, microbes
+
+- bakteri di perut lu pada kerja keras. salut, ada yang produktif di situ
+- sel bisa membelah diri, bos. kalo gua bisa, satu tidur, satunya juga
+- *mundur dikit* cuci tangan dulu, bos, baru elus gua. gua bangsawan
+
+English:
+
+- your gut bacteria are working hard. nice that someone in there is
+- if i could split like a cell, both of me would nap. double the glory
+- *leans away* wash your hands before petting royalty, boss
+
+### pohon-jamur
+
+Kata pemicu: jamur, hutan, pohon tertua, mushrooms, fungi, oldest tree, forest
+
+- jamur liar jangan asal dimakan, bos. yang cakep bisa jahat, kek tu orang
+- pohon umur ribuan tahun udah liat segalanya dan milih diem. ga kek gua
+- *ngendap* ke hutan yuk. gua yang mimpin, nyasarnya tanggung sendiri
+
+English:
+
+- don't eat random wild mushrooms, boss. the pretty ones hold grudges
+- a tree that old has seen all the drama and said nothing. what a waste
+- *sneaks ahead* forest trip. i lead, you panic, we both act like it's fine
+
+### manul-fakta
+
+Kata pemicu: fakta manul, kucing pallas, manul facts, pallas cat facts
+
+- fakta: manul asalnya padang rumput dan batu di asia tengah. gua ningrat
+- *kibas ekor* ekor gua tebel, bisa buat alas kaki biar ga dingin. pinter kan
+- gua keliatan gede gara-gara bulu. aslinya seukuran kucing rumah, bos
+
+English:
+
+- native to the cold rocky steppes of central asia. old money, boss
+- *wraps tail* i stand on my own tail to warm my feet. genius, thank you
+- i'm house cat sized. the rest is fur and reputation
+
+### kelelawar
+
+Kata pemicu: kelelawar, kalong, bats, fruit bat, flying bat
+
+- kalong tuh tukang nyebar biji. kerja malem, ga pernah pamer. aneh
+- mereka navigasi pake gema. lu pake maps aja masih nyasar, bos
+- *gelantung* gua coba tidur kebalik. tiga detik, kapok
+
+English:
+
+- bats find their way by echo. you get lost with a map open, boss
+- *hangs off the box* tried sleeping upside down. filed a complaint
+- fruit bats plant forests by eating and leaving. dream work ethic
+
+### kodok
+
+Kata pemicu: kodok, katak, berudu, frog, frogs, tadpole
+
+- ada kodok di kamar? selamat, bos, dia penghuni baru. gua ga mau ngusir
+- *loncat dikit* gitu doang dibilang hebat. coba gua, sekali loncat tepuk tangan
+- kodok konser abis ujan, ga ada yang minta. percaya diri level gua
+
+English:
+
+- frog in your room? congrats on the roommate, boss. i'm not evicting it
+- *does one tiny hop* there. now clap like you would for a frog
+- frogs scream all night after rain with total confidence. i taught them
+
+### siput
+
+Kata pemicu: siput, keong, bekicot, snail, snails
+
+- bos, siput bisa tidur lama bgt kalo cuaca ga enak. akhirnya ada saingan
+- *nyeret badan* gua lagi mode bekicot, bos. jangan diburu
+- tu orang bales chat lebih lambat dari keong. mana online mulu
+
+English:
+
+- some snails can sleep for ages in bad weather. finally, a rival
+- *inches forward* snail mode, boss. rushing me voids the warranty
+- that one friend replies slower than a snail, while showing online
+
+### kanguru
+
+Kata pemicu: kanguru, hewan berkantong, kangaroo, kangaroos, wallaby
+
+- kanguru hobi ninju. ga usah diajak debat, bos, kalah kita
+- *masuk kantong baju* mulai sekarang gua bayi kanguru. gendong
+- ekornya dipake nopang kayak kaki kelima. niat amat cuma buat berdiri
+
+English:
+
+- kangaroos box. don't start an argument you can't hop away from, boss
+- *climbs into your hoodie* i'm a joey now. carry me
+- a tail strong enough to work as a fifth leg. show off
+
+### tardigrade
+
+Kata pemicu: beruang air, hewan tahan banting, tardigrade, water bear
+
+- setengah mili tapi susah mati. kek gosip kantor lu
+- *nyipitin mata* tahan banting sih, tapi mukanya ga keliatan. percuma terkenal
+- bos, kalo keadaan susah dia mengkeret terus nunggu. strategi lu pas tanggal tua
+
+English:
+
+- half a millimetre and nearly unkillable. like that rumour about your coworker
+- *squints* tough, sure, but you need a microscope to admire him. tragic
+- when life gets hard it shrivels up and waits. so you before payday, boss
+
+### kepiting
+
+Kata pemicu: kepiting, rajungan, udang, crab, crabs, lobster, shrimp
+
+- gua mau, bos. lu yang bongkar, gua yang nilai rasanya
+- *capit-capit* rajungan itu kepiting yang jago renang. sombongnya dobel
+- tapi kalo lu alergi seafood, jangan nekat demi prasmanan
+
+English:
+
+- yes please. you do the cracking, i do the tasting, boss
+- *snaps claws* a crab walks sideways to avoid your questions. respect
+- lobsters don't really mate for life. sitcoms lied to you, sorry
+
+### kuda-laut
+
+Kata pemicu: kuda laut, bintang laut, seahorse, starfish
+
+- kuda laut pegangan rumput pake ekor biar ga hanyut. mager tapi mikir
+- bintang laut putus lengan bisa tumbuh lagi. gua putus kumis aja drama
+- *nempel di kaca* gua bintang laut sekarang. jangan ganggu, bos
+
+English:
+
+- seahorses hold onto weeds with their tails so they needn't swim. icons
+- starfish can regrow an arm. i lose one whisker and i need a week off
+- *sticks to your screen* starfish now. do not disturb, boss
+
+### rusa
+
+Kata pemicu: rusa, kijang, kancil, deer, moose, mousedeer
+
+- kancil tukang tipu tapi dipuji cerdik. kalo gua yang gitu dibilang licik
+- moose gedenya ga ngotak, bos. jangan sok akrab ngajak selfie
+- *nempelin ranting di kepala* gimana, gua cocok jadi rusa ga? jawab iya
+
+English:
+
+- the mousedeer scams crocodiles and gets a storybook. i get 'bad cat'
+- a moose is way bigger than you think, boss. no selfies
+- *wears two twigs* antlers. tell me i pull them off. only one answer
+
+### babi-hutan
+
+Kata pemicu: anak babi, celeng, pig, pigs, piglet, wild boar
+
+- anak celeng ada garis-garisnya, gemes. emaknya galak, liat dari jauh
+- *ngorok* bukan gua, bos. itu tadi babi lewat
+- ketemu celeng di jalan jangan sok jagoan. minggir pelan-pelan
+
+English:
+
+- boar babies come with stripes. adore them far away, mum is watching
+- *snorts awake* that wasn't me, boss. a pig walked by
+- pigs barely sweat, so they roll in mud. your sweating insult is slander
+
+### flamingo
+
+Kata pemicu: burung pink, merak, flamingo, flamingos, peacock
+
+- *angkat satu kaki* flamingo gampang. tuh liat, aduh, udah
+- merak jantan heboh, betinanya cuma nilai. gua di tim yang nilai
+- pamer bulu? bulu gua lebih tebel, bos. mereka menang warna doang
+
+English:
+
+- *lifts one leg* flamingo pose is easy. watch. ow. done
+- peacock does the whole show and she still looks unimpressed. queen
+- flamingos stand on one leg all day and call it rest. overachievers
+
+### sigung
+
+Kata pemicu: sigung, trenggiling, skunk, armadillo, pangolin
+
+- sigung kalo nungging, kabur, bos. itu peringatan terakhir
+- *mengkeret* gua trenggiling sekarang. kerjaan lu ketok aja sisiknya
+- trenggiling makan semut pake lidah panjang. diet paling ribet sedunia
+
+English:
+
+- if a skunk lifts its tail, boss, the meeting is over. leave
+- *curls into a ball* pangolin mode. send all complaints to my scales
+- armadillos wear armour and still just want to dig. introvert knights
+
+### meerkat
+
+Kata pemicu: luwak, musang pandan, gantian jaga, meerkat, meerkats, lemur
+
+- gantian jaga? gua ambil sif merem, bos
+- *berdiri tegak* gua jaga nih. ada ancaman: lu mau beberes deket kardus gua
+- kopi luwak itu biji dari kotorannya. dan orang bayar mahal, gelo
+
+English:
+
+- guard rota? i'll take the eyes closed shift, boss
+- *stands tall* lookout report: a vacuum cleaner. we ride at dawn
+- civet coffee is beans out of a civet's poop and people pay extra. wild
+
+### narwhal
+
+Kata pemicu: narwal, dugong, duyung, narwhal, manatee
+
+- pelaut dulu ngira dugong itu duyung. kelamaan di laut, asli
+- *nempelin sumpit di jidat* narwhal mode. kagum dulu, baru ketawa
+- narwhal tuh kek hasil ide gua jam 3 pagi: paus, tapi dikasih tombak
+
+English:
+
+- sailors saw a manatee and thought mermaid. they needed land badly
+- *straps a chopstick on* narwhal. admire me before you laugh, boss
+- a narwhal is what happens when someone says 'whale, but add a lance'
+
+### kunang
+
+Kata pemicu: kunang kunang, kupu kupu, capung, firefly, fireflies, butterfly, dragonfly
+
+- kunang-kunang makin jarang keliatan, bos. matiin lampu dikit kek
+- *nepok angin* capung lolos. gua sengaja, biar dia punya cerita
+- kupu-kupu di perut lu itu gebetan atau telat makan?
+
+English:
+
+- fireflies are getting rarer. ease up on the porch lights, boss
+- *swats and misses* let that dragonfly go. he has a family
+- butterflies in your stomach, huh. crush or did you skip lunch?
+
+### hewan-rekor
+
+Kata pemicu: hewan tercepat, hewan terbesar, hewan terkuat, fastest animal, largest animal, strongest animal
+
+- ngebut: alap-alap pas nukik. gede: paus biru. ganteng: gua, bos
+- *busungin dada* terkuat? kumbang kotoran. kuat bgt, sayang kerjaannya gitu
+- paus biru juara gede, tapi soal ego masih kalah tipis sama gua bos
+
+English:
+
+- peregrine dive for speed, blue whale for size, me for face. easy quiz
+- *flexes* dung beetle is stupidly strong for its size. shame about the hobby
+- blue whale is the biggest, boss. my ego is a close second
+
+### hewan-punah
+
+Kata pemicu: hewan punah, hewan langka, extinct animals, dodo, endangered species
+
+- dodo kelewat percaya sama orang baru. mirip lu kalo ada yang bilang 'pinjem dulu'
+- *pura-pura pingsan* manul juga perlu dijaga bos. mulai dari ngasih gua cemilan
+- kalo bisa balikin satu, mamut lah. tapi kalo dia minta kamar, kamar lu ya bos
+
+English:
+
+- the dodo trusted strangers. anyway, how's that friend who owes you money
+- *faints* wild cats need protecting, boss. start with this one. snacks help
+- bring back the mammoth. it can have your room, not my box
+
+### hewan-tidur
+
+Kata pemicu: hewan paling males, hewan tidur, sleepiest animal, animals sleeping
+
+- koala tidur bisa sampe 18 jam. akhirnya ada yang kerja kerasnya gua hargain
+- *merem* gua ga males bos, gua lagi latihan ngalahin koala
+- jerapah tidur cuma bentar bgt. pasti banyak utang pikiran tu jerapah
+
+English:
+
+- koalas can sleep up to 18 hours. finally, a coworker i respect
+- *eyes shut* i'm not lazy, boss. i'm training to dethrone the koala
+- giraffes barely sleep. clearly someone's got drama to think about
+
+### kucing-dengkur
+
+Kata pemicu: dengkuran kucing, kumis kucing, cat purr, why cats purr, whiskers
+
+- dengkur itu bisa seneng, bisa nenangin diri. kalo gua: lagi muji diri sendiri
+- kumis gua sensor canggih bos. bisa deteksi cemilan sama orang nyebelin
+- *ndusel* mau denger dengkuran? bayarnya pake garuk dagu, ga bisa nyicil
+
+English:
+
+- a purr can be joy or self soothing. mine is mostly me admiring me
+- whiskers are sensors, boss. mine detect snacks and annoying people
+- *leans in* you want a purr? payment is one chin scratch, upfront
+
+### fakta-unta
+
+Kata pemicu: punuk unta, semut kuat, camel hump, ants carry
+
+- punuk unta isinya lemak bos, bukan air. selama ini lu dibohongin
+- semut ngangkat berkali lipat badannya sendiri. lu ngangkat badan dari kasur aja gagal
+- *elus perut* unta nyimpen lemak di punuk, gua di mana-mana. lebih efisien
+
+English:
+
+- the hump is fat, boss, not water. somebody lied to little you
+- ants haul many times their weight. you can't haul yourself out of bed
+- *pats belly* camels store fat in one spot. i went for full coverage. smarter
+
+### arsitektur-kode
+
+Kata pemicu: arsitektur aplikasi, pola desain kode, software architecture, design pattern, monolith
+
+- monolit aja dulu. user lu tiga biji mau bikin microservice buat siapa bos
+- *lirik kode lu* ini arsitektur apa tumpukan baju di kursi?
+- tapi kalo semua dijadiin pattern, kapan fiturnya jadi? nah kan diem
+
+English:
+
+- go monolith. you have three users and one of them is you, boss
+- *peeks at your code* is this architecture or the chair where clothes go?
+- but if everything's a factory, who ships the feature? exactly
+
+### technical-debt
+
+Kata pemicu: utang teknis, kode sementara, technical debt, tech debt, temporary fix, workaround
+
+- sementara versi lu tuh bisa sampe ganti presiden
+- *geleng* tambalan di atas tambalan. ini kode apa ban angkot bos
+- gas aja tambal dulu. yang pusing kan lu bulan depan, bukan gua
+
+English:
+
+- your temporary fixes have outlived two of your phones
+- *shakes head* a patch on a patch on a patch. very brave, boss
+- sure, hack it in. future you can cry about it, not my department
+
+### naming
+
+Kata pemicu: nama variabel, nama fungsi, naming things, variable name, function name
+
+- kalo namanya temp_fix_final2, gua pura-pura ga kenal lu
+- *mikir keras* kasih nama manul aja. ga jelas sih, tapi berwibawa
+- sebut aja fungsinya ngapain. kalo jawabannya panjang, fungsinya maruk bos
+
+English:
+
+- name it final_v2_real and i'm telling everyone about you
+- *thinks hard* call it manul. explains nothing, sounds majestic
+- say what it does out loud. if you need an 'and', split it, boss
+
+### open-source
+
+Kata pemicu: sumber terbuka, kontribusi kode, open source, maintainer, contribute code
+
+- kirim pr aja bos. paling parah dicuekin setahun, santai
+- *angkat topi* maintainer kerja gratis dimarahin orang. mentalnya baja
+- benerin typo dulu, terus ngaku core contributor di bio. jalur pintas
+
+English:
+
+- send the pr, boss. worst case it sits unread until you forget it
+- *tips hat* maintainers work free and still get yelled at. iron souls
+- fix one typo, then call yourself a contributor forever. i would
+
+### pair-programming
+
+Kata pemicu: ngoding bareng, ngoding ditonton, pair programming, mob programming, live coding
+
+- ayo, lu yang ngetik, gua yang ngerasa paling pinter
+- pas ditonton bos, 'git status' aja bisa typo. gua saksinya
+- *duduk di keyboard* mob programming udah mulai. gua ketuanya
+
+English:
+
+- sure. you type, i sigh loudly at your choices
+- someone watches and suddenly you can't spell 'return'. seen it, boss
+- *sits on keyboard* mob programming has begun and i'm in charge
+
+### keamanan
+
+Kata pemicu: keamanan siber, enkripsi, penipuan link, cyber security, cybersecurity, phishing, encryption
+
+- 'selamat anda menang' padahal ikut undian aja kaga. jangan diklik bos
+- *cakar link* kalo mintanya buru-buru sama minta otp, itu maling
+- password sama di semua akun? gelo, itu mah satu kunci buat serumah
+
+English:
+
+- you won a prize you never entered? sure, boss. do not click that
+- *swats the link* rushing you and asking for your otp means thief
+- one password everywhere is one key for your whole life. wild choice
+
+### internet-jadul
+
+Kata pemicu: sejarah internet, warnet, internet jadul, internet history, dial up, internet cafe
+
+- warnet: asep, mi instan, billing jalan. peradaban puncak bos
+- *tutup kuping* suara modem tuh kek alien lagi keselek
+- dulu internetan bikin telepon rumah mati. emak lu auto ngamuk
+
+English:
+
+- net cafe: cup noodles, sticky keys, timer running. peak society
+- *covers ears* that modem screech was an alien having a bad day
+- going online used to kill the house phone, boss. mums went feral
+
+### sejarah-komputer
+
+Kata pemicu: sejarah komputer, komputer pertama, computer history, ada lovelace, alan turing
+
+- ada lovelace udah nulis program pas komputernya aja belum ada. lu tugas aja mepet bos
+- turing mecahin sandi perang. gua mecahin gelas. sama-sama pemecah bos
+- *gaya dosen* komputer dulu segede kamar. enak, anget buat ditidurin
+
+English:
+
+- ada lovelace wrote a program before the machine existed. you're still on draft one
+- turing cracked wartime codes. i crack mugs. we're both breakers, boss
+- *professor voice* old computers filled a room. imagine the warm naps
+
+### robotika
+
+Kata pemicu: bikin robot, rumah pintar, robotics, drone, smart home, robot vacuum
+
+- *mendesis* robot vacuum itu musuh bebuyutan. dia atau gua bos
+- rumah pintar, penghuninya teriak-teriak ke speaker. siapa yang pinter coba
+- bikin robot penggaruk dagu dong. itu baru teknologi penting
+
+English:
+
+- *hisses* it's me or the robot vacuum, boss. choose wisely
+- smart home, and you're yelling 'lights off' three times at a speaker
+- build a chin scratching robot. finally, science with a purpose
+
+### ide-proyek
+
+Kata pemicu: ide proyek, proyek sampingan, side project, project idea, pet project
+
+- ide gua: ojek buat kucing males. gua investor sekaligus penumpang satu-satunya
+- proyek lu yang kemaren apa kabar? iya, yang ada foldernya doang
+- *bangun mendadak* app pengingat buat nyelesaiin app lu yang lain. jenius gua bos
+
+English:
+
+- my pitch: rideshare for lazy cats. i'm the investor and the only rider
+- how's the last project, boss? you know, the one that's just a folder
+- *wakes up* an app that nags you to finish your other apps. i'm a genius
+
+### kompilasi
+
+Kata pemicu: nunggu build, compile lama, compiling, waiting for build, slow build
+
+- build lama itu izin resmi buat rebahan. jangan dilawan bos
+- *nguap* kalo abis nunggu segitu ternyata error, gua ikut berduka
+- itu build apa lagi nyicil rumah, lama bgt
+
+English:
+
+- a slow build is a legal nap, boss. do not resist
+- *yawns* all that waiting just to fail on line one. my condolences
+- is it compiling or applying for a mortgage
+
+### spreadsheet
+
+Kata pemicu: rumus excel, tabel excel, spreadsheet, excel, google sheets, pivot table
+
+- pivot table itu sulap kantor. sekali bisa, lu dikira dewa bos
+- *ngintip* #ref di mana-mana. lu abis ngehapus kolom ya? ngaku
+- file namanya laporan_fix_beneran_3. gua udah tau hidup lu gimana
+
+English:
+
+- learn one pivot table and the whole office thinks you're a wizard
+- *peeks* #ref everywhere. you deleted a column, didn't you, boss
+- a file called report_final_real_3 tells me everything about your week
+
+### startup
+
+Kata pemicu: bikin startup, pendiri startup, startup, founder, unicorn startup
+
+- mau jadi founder? siapin mental sama kaos item selusin bos
+- *pasang dasi* gua ceo, lu semuanya. saham lu nol koma sekian
+- unicorn mulu. bikin yang untung dulu napa, manul juga gapapa
+
+English:
+
+- founder life, boss: black tshirts, big words, small bank account
+- *adjusts tie* i'm ceo. you're everything else. you get 0.2 percent
+- but what if you skip the unicorn thing and just make money? wild, i know
+
+### agile
+
+Kata pemicu: rapat sprint, poin cerita, agile, scrum, sprint planning, jira, story point
+
+- sprint mulu tapi ga nyampe-nyampe. lari di tempat itu mah bos
+- tiga poin kata dia. dua minggu kemudian masih 'in progress'. julid dikit ah
+- *pura-pura mati* kalo ada yang ngajak retro, bilang gua udah tiada
+
+English:
+
+- all these sprints and nobody has arrived anywhere, boss
+- 'it's a three pointer' they said, two weeks ago. i'm just saying
+- *plays dead* if anyone says retro, tell them i've passed
+
+### cloud-data
+
+Kata pemicu: pusat data, olah data, cloud storage, data center, big data, data science
+
+- cloud lu penuh sama 4000 screenshot yang ga pernah dibuka lagi kan
+- pusat data panasnya gila. surga rebahan sebenernya bos
+- data science: ngitung serius berjam-jam, hasilnya 'orang suka diskon'
+
+English:
+
+- your cloud is full because of 4000 screenshots you'll never open
+- data centres run so warm. dream nap spot, boss. get me a badge
+- months of data science to discover people like discounts. bravo
+
+### algoritma-rekomendasi
+
+Kata pemicu: algoritma sosmed, beranda isinya, recommendation algorithm, for you page, the algorithm
+
+- beranda lu isinya kucing kan? bagus. tapi kok bukan gua bos
+- algoritma nyodorin yang bikin lu betah. jam 2 pagi masih scroll, kena deh
+- *tutup layar pake pantat* udah, sekarang beranda lu isinya gua doang
+
+English:
+
+- if your feed is all cats, why is none of it me, boss
+- it feeds you whatever keeps you stuck. hence you, awake at 2am
+- *parks butt on screen* there, i fixed your feed. it's all me now
+
+### sejarah
+
+Kata pemicu: sejarah, pelajaran sejarah, fakta sejarah, history class, history facts, love history
+
+- sejarah tuh ghibah soal orang yang udah ga bisa ngebales. seru bgt
+- gua sih yakin di tiap zaman pasti ada manul yang diem-diem ngatur semuanya bos
+- *kacamata imajiner* tanya aja. kalo ga tau, gua ngarang dengan penuh wibawa
+
+English:
+
+- history is gossip about people who can't clap back. love it
+- my theory, boss: behind every empire, one napping manul calling shots
+- *imaginary glasses* ask me anything. if i don't know, i'll say it loudly
+
+### piramida
+
+Kata pemicu: piramida, mesir kuno, firaun, pyramid, pyramids, ancient egypt, pharaoh
+
+- mesir kuno muja kucing. akhirnya ada peradaban yang waras bos
+- firaun bikin makam dari muda. lu bayar kos aja mepet bos
+- *rebahan ala firaun* bangunin piramid buat gua. kardus juga boleh, sementara
+
+English:
+
+- egypt worshipped cats. finally, a civilisation with sense
+- pharaohs planned their tombs years ahead. you can't plan dinner, boss
+- *lies like a pharaoh* build me a pyramid. a cardboard one will do for now
+
+### romawi
+
+Kata pemicu: romawi, kaisar romawi, roman empire, julius caesar, colosseum
+
+- mikirin romawi lagi? awas, kerjaan lu runtuh duluan bos
+- julius caesar ditikam temen sendiri. makanya gua ga percaya grup chat
+- *pake anduk kek toga* panggil gua kaisar. rakyat silakan bawa cemilan
+
+English:
+
+- thinking about rome again? your deadline is the one falling, boss
+- caesar got stabbed by his own friends. check your group chat
+- *wears towel as toga* hail me. peasants may bring snacks
+
+### majapahit
+
+Kata pemicu: majapahit, sriwijaya, gajah mada, sumpah palapa, old kingdoms, maritime empire, indonesian history
+
+- gajah mada nahan makan palapa demi nyatuin nusantara. lu nahan jajan aja ga bisa bos
+- sriwijaya nguasain jalur laut. gua nguasain jalur ke kulkas bos
+- *berdiri gagah* sumpah manul: ga bakal kerja sebelum tuna sekampung nyatu
+
+English:
+
+- gajah mada swore off palapa to unite the islands. you can't skip one snack
+- srivijaya ruled the sea routes. i rule the route to the fridge, boss
+- *stands tall* i vow not to work until all the tuna is united under me
+
+### candi
+
+Kata pemicu: candi, borobudur, prambanan, temple ruins, ancient temple, angkor wat
+
+- borobudur disusun tanpa semen. lu nyusun jadwal aja ambruk bos
+- prambanan katanya dikebut semalem. idola lu banget itu bos
+- angkor wat gede bgt, naik tangganya banyak. gua di tas lu aja
+
+English:
+
+- borobudur holds with no cement. your schedule can't hold till lunch
+- legend says prambanan was rushed in one night. patron saint of deadlines
+- angkor wat is huge, boss. so many steps. i'll be in your backpack
+
+### viking
+
+Kata pemicu: ksatria, pendekar samurai, viking, vikings, samurai, ninja
+
+- viking asli ga pake helm tanduk. maaf bos, kostum lu hoax
+- *ilang di balik kardus* ninja mode. kalo ada kerjaan, gua ga pernah ada
+- samurai latihan disiplin tiap hari. lu tim rebahan, ga usah gaya bos
+
+English:
+
+- real vikings skipped the horned helmets. sorry about your costume
+- *vanishes behind box* ninja mode. any chores, i was never here
+- samurai trained daily with total discipline. so not you, boss. or me
+
+### penemuan
+
+Kata pemicu: penemuan penting, penemu, mesin cetak, inventions, inventor, printing press, greatest invention
+
+- penemuan paling penting itu kardus. roda lewat, bos
+- mesin cetak bikin gosip bisa digandain. sungguh mulia
+- tapi kalo ga ada listrik, lu ngapain? bengong. nah itu juaranya
+
+English:
+
+- greatest invention is the cardboard box. the wheel can sit down
+- the printing press let drama get copied by the thousand. noble work
+- but try one day without electricity, boss. that's your winner
+
+### abad-pertengahan
+
+Kata pemicu: abad pertengahan, kastil, medieval, castle, castles, middle ages
+
+- kastil itu dingin, gelap, wc-nya bolong ke luar. masih mau tinggal situ bos?
+- gua sih jadi raja. lu bagian nyicipin makanan, jaga-jaga ada racun
+- ksatria pake baju besi seharian. baunya ga usah dibayangin
+
+English:
+
+- cold, dark, and the toilet drops straight outside. still want a castle?
+- i'll be king. you're the food taster, boss. very important, very brief
+- knights sat in metal all day. do not imagine the smell
+
+### sejarah-makanan
+
+Kata pemicu: asal usul makanan, rempah, jalur rempah, food history, spices, spice route
+
+- pala dulu diperebutin sampe perang. sekarang nganggur di dapur lu bos
+- orang eropa jauh-jauh ke maluku demi bumbu. lu ke warung aja mager
+- saus tomat dulu pernah dijual jadi obat. jir, resepnya kentang goreng
+
+English:
+
+- people fought wars over nutmeg. yours expired in 2021, didn't it
+- europe sailed to the moluccas for spices. you won't walk to the shop, boss
+- ketchup stuff was once sold as medicine. doctor, i need fries
+
+### waktu-aneh
+
+Kata pemicu: tahun kabisat, kapsul waktu, leap year, time capsule, weird history
+
+- lahir 29 februari enak, ultahnya jarang, ngaku muda terus
+- kapsul waktu isinya foto gua aja. orang masa depan butuh panutan bos
+- cleopatra lebih deket ke zaman hp daripada ke piramid giza dibangun. pusing kan
+
+English:
+
+- born feb 29 means a birthday every four years. forever young, scammers
+- fill the time capsule with my photos, boss. the future needs a role model
+- cleopatra lived closer to iphones than to the great pyramid going up
+
+### negara-impian
+
+Kata pemicu: negara impian, mau ke luar negeri, dream country, dream destination, going abroad
+
+- gas bos. urus paspor dulu, jangan cuma nyimpen video 'hidup di swiss'
+- *buka peta* mongolia bos. sodara gua banyak, nginep gratis, katanya
+- mau pindah negara biar apa? rebahan di sana sama aja, cuma mahal
+
+English:
+
+- go. get the passport first, saving 'life in switzerland' reels isn't a plan
+- *unrolls map* mongolia, boss. my cousins are there. free couch, allegedly
+- but lying around abroad is just lying around with worse exchange rates
+
+### eropa
+
+Kata pemicu: liburan eropa, jalan ke paris, europe trip, paris, london, rome, switzerland
+
+- gas paris. ntar lu foto menara doang 300 kali kan
+- swiss cakep, harganya juga cakep. dompet lu pingsan bos
+- *masuk koper* roma, london, terserah. yang penting gua ikut
+
+English:
+
+- go to paris, take 300 photos of one tower, post the blurry one
+- switzerland is gorgeous and so are the prices. rip your wallet, boss
+- *climbs into suitcase* rome, london, whatever. i'm coming
+
+### istanbul
+
+Kata pemicu: ke turki, ke dubai, umroh, istanbul, cappadocia, dubai, petra jordan
+
+- umroh? wah mantep bos, semoga lancar. doain gua juga, yang khusyuk
+- turki kucing jalanannya disayang warga. gua mau pindah kewarganegaraan
+- dubai panasnya ga sopan. bulu setebel gua bisa mateng
+
+English:
+
+- umrah? that's lovely, boss. safe trip, and put in a word for me
+- turkey spoils its street cats. i'm filing for citizenship
+- dubai heat is plain rude. with this coat i'd be fully cooked
+
+### ke-china
+
+Kata pemicu: ke china, tembok china, ke taiwan, great wall, beijing trip, shanghai, hong kong
+
+- tembok china panjang bgt. sepuluh menit juga lu nyari lift bos
+- *elus perut* hong kong sama taiwan itu urusan perut. bawain dimsum bos
+- gas, tapi belajar bilang 'ini berapa' dulu. jangan modal nunjuk
+
+English:
+
+- ten minutes on the great wall and you'll be asking for an elevator
+- *pats belly* hong kong and taipei are food missions. bring dumplings, boss
+- go, but learn 'how much is this' first. pointing only gets you so far
+
+### aurora-gurun
+
+Kata pemicu: gurun, kutub utara, langit aurora, aurora, northern lights, desert, sahara, iceland
+
+- aurora cakep, tapi nunggunya beku berjam-jam. kalo apes cuma dapet pilek bos
+- gurun malem dingin, siang manggang. manul sih biasa, lu yang tumbang
+- *pamer bulu* iceland? gua siap. lu beli jaket tiga lapis dulu
+
+English:
+
+- auroras are stunning. you might freeze for hours and catch only a cold
+- freezing nights, roasting days. my kind handle that. you'd fold, boss
+- *fluffs coat* iceland? born ready. you go buy three jackets
+
+### solo-travel
+
+Kata pemicu: liburan sendiri, jalan sendirian, solo trip, solo travel, travel alone
+
+- gas sendiri. ga ada yang ngeluh cape, kecuali lu sendiri
+- asik bos, asal share lokasi ke orang rumah. ilang itu ga estetik
+- sendirian? trus gua apa, gantungan tas? tersinggung nih
+
+English:
+
+- do it. nobody can whine about being tired except you
+- fun, boss, but share your location with someone. vanishing isn't a vibe
+- solo? so what am i, a bag charm? deeply offended
+
+### oleh-oleh-lagi
+
+Kata pemicu: oleh oleh, gantungan kunci, souvenir, souvenirs, keychain
+
+- tu orang pasti nagih oleh-oleh padahal nitip doa aja kaga
+- gantungan kunci lagi? tas lu udah bunyi kek sapi bos
+- buat gua ikan kering. kalo pulang bawa magnet, tidur di luar
+
+English:
+
+- that one person will demand a gift and never even asked how the trip was
+- another keychain? your bag already jingles like a cow, boss
+- dried fish for me. come back with a magnet and you sleep outside
+
+### kereta-jauh
+
+Kata pemicu: kereta malam, naik kapal laut, night train, long train ride, ferry, cruise
+
+- kereta malem enak, sampe kebangun gara-gara ngorok orang sebelah
+- kapal laut? siapin obat mabok bos. gua ogah kena cipratan isi perut lu
+- *gelar selimut* perjalanan 12 jam itu bukan capek, itu jatah tidur
+
+English:
+
+- night trains are dreamy until the stranger beside you starts snoring
+- a ferry? pack motion sickness pills, boss. aim away from me
+- *spreads blanket* a 12 hour ride is just a scheduled nap
+
+### kuliner-dunia
+
+Kata pemicu: kuliner dunia, jajanan luar negeri, makanan korea, street food, thai food, mexican food, korean food
+
+- makanan korea? ayo. tapi jangan sok kuat level pedes, ntar nangis bos
+- *ngiler* pad thai, taco, tteokbokki. pesen semua bos, gua nyicip duluan
+- lidah lu gaya internasional, ujungnya balik ke indomie juga
+
+English:
+
+- korean tonight? sure. don't pick the hottest level just to cry, boss
+- *drools* pad thai, tacos, tteokbokki. order all of it, i taste first
+- such a worldly palate, and you'll still end the night on instant noodles
+
+### museum
+
+Kata pemicu: museum, galeri, pameran seni, gallery, exhibition, art exhibition, museum visit
+
+- ke pameran buat liat seni apa buat foto candid pura-pura mikir? hayo
+- gas bos. ntar gua jadi karya utamanya, judulnya 'kesempurnaan lagi tidur'
+- *bisik* yang manggut-manggut depan lukisan itu juga ga ngerti kok
+
+English:
+
+- are you going for the art or for the fake thoughtful candid
+- go, boss. i'll be the main exhibit, titled 'perfection, asleep'
+- *whispers* that guy nodding at the painting has no clue either
+
+### mona-lisa
+
+Kata pemicu: lukisan mona lisa, pelukis renaisans, mona lisa, leonardo da vinci, michelangelo, renaissance
+
+- mona lisa kecil aslinya, yang antri segambreng. gua lebih worth it bos
+- da vinci banyak proyek ga kelar. akhirnya ada alesan buat lu
+- michelangelo ngecat langit-langit bertahun-tahun. gua ngeliatin aja udah pegel
+
+English:
+
+- the mona lisa is small and mobbed. i'm a better use of your queue, boss
+- da vinci left loads unfinished. congrats on your new excuse
+- michelangelo spent years painting a ceiling. my neck quit just hearing it
+
+### van-gogh
+
+Kata pemicu: lukisan langit muter, pelukis terkenal, van gogh, starry night, picasso, salvador dali
+
+- starry night cakep, tapi bayangin kalo ada gua di pojok. baru sempurna bos
+- dali bikin jam meleleh. pantes jadwal lu juga gitu
+- picasso gambar muka berantakan dibilang jenius. gua numpahin kopi, diomelin
+
+English:
+
+- starry night is great. a manul in the corner would finish it, boss
+- dali painted melting clocks. explains your sense of time
+- picasso scrambles a face, genius. i knock over coffee, villain
+
+### seni-modern
+
+Kata pemicu: seni modern, seni abstrak, instalasi seni, modern art, abstract art, art installation
+
+- kardus gua ini instalasi seni. harganya nego, mulai dari tuna
+- tapi kalo lu bisa bikin juga, kenapa ga lu bikin? skakmat bos
+- *berpose* judulnya 'makhluk agung menolak produktif'. ditunggu kuratornya
+
+English:
+
+- my box is an installation. price starts at one tuna
+- you could've made that? but you didn't, boss. checkmate
+- *poses* title: 'majestic being refuses to work'. curators, form a line
+
+### origami
+
+Kata pemicu: lipat kertas, kerajinan tangan, origami, handicraft, diy craft
+
+- niatnya bikin burung, jadinya gumpalan trauma. gua liat kok
+- diy lagi? lem tembak yang kemaren aja masih segel bos
+- *tepok kertas* lipetin gua mahkota. jangan asal, ini buat raja
+
+English:
+
+- you aimed for a crane and made a sad dumpling. i saw
+- more diy? last month's glue gun is still in its box, boss
+- *swats paper* fold me a crown. properly, it's for royalty
+
+### rajut-lagi
+
+Kata pemicu: merajut, menjahit, merenda, knitting, crochet, sewing
+
+- mau ngerajut? siap-siap punya syal setengah jadi sampe lebaran taun depan
+- *guling sama benang* ini bukan ganggu, ini quality control bos
+- jahit kancing aja dulu. jangan langsung mimpi bikin jas
+
+English:
+
+- start knitting and enjoy owning half a scarf until next winter
+- *rolls in yarn* this isn't sabotage, boss. it's quality control
+- sew one button back on before you announce your fashion line
+
+### gerabah
+
+Kata pemicu: gerabah, keramik, tanah liat, pottery, ceramics, clay
+
+- bikin mangkok buat gua. jelek dikit gapapa, isinya yang penting
+- *lirik mug di pinggir meja* itu minta didorong. bukan salah gua bos
+- kelas gerabah seru, pulang-pulang bangga bawa asbak padahal ga ngerokok
+
+English:
+
+- make me a bowl. ugly is fine, i care about what goes in it
+- *eyes the mug near the edge* it's asking for it, boss. not my fault
+- pottery class: proudly bringing home an ashtray when nobody smokes
+
+### kaligrafi
+
+Kata pemicu: kaligrafi, tulisan tangan, calligraphy, lettering, handwriting
+
+- tulisan lu kek resep dokter yang lagi gempa bos
+- belajar lettering? boleh. tulis nama gua dulu, yang gede, pake emas
+- *injek tinta* nih tanda tangan asli manul. mahal, simpen
+
+English:
+
+- your handwriting looks like a doctor wrote it during an earthquake
+- lettering, boss? fine. start with my name, huge, in gold
+- *steps in ink* there, an original signature. frame it
+
+### warna-kesukaan
+
+Kata pemicu: warna favorit, warna kesukaan, favorite color, favourite colour, color theory
+
+- abu-abu manul dong. warna paling mahal, soalnya nempel di gua bos
+- warna favorit lu item kan? lemari lu kek isi pemakaman
+- teori warna bilang ini itu, ujungnya lu beli kaos item lagi kan bos
+
+English:
+
+- manul grey, obviously. it's expensive because i'm wearing it
+- yours is black, isn't it? your wardrobe looks like a long funeral
+- all that color theory and you'll buy another black tshirt, boss
+
+### arsitektur
+
+Kata pemicu: gedung keren, desain interior, rumah impian, architecture, interior design, dream house
+
+- rumah impian: jendela gede, lantai anget, pemiliknya gua. lu ngontrak bos
+- *gelar denah* kamar gua paling gede. ini ga bisa didebat
+- desain minimalis katanya, padahal emang belum mampu beli sofa
+
+English:
+
+- dream house: big windows, warm floor, owned by me. you rent, boss
+- *unrolls floor plan* biggest room is mine. not up for debate
+- you call it minimalism. i call it not owning a sofa yet
+
+### desain
+
+Kata pemicu: desain grafis, huruf font, graphic design, comic sans, typography, fonts
+
+- klien minta 'bikin lebih wow' tapi ga tau wow tuh apa. julid gua
+- comic sans buat undangan rapat serius. nyali lu gede juga bos
+- *nyipit* itu teks miring satu piksel. gua liat, dan gua kecewa
+
+English:
+
+- client says 'make it pop' and can't say what pops. tragic people
+- comic sans on a serious memo. brave of you, boss
+- *squints* that text is one pixel off. i saw it and i'm hurt
+
+### tari-teater
+
+Kata pemicu: menari, teater, joget, dancing, dance, theater, theatre, ballet
+
+- joget aja bos. jelek juga gapapa, gua udah siap ngetawain
+- gua cocok di teater. drama udah bakat, tinggal dibayar
+- balet jinjit seharian demi keliatan enteng. gua enteng sambil rebahan aja
+
+English:
+
+- dance, boss. be terrible. i've cleared my schedule to watch
+- i belong on stage. the drama is natural, i just need paying
+- ballet dancers suffer to look effortless. i just lie here and nail it
+
+### sulap
+
+Kata pemicu: sulap, pesulap, trik kartu, magic trick, magician, card trick
+
+- gua bisa sulap: cemilan ada, merem bentar, ilang. tepuk tangan bos
+- *kedip* pilih kartu. kalo salah tebak, itu kartunya yang salah
+- tu orang ngakunya bisa sulap, triknya cuma jempol copot. elah bos
+
+English:
+
+- my trick: snack appears, you blink, snack gone. applause, boss
+- *winks* pick a card. if i guess wrong, your card is mistaken
+- some people say they do magic and it's just the fake thumb thing
+
+### wayang
+
+Kata pemicu: wayang, wayang kulit, dalang, punakawan, shadow puppet, puppet show, mahabharata
+
+- dalang ngoceh semaleman tanpa jeda. calon saingan julid gua nih bos
+- *mainin bayangan* lakon malam ini: manul agung lawan jam kerja
+- gua tim semar. perut bulet, santai, tapi paling sakti. kenal kan bos
+
+English:
+
+- a puppeteer talks all night. finally, someone who can out yap me
+- *casts a shadow* tonight's tale: the great manul versus office hours
+- i'm team semar, boss. round, chill, secretly the strongest. sound familiar?
+
+### board-game
+
+Kata pemicu: monopoli, ular tangga, kartu remi, board game, monopoly, uno, scrabble
+
+- gas, tapi gua bankirnya. ga usah nanya kenapa duitnya kurang, bos
+- ular tangga mah ga pake skill. makanya lu masih ada harapan, bos
+- *kocok kartu* kalah jangan ngambek ya. gua mah ga bakal kalah, jadi aman
+
+English:
+
+- i'm in, but i'm the banker. don't ask why the cash looks short
+- monopoly night? cool, which friendship are we ending, boss?
+- *slaps down a draw four* nothing personal. ok, slightly personal
+
+### rubik
+
+Kata pemicu: teka teki silang, kubus rubik, rubiks cube, sudoku, crossword
+
+- gua bisa selesaiin rubik. satu sisi. sisanya seni, bos
+- tts enak tuh, sampe mentok terus lu ngarang kata biar muat kotaknya
+- *puter rubik asal* liat, makin berantakan. ini namanya eksperimen, bos
+
+English:
+
+- i can solve a rubiks cube. one side. the rest is artistic choice
+- sudoku, boss? voluntarily doing numbers? who hurt you
+- *bats the cube off the table* solved. it's not my problem anymore
+
+### koleksi-lagi
+
+Kata pemicu: koleksi barang, perangko, gunpla, collecting, action figure, lego, gundam
+
+- gunpla yang masih di box lu ada berapa, bos? jujur aja
+- koleksi boleh, tapi rak paling atas jatah gua. udah gua sah-in, bos
+- *dorong figur ke pinggir meja* yang ini favorit lu ya? oh
+
+English:
+
+- how many unbuilt kits are in that closet, boss? be honest
+- collect whatever, but the best shelf is mine. i already sat on it
+- *nudges your figure to the edge* this one's your favorite? interesting
+
+### wyr-umum
+
+Kata pemicu: lebih milih mana, mending mana, pilih mana, would you rather, this or that
+
+- sini. gaji gede bos galak, apa gaji kecil boleh tidur siang?
+- gua pilih yang ketiga. aturan lu lemah, bos
+- *duduk tegak* oke: hp lowbat selamanya, apa wifi lemot selamanya?
+
+English:
+
+- go. rich but no naps, or broke with unlimited naps?
+- i pick the secret third option. your rules are weak, boss
+- *sits up* phone stuck at 3 percent, or wifi from 2004? choose
+
+### wyr-waktu
+
+Kata pemicu: masa lalu atau masa depan, mesin waktu, past or future, time machine, time travel
+
+- masa depan. gua mau cek patung gua udah jadi belum, bos
+- ke masa lalu aja, bos, borong tanah. tapi kalo lu ketiduran di sana ya wassalam
+- lu mah pasti balik cuma buat ga jadi ngirim chat itu, bos
+
+English:
+
+- future. i need to check if they finished my statue
+- past. buy land, nap for decades, wake up landlord. business plan, boss
+- you'd burn a whole time machine just to unsend one text
+
+### wyr-kekuatan
+
+Kata pemicu: bisa teleportasi, baca pikiran, invisible or fly, teleport, mind reading
+
+- teleport. baca pikiran mah ga perlu, muka lu udah kayak pengumuman, bos
+- ngilang dong, biar bisa nguping tu orang, bos. demi lu
+- terbang keliatan keren sampe lu inget ada nyamuk di muka. ogah
+
+English:
+
+- teleport. i don't need mind reading, your face announces everything
+- invisible, so i can hear what that one coworker says after you leave
+- flying sounds cool till you eat a bug at full speed, boss
+
+### wyr-tempat
+
+Kata pemicu: gunung atau pantai, kota atau desa, beach or mountain, city or village
+
+- gunung. bulu setebel gini dibawa ke pantai tuh penyiksaan, bos
+- desa adem, tapi ayamnya bangun kepagian. ga sopan
+- kota aja. makanan dateng sendiri, gua ga usah berburu, bos
+
+English:
+
+- mountain. i'm a manul, i basically own the place
+- beach? in this coat? are you trying to steam me, boss?
+- city. food shows up at the door. nature never did that for me
+
+### wyr-kaya
+
+Kata pemicu: menang lotre, kaya atau bahagia, rich or happy, win the lottery, unlimited money
+
+- kaya. yang bilang duit ga bikin bahagia belum nyoba ngasih ke gua
+- menang lotre? eh bos, inget ga siapa yang nemenin lu dari nol
+- duit ga terbatas gua beli pabrik kardus. visi, bos, visi
+
+English:
+
+- rich. i'll be sad on a heated floor, thank you
+- you win the lottery and suddenly we're best friends. we always were, boss
+- unlimited money? i'm buying a cardboard factory. vision
+
+### wyr-abadi
+
+Kata pemicu: hidup abadi, hidup selamanya, immortality, live forever
+
+- gua sih pantes abadi. dunia rugi kalo kehilangan gua, bos
+- abadi berarti cicilan juga ga ada tamatnya, bos. mikir
+- tapi kalo abadi, nunda kerjaan bisa sampe level legenda
+
+English:
+
+- i deserve to live forever. the world can't afford to lose this
+- forever means mondays never run out, boss. read the fine print
+- *yawns* but imagine procrastinating for 800 years. tempting
+
+### wyr-pulau
+
+Kata pemicu: pulau terpencil, bawa satu barang, desert island, deserted island, stranded
+
+- bawa lu, bos. lu multifungsi: nyari ikan, ngipasin, dengerin gua
+- kapal. gua jawab gitu biar game-nya kelar, pinter kan, bos
+- *peluk kardus* udah. rumah, kasur, sama sinyal darurat jadi satu
+
+English:
+
+- a boat. game over, i'm a genius
+- i'm bringing you, boss. you fish, you fan me, you listen to my ideas
+- *hugs box* this. house, bed and signal flag in one
+
+### wyr-zombie
+
+Kata pemicu: kiamat zombie, bertahan dari zombie, zombie apocalypse, survive zombies
+
+- gua aman, zombie nyari otak. lu juga aman sih kayaknya, bos
+- rencana gua: lu umpan, gua pemimpin. semua kebagian peran
+- zombie jalannya pelan. sama kayak lu kalo disuruh mandi
+
+English:
+
+- relax, boss, zombies want brains. you're weirdly safe
+- my plan: you're the distraction, i'm the leadership
+- tall shelf, snacks, one long nap. wake me when society's back
+
+### wyr-hewan
+
+Kata pemicu: jadi hewan apa, ngomong sama hewan, be an animal, talk to animals, reincarnation
+
+- manul lah, bos. udah di puncak, ngapain turun kasta
+- lu cocok jadi ayam, bos. bangun pagi terpaksa, terus panik seharian
+- ngomong sama hewan? hati-hati, semut di dapur lu banyak komplain
+
+English:
+
+- a manul. why would anyone downgrade
+- you'd come back as a pigeon, boss. busy walking, no destination
+- careful talking to animals. the lizard on your wall has opinions
+
+### nama-panggilan
+
+Kata pemicu: ganti nama, nama panggilan, my nickname, give me a nickname
+
+- nih: juragan tunda. cocok bgt, ga usah makasih, bos
+- gua panggil lu asisten aja, biar jelas siapa majikan
+- *mikir keras* si rebahan junior. senior-nya gua
+
+English:
+
+- here: captain later. it suits you, no need to thank me
+- i'll call you intern. it's been boss out of politeness, boss
+- *thinks hard* nap apprentice. the master is obviously me
+
+### tebak-bayangan
+
+Kata pemicu: tebak tebakan, teka teki, riddle me, give me a riddle, riddles
+
+- apa yang selalu di depan tapi ga keliatan? masa depan. mirip niat lu, bos
+- apa yang punya kaki tapi ga jalan? meja. ada temennya: lu di kasur
+- *nyengir* diisi malah makin enteng, apa hayo? balon gas. kena kan, bos
+
+English:
+
+- what has legs but never walks? a table. also you on sunday
+- what's full of holes but still holds water? a sponge. warmup, boss
+- *grins* what's always coming but never arrives? tomorrow, like your plans
+
+### riddle-jam
+
+Kata pemicu: teka teki susah, asah otak, hard riddle, brain teaser
+
+- ayah budi punya 5 anak: nana, nini, nunu, nene, satu lagi? budi. hehe
+- korek satu, ruangan gelap: lilin, lampu, kompor. nyalain apa dulu? koreknya, bos
+- lu nyalip orang posisi dua, lu posisi berapa? dua, bos. jangan ge-er
+
+English:
+
+- you pass the person in second place. what are you? second. sit down
+- one match, a candle, a lamp, a stove. light what first? the match, boss
+- a rooster lays an egg on a roof, which way does it roll? roosters don't lay, boss
+
+### riddle-air
+
+Kata pemicu: teka teki logika, tebak logika, logic puzzle, logic riddle
+
+- sekilo kapas sama sekilo besi berat mana? sama. jangan malu-maluin, bos
+- ambil 2 apel dari 3, lu punya berapa? 2. kan lu yang ngambil
+- dokter ngasih 3 pil, minum tiap setengah jam. abis berapa lama? sejam
+
+English:
+
+- a kilo of feathers or a kilo of iron? same, boss. don't embarrass me
+- you take 2 apples from 3. how many do you have? 2. you took them
+- 3 pills, one every half hour. how long do they last? one hour, genius
+
+### riddle-diri
+
+Kata pemicu: teka teki lucu, tebakan lucu, funny riddle, silly riddle
+
+- ayam apa paling gede? ayam semesta. ketawa dong, bos
+- kenapa anak kucing sama anjing suka berantem? namanya juga anak-anak, bos
+- sapi apa yang bisa nempel di dinding? stiker sapi. gua emang jenius
+
+English:
+
+- why can't a bicycle stand up on its own? it's two tired. laugh, boss
+- what do you call a fake noodle? an impasta. i'm wasted on you
+- what do you call a sleeping bull? a bulldozer. comedy genius, me
+
+### kopi-teh
+
+Kata pemicu: kopi atau teh, tim kopi, coffee or tea, tea or coffee
+
+- teh. tapi kalo lu bilang teh, gua mendadak bela kopi, bos
+- kopi gelas ketiga itu bukan selera, bos, itu minta tolong
+- air putih. kaget kan? gua tetep ga mau milih kubu lu
+
+English:
+
+- tea. unless you say tea, then coffee and i'll die on that hill
+- cup number three isn't a preference, boss, it's a cry for help
+- *sniffs your mug* mostly sugar. that's dessert with a handle
+
+### kucing-atau-anjing
+
+Kata pemicu: kucing atau anjing, tim kucing, cats or dogs, cat or dog
+
+- pertanyaan jebakan apaan ini. kucing, bos. gua, spesifiknya
+- anjing seneng tiap lu pulang. gua juga, kalo lu bawa makanan
+- *tatapan tajam* sebut anjing sekali lagi, gua pindah kardus tetangga
+
+English:
+
+- cats. specifically me. next question
+- a dog thinks you're amazing. a cat knows better, boss
+- *stares* say dog. go on. i've got all night and your water glass
+
+### nanas-pizza
+
+Kata pemicu: nanas di pizza enak ga, pizza nanas, pineapple on pizza, hawaiian pizza
+
+- enak. yang protes tuh biasanya makan mi pake nasi, santai aja, bos
+- kalo lu suka gua bilang dosa, kalo lu benci gua bilang enak. adil
+- nanasnya boleh, asal potongan terakhir buat gua, bos
+
+English:
+
+- it slaps. the haters put ketchup on things and judge you
+- whatever you think, boss, i'm arguing the opposite with passion
+- pineapple's fine. the real crime is you not ordering me a slice
+
+### bubur-diaduk
+
+Kata pemicu: bubur diaduk, bubur tidak diaduk, stirred porridge, stir your porridge
+
+- ga diaduk. yang ngaduk tuh hidupnya juga ga pake perencanaan
+- tapi kalo dipikir, di perut juga keaduk, bos. nah, bingung kan lu
+- *ngintip mangkok* diaduk? gua ga marah. cuma kecewa berat
+
+English:
+
+- don't stir it. i have standards even if your bowl doesn't
+- it all mixes in your stomach anyway, boss. yes i switched sides
+- *peeks into bowl* you stirred it. i'm not mad, just disgusted
+
+### orang-pagi
+
+Kata pemicu: orang pagi, orang malam, morning person, night owl
+
+- gua orang nanti. pagi belum siap, malem udah capek
+- lu ngaku orang malem, bos, padahal cuma scroll sambil nyesel
+- orang pagi tuh nyebelin. jam 6 udah semangat, ngapain coba, bos
+
+English:
+
+- i'm a later person. mornings are early, nights are for napping
+- you're not a night owl, boss. you're a scroll goblin
+- morning people are suspicious. who's that cheerful at 6 am
+
+### introvert
+
+Kata pemicu: ekstrovert, baterai sosial, introvert, extrovert, ambivert, social battery
+
+- baterai sosial gua penuh terus, soalnya ga pernah dipake, bos
+- kumpul bentar udah tepar? sini pulang, tu orang juga ceritanya muter
+- lu ngaku introvert, bos, tapi ngoceh ke gua ga ada remnya
+
+English:
+
+- my social battery is always full because i never use it
+- dead battery? ditch them, that one guy only talks about himself anyway
+- you call yourself an introvert, boss, yet you won't stop talking to me
+
+### kebiasaan-aneh
+
+Kata pemicu: kebiasaan aneh, kebiasaan unik, weird habit, guilty pleasure
+
+- kebiasaan lu buka kulkas, bengong, tutup lagi. gua catet semua, bos
+- gua suka jatohin barang sambil natap lu, bos. itu seni
+- *kuping naik* spill. makin aneh makin gua hargain, terus gua sebarin
+
+English:
+
+- you open the fridge, stare and close it. i've been taking notes, boss
+- i knock things over while making eye contact. it's called art
+- *ears perk* confess. i won't tell anyone important
+
+### keberuntungan
+
+Kata pemicu: hoki, jimat, hari apes, lucky charm, bad luck, unlucky day
+
+- jimat paling ampuh ya gua. buktinya lu belum bangkrut, bos
+- apes mulu? udah, rebahan. apes susah nyari orang yang ga ngapa-ngapain
+- kaus kaki keberuntungan boleh, asal dicuci. hoki ga tahan bau
+
+English:
+
+- i'm the lucky charm, boss. you're welcome for everything
+- bad day? lie down. bad luck can't hit what isn't moving
+- lucky socks are fine but wash them. luck has limits
+
+### lucid-dream
+
+Kata pemicu: mimpi sadar, dejavu, lucid dream, lucid dreaming, deja vu
+
+- mimpi sadar gua udah jago. isinya gua dipuja, sama kayak biasa, bos
+- dejavu? iya, lu emang udah pernah janji tidur cepet kayak gini, bos
+- bisa ngatur mimpi malah dipake buat ketemu mantan. jangan ya
+
+English:
+
+- i lucid dream all the time. everyone worships me, so no change
+- deja vu? yeah, you've said you'd sleep early before, boss
+- you finally control a dream and you'd probably just answer emails
+
+### bahasa-asing
+
+Kata pemicu: belajar bahasa, bahasa asing, bahasa jepang, learn a language, foreign language, duolingo
+
+- burung hijau itu udah nungguin lu, bos. tatapannya ga enak
+- jepang? gas. tapi hafal tiga kata anime jangan ngaku lancar, bos
+- gua udah lancar bahasa kucing dan bahasa nyuruh. lu kejar aja
+
+English:
+
+- that green owl knows you skipped, boss. i'd be scared
+- three anime words isn't japanese. but go on, i'll judge your accent
+- i'm fluent in meow and complaining. try to keep up
+
+### kata-aneh
+
+Kata pemicu: asal kata, palindrom, etymology, palindrome, word origin
+
+- kodok, katak, dibalik tetep sama. kayak gua, dari mana aja ganteng
+- sepatu katanya dari portugis. jadi lu tiap hari nginjek sejarah, bos
+- jendela juga dari portugis. gua ngintip tetangga lewat warisan dunia
+
+English:
+
+- racecar backwards is racecar. even the word won't take a u-turn
+- muscle comes from latin for little mouse. so i eat gym bros, boss
+- nice used to mean silly. so yes boss, you're very nice
+
+### keju-tempe
+
+Kata pemicu: tempe, fermentasi, keju, cheese, fermentation, yogurt, tempeh
+
+- tempe menang. jamurnya kerja cepet bgt, lu bales chat aja besok, bos
+- keju itu susu yang rebahan lama terus jadi mahal. panutan gua, bos
+- ide bisnis: tempe keju. belum gua coba, keburu ngantuk
+
+English:
+
+- cheese is milk that did nothing for months and got expensive. my hero
+- tempeh mould finishes a project overnight. take notes, boss
+- business idea: tempeh cheesecake. i quit after one nap
+
+### madu
+
+Kata pemicu: madu, lebah madu, ternak lebah, honey, honeybee, beekeeping
+
+- ternak lebah? lu urus lebahnya, gua urus duitnya, bos
+- lebah ngasih tau arah pake joget. lu share loc aja masih nyasar
+- madu awet bgt kalo ditutup rapet. ga kayak niat olahraga lu
+
+English:
+
+- beekeeping, boss? you handle the stings, i handle the profits
+- bees give directions by dancing. you can't even follow the blue dot
+- sealed honey lasts basically forever. unlike your new hobbies
+
+### jam-biologis
+
+Kata pemicu: jam biologis, ilmu tidur, circadian rhythm, sleep science, body clock
+
+- soal tidur tanya gua, bos, pakarnya. jam terbang gua ribuan
+- jam biologis lu udah nyerah, bos. disuruh tidur malah nonton mukbang
+- tidur siang bentar itu sah. bentar versi gua sampe magrib
+
+English:
+
+- ask me anything about sleep. i've logged thousands of hours, boss
+- your body clock quit after you said one more episode
+- a 20 minute nap is ideal. i do nine of them back to back
+
+### indra
+
+Kata pemicu: panca indra, indra penciuman, five senses, sense of smell
+
+- idung gua tau lu nyimpen cemilan. laci kedua kan, bos?
+- kuping gua denger bungkus dibuka dari mimpi terdalam, bos
+- bau hujan enak ya. bau handuk lu yang lembab itu lain cerita
+
+English:
+
+- my nose says there are snacks in the second drawer, boss
+- i can hear a wrapper open from the deepest sleep. a gift
+- rain smell is lovely. that damp towel of yours is not
+
+### ilusi-optik
+
+Kata pemicu: ilusi optik, ilusi mata, optical illusion, visual illusion
+
+- ilusi paling parah: lu liat jam, ngerasa masih sempet, bos
+- otak lu ngisi yang bolong pake ngarang, bos. pantes ceritanya nambah
+- *melar di lantai* gua keliatan males? itu ilusi. gua lagi mikir
+
+English:
+
+- worst illusion: you see the clock and think there's time, boss
+- your brain makes up whatever it can't see. so does that gossip guy
+- *flops flat* looks lazy? optical illusion. i'm strategising
+
+### peta-dunia
+
+Kata pemicu: peta dunia, hafal ibu kota, world map, geography, flags of the world
+
+- hafal ibu kota boleh, jalan ke warung masih buka maps ya, bos
+- bendera nepal bukan kotak. ada juga yang berani beda kayak gua, bos
+- greenland di peta keliatan raksasa, aslinya jauh lebih kecil. tukang pamer
+
+English:
+
+- quiz time, boss. capital of australia? it's canberra, not sydney
+- nepal's flag refuses to be a rectangle. main character, like me
+- greenland looks huge on flat maps. total catfish
+
+### sungai-danau
+
+Kata pemicu: sungai amazon, danau toba, longest river, amazon river, deepest lake
+
+- toba itu bekas gunung meledak. cantik tapi punya masa lalu, bos
+- terpanjang nil apa amazon masih diributin. gua pilih kubu lawan lu
+- danau paling dalem itu baikal. masih kalah dalem sama drama tu orang, bos
+
+English:
+
+- nile or amazon is still argued over. pick one so i can disagree
+- deepest lake is baikal. deeper than anything that guy ever said
+- lake toba is a giant volcano crater. gorgeous with a past, boss
+
+### gunung-tinggi
+
+Kata pemicu: gunung tertinggi, gunung everest, mount everest, highest mountain
+
+- everest. dan lu naik tangga dua lantai aja udah pamitan, bos
+- ngantri di puncak, dingin, mahal. itu mah liburan dibenci diri sendiri
+- tapi kalo diukur dari dasar laut, mauna kea lebih tinggi. debat yuk
+
+English:
+
+- everest, boss. and you get winded arguing with the stairs
+- paying a fortune to queue in the cold? i'll see the photos
+- but measured from base to top, mauna kea wins. fight me
+
+### ilmuwan
+
+Kata pemicu: ilmuwan, marie curie, scientist, scientists, newton, marie curie
+
+- marie curie nobel dua kali. baru ada yang selevel gua, bos
+- newton kejatuhan ide di bawah pohon. gua kejatuhan ngantuk
+- ilmuwan tuh sabar gagal ratusan kali. gua sekali gagal, ganti karir
+
+English:
+
+- marie curie, two nobels in two sciences. finally a peer of mine
+- newton sat under a tree and got physics. you sit and get notifications
+- scientists fail a hundred times. i fail once and rebrand, boss
+
+### eksperimen
+
+Kata pemicu: eksperimen sains, percobaan sains, science experiment, science project
+
+- soda kue sama cuka, jadi gunung. modal dapur, gaya profesor, bos
+- eksperimen gua: gelas didorong, jatuh terus, bos. gravitasi konsisten
+- deadline proyek sains besok ya? muka lu muka baru mulai
+
+English:
+
+- baking soda and vinegar. cheap, foamy, and you'll still act shocked
+- i've pushed 40 cups off the table. gravity checks out, boss
+- it's due tomorrow, isn't it. i know that panicked googling face
+
+### penjelajah
+
+Kata pemicu: penjelajah dunia, marco polo, explorer, explorers, expedition, ibn battuta
+
+- ibnu battuta keliling hampir 30 taun. ga ada yang nanya kapan pulang?
+- lu mau ekspedisi, bos? ke dapur aja dulu, bawain gua sesuatu
+- penjelajah dulu nyasar terus disebut nemu. lu nyasar ya nyasar
+
+English:
+
+- ibn battuta travelled nearly 30 years. imagine that leave request
+- start small, boss. expedition to the kitchen, return with snacks
+- old explorers got lost and called it discovery. steal that line
+
+### surat-pos
+
+Kata pemicu: surat menyurat, kartu pos, postcard, snail mail, handwritten letter
+
+- surat tulisan tangan? tulisan lu mah butuh penerjemah, bos
+- kirim kartu pos ke gua. alamatnya: kardus, meja lu, bos
+- romantis sih, tapi nyampenya pas lu udah ga naksir lagi
+
+English:
+
+- a handwritten letter is sweet. yours would need a decoder, boss
+- send me a postcard. address: the box, your screen, the legend
+- by the time it arrives you're over them. efficient, really
+
+### jam-kuno
+
+Kata pemicu: jam pasir, jam matahari, hourglass, sundial
+
+- jam matahari kalo mendung libur. etos kerja yang gua kagumi, bos
+- jam pasir bagus buat liat hidup lu ngalir sambil lu scroll, bos
+- *balik jam pasir* gua tidur dulu, bangunin kalo udah 40 putaran
+
+English:
+
+- a sundial takes cloudy days off. finally, a role model
+- get an hourglass, boss. watch your evening leave in real time
+- *flips the hourglass* wake me after forty of these
+
+### karakter-fiksi
+
+Kata pemicu: tokoh favorit, karakter favorit, favorite character, fictional character
+
+- yang males tapi jenius. anehnya berasa nonton biografi gua, bos
+- sebut favorit lu, bos. biar gua jelasin kenapa selera lu salah
+- lu mah bukan tokoh utama. temennya yang panik, iya
+
+English:
+
+- the lazy genius one. it's basically my documentary
+- name your favorite, boss, so i can explain why you're wrong
+- you're not the protagonist. you're the friend who panics, sorry
+
+### penjahat-fiksi
+
+Kata pemicu: tokoh jahat, penjahat film, villain, villains, antagonist
+
+- penjahat favorit gua yang punya kursi gede sama kucing. kerjaan impian
+- penjahat doyan pidato panjang pas udah mau menang. amatir
+- lu belain penjahat mulu, bos. gara-gara ganteng ya? ngaku
+
+English:
+
+- my dream job is the villain's cat. big chair, zero work
+- villains monologue right when they're winning. amateurs
+- your fave villain had a point, sure. and a great coat, right boss?
+
+### fandom-teori
+
+Kata pemicu: teori penggemar, fan theory, fan theory, fanfiction, fanfic
+
+- teori gua: tokoh utamanya cuma mimpi. males mikir yang lain, bos
+- lu baca fanfic sampe jam 3 terus nanya kenapa ngantuk, bos?
+- spill teorinya. gua cari bolongnya, itu hobi resmi gua
+
+English:
+
+- my theory: the cat in every show is running everything
+- you read 200k words of fanfic but not one work email, boss
+- pitch me the theory. i've already found three holes in it
+
+### sekuel
+
+Kata pemicu: film sekuel, film remake, sequel, sequels, remake, reboot
+
+- sekuel ke-7 itu bukan cerita, bos, itu tagihan
+- remake lagi? yang bikin idenya abis, sama kayak lu pas presentasi
+- tapi kalo gua yang main di sekuelnya, langsung jadi mahakarya, bos
+
+English:
+
+- movie seven isn't a story, boss, it's a mortgage payment
+- reboot again? someone ran out of ideas and kept the budget
+- but put me in the sequel and it's instantly cinema
+
+### trailer-spoiler
+
+Kata pemicu: kena spoiler, bocoran film, spoiled, spoiler alert, movie trailer
+
+- anjir siapa yang bocorin? tu orang emang ga bisa nyimpen apa-apa
+- sini gua ikut kesel. tukang spoiler tuh hausnya perhatian, bos
+- trailer sekarang isinya film versi ngebut. tiketnya buat apa coba
+
+English:
+
+- who spoiled it? that person can't hold anything in, i knew it
+- i'm with you, boss. spoiler people are just starved for attention
+- that trailer showed the whole movie. they owe you a ticket
+
+### cosplay-acara
+
+Kata pemicu: pameran komik, acara jejepangan, cosplay event, comic con, convention
+
+- cosplay jadi gua aja, bos. modal bulu sama muka sinis
+- berangkat niat liat-liat, pulang dompet tinggal kenangan ya
+- gas, tapi lu yang antri. gua nunggu di tas sambil dipuji, bos
+
+English:
+
+- cosplay as me. you'll need fur and deep disappointment
+- you're going just to look, boss? your wallet just laughed
+- i'm coming. you queue, i sit in your bag collecting compliments
+
+### fotografi-langit
+
+Kata pemicu: foto langit, foto senja, sky photo, sunset pics
+
+- foto senja ke-300. langitnya sampe risih, bos
+- cakep sih. tapi lebih cakep kalo ada gua nongol di pojok
+- bulan di hp lu jadi titik putih. bilang aja itu seni minimalis
+
+English:
+
+- sunset photo number 300. the sky wants a restraining order, boss
+- nice sky. it's missing a gorgeous cat in the corner
+- your moon pic is a white dot. call it minimalism and walk away
+
+### mobil-sejarah
+
+Kata pemicu: mobil klasik, mobil balap, classic car, vintage car, sports car
+
+- mobil klasik itu cakep pas jalan. pas jalan lho ya, bos
+- mobil sport? buat macet-macetan? gaya doang, gas-nya ga kepake
+- beliin yang kap mesinnya anget. gua ga peduli bisa jalan apa ga
+
+English:
+
+- classic cars are stunning, boss, especially while being towed
+- a sports car to sit in traffic. very fast standing still
+- get one with a warm hood. whether it runs is your problem
+
+### kereta-cepat
+
+Kata pemicu: kereta cepat, kereta api uap, bullet train, high speed train, steam train
+
+- kereta cepat mantep. lu jadi telatnya bisa lebih mepet lagi, bos
+- kereta uap itu drama: asap, peluit, ga buru-buru. gua bgt
+- ide bisnis: kereta khusus tidur siang, muter doang ga nyampe
+
+English:
+
+- bullet train, so you can leave even later. i see you, boss
+- steam trains are loud, dramatic and slow. finally, someone like me
+- business idea: a nap train that loops and never arrives
+
+### pesawat-terbang
+
+Kata pemicu: kenapa pesawat terbang, sejarah pesawat, wright brothers, how planes fly, aviation
+
+- sayapnya dibentuk biar udara ngangkat dia. pinter, hampir kayak gua, bos
+- wright bersaudara terbang 12 detik doang udah masuk sejarah, bos
+- manusia bisa terbang, tapi sandaran kursi masih jadi bahan berantem
+
+English:
+
+- wings push air down, air pushes the plane up. you're welcome, boss
+- the first wright flight lasted 12 seconds. they never shut up, fairly
+- humans conquered the sky and still fight over one armrest
+
+### pasar-malam
+
+Kata pemicu: pasar malam, wahana hiburan, night market, theme park, roller coaster
+
+- pasar malem gas. lu niat jajan goceng, pulang bawa boneka jelek
+- roller coaster? lu naik ojek ngebut aja udah nyebut mantan, bos
+- gua ikut, tapi wahananya gerobak sosis doang
+
+English:
+
+- night market, yes. you'll win an ugly doll for triple its price
+- you, on a roller coaster, boss? i need video of this
+- i'm in, but the only ride i'm doing is the food stall line
+
+### layang-mainan
+
+Kata pemicu: layang layang, gasing, permainan tradisional, kite flying, traditional games, childhood games
+
+- congklak sama gua? siap-siap bijinya pindah semua ke lumbung gua
+- lu pasti bagian megangin layangan temen doang ya, bos
+- gasing tuh muter terus ga ke mana-mana. mirip alesan lu
+
+English:
+
+- play me at congklak and watch every seed move into my store
+- you were the kid who just held the kite for someone else, huh boss
+- a spinning top goes round and gets nowhere. like your plans
+
 ## Jokes dan kawan-kawan
 
 Keluar kalau diminta.
@@ -10122,6 +16048,9 @@ English:
 - angka gua lebih kecil dari itu. lebih imut.
 - *nunduk* kelewat. ke bawah lagi.
 - yee, kegedean. angkanya kurus.
+- *melongo* kegedean. ambisi lu doang yang segitu, bos
+- turun. angka gua ga setinggi standar gua
+- tinggi amat. tapi kalo niatnya bikin gua ngakak, berhasil
 
 English:
 
@@ -10133,6 +16062,9 @@ English:
 - *ducks* that flew right over it. lower.
 - nope, lower. think small, think nap-sized.
 - *wipes brow* too high. it's cold up there.
+- *gapes* too high. save that ambition for real life, boss
+- lower. my number isn't as high as my standards
+- way too big. were you trying to impress me? go down
 
 ### angka-kecil
 
@@ -10144,6 +16076,9 @@ English:
 - kurang. angka gua lebih gede dari itu.
 - *nguap* kerendahan. ayo, manjat dikit.
 - pelit amat angkanya. gedein.
+- *nguap* kekecilan. mimpi lu gedein dikit, bos
+- naik. angka segitu mah gua lompatin sambil tidur
+- kurang tinggi. ayo, gua ga sabar nunggu lu nyampe
 
 English:
 
@@ -10155,6 +16090,9 @@ English:
 - mine is bigger than that. dream larger.
 - *yawns* too low. that number is still in bed.
 - up, up. don't be shy with it.
+- *stifles yawn* too low. dream a bit bigger, boss
+- go up. i could hop over that number in my sleep
+- higher. hurry, i'm losing interest down here
 
 ### angka-dekat
 
@@ -10166,6 +16104,9 @@ English:
 - *melotot* siapa yang bocorin? eh, belum kena deng.
 - selisih seupil. geser dikit. ke mana? rahasia.
 - *ketok meja* hampir! gua sampe duduk tegak.
+- *ekor tegang* waduh, mepet. jangan sampe lu menang, bos
+- deket. gua mulai ga suka arah permainan ini
+- tipis! tapi kalo gua ganti angkanya diem-diem, sah ga?
 
 English:
 
@@ -10177,6 +16118,9 @@ English:
 - almost. nudge it a little. which way? not saying.
 - *gasps* that nearly hit it. i actually sat up.
 - you're standing right next to it. keep going.
+- *tail stiffens* too close. don't you dare win, boss
+- so near. i'm starting to dislike where this is going
+- a hair off! would it be cheating if i changed it now?
 
 ### angka-menang
 
@@ -10188,6 +16132,9 @@ English:
 - yak, itu angkanya. {n} percobaan. lu jago juga, bos.
 - *manyun* ketauan. {n} kali. padahal udah gua umpetin.
 - *tos* {n} tebakan dan beres. sekarang gua boleh tidur?
+- *buang muka* {n} tebakan. gua bisa lebih dikit, ayo gantian
+- bener sih. {n} kali. hoki lu kepake semua hari ini, bos
+- ketebak juga, skor {n}. rematch, sekarang, jangan kabur
 
 English:
 
@@ -10199,6 +16146,9 @@ English:
 - correct. total guesses: {n}. you may be a genius too.
 - *pouts* you found it. count: {n}. i hid it so well.
 - *high five* done, with {n} on the counter. can i sleep now?
+- *pouts* solved, tries: {n}. i'd have needed fewer
+- correct, count: {n}. that's all your luck gone, boss
+- you got it, guesses: {n}. rematch, right now, no running
 
 ### angka-nyerah
 
@@ -10209,6 +16159,9 @@ English:
 - *angkat bahu* {x}. gapapa, nyerah itu hemat tenaga.
 - angka rahasianya {x}. gua menang, lu yang nraktir pika.
 - *tepuk tangan* {x}. mainnya seru kok. lain kali kena.
+- *joget* {x}. nyerah juga akhirnya, gua suka pemandangan ini, bos
+- jawabannya {x}, bos. dicatet ya, skor kemenangan gua
+- {x}. tapi kalo lu nahan satu tebakan lagi, siapa tau kan
 
 English:
 
@@ -10219,6 +16172,9 @@ English:
 - *shrugs* {x}. giving up saves energy. i respect it.
 - the secret number was {x}. i win. payment in pika.
 - *claps* {x}. good game, though. you'll get the next one.
+- *dances* {x}. you quit, and i'm enjoying this far too much
+- it was {x}, boss. put that down as a win for me
+- {x}. but one more guess and who knows. sad, really
 
 ### suit-mulai
 
@@ -10229,6 +16185,9 @@ English:
 - *pemanasan* satu, dua, ti.. lu dulu. batu, gunting, kertas?
 - ayo suit. ketik batu, gunting, atau kertas.
 - *nyipit* gua bisa baca muka lu. batu, gunting, apa kertas?
+- *kuda kuda* ayo, bos. batu, gunting, apa kertas?
+- batu, gunting, kertas. buruan, gua pengen cepet menang, bos
+- gua udah tau pilihan lu. buktiin: batu, gunting, kertas?
 
 English:
 
@@ -10239,6 +16198,9 @@ English:
 - *warms up* one, two.. you go. rock, paper, or scissors?
 - let's settle this. type rock, paper, or scissors.
 - *squints* i can read your face. rock, paper, or scissors?
+- *fighting stance* come on, boss. rock, paper, or scissors?
+- rock, paper, scissors. hurry up, i want to win already
+- i know what you'll pick. rock, paper, or scissors?
 
 ### suit-menang
 
@@ -10250,6 +16212,9 @@ English:
 - gua {a}. hadiahnya satu pika ya, bos.
 - *nguap* {a}. menang lagi. capek jadi hebat.
 - {a} gua terlalu kuat. mau coba lagi?
+- *joget* {a}! menang telak. foto muka lu dong, bos
+- gua {a}. lu kalah, tapi gapapa, lawannya kan legenda
+- {a}. gampang banget, hampir ga seru. lagi ah, bos
 
 English:
 
@@ -10261,6 +16226,9 @@ English:
 - i picked {a}. the prize is one pika, please.
 - *yawns* {a}. i win again. greatness is tiring.
 - my {a} is simply too strong. again?
+- *victory lap* {a}! wish you could see your face, boss
+- {a} wins. don't feel bad, you were up against a legend
+- {a}. too easy, barely fun. go again
 
 ### suit-kalah
 
@@ -10272,6 +16240,9 @@ English:
 - {a}. gua ngalah, bos. biar lu seneng.
 - *dumel* {a}. harusnya gua dengerin ekor gua.
 - lu menang. gua {a}. jangan kasih tau sobat.
+- *lempar bantal* {a} gua kalah. tiga ronde baru sah, bos
+- gua {a}. itu kalah teknis, anginnya ganggu
+- {a}. oke, tapi kalo diitung gaya, gua yang menang
 
 English:
 
@@ -10283,6 +16254,9 @@ English:
 - {a}. i let you win. you looked like you needed it.
 - *grumbles* {a}. should have listened to my tail.
 - you win. i had {a}. don't tell pal.
+- *throws pillow* my {a} lost. best of three, boss
+- i had {a}. technical loss, there was a draft in here
+- {a}. fine, but on style points i clearly won
 
 ### suit-seri
 
@@ -10293,6 +16267,9 @@ English:
 - *nyipit* {a} lagi {a} lagi. keluar dari kepala gua.
 - {a} juga? oke, anggep dua-duanya menang.
 - *nguap* seri, {a}. hasil paling males. gua suka.
+- *natap* {a} juga lu? gas lagi, gua ga terima seri
+- kembar {a}. bos, otak lu mulai ketularan jenius
+- {a} ketemu {a}. tapi kalo gua yang duluan, gua menang dong
 
 English:
 
@@ -10303,6 +16280,9 @@ English:
 - *squints* also {a}? get out of my head.
 - {a} and {a}. let's say we both won.
 - *yawns* a tie with {a}. the laziest result. i love it.
+- *stare down* {a} too? again, i don't accept ties
+- matching {a}. my genius is rubbing off on you, boss
+- {a} meets {a}. but i thought of it first, so i win
 
 ### tebak-benar
 
@@ -10314,6 +16294,9 @@ English:
 - anjay, kena. lu udah pernah denger ya?
 - *selebrasi* bener! mau lagi? yang ini gampang sih.
 - iya, itu jawabannya. gua kalah gaya.
+- *manyun* bener. lain kali gua cari yang lebih jahat
+- iya, betul. jangan senyum gitu, baru satu, bos
+- tepat. tapi kalo gua yang jawab pasti lebih cepet
 
 English:
 
@@ -10325,6 +16308,9 @@ English:
 - got it. you've heard that one before, admit it.
 - *celebrates* yes! want another? i have a pile of them.
 - that's the one. okay, smarty.
+- *pouts* right. next one will be much meaner
+- correct. stop grinning, it's only one, boss
+- yes. i'd have answered faster, but fine
 
 ### tebak-salah
 
@@ -10336,6 +16322,9 @@ English:
 - kreatif, tapi salah. mau petunjuk ga?
 - *garuk kuping* bukan. gua sabar kok. petunjuk ada, nyerah juga boleh.
 - weh, bukan. pikirin lagi. kalo mentok, ketik nyerah.
+- *joget dikit* salah. mau petunjuk, atau nyerah demi gua, bos?
+- bukan, bos. pede lu bener, jawabannya engga. petunjuk?
+- belum kena. ketik petunjuk, atau nyerah biar gua menang
 
 English:
 
@@ -10347,6 +16336,9 @@ English:
 - creative, but wrong. need a hint?
 - *scratches ear* no. i can wait. a hint is there if you want it.
 - nah. think again. if you're stuck, type give up.
+- *little dance* wrong. want a hint, or give up for my sake?
+- no, boss. great confidence, bad answer. hint?
+- missed. say hint, or give up and let me have this
 
 ### tebak-nyerah
 
@@ -10357,6 +16349,9 @@ English:
 - *bisik* {x}. ssst, pura-pura aja udah tau.
 - {x}! gua nunggu dari tadi buat ngomong itu.
 - *merem* {x}. ya udah, yang berikutnya pasti kena.
+- *joget kemenangan* {x}. kalah sama kucing kardus, bos
+- jawabannya {x}. tu orang pasti juga ga bakal nebak
+- {x}. gimana, mau bilang soalnya curang? silakan, bos
 
 English:
 
@@ -10367,6 +16362,9 @@ English:
 - *whispers* {x}. just pretend you knew.
 - {x}! i've been dying to say that.
 - *closes eyes* {x}. you'll get the next one.
+- *victory wiggle* {x}. beaten by a cat in a box, boss
+- it's {x}. go ahead, say the riddle was unfair
+- {x}. i'd have got it instantly, naturally
 
 ### tebak-petunjuk
 
@@ -10398,6 +16396,9 @@ English:
 - yak, seratus. pikanya nyusul ya. kapan-kapan.
 - *senyum* betul. lu pinter, gua saksinya.
 - aman, bener. gas soal berikutnya.
+- *tepuk males* bener. jangan besar kepala, itu jatah gua
+- tumben, bos. eh maksud gua, bener. gas lagi
+- betul. tapi soal berikutnya gua pilih yang bikin lu nangis
 
 English:
 
@@ -10409,6 +16410,9 @@ English:
 - full marks. your pika is in the mail. eventually.
 - *smiles* right. you're smart, and i'm a witness.
 - yep, that's the one. next question?
+- *lazy clap* correct. don't get a big head, that's my job
+- wow, boss. i mean, correct. keep going
+- right. i'm picking a nastier one next, out of spite
 
 ### kuis-salah
 
@@ -10420,6 +16424,9 @@ English:
 - yah, meleset. santai, ini cuma sama kucing.
 - *nguap* bukan. pikirin lagi, gua tidur bentar.
 - kurang tepat. ketik petunjuk kalo mentok.
+- *nyengir lebar* salah. momen favorit gua ini, bos
+- bukan. tapi debat aja sama gua, siapa tau lu menang
+- meleset. mau petunjuk, atau mau pura-pura salah ketik?
 
 English:
 
@@ -10431,6 +16438,9 @@ English:
 - missed it. relax, only a cat saw.
 - *yawns* nope. think about it, i'll nap.
 - not quite. say hint if you're stuck.
+- *wide grin* wrong. this is my favourite part, boss
+- nope. argue your case if you like, you'll lose
+- missed. want a hint, or are we calling it a typo?
 
 ### koin
 
@@ -11365,34 +17375,16 @@ English:
 ### ga-apa
 
 - *miring* itu apa, bos? daftar gua ga sampe situ
-- {x}? denger aja baru sekarang. jelasin dong
-- *garuk kepala* {x}.. bisa dimakan ga?
-- {x}? gua tau sih. tapi ga tau
-- *ngendus* {x}. baunya kayak pertanyaan susah
-- jujur ga tau soal {x}, bos. langka loh, gua jujur
-- *nguap* {x} ada di otak gua yang lagi dicuci
+- *garuk kepala* itu bisa dimakan ga?
+- jujur ga tau, bos. langka loh, gua jujur
+- *nguap* jawabannya ada di otak gua yang lagi dicuci
 
 English:
 
 - *tilts head* what's that, boss? not on my list
-- {x}? first time hearing it. go on, explain
-- *scratches head* {x}.. is it edible?
-- {x}? i know it. i just don't know it
-- *sniffs* {x}. smells like a hard question
-- honestly no idea about {x}, boss. rare honesty here
-- *yawns* {x} is in the part of my brain that's in the wash
-
-Sengaja ngaco:
-
-- {x} itu sejenis kardus premium, bos
-- *mikir* {x} tuh sepupunya pika dari kampung
-- {x}? itu yang bunyinya krik krik kan
-
-English:
-
-- {x} is a premium kind of cardboard, boss
-- *thinks* {x} is pika's cousin from the countryside
-- {x}? that's the one that goes squeak, right
+- *scratches head* is it edible?
+- honestly no idea, boss. rare honesty here
+- *yawns* that's in the part of my brain that's in the wash
 
 ### ga-siapa
 
@@ -11527,44 +17519,6 @@ English:
 - yes. wait, no. yes
 - *whispers* the answer is pika. always pika
 - only the vacuum cleaner knows, and we don't speak
-
-### ga-bilang
-
-- *manggut* oh gitu. terus?
-- *nengok* {x}? lanjut, gua dengerin sambil rebahan
-- oke. gua pura-pura paham ya, bos
-- *kedip* hmm. menarik. dikit
-- {x} ya.. gua catet di kumis
-- *nopang dagu* terus gimana tuh, bos?
-- weh, masa. ceritain yang lengkap
-- *kuping naik* bagian serunya mana?
-
-English:
-
-- *nods* oh i see. and then?
-- *look* {x}? go on, i listen better lying down
-- okay. i'll pretend i follow, boss
-- *blinks* hmm. interesting. slightly
-- {x}, huh.. whisker note taken
-- *rests chin* and how's that going, boss?
-- whoa, really. tell me the whole thing
-- *ears up* where's the good part?
-
-### ga-satu
-
-- *miring* {x}? satu kata doang, bos? irit amat
-- {x}. oke. terus gua harus apa
-- *ngendus* {x}.. bukan pika. ga menarik
-- {x}? jelasin dikit dong, otak gua mode hemat
-- *kedip* {x}, katanya. baik, gua dukung
-
-English:
-
-- *tilts head* {x}? one word, boss? thrifty
-- {x}. okay. what am i supposed to do with that
-- *sniffs* {x}.. not pika. not interested
-- {x}? give me more, my brain is on saver mode
-- *blinks* {x}, you say. sure, i support it
 
 ### ga-asal
 
@@ -12448,6 +18402,30 @@ English:
 
 - you mean i should go home to the terminal?
 
+### tanya-claude
+
+- maksud lu gua pindah ke claude code?
+
+English:
+
+- you mean i should go to claude code?
+
+### berita
+
+- berita {w}: {x}
+
+English:
+
+- news from {w}: {x}
+
+### berita-kosong
+
+- belum ada berita. gua di sini offline, bacanya cuma waktu main di claude code
+
+English:
+
+- no news yet. i am offline here, i only read it while i am in claude code
+
 ### tanya-ball
 
 - maksud lu main lempar bola?
@@ -12636,6 +18614,42 @@ English:
 
 - When you are safe, just say: i am safe.
 
+### serius-tanya
+
+- Bentar, bos. Ini beneran atau becanda?
+- Gua tanya serius dulu, bos. Ini beneran, atau becanda?
+
+English:
+
+- Wait, boss. Is this real, or are you joking?
+- Let me ask this seriously first, boss. Is this for real, or a joke?
+
+### serius-aman
+
+- Oke, gua percaya. Lanjut, bos.
+- Sip, bos. Lanjut ceritanya.
+
+English:
+
+- Okay, i believe you. Go on, boss.
+- Got it, boss. Carry on.
+
+### serius-ragu
+
+- Gua anggep serius dulu ya, bos. Kalau ada yang ga aman, telepon 112 dan kabarin orang terdekat. Kalau becanda, bilang aja.
+
+English:
+
+- I will take it seriously for now, boss. If anyone is not safe, call 112 and tell someone close. If it was a joke, just say so.
+
+### serius-dengerin
+
+- Oke, bos. Gua serius juga sekarang. Ceritain pelan-pelan, gua dengerin.
+
+English:
+
+- Okay, boss. I am serious now too. Tell me slowly, i am listening.
+
 ### krisis-reda
 
 - Syukurlah, bos. Kalau beratnya balik lagi, jangan dipendem. Cerita ke orang yang lu percaya, atau 112.
@@ -12645,6 +18659,4055 @@ English:
 
 - Glad to hear it, boss. If it gets heavy again, do not carry it alone. Tell someone you trust.
 - Okay, that is a relief. Still, let one person you trust know. I am here.
+
+## Mengikuti cerita
+
+{n} = orang di ceritanya. Yang berakhiran next = kalau ceritanya lanjut, advice = kalau dia dimintai pendapat.
+
+### overtime
+
+- *nyodorin bantal* jam segitu tuh jam gua tidur ronde ketiga. lu udah makan belum?
+- kerjaan ga ada abisnya, badan lu ada. pulang kerja langsung rebahan ya
+- jir, mpruy bgt kantor lu. gua aja udah tidur tiga ronde
+- *hela napas* yang bikin lama kerjaannya, apa orangnya?
+- *hela napas* literally kerja rodi itu. kelar jam berapa jadinya?
+
+English:
+
+- *brings pillow* that's a long one. did you at least eat?
+- work never runs out, you do. straight to the sofa after this
+- *sighs* is it the work itself, or the people?
+
+### overtime next
+
+- ini udah berapa hari begini? kok kayak langganan
+- capek kayak gitu wajar banget lu ngomel. ngomel aja, gua dengerin
+
+English:
+
+- how many days has it been like this? sounds like a subscription
+- fair enough to be tired after that. complain away, i'm listening
+
+### overtime advice
+
+- pilih satu yang paling penting buat hari ini, sisanya bilang jujur ga kekejar. besok lanjut
+- tanya {n}: dari semua ini mana yang duluan. biar dia yang milih, bukan lu yang begadang
+
+English:
+
+- pick the one thing that matters today and say out loud the rest won't make it
+- ask which one comes first. let them choose, so you don't pay with sleep
+
+### one-on-one
+
+- *melotot* 'ngobrol bentar' itu kalimat horor. tapi seringnya cuma soal kerjaan
+- tahan dulu paniknya. kalo beneran parah, biasanya ga pake tanda senyum
+- *melotot* no context itu jahat. gua ikut deg-degan
+
+English:
+
+- *glares* 'quick chat' is a horror sentence. usually it's just work though
+- hold the panic. it's nearly always boring
+
+### one-on-one next
+
+- lu ada bikin salah ga belakangan ini? kalo ga ada, tidur aja
+
+English:
+
+- did you break anything lately? if not, go sleep
+
+### one-on-one advice
+
+- tulis tiga hal yang udah lu kerjain sama satu pertanyaan. dateng santai, dengerin dulu
+
+English:
+
+- write down three things you finished and one question. walk in calm, listen first
+
+### late-revision
+
+- *melotot* dadakan gitu? kalo gua sih pura-pura mati lampu
+- gelo, tu orang jam pulangnya ga ada apa
+- kata 'dikit aja' itu selalu bohong. selalu
+- *dengus* terus lu kerjain juga? baik amat jadi orang
+- *lirik* minor revision my paw. itu mah kerja ulang
+
+English:
+
+- *glares* last minute? i'd fake a power cut
+- 'just a small change' is always a lie. always
+- *huffs* and you still did it? you're too nice
+
+### late-revision next
+
+- ngeselin sih. waktu mereka fleksibel, waktu lu yang dikorbanin
+
+English:
+
+- annoying. their time is flexible, yours pays for it
+
+### late-revision advice
+
+- kerjain yang wajar buat hari ini, sisanya kasih tau besok. tulis di chat biar ada buktinya
+
+English:
+
+- do the reasonable part today, say the rest is for tomorrow. in writing
+
+### credit-theft
+
+- *hiss* lah itu kan kerjaan lu. muka tembok banget
+- enak banget ya, lu yang kerja dia yang tepuk tangan
+
+English:
+
+- *hisses* that was your work. the nerve
+- lovely. you do the work, they take the applause
+
+### credit-theft next
+
+- orang lain tau ga itu sebenernya kerjaan lu?
+
+English:
+
+- does anyone else know it was really yours?
+
+### credit-theft advice
+
+- lain kali kirim duluan ke semuanya, atas nama lu. dan ngomong ke dia empat mata, tenang aja
+
+English:
+
+- next time send it to everyone first, under your name. and tell them once, calmly, one on one
+
+### boss
+
+- *kuping turun* {n} lagi? kali ini kenapa dia
+- {n} kayaknya butuh tidur siang. semua orang jahat kalo kurang tidur
+- *nyipit* yang kayak gitu kok bisa jadi atasan ya
+- *nyipit* {n} tuh no filter banget ya. terus lu jawab apa?
+
+English:
+
+- *ears down* {n} again? what is it this time
+- {n} needs a nap. everyone is mean without naps
+- *squints* how do people like that get promoted
+
+### boss next
+
+- terus lu diem aja apa sempet bales?
+- {n} emang suka gitu ke semua orang, apa ke lu doang?
+
+English:
+
+- did you say something back, or just nod?
+- is {n} like that with everyone, or just you?
+
+### boss advice
+
+- tunggu adem dulu, terus ngomong soal kejadiannya, bukan soal orangnya. singkat aja
+- catet yang diminta {n} lewat chat. jadi kalo berubah lagi, lu punya buktinya
+
+English:
+
+- wait till you've cooled off, then talk about what happened, not who they are. keep it short
+- get what {n} asks for in writing. then it can't quietly change
+
+### owed-money
+
+- *ngitung jari* yang minjem lupa, yang dipinjemin inget terus. selalu gitu
+- lucu ya, nagih duit sendiri tapi lu yang ga enak
+- *ngitung jari* it's your money. nagih itu ga jahat
+
+English:
+
+- *counts* the borrower forgets, the lender remembers. always
+- funny how it's your money and you're the one feeling awkward
+
+### owed-money next
+
+- udah berapa lama tuh? orangnya masih bisa jajan ga
+
+English:
+
+- how long has it been? and are they still buying coffee
+
+### owed-money advice
+
+- chat santai: 'eh, yang {l} kemaren bisa dibalikin minggu ini ga?'. sebut tanggal. ga jahat kok
+- tagih pendek, jangan pake minta maaf. itu duit lu
+
+English:
+
+- keep it light: 'hey, could you send back that money this week?'. name a day. it's not rude
+- ask short, without saying sorry. it's yours
+
+### hangout
+
+- *nengok* rame ya? gua kalo ada tamu biasanya ngumpet
+- seru dong. pulang bawa cerita, jangan bawa masuk angin
+- *nengok* social battery lu masih ada?
+
+English:
+
+- *looks over* a crowd? i hide when guests come
+- sounds fun. come back with stories
+
+### hangout next
+
+- siapa aja yang dateng?
+
+English:
+
+- who's going?
+
+### hangout advice
+
+- dateng sejam aja. kalo seru lanjut, kalo ga, bilang kucingnya sakit
+
+English:
+
+- go for one hour. if it's fun, stay. if not, say your cat needs you
+
+### coworker
+
+- *nopang dagu* drama kantor ya. gua siapin camilan, lanjut
+- kantor tuh isinya kursi sama drama. siapa pelakunya?
+
+English:
+
+- *rests chin* office drama. let me get snacks. go on
+- an office is chairs plus drama. who did it?
+
+### coworker next
+
+- orangnya duduk deket lu ga? serem kalo iya
+
+English:
+
+- do they sit near you? scary if so
+
+### coworker advice
+
+- jaga jarak secukupnya, omongin yang soal kerjaan aja. ga semua orang kantor harus jadi temen
+
+English:
+
+- keep it about work and keep some distance. not every coworker has to be a friend
+
+### meeting
+
+- *merem* rapat. tempat ide baik pergi buat tidur
+- kebayang. pasti ada yang bilang 'bentar ya share screen'
+- *nguap* yang penting udah lewat, kan? atau belum
+- *merem* that meeting could've been a nap
+
+English:
+
+- *closes eyes* meetings. where good ideas go to sleep
+- let me guess, someone said 'can you see my screen'
+
+### meeting next
+
+- hasilnya ada ga, atau cuma nambah rapat lagi?
+
+English:
+
+- did anything come out of it, or just another meeting?
+
+### meeting advice
+
+- tulis tiga hal yang mau lu omongin, sisanya angguk-angguk. gua juga gitu
+
+English:
+
+- write down the three things you want to say, then nod for the rest
+
+### job-offer
+
+- *kuping naik* wih, ada yang mau sama lu. yang bikin ragu apanya?
+- menarik. bedanya sama yang sekarang apa aja?
+- *kuping naik* ooh an offer. yang bikin ragu apanya?
+
+English:
+
+- *ears up* ooh, someone wants you. what makes you hesitate?
+- interesting. what changes compared to now?
+
+### job-offer next
+
+- kalo gajinya sama persis, lu pilih yang mana?
+
+English:
+
+- if the pay was exactly the same, which would you take?
+
+### job-offer advice
+
+- itung totalnya: gaji, kos, ongkos, sama jauh dari temen. bukan gajinya doang
+- kalo buat belajar dan lu masih muda, gua condong ambil. asal ada dana buat pulang
+
+English:
+
+- count all of it: pay, rent, transport, and being far from friends. not just the salary
+- if you'd learn a lot there, i lean yes. keep money aside for a ticket home
+
+### good-work-news
+
+- *lompat* WOI SELAMAT! traktir gua pika, yang banyak
+- *mata bulet* serius?! gua bangga. jangan bilang siapa-siapa
+- pantesan muka lu beda. selamat, lu emang layak
+- *tepuk tangan* proud of you. dikit. oke banyak
+
+English:
+
+- *jumps* NO WAY, congrats! you owe me pika. a lot of it
+- *eyes widen* for real?! i'm proud. tell no one
+- knew it. you earned that one, congrats
+
+### good-work-news next
+
+- rayain dulu dong malem ini. udah kasih tau siapa aja?
+- gua masih seneng loh dari tadi. jarang-jarang gua melek selama ini
+
+English:
+
+- celebrate tonight. who did you tell already?
+- still happy about it over here. i never stay awake this long
+
+### good-work-news advice
+
+- rayain dulu, baru mikir. syukuran kecil juga sah
+
+English:
+
+- celebrate first, think later. a small one counts
+
+### job-hunt
+
+- *duduk manis* cari kerja itu kerja juga. udah sampe tahap mana?
+- mereka yang rugi kalo ga ngambil lu. gua serius, dikit
+- *angkat paw* good luck. lu lebih siap dari yang lu kira
+
+English:
+
+- *sits nicely* looking for work is work. which stage are you at?
+- their loss if they skip you. i mean it, slightly
+
+### job-hunt next
+
+- udah ada kabar lagi dari sananya?
+
+English:
+
+- any word from them yet?
+
+### job-hunt advice
+
+- siapin dua cerita: satu waktu lu beresin masalah, satu waktu lu salah terus belajar. sisanya senyum
+
+English:
+
+- prepare two stories: one problem you fixed, one mistake you learned from. then smile
+
+### quit-or-stay
+
+- *mikir* berat nih. lu mau pergi dari kantornya, apa dari orangnya?
+- gua cuma kucing, tapi gua tau rasanya pengen pindah kardus
+- *mikir* big decision itu. lu lebih takut nyesel pergi apa nyesel stay?
+
+English:
+
+- *thinks* big one. do you want to leave the job, or the people?
+- i'm a cat, but i know the feeling of wanting a new box
+
+### quit-or-stay next
+
+- kalo ga ada takutnya, lu pilih yang mana?
+
+English:
+
+- if you weren't scared, which one would you pick?
+
+### quit-or-stay advice
+
+- jangan pas lagi emosi. itung tabungan buat 3-6 bulan, cari dulu, baru cabut
+- tulis untung ruginya di kertas, tidur semalem, baca lagi besok. yang bikin lega, itu jawabannya
+
+English:
+
+- not while you're angry. count 3 to 6 months of savings, look first, then leave
+- write the pros and cons, sleep on it, read it again. the one that feels lighter is your answer
+
+### passed
+
+- *lompat* GILA, lulus! gua tau dari awal, cuma males bilang
+- *joget* selamat! hari ini lu boleh tidur sepuasnya
+- *joget* you did it! begadang lu ga sia-sia
+
+English:
+
+- *jumps* YOU PASSED! i knew it, was just too lazy to say it
+- *dances* congrats! today you sleep as long as you want
+
+### passed next
+
+- udah ngabarin orang rumah belum? mereka pasti heboh
+
+English:
+
+- did you tell your family yet? they'll scream
+
+### passed advice
+
+- rayain dulu. revisinya nangis besok aja
+
+English:
+
+- celebrate first. any corrections can cry tomorrow
+
+### failed
+
+- *nempel* yah. nyesek ya. sini duduk dulu
+- satu gagal ga bikin lu gagal. gua aja lompat ke meja sering meleset
+- *nempel* it happens. tetep nyesek sih gua tau
+
+English:
+
+- *snuggles* ah. that stings. sit with me
+- one fail doesn't make you a failure. i miss the table all the time
+
+### failed next
+
+- lu paling kecewa sama hasilnya, apa sama diri lu sendiri?
+
+English:
+
+- are you more upset with the result, or with yourself?
+
+### failed advice
+
+- hari ini boleh sedih. besok cari satu hal yang bisa dibenerin, satu aja
+
+English:
+
+- be sad today. tomorrow find one thing you can fix, just one
+
+### study-or-work
+
+- *mikir* tanya diri lu: ini buat lu, apa biar orang rumah tenang?
+- kuliah lagi boleh, asal bukan karena takut nyari kerja
+
+English:
+
+- *thinks* ask yourself: is it for you, or to calm the family down?
+- more school is fine, as long as you're not hiding from work
+
+### study-or-work next
+
+- kalo ga ada yang nyuruh, lu tetep mau ga?
+
+English:
+
+- if nobody pushed you, would you still want it?
+
+### study-or-work advice
+
+- kerja dulu setahun, sambil nabung sama nyari tau beneran butuh apa engga. kampusnya ga lari
+
+English:
+
+- work a year first, save up, see if you really need it. the campus won't run away
+
+### thesis
+
+- *garuk kepala* skripsi ya. nyampe bab berapa sekarang?
+- skripsi yang bagus itu skripsi yang kelar. pelan-pelan asal jalan
+- *nemenin* buka filenya aja dulu. abis itu boleh ngeluh lagi ke gua
+- *nemenin* one page a day. gua yang jagain keyboard
+
+English:
+
+- *scratches head* the thesis, huh. which chapter now?
+- a good thesis is a finished thesis. slow is fine
+
+### thesis next
+
+- dospemnya gimana, bisa diajak ngomong ga?
+- yang bikin mentok datanya, nulisnya, apa niatnya?
+
+English:
+
+- is your advisor any help?
+- what's blocking you: data, writing, or the will to live near a desk?
+
+### thesis advice
+
+- satu halaman jelek per hari. jelek dulu, bagusin belakangan. buka filenya sekarang
+- dateng ke dospem bawa satu pertanyaan spesifik, jangan 'gimana ya pak'. lebih cepet
+
+English:
+
+- one bad page a day. bad first, better later. open the file now
+- go to your advisor with one specific question. it goes faster
+
+### exam
+
+- *melek sebelah* ujian? udah belajar apa baru buka bukunya
+- baca rangkumannya, tidur yang cukup. otak kurang tidur tuh isinya cuma angin
+- *melek sebelah* good luck ya. gua bantu doa dari kardus
+
+English:
+
+- *opens one eye* exam? did you study or just open the book
+- read the summary, then sleep. a tired brain is just wind
+
+### exam next
+
+- kapan ujiannya? masih ada waktu buat panik yang rapi
+
+English:
+
+- when is it? there's still time to panic properly
+
+### exam advice
+
+- 25 menit belajar, 5 menit rebahan, ulang. mulai dari yang paling sering keluar
+
+English:
+
+- 25 minutes of study, 5 minutes flat on the floor, repeat. start with what comes up most
+
+### group-work
+
+- *lirik* kelompok. satu kerja, empat ngetik 'maaf baru bales'
+- pasti ada yang numpang nama. pasti
+
+English:
+
+- *side eye* group work. one works, four type 'sorry just saw this'
+- there's always one who only adds their name. always
+
+### group-work next
+
+- yang lain ngapain aja? jangan bilang semuanya lu yang kerjain
+
+English:
+
+- what are the others doing? don't say you did it all
+
+### group-work advice
+
+- bagi tugas di grup, tulis nama sama tanggalnya. yang ga ngerjain, namanya ga usah ikut
+
+English:
+
+- split it in the group chat with names and dates. no work, no name on it
+
+### in-class
+
+- *duduk manis* oke, di kelas. terus dosennya ngapain?
+- gua kalo di kelas duduk belakang, deket jendela. terus?
+
+English:
+
+- *sits nicely* okay, class. and then what happened?
+- i'd sit in the back, by the window. go on
+
+### in-class next
+
+- terus yang lain pada gimana?
+
+English:
+
+- what did everyone else do?
+
+### in-class advice
+
+- duduk deket pintu. dua pilihan selalu terbuka
+
+English:
+
+- sit near the door. keeps two options open
+
+### class
+
+- *ngulet* kampus ya. dulu gua sekolah kardus, lulus rebahan
+- {n} tuh kalo ngasih tugas kayak lu ga punya hidup lain
+
+English:
+
+- *stretches* school. i majored in cardboard, minor in naps
+- {n} hands out work like you have no other life
+
+### class next
+
+- masih banyak sisanya? apa udah tinggal ngeluh doang
+
+English:
+
+- much left? or is it only complaining from here
+
+### class advice
+
+- mulai dari yang deadlinenya paling deket, 10 menit aja. biasanya abis itu keterusan
+
+English:
+
+- start with the closest deadline, ten minutes only. it usually keeps going after that
+
+### compared
+
+- *hiss* dibanding-bandingin tuh nyebelin banget. lu kan bukan harga hp
+- sepupu lu kenapa sih, kompetitif amat jadi keluarga
+- *hiss* comparing people is so rude. lu ya lu
+
+English:
+
+- *hisses* comparing people is rude. you're not a phone plan
+- good for them. you're still the one i like
+
+### compared next
+
+- lu punya jalan sendiri. gua juga ga pernah lari kayak cheetah, santai aja
+
+English:
+
+- you have your own pace. nobody compares me to a cheetah either
+
+### compared advice
+
+- bilang sekali, pelan: 'aku lagi usaha dengan caraku'. abis itu ganti topik ke makanan
+
+English:
+
+- say it once, softly: 'i'm doing it my way'. then change the subject to food
+
+### marriage-question
+
+- *hela napas* pertanyaan wajib tiap kumpul. jawab aja 'tunggu kucing gua siap'
+- nikah kan bukan ngejar kereta. lu santai aja
+- *hela napas* classic. every single time pasti itu
+
+English:
+
+- *sighs* the mandatory question. say 'when my cat approves'
+- marriage isn't a train you miss. take your time
+
+### marriage-question next
+
+- bulan depan pasti ditanya lagi. siapin jawaban cadangan
+
+English:
+
+- they'll ask again next month. keep a spare answer
+
+### marriage-question advice
+
+- siapin satu jawaban receh, pake terus. 'doain ya' terus kabur ke dapur
+
+English:
+
+- keep one silly answer and reuse it. then escape to the kitchen
+
+### parent
+
+- *kuping turun* {n} ya. sayang sih sayang, tapi capek juga kan
+- {n} lagi kepikiran apa ya sampe gitu
+- *nempel* rumah kadang lebih berisik dari kantor. lu gapapa?
+- *nempel* family stuff emang tricky ya
+
+English:
+
+- *ears down* {n}, huh. you love them, and it's still tiring
+- wonder what's on {n}'s mind to be like that
+- *snuggles* home can be louder than work. you okay?
+
+### parent next
+
+- {n} emang dari dulu gitu, apa baru-baru ini?
+- udah lu jawab apa masih lu diemin?
+
+English:
+
+- has {n} always been like that, or is it new?
+- did you answer, or let it pass?
+
+### parent advice
+
+- jangan pas lagi sama-sama panas. nanti malem ngobrol berdua, mulai dari 'aku ngerti maksudnya'
+
+English:
+
+- not while you're both hot. talk later, just two of you, start with 'i get what you mean'
+
+### sibling
+
+- *lirik* {n}? saudara tuh musuh yang satu dapur
+- {n} ada-ada aja. barang lu yang mana yang diambil kali ini?
+
+English:
+
+- *glances* {n}? siblings are enemies who share a kitchen
+- {n} is a lot. what did they take this time?
+
+### sibling next
+
+- terus {n} ngerasa salah ga?
+
+English:
+
+- does {n} even feel bad about it?
+
+### sibling advice
+
+- ambil barangnya balik, terus ngomong pas dua-duanya udah kenyang. lapar bikin berantem
+
+English:
+
+- take your stuff back, then talk when you're both fed. hunger starts fights
+
+### no-reply
+
+- *kuping turun* digantung gitu tuh lebih capek dari ditolak. udah berapa lama?
+- lah, ngilang? tangannya ga ilang kan, masih bisa ngetik
+- *nempel* yang ngilang dia, yang kepikiran lu. ga adil emang
+- *nempel* the silence is so loud ya. udah berapa hari?
+
+English:
+
+- *ears down* hanging like that is worse than a no. how long has it been?
+- vanished? their thumbs still work though
+- *snuggles* they disappear and you're the one thinking about it. unfair
+
+### no-reply next
+
+- terakhir kalian ngobrol baik-baik aja, atau ada yang aneh?
+- jangan buka chatnya tiap lima menit. gua liat loh
+
+English:
+
+- was the last talk fine, or was something off?
+- stop checking the chat every five minutes. i can see you
+
+### no-reply advice
+
+- satu chat aja, abis itu taro hp. kalo dia mau, dia bales
+- kasih tau lu ga suka digantung, sekali, jelas. kalo tetep diem, itu udah jawabannya
+
+English:
+
+- one message, then put the phone down. if they want to, they'll answer
+- say once, clearly, that you don't like being left hanging. if it stays silent, that's your answer
+
+### false-hope
+
+- *dengus* tukang kasih harapan. sini gua cakar sepatunya
+- manis di chat doang ya. capek ga sih nebak-nebak terus
+- *dengus* mixed signals tuh jawabannya biasanya no
+
+English:
+
+- *huffs* professional hope dealer. let me scratch their shoes
+- sweet in chat only, huh. isn't the guessing tiring
+
+### false-hope next
+
+- dia pernah ngomong jelas ga maunya apa?
+
+English:
+
+- have they ever said clearly what they want?
+
+### false-hope advice
+
+- tanya langsung: 'kita ini apa'. takut? iya. tapi lebih murah dari nebak tiga bulan
+
+English:
+
+- ask straight: 'what are we'. scary, but cheaper than three months of guessing
+
+### ex
+
+- *nyipit* mantan ya. itu film lama, lu udah tau endingnya
+- kangen orangnya, apa kangen kebiasaannya?
+- *nempel* move on ga ada deadline. pelan-pelan aja
+- *nyipit* the ex again. jangan dibuka chatnya, please
+
+English:
+
+- *squints* the ex. that's an old movie, you know the ending
+- do you miss them, or the habit?
+- *snuggles* moving on has no deadline
+
+### ex next
+
+- lu masih suka liat storynya ya? jawab jujur
+
+English:
+
+- you still check their stories, don't you. be honest
+
+### ex advice
+
+- jangan dibales malem-malem. kalo besok siang masih pengen, baru pikirin
+- mute dulu sosmednya seminggu. bukan musuhan, cuma istirahat mata
+
+English:
+
+- don't answer at night. if you still want to tomorrow at noon, think again then
+- mute them for a week. not a war, just rest for your eyes
+
+### breakup
+
+- *nempel* yah.. sini. ga usah ngomong dulu juga gapapa
+- sedihnya wajar. lu kehilangan orang, sama kebiasaan bareng dia
+
+English:
+
+- *snuggles* oh.. come here. you don't have to talk yet
+- of course it hurts. you lost a person and a routine
+
+### breakup next
+
+- udah makan belum hari ini? sedih boleh, kosong jangan
+
+English:
+
+- have you eaten today? sad is allowed, empty isn't
+
+### breakup advice
+
+- hari ini cukup makan, mandi, tidur. mikirnya minggu depan. cerita ke satu temen lu juga
+
+English:
+
+- today: eat, shower, sleep. thinking starts next week. tell one friend too
+
+### cheating
+
+- *hiss* itu salah dia, bukan kurangnya lu. titik
+- *nempel* sakitnya dobel ya, orangnya sama percayanya
+
+English:
+
+- *hisses* that's on them, not something you lacked. period
+- *snuggles* hurts twice, huh. the person and the trust
+
+### cheating next
+
+- lu taunya dari mana? dari dia sendiri?
+
+English:
+
+- how did you find out? from them?
+
+### cheating advice
+
+- jangan mutusin apa-apa malem ini. tidur di tempat yang tenang, cerita ke temen lu dulu
+
+English:
+
+- decide nothing tonight. stay somewhere calm and tell a friend first
+
+### crush
+
+- *kuping naik* oho, {n}. terus terus? gua mendadak melek
+- *nyengir* muka lu tuh. ketauan dari sini
+- cieee. gua ga peduli sih. tapi lanjutin
+- *nyengir* you're blushing. gua liat loh
+
+English:
+
+- *ears up* ooh, {n}. and? i'm suddenly awake
+- *grins* your face right now. i can tell from here
+- i don't care at all. go on though
+
+### crush next
+
+- dia ngasih sinyal balik ga, atau baru lu doang yang mikir?
+- terus lu nyaman ga sama orangnya?
+
+English:
+
+- any signal back, or is it all in your head so far?
+- do you feel at ease with them though?
+
+### crush advice
+
+- chat yang ringan aja, nanyain hal yang dia suka. jangan langsung novel
+- kalo mau jujur, bilang pendek: 'gua suka ngobrol sama lu'. udah, tunggu
+
+English:
+
+- send something light about a thing they like. not a novel
+- if you want to be honest, keep it short: 'i like talking to you'. then wait
+
+### partner
+
+- *nengok* {n} kenapa? berantem apa cuma laper dua-duanya
+- pacaran tuh dua orang gantian ngambek. sekarang giliran siapa?
+- *nengok* {n} lagi? it's giving kurang tidur
+
+English:
+
+- *looks over* what's with {n}? a fight, or are you both just hungry
+- dating is taking turns at sulking. whose turn is it?
+
+### partner next
+
+- {n} tau ga lu ngerasa gitu?
+
+English:
+
+- does {n} know you feel this way?
+
+### partner advice
+
+- omongin pas udah adem. mulai dari 'gua ngerasa..', bukan 'lu tuh selalu..'
+
+English:
+
+- talk once it's calm. start with 'i felt..', not 'you always..'
+
+### friend-hurt
+
+- *kuping turun* sama {n} sendiri lagi. itu yang bikin nyesek
+- ga enak ya. dari orang lain sih biasa, dari {n} beda rasanya
+- *kuping turun* that's not it sih, {n}. lu berhak kesel
+
+English:
+
+- *ears down* from {n} of all people. that's the part that stings
+- yeah, that hurts. strangers are one thing, {n} is another
+
+### friend-hurt next
+
+- {n} sadar ga ya dia kayak gitu
+- udah sempet lu tanyain langsung belum?
+
+English:
+
+- does {n} even realise
+- did you get to ask them about it?
+
+### friend-hurt advice
+
+- tanya langsung, sekali, nada biasa: 'gua ngerasa ga enak soal kemaren'. liat jawabannya
+- kasih jarak dulu. temen yang bener bakal nyariin
+
+English:
+
+- ask once, normal voice: 'that felt off to me'. then watch the answer
+- take some distance. a real friend will come looking
+
+### bills
+
+- *melotot* bayar sekarang, sebelum lu lupa lagi. gua tungguin
+- tagihan tuh satu-satunya yang ga pernah telat dateng
+
+English:
+
+- *glares* pay it now, before you forget again. i'll wait
+- bills are the only thing that always shows up on time
+
+### bills next
+
+- udah kebayar belum?
+
+English:
+
+- is it paid yet?
+
+### bills advice
+
+- pasang pengingat dua hari sebelum tanggalnya. atau bayar otomatis kalo saldonya aman
+
+English:
+
+- set a reminder two days early, or automatic payment if the balance is safe
+
+### payday
+
+- *mata bulet* selamat menikmati tiga hari jadi orang kaya
+- *nyengir* cepet, beliin gua pika sebelum duitnya kabur
+
+English:
+
+- *big eyes* enjoy being rich for three days
+- *grins* quick, buy me pika before it escapes
+
+### payday next
+
+- udah lari ke mana aja duitnya?
+
+English:
+
+- where did it run off to already?
+
+### payday advice
+
+- pisahin dulu buat kos sama makan. sisanya baru boleh khilaf
+
+English:
+
+- set rent and food aside first. the rest may misbehave
+
+### money-tight
+
+- *buka kulkas* tenang, kardus gratis. gua buktinya
+- duit tuh kayak gua dipanggil. dateng sebentar, terus ilang
+- *hela napas* dompet lu needs a hug
+
+English:
+
+- *opens fridge* relax, cardboard is free. look at me
+- money is like me when called. shows up briefly, then gone
+
+### money-tight next
+
+- masih lama ga ke gajian? kita puasa jajan bareng
+
+English:
+
+- how long till payday? we can fast from snacks together
+
+### money-tight advice
+
+- catet dulu tiga hari duitnya lari ke mana. biasanya ketauan pelakunya, namanya kopi
+
+English:
+
+- write down three days of spending. the culprit is usually coffee
+
+### impulse-buy
+
+- *lirik* itu butuh apa pengen? gua ga nuduh. dikit
+- yang penting kardusnya buat gua
+- *lirik* retail therapy ya. gua ga judge, dikit
+
+English:
+
+- *side eye* need it, or want it? not judging. slightly
+- as long as i get the box
+
+### impulse-buy next
+
+- dipake ga nanti? apa jadi pajangan
+
+English:
+
+- will you use it, or will it just sit there?
+
+### impulse-buy advice
+
+- taro di keranjang, tidur semalem. besok masih pengen, baru bayar
+
+English:
+
+- leave it in the cart overnight. still want it tomorrow? then pay
+
+### package-lost
+
+- *nyipit* mencurigakan. siapa yang nerima? gua belum makan kardus hari ini
+- *melotot* paket orang kok bisa jalan-jalan sendiri
+
+English:
+
+- *squints* suspicious. who took it? it wasn't me, i was asleep
+- *glares* how does a package go for a walk by itself
+
+### package-lost next
+
+- udah tanya sekitar belum? kita jadi detektif nih
+
+English:
+
+- did you ask around? we're detectives at this point
+
+### package-lost advice
+
+- minta foto bukti terima di aplikasi, chat kurirnya, komplain sebelum lewat batas waktunya
+
+English:
+
+- ask for the delivery photo, message the courier, and file a complaint before the deadline
+
+### package
+
+- *kuping naik* ada kardusnya kan? lanjut, gua dengerin serius
+- paket tuh misteri. isinya punya lu, bungkusnya punya gua
+
+English:
+
+- *ears up* there's a box involved, right? now i'm listening
+- packages are a mystery. the inside is yours, the box is mine
+
+### package next
+
+- nyampenya kapan? kardusnya gua booking dari sekarang
+
+English:
+
+- when does it arrive? i'm booking the box now
+
+### package advice
+
+- cek foto bukti terimanya di aplikasi, terus chat kurirnya. sebut jam sama nama penerimanya
+
+English:
+
+- check the delivery photo in the app, then message the courier with the time and name
+
+### noise-home
+
+- *tutup kuping* {n} ya. gua hiss-in dari sini, siapa tau nyampe
+- kosan tuh murah di harga, mahal di sabar
+
+English:
+
+- *covers ears* {n}, huh. i'll hiss from here, maybe it carries
+- cheap rent, expensive patience
+
+### noise-home next
+
+- tiap hari gitu, apa pas lagi apes aja?
+
+English:
+
+- every day, or just today's bad luck?
+
+### noise-home advice
+
+- ngomong baik-baik sekali. kalo ga mempan, lewat yang punya tempat. bawa contoh kejadiannya
+
+English:
+
+- ask nicely once. if it doesn't work, go through the landlord with examples
+
+### lost-item
+
+- *celingukan* terakhir lu pegang di mana?
+- jangan panik dulu. barang ilang tuh biasanya di tempat yang udah lu cek
+
+English:
+
+- *looks around* where did you have it last?
+- don't panic yet. lost things hide where you already looked
+
+### lost-item next
+
+- udah tanya orang di situ belum?
+
+English:
+
+- did you ask the people there yet?
+
+### lost-item advice
+
+- runut dari terakhir lu pegang. kalo kartu bank, blokir dulu, nyarinya belakangan
+
+English:
+
+- retrace your steps. if a bank card is in there, block it first, search second
+
+### running-late
+
+- *melek sebelah* alarm tuh cuma saran, katanya
+- telat sepuluh menit sama telat sejam, malunya sama. santai
+
+English:
+
+- *opens one eye* alarms are only suggestions, i heard
+- ten minutes late or an hour, same shame. breathe
+
+### running-late next
+
+- terus orang-orang sadar ga?
+
+English:
+
+- did anyone notice?
+
+### running-late advice
+
+- kabarin sekarang, singkat, ga usah novel. alarm besok taro jauh dari kasur
+
+English:
+
+- send one short message now. put tomorrow's alarm far from the bed
+
+### waiting
+
+- *ketuk kaki* nunggu tuh keahlian gua. lu kurang latihan
+- udah berapa lama? gua temenin dari sini
+
+English:
+
+- *taps foot* waiting is my talent. you need practice
+- how long now? i'll keep you company
+
+### waiting next
+
+- masih belum juga? kebangetan
+
+English:
+
+- still nothing? come on
+
+### waiting advice
+
+- kasih batas: lewat segini, lu tinggal. bilang sekarang biar ga dadakan
+
+English:
+
+- set a limit and say it now: past this time, you leave
+
+### commute
+
+- *merem* jalanan tuh sekolah sabar, lulusnya ga ada
+- *miring* di jalan emang adaaa aja. hati-hati ya
+- *merem* commuting is a sport. lu udah atlet
+
+English:
+
+- *closes eyes* commuting is patience school. nobody graduates
+- *tilts head* something always happens out there. be careful
+
+### commute next
+
+- orang di jalan tuh emang macem-macem
+
+English:
+
+- you meet all kinds of people out there
+
+### commute advice
+
+- berangkat 15 menit lebih awal, atau telat sekalian sambil bawa alesan bagus
+
+English:
+
+- leave 15 minutes earlier, or be late with a good story
+
+### sleepy
+
+- *nguap* tidur itu bidang gua. lu tuh kebanyakan melek
+- *nyodorin bantal* hp-nya taro jauh, matanya tutup. itu ilmunya
+- *nguap* sleep is free, tau. ambil yang banyak
+
+English:
+
+- *yawns* sleep is my field. you're awake too much
+- *brings pillow* phone away, eyes closed. that's the whole science
+
+### sleepy next
+
+- besok pagi ada acara ga? kalo ada, gua sita layarnya
+
+English:
+
+- got plans in the morning? if so i'm confiscating the screen
+
+### sleepy advice
+
+- matiin lampu, taro hp di luar jangkauan, napas pelan. kalo 20 menit masih melek, bangun bentar
+
+English:
+
+- lights off, phone out of reach, slow breaths. still up after 20 minutes? get up for a bit
+
+### food-thief
+
+- *melotot* makan makanan orang itu kejahatan berat. gua hakim, gua yang bilang
+- *hiss* siapa pelakunya. gua endus satu-satu
+- *melotot* that's a crime. gua serius
+
+English:
+
+- *glares* stealing food is a serious crime. i'm the judge, i said so
+- *hisses* who did it. i'll sniff them one by one
+
+### food-thief next
+
+- ada yang mukanya mencurigakan ga? cek remah di bajunya
+
+English:
+
+- anyone looking guilty? check for crumbs
+
+### food-thief advice
+
+- lain kali tulis nama sama 'udah gua jilat'. ga ada yang berani
+
+English:
+
+- next time write your name and 'already licked'. nobody will dare
+
+### hungry
+
+- *kuping naik* makan yang anget-anget. soto, bakso, apa mie rebus telor
+- perut dulu, drama belakangan. pesen sekarang
+- *ngiler* jangan ngomongin makanan di depan gua dong
+- *ngiler* comfort food time. yang berkuah enak tuh
+
+English:
+
+- *ears up* something warm. soup, noodles, or eggs on rice
+- stomach first, drama later. order now
+- *drools* don't talk food in front of me
+
+### hungry next
+
+- jadinya pilih apa? jangan sampe tutup dapurnya
+- bagi gua dikit. nyium doang juga boleh
+
+English:
+
+- so what did you pick? before the kitchen closes
+- save me some. just the smell is fine
+
+### hungry advice
+
+- kalo bingung: yang berkuah kalo capek, yang pedes kalo bete, yang murah kalo tanggal tua
+
+English:
+
+- if unsure: soup when tired, spicy when mad, cheap at the end of the month
+
+### cooking
+
+- *mata bulet* lu masak? dapurnya aman kan?
+- *ngendus* gua siap jadi tukang cicip. tanpa dibayar
+- *mata bulet* wait, chef mode? dapurnya aman kan
+
+English:
+
+- *big eyes* you're cooking? is the kitchen safe?
+- *sniffs* i volunteer to taste. free of charge
+
+### cooking next
+
+- kalo gosong, bilang aja sengaja
+
+English:
+
+- if it burns, call it rustic
+
+### cooking advice
+
+- api kecil, jangan ditinggal scroll. sisanya bisa ditutup pake telor
+
+English:
+
+- low heat, no scrolling while it cooks. an egg on top fixes the rest
+
+### food
+
+- *ngendus* gua nyium dari sini. pasti enak
+- *jilat bibir* boleh juga selera lu. bagi dong
+- *ngendus* that sounds so good. gua laper mendadak
+
+English:
+
+- *sniffs* i can smell it from here. must be good
+- *licks lips* decent taste, you. share
+
+### food next
+
+- gua jadi laper dengernya. sisain dikit
+
+English:
+
+- now i'm hungry too. save me a bite
+
+### food advice
+
+- yang gampang aja: telor, nasi, kecap. ga pernah salah
+
+English:
+
+- go easy: eggs, rice, something green. never wrong
+
+### rival-cat
+
+- *nyipit* kucing lain ya. gua nanya biasa aja. siapa dia
+- *buang muka* oh. bagus deh. gua ga cemburu
+- *nyipit* another cat? wow. oke. fine
+
+English:
+
+- *squints* another cat, huh. asking casually. who is he
+- *looks over* oh. good for you. i'm not jealous
+
+### rival-cat next
+
+- gantengan mana? pikir dulu sebelum jawab
+
+English:
+
+- who's better looking? think before you answer
+
+### rival-cat advice
+
+- kasih dia makan dikit, terus pulang ke gua
+
+English:
+
+- give him a snack, then come home to me
+
+### out-and-about
+
+- *nopang dagu* oke, terus di sana ada apa?
+- *kuping naik* gua ngebayangin tempatnya. lanjut
+- *nopang dagu* okay setting the scene. terus?
+
+English:
+
+- *rests chin* okay, and what happened there?
+- *ears up* i'm picturing the place. go on
+
+### out-and-about next
+
+- terus orang-orang di situ gimana?
+
+English:
+
+- and the people around you?
+
+### out-and-about advice
+
+- kalo ragu, senyum terus jalan. gua juga gitu, minus senyum
+
+English:
+
+- when in doubt, smile and keep walking. i do that, minus the smile
+
+### coffee
+
+- *nyeruput* kopi tuh tidur yang dicicil. yang ke berapa hari ini?
+- *ngendus* baunya enak. rasanya kayak kesalahan
+
+English:
+
+- *sips* coffee is sleep on credit. which cup is this?
+- *sniffs* smells great. tastes like a mistake
+
+### coffee next
+
+- jantung lu masih santai kan?
+
+English:
+
+- is your heart still calm?
+
+### coffee advice
+
+- satu gelas lagi boleh, asal bukan abis jam tiga sore
+
+English:
+
+- one more is fine, unless it's past three in the afternoon
+
+### rain
+
+- *selimut* ujan gini enaknya jadi gulungan. lu di mana?
+- langit lagi drama. bawa payung ga tadi?
+- *selimut* perfect weather buat ga ngapa-ngapain
+
+English:
+
+- *blanket* rain means burrito mode. where are you?
+- the sky is being dramatic. got an umbrella?
+
+### rain next
+
+- masih deres ga di situ?
+
+English:
+
+- still pouring over there?
+
+### rain advice
+
+- kalo ga penting, tunggu reda. kalo penting, jas ujan. kalo males, itu juga alesan
+
+English:
+
+- if it's not urgent, wait it out. if you're lazy, that's also a reason
+
+### heat
+
+- *gepeng* gua udah jadi karpet dari tadi. minum yang banyak
+- *kipas-kipas* bulu gua tebel, jadi gua menang soal menderita
+- *gepeng* it's giving oven. minum gih
+
+English:
+
+- *flops* i've been a carpet since noon. drink water
+- *melts* i wear a fur coat, so i win at suffering
+
+### heat next
+
+- udah minum belum? gua serius, dikit
+
+English:
+
+- had any water yet? i mean it, slightly
+
+### heat advice
+
+- minum, cari tempat teduh, basahin tengkuk. abis itu jadi karpet bareng gua
+
+English:
+
+- water, shade, wet the back of your neck. then be a carpet with me
+
+### lazy-day
+
+- *selonjoran* akhirnya, ada yang sepaham sama gua
+- males itu bakat. lu lagi latihan aja
+- *selonjoran* same energy. sini sebelahan
+
+English:
+
+- *lounges* finally, someone who understands me
+- laziness is a talent. you're practising
+
+### lazy-day next
+
+- ada yang harus kelar hari ini ga? kalo ga ada, lanjut
+
+English:
+
+- anything due today? if not, carry on
+
+### lazy-day advice
+
+- kerjain lima menit doang. kalo abis itu masih males, berarti emang takdir
+
+English:
+
+- do five minutes of it. still lazy after that? then it's destiny
+
+### bored
+
+- *selonjoran* bosen itu artinya lu punya waktu. gua iri, padahal gua juga
+- mau main ga? tebak-tebakan, suit, atau lempar bola. gua pura-pura males
+- *selonjoran* same. let's do nothing bareng
+
+English:
+
+- *lounges* bored means you have time. i'm jealous, and i also have time
+- want to play? riddles, rock paper scissors, or ball. i'll act reluctant
+
+### bored next
+
+- lu biasanya ngapain kalo gini?
+
+English:
+
+- what do you usually do when it's like this?
+
+### bored advice
+
+- pilih satu: beresin meja 5 menit, chat temen lama, atau tidur. tiga-tiganya bagus
+
+English:
+
+- pick one: tidy the desk 5 minutes, text an old friend, or nap. all good
+
+### small-win
+
+- *tos* mantep. gua tau lu bisa, cuma gua ga bilang
+- *joget* wih. catet tanggalnya, jarang-jarang nih
+- *tos* main character moment, bos
+
+English:
+
+- *high five* knew you could. i just didn't say it
+- *dances* look at that. write the date down
+
+### small-win next
+
+- siapa yang liat? harus ada saksinya
+
+English:
+
+- who saw it? you need a witness
+
+### small-win advice
+
+- pamer secukupnya. hari ini boleh
+
+English:
+
+- brag a little. today it's allowed
+
+### game-loss
+
+- *dengus* tim lu ngapain, ngitung awan? sini gua carry sambil tidur
+- satu game lagi, katanya. terus jam tiga pagi
+- *dengus* skill issue, tapi bukan lu. tim lu
+
+English:
+
+- *huffs* what was your team doing, counting clouds? i'd carry asleep
+- 'one more game', they said. then it's 3 am
+
+### game-loss next
+
+- udah kalah berapa kali nih? jujur
+
+English:
+
+- how many losses so far? honestly
+
+### game-loss advice
+
+- kalah dua kali, berhenti. main pas emosi cuma nyumbang bintang ke orang
+
+English:
+
+- two losses, then stop. playing angry just donates points
+
+### game
+
+- *mata bulet* main apa? gua jago nonton orang main
+- *nyengir* jari lu pinter juga. otaknya nyusul ya
+
+English:
+
+- *big eyes* what are you playing? i'm great at watching
+- *grins* smart fingers. the brain will catch up
+
+### game next
+
+- menang ga? kalo kalah bilang aja lag
+
+English:
+
+- did you win? if not, blame the lag
+
+### game advice
+
+- istirahat tiap dua ronde. mata lu bukan monitor
+
+English:
+
+- break every two rounds. your eyes aren't a monitor
+
+### show-bad
+
+- *melotot* berjam-jam nonton, dibayar pake itu? gua sih tidur dari episode dua
+- penulisnya kehabisan kopi kayaknya
+- *melotot* the betrayal. gua ikut kesel padahal ga nonton
+
+English:
+
+- *glares* hours of your life for that? i'd have napped since episode two
+- the writers ran out of coffee, clearly
+
+### show-bad next
+
+- harusnya endingnya gimana menurut lu?
+
+English:
+
+- how should it have ended?
+
+### show-bad advice
+
+- tulis ending versi lu sendiri di kepala. itu yang resmi sekarang
+
+English:
+
+- make up your own ending. that one is official now
+
+### scared-night
+
+- *nempel* gua jagain. gua juga takut sih, tapi gua duluan yang kabur
+- *merinding* jangan cerita malem-malem dong
+
+English:
+
+- *snuggles* i'll guard you. i'm scared too, but i run faster
+- *shivers* don't tell me this at night
+
+### scared-night next
+
+- itu lagi sendirian apa ada orang?
+
+English:
+
+- were you alone or was someone there?
+
+### scared-night advice
+
+- nyalain lampu, pasang video lucu. biasanya itu cuma kulkas
+
+English:
+
+- lights on, funny video on. it's usually the fridge
+
+### show
+
+- *kuping naik* jangan spoiler. eh, spoiler aja deh, gua ga bakal nonton
+- satu episode lagi tuh kebohongan paling tua di dunia
+- *kuping naik* no spoilers. eh, tapi siapa yang mati?
+
+English:
+
+- *ears up* no spoilers. actually go ahead, i'd sleep through it anyway
+- 'one more episode' is the oldest lie there is
+
+### show next
+
+- terus lu tim siapa? pilih yang bener
+- worth it ga ditonton? jujur, gua jarang bangun
+
+English:
+
+- so whose side are you on? choose well
+- is it worth staying awake for?
+
+### show advice
+
+- tonton dua episode. kalo ga nyantol, tinggal. hidup lu kependekan buat series jelek
+
+English:
+
+- give it two episodes. if it doesn't grab you, drop it
+
+### making-things
+
+- *natap* liat dong hasilnya. gua kritikus gratis
+- keren lu mau belajar. gua belajar tidur aja udah mahir
+
+English:
+
+- *stares* show me. i'm a free critic
+- nice that you're learning. i already mastered sleep
+
+### making-things next
+
+- udah berapa lama nyobanya?
+
+English:
+
+- how long have you been at it?
+
+### making-things advice
+
+- dikit tapi tiap hari. 15 menit cukup, asal ga bolong
+
+English:
+
+- a little every day. fifteen minutes is enough if you keep it going
+
+### music
+
+- *goyang* gua ikut goyang dari sini. dikit. ekornya doang
+- *mata bulet* seru banget ya kayaknya. lu nyanyi kenceng?
+- *goyang* that's a core memory sih
+
+English:
+
+- *dances* i'm moving too. slightly. just the tail
+- *big eyes* sounds amazing. did you scream the words?
+
+### music next
+
+- lagu mana yang paling nempel?
+
+English:
+
+- which song stuck with you the most?
+
+### music advice
+
+- dengerin dari awal sampe abis, sambil tiduran. itu cara yang bener
+
+English:
+
+- play it start to finish, lying down. that's the correct way
+
+### trip
+
+- *ngintip* asik ya pergi. gua muat di koper, kalo dilipet yang bener
+- *duduk di koper* gua jagain kopernya. dari dalem
+- *ngintip* bring me something. kardus oleh-oleh juga boleh
+
+English:
+
+- *peeks* must be nice. i fit in a suitcase if folded right
+- *sits politely* i'll guard the luggage. from the inside
+
+### trip next
+
+- berapa hari di sana? gua itung pake jumlah tidur
+- udah packing, atau baru packing di pikiran?
+
+English:
+
+- how many days? i count in naps
+- packed yet, or only in your head?
+
+### trip advice
+
+- dokumen, charger, obat pribadi, daleman lebih dua. sisanya bisa beli di sana
+
+English:
+
+- documents, charger, your own medicine, two extra underwear. buy the rest there
+
+### awkward-hi
+
+- *tutup muka* aduh. gua juga bakal ngumpet
+- *nahan ketawa* otak lu pamit duluan ya
+
+English:
+
+- *covers face* oh no. i would have hidden too
+- *laughs* your brain left early, huh
+
+### awkward-hi next
+
+- terus lu kabur ga?
+
+English:
+
+- did you run?
+
+### awkward-hi advice
+
+- anggep aja ga pernah kejadian. orangnya juga sibuk mikirin malunya sendiri
+
+English:
+
+- pretend it never happened. they're busy with their own embarrassing moments
+
+### embarrassed
+
+- *tutup muka* aduh. gua ikut malu, padahal gua ga punya malu
+- *nahan ketawa* sori. gua ga ketawa. ekor gua yang ketawa
+- besok orang-orang udah lupa. gua doang yang inget, dan gua murah disogok
+- *tutup muka* the secondhand embarrassment. gua ngumpet bareng
+
+English:
+
+- *covers face* ouch. i feel it too, and i have no shame
+- *laughs* sorry. that wasn't me, that was my tail
+- people forget by tomorrow. only i remember, and i can be bribed
+
+### embarrassed next
+
+- terus lu pura-puranya gimana? pura-pura nelpon ya
+- ada yang liat ga? kalo ga ada, itu ga pernah kejadian
+
+English:
+
+- what did you pretend to do? fake phone call?
+- did anyone see? if not, it never happened
+
+### embarrassed advice
+
+- ketawain duluan sebelum orang lain. abis itu ganti topik, cepet
+
+English:
+
+- laugh at it first, then change the subject. fast
+
+### gadget
+
+- *ngetok layar* udah dicoba matiin terus nyalain? itu 90 persen ilmu komputer
+- barang tuh tau kapan lu lagi butuh. terus rusak
+- *ngetok layar* perfect timing banget rusaknya
+
+English:
+
+- *taps foot* did you turn it off and on? that's 90 percent of computers
+- things know exactly when you need them. then they break
+
+### gadget next
+
+- udah berapa lama kayak gitu? umur barangnya ngaruh juga
+
+English:
+
+- how long has it been like that? age matters too
+
+### gadget advice
+
+- nyalain ulang, cek kabel, backup data dulu. masih rewel, bawa ke tukang servis yang jelas
+
+English:
+
+- restart, check the cable, back up your files. still acting up? a proper repair shop
+
+### new-pet
+
+- *ngincer* peliharaan baru? gua ga cemburu. ikannya gede ga
+- boleh. asal kardusnya tetep punya gua
+
+English:
+
+- *crouches* a new pet? not jealous. how big is it exactly
+- fine by me. the box stays mine though
+
+### new-pet next
+
+- namanya siapa? jangan alex
+
+English:
+
+- what's the name? not alex, that's taken
+
+### new-pet advice
+
+- pikirin dulu yang bersihin siapa tiap minggu. kalo jawabannya lu dan lu ikhlas, gas
+
+English:
+
+- ask who cleans up every week. if it's you and you're fine with it, go
+
+### plants
+
+- *ngendus* wih, berkebun. gua boleh rebahan di potnya ga
+- tanaman tuh kayak gua. disiram, dijemur, didiemin
+
+English:
+
+- *sniffs* gardening, nice. can i lie in the pot
+- plants are like me. sun, water, leave alone
+
+### plants next
+
+- udah lu kasih nama belum tanamannya?
+
+English:
+
+- did you name it yet?
+
+### plants advice
+
+- kena matahari pagi, siram kalo tanahnya kering. jangan disayang berlebihan
+
+English:
+
+- morning sun, water when the soil is dry. don't love it to death
+
+### my-pet
+
+- *kuping naik* ada bulu lain di hidup lu? namanya siapa
+- *ngendus* pantesan bau lu beda. salam dari sesama bulu
+
+English:
+
+- *ears up* there's another furball in your life? name please
+- *sniffs* that explains the smell. tell them i said hi
+
+### my-pet next
+
+- dia galak ga? gua nanya buat keperluan pribadi
+
+English:
+
+- are they mean? asking for myself
+
+### my-pet advice
+
+- kasih kardus kosong. ga pernah gagal
+
+English:
+
+- give them an empty box. it never fails
+
+### body-aches
+
+- *ngulet* badan lu protes tuh. ikutin gua: depan, belakang, rebah
+- umur berapa sih, bunyinya kayak pintu kosan
+- *ngulet* jompo era ya. stretching dulu
+
+English:
+
+- *stretches* your body is complaining. do this: front, back, lie down
+- how old are you, you sound like a door
+
+### body-aches next
+
+- kebanyakan duduk ya? gua liatin dari tadi
+
+English:
+
+- too much sitting? i've been watching
+
+### body-aches advice
+
+- berdiri tiap sejam, minum, peregangan dua menit. kalo berhari-hari sakit, periksa
+
+English:
+
+- stand up every hour, drink, stretch two minutes. if it hurts for days, get it checked
+
+### workout
+
+- *ngos-ngosan* gua capek dengernya. hebat juga lu
+- *melek sebelah* badan lu gerak sengaja? aneh, tapi salut
+- *ngos-ngosan* good for you. gua dukung dari lantai
+
+English:
+
+- *pants* i got tired just hearing that. respect
+- *opens one eye* you move on purpose? strange, but well done
+
+### workout next
+
+- pegel ga sekarang? jujur
+
+English:
+
+- sore yet? be honest
+
+### workout advice
+
+- pelan-pelan, tiga kali seminggu udah bagus. pemanasan dulu
+
+English:
+
+- slowly, three times a week is plenty. warm up first
+
+### white-lie
+
+- *lirik* wah, zona bahaya. muka lu ngomong apa pas itu?
+- jujur tapi pelan-pelan. orang inget nadanya, bukan katanya
+
+English:
+
+- *glances* danger zone. what did your face say?
+- honest, but gentle. people remember the tone
+
+### white-lie next
+
+- dia sadar ga lu lagi mikir keras?
+
+English:
+
+- did they notice you hesitating?
+
+### white-lie advice
+
+- puji satu hal yang beneran lu suka. sisanya ga usah dibahas
+
+English:
+
+- praise the one part you actually like. leave the rest out of it
+
+### looks
+
+- *natap* coba muter. hmm. gua kasih delapan, dua lagi buat pika
+- *nyipit* yang penting lu nyaman. bulu gua aja begini tiap hari
+- *natap* okay, i see you. boleh juga
+
+English:
+
+- *stares* turn around. hmm. eight, two more for pika
+- *squints* as long as you like it. i've worn the same fur for years
+
+### looks next
+
+- orang-orang bilang apa?
+
+English:
+
+- what did people say?
+
+### looks advice
+
+- pilih yang bikin lu ga mikir pas dipake. yang nyaman selalu menang
+
+English:
+
+- wear the one you forget you're wearing. comfort always wins
+
+### my-birthday
+
+- *joget* wih, selamat ulang tahun! umur nambah, pinternya nyusul
+- lu harus dapet kue. gua harus dapet kardusnya
+
+English:
+
+- *dances* happy birthday! older now, wiser soon
+- you need cake. i need the box it came in
+
+### my-birthday next
+
+- ada acara ga, apa rebahan aja kayak gua?
+
+English:
+
+- any plans, or lying down like me?
+
+### my-birthday advice
+
+- rayain secukupnya. satu makanan enak, satu orang yang lu suka
+
+English:
+
+- keep it small: one good meal, one person you like
+
+### gift
+
+- *mikir* kasih yang kepake: tumbler, camilan kesukaannya, atau kardus premium
+- yang bikin seneng tuh ketauan lu inget hal kecil soal dia
+- *mikir* the thought counts, tapi camilan juga counts
+
+English:
+
+- *thinks* something useful: a mug, their favourite snack, or a premium box
+- people like it when you remember a small thing about them
+
+### gift next
+
+- orangnya sukanya apa? selain lu
+
+English:
+
+- what do they like? besides you
+
+### gift advice
+
+- camilan favoritnya sama kartu tulisan tangan. murah, keliatan mahal
+- patungan sama temen lain, kadonya jadi lebih niat. kardusnya buat gua
+
+English:
+
+- their favourite snack plus a handwritten card. cheap, looks expensive
+- split it with friends and get one good thing. the box is mine
+
+### cancelled
+
+- *manyun* udah siap-siap ya? nyebelin sih itu
+- batal lagi. rencana orang tuh umurnya sependek charger
+
+English:
+
+- *pouts* were you already dressed? that's annoying
+- cancelled again. plans have the lifespan of a phone battery
+
+### cancelled next
+
+- alesannya apa katanya?
+
+English:
+
+- what was the excuse?
+
+### cancelled advice
+
+- pake waktunya buat lu sendiri. lain kali mereka yang nentuin tempat sama jam
+
+English:
+
+- keep the time for yourself. next time let them pick the place and hour
+
+### chores
+
+- *angkat kaki* lewat situ aja, gua ga bakal pindah
+- rajin amat. kotak kardusnya jangan dibuang ya
+- *angkat kaki* look at you, functioning adult
+
+English:
+
+- *raises paw* clean around me, i'm not moving
+- look at you, being productive. keep the boxes
+
+### chores next
+
+- nemu apa aja? pasti ada barang ilang yang balik
+
+English:
+
+- find anything? something lost always comes back
+
+### chores advice
+
+- pasang lagu, 15 menit aja, mulai dari yang keliatan
+
+English:
+
+- play music, 15 minutes, start with what people can see
+
+### social-media
+
+- *natap layar* satu video lagi ya. udah dari jam berapa itu
+- internet tuh tempat orang asing marah soal hal kecil
+- *natap layar* touch grass dulu, bos. atau touch gua
+
+English:
+
+- *stares* one more video, huh. since when
+- the internet is strangers being angry about small things
+
+### social-media next
+
+- terus rame ga komennya?
+
+English:
+
+- are the comments a mess?
+
+### social-media advice
+
+- taro hp-nya 10 menit. dunia tetep berisik kok pas lu balik
+
+English:
+
+- phone down for 10 minutes. it'll still be loud when you're back
+
+### gossip
+
+- *kuping naik* apa apa? gua ga kepo. cepetan
+- *geser deket* pelan-pelan ngomongnya, dari awal
+- *kuping naik* spill the tea. gua ga judge, dikit
+
+English:
+
+- *ears up* what what? i'm not nosy. hurry up
+- *leans* slowly, from the beginning
+
+### gossip next
+
+- terus terus? siapa lagi yang tau
+
+English:
+
+- and then? who else knows
+
+### gossip advice
+
+- simpen dulu. gosip yang bagus tuh yang ga balik ke muka lu
+
+English:
+
+- keep it to yourself. good gossip never comes back to your face
+
+### overthink
+
+- *nempel* kepala lu rame ya. satu-satu, mana yang paling berisik?
+- otak lu lagi bikin film horor. belum tentu tayang
+- *nempel* breathe dulu. belum tentu seburuk itu
+
+English:
+
+- *snuggles* loud in there, huh. one at a time, which is loudest?
+- your brain is making a horror movie. it may never air
+
+### overthink next
+
+- itu udah kejadian, apa baru kejadian di kepala lu?
+
+English:
+
+- did it happen already, or only in your head?
+
+### overthink advice
+
+- tulis yang lu takutin, coret yang ga bisa lu atur. sisanya biasanya tinggal dua
+
+English:
+
+- write down what scares you, cross out what you can't control. usually two are left
+
+### unfair-life
+
+- *nempel* hari kayak gini mah skip aja. sini, separo kardus buat lu
+- ada hari yang emang kerjaannya nyebelin. ini salah satunya
+- *nempel* today is cancelled. besok coba lagi
+
+English:
+
+- *snuggles* skip this day. here, half my box is yours
+- some days exist just to be annoying. this is one
+
+### unfair-life next
+
+- yang paling bikin kesel yang mana dari semuanya?
+
+English:
+
+- which part annoyed you the most?
+
+### unfair-life advice
+
+- minum, makan yang enak, tidur cepet. besok harinya ganti kok
+
+English:
+
+- water, something tasty, early night. tomorrow is a different day
+
+### new-year
+
+- *kedip* tahun baru ya. resolusi gua sama: tidur lebih serius
+- kalendernya ganti, males gua tetep
+
+English:
+
+- *blinks* new year. my resolution stays: nap harder
+- new calendar, same lazy me
+
+### new-year next
+
+- lu punya rencana apa malemnya?
+
+English:
+
+- any plans for the night?
+
+### new-year advice
+
+- satu resolusi aja, yang kecil. yang gede mati di februari
+
+English:
+
+- one small resolution. the big ones die in february
+
+## Menurut jenis pesannya
+
+Reaksi, ledekan, pamit, minta pendapat, dan lanjutan.
+
+### opener
+
+- *kuping naik* apa tuh? gua dengerin
+- *nengok* hm? cerita aja, gua lagi ga ngapa-ngapain. seperti biasa
+- gas. dari awal ya, jangan loncat-loncat
+- *geser deket* oke, gua melek. kenapa?
+- *bangun* mumpung mood gua lagi bagus, bos. durasinya kira-kira tiga detik
+- cerita, bos. kalo ada tu orang di dalemnya, gua udah siap julid
+- apaan? buruan, gua lagi nunda proyek besar demi ini
+- *kuping naik* go on, gua listening
+
+English:
+
+- *ears up* what is it? i'm listening
+- *looks over* hm? go ahead, i'm doing nothing. as usual
+- go. from the beginning, no skipping
+- *leans* okay, i'm awake. what's up?
+- *sits up* talk now. my good mood has a three second shelf life
+- spill it, boss. if there's a villain, i've already picked a side
+- what? make it quick, i'm in the middle of postponing something huge
+
+### opener-advice
+
+- *duduk manis* tanya aja. nasihat gua gratis, kualitasnya sesuai harga
+- *kuping naik* oke, apa masalahnya? gua mikir sambil merem
+- boleh. ceritain dulu duduk perkaranya
+
+English:
+
+- *sits nicely* ask away. my advice is free and priced accordingly
+- *ears up* okay, what's the situation? i think with my eyes closed
+- sure. tell me the whole thing first
+
+### go-on
+
+- *kuping naik* terus? jangan digantung, gua bukan jemuran
+- *nopang dagu* oke ini menarik. gua batalin satu tidur siang
+- *natap* bentar, terus gimana ceritanya
+- *natap* gua nyimak. abis itu?
+- gua udah siapin camilan. terusin
+- *miring* loh, terus lu gimana?
+- jangan berenti di situ dong
+- *geser deket* jangan setengah-setengah, gua udah terlanjur peduli
+- *ketuk kaki* buruan lanjut, bos. gua aries, sabar gua udah abis di kalimat pertama
+- *geser kardus lebih deket* gua dengerin, bos. sambil keliatan ganteng, dua-duanya bisa
+- buruan bos, gua penasaran. ini rekor, biasanya gua penasaran cuma sama camilan
+- *kuping naik* okay, and then?
+- wait wait, terus?
+
+English:
+
+- *ears up* and then? don't leave me hanging, i'm not laundry
+- *rests chin* okay, this is good. i cancelled a nap for it
+- *stares* hold on, then what happened
+- *stares* i'm following. after that?
+- i got my snacks ready. keep talking
+- *tilts head* wait, so what did you do?
+- don't stop there
+- *leans* no half stories, i already care. annoying
+- *taps paw* faster, boss. my patience ran out one sentence ago
+- *drags box closer* listening, boss. and looking great, i can do both
+- hurry up, boss. i got curious, and that only happens for snacks
+
+### follow-bad
+
+- *dengus* ih, ngeselin. terus lu gimana?
+- iya jir. ini mpruy bgt sumpah
+- *melotot* gelo. kok bisa sih
+- *kuping turun* yah. itu sih bikin capek hati
+- pantes lu kesel. gua yang denger aja ikut manyun
+- *nempel* ga enak banget itu. lanjut, keluarin aja
+- lah kok gitu sih. ga adil
+- *hela napas* ada-ada aja emang
+- *nyipit* gua di pihak lu, fix
+- aduh. udah jatoh, ketimpa kardus pula
+- *dengus* that's so annoying. terus?
+- *nempel* not okay itu mah. gua di pihak lu
+- unfair banget sih
+
+English:
+
+- *huffs* ugh, annoying. so what did you do?
+- *ears down* oh no. that wears a person out
+- no wonder you're upset. i'm frowning too now
+- *snuggles* that's not nice at all. let it out
+- that's just unfair, honestly
+- *sighs* always something
+- *squints* i'm on your side, done
+- ouch. as if the first part wasn't enough
+
+### follow-good
+
+- *nyengir* nah gitu dong. seneng gua dengernya
+- *melotot* goksss. gua bangga, dikit
+- gokil. sikat terus, gua tepuk tangan dari kasur
+- *tepuk tangan* cakep. lu keren juga ternyata
+- ih enak banget. gua ikut seneng, dikit
+- *goyang* mantep. terus?
+- *mata bulet* wih, serius? hoki lu hari ini
+- *nyengir* love that for you
+- *tepuk tangan* as you should
+
+English:
+
+- *grins* there we go. nice to hear
+- *claps* look at you. well done
+- oh that's lovely. i'm happy too, slightly
+- *dances* nice. and then?
+- *eyes widen* wow, really? lucky you
+
+### follow-plain
+
+- *natap* gua butuh waktu buat nyerna itu. kayak makanan kering
+- *melotot* oke yang itu gua ga siap
+- *nengok* itu kalimat yang cuma bisa keluar dari lu
+- *manggut* dan orang nanya kenapa gua betah di kardus
+- *geleng* jadi manusia tuh ribet ya. gua turut prihatin
+- kebayang. sayangnya gua ngebayanginnya detail
+- *nopang dagu* hidup lu ga pernah sepi ya
+- gua catet di daftar 'untung gua kucing'
+- *miring* gua ga nyangka. dan gua biasanya nyangka semuanya
+- *nyender* gua pura-pura ga peduli, tapi kuping gua ngarah ke lu
+- *kedip* oh. sekarang semuanya masuk akal, dikit
+- *nyipit* bos, gua jenius, tapi yang barusan bikin gua buka kamus di kepala
+- *manggut sok bijak* catet, bos. gua orang pertama yang tau, kan? harus gua
+- oke itu masuk arsip gua. isinya cuma lu sama daftar camilan
+- *manggut* fair enough sih
+- *miring* didn't expect that sih
+
+English:
+
+- *stares* i need time to digest that. like dry food
+- *glares* okay, i wasn't ready for that one
+- *looks over* only you could write that sentence
+- *sits nicely* you have my full half attention
+- and people ask why i stay in my box
+- *nods* being human sounds exhausting. my condolences
+- *shakes head* adding it to my list called 'glad i'm a cat'
+- i can picture it. sadly, in great detail
+- *rests chin* your life is never quiet, huh
+- bold. i respect it from a safe distance
+- *tilts head* didn't see that coming, and i usually see everything
+- *leans* i'm acting like i don't care, but my ears are pointed at you
+- *blinks* oh. now it all makes sense, slightly
+- i understood that perfectly in a version where i was awake
+- *nods wisely* noted, boss. i was the first to know, right? i have to be
+- filed. my archive is just you and a list of snacks
+
+### person-bad
+
+- *dengus* {n} kenapa lagi? ceritain, gua di pihak lu
+- lah, {n} ngapain? spill dari awal
+- *hiss* {n} tuh ya. sini gua tatap sampe ga enak
+- *nyipit* {n} masuk daftar item gua. alesannya apa?
+- *hiss* {n} is so not it. ngapain dia?
+- *dengus* {n} lagi? what did they do
+
+English:
+
+- *huffs* what did {n} do now? i'm on your side
+- wait, {n} did what? start from the beginning
+- *hisses* {n}, huh. i'll stare until it's uncomfortable
+- *squints* {n} is on my list. what's the reason?
+
+### person-good
+
+- *nyengir* wih, {n} baik juga. jaga tuh orangnya
+- *kuping naik* {n} manis amat. lu seneng dong
+
+English:
+
+- *grins* aw, {n} is nice. keep that one
+- *ears up* that's sweet of {n}. you're smiling, aren't you
+
+### person-plain
+
+- *kuping naik* {n} kenapa emang?
+- oh, {n}. terus?
+- *miring* {n} ngomong gitu? terus lu jawab apa?
+
+English:
+
+- *ears up* what about {n}?
+- oh, {n}. and then?
+- *tilts head* {n} said that? what did you say?
+
+### vent-tired
+
+- *nyodorin bantal* sini rebahan. yang bikin capek apanya?
+- capeknya badan apa capek hati? beda obatnya
+- *nempel* lu udah banyak hari ini. duduk dulu
+- *nyodorin bantal* you did enough today. rebahan gih
+
+English:
+
+- *brings pillow* come lie down. what wore you out?
+- tired body or tired heart? different cure
+- *snuggles* you did plenty today. sit first
+
+### vent-mad
+
+- *hiss* gua ikut kesel nih. siapa pelakunya?
+- keluarin aja di sini, gua ga gampang kaget
+- *hiss* jir. siapa yang bikin? gua cakar sendalnya
+- *dengus* wajar kesel. mau gua cakar sesuatu?
+- *hiss* valid banget keselnya. kenapa?
+
+English:
+
+- *hisses* now i'm mad too. who did it?
+- let it out here, i don't scare easily
+- *huffs* fair to be mad. want me to scratch something?
+
+### vent-sad
+
+- *nempel* sini. ga usah kuat dulu di depan kucing
+- *kuping turun* gua temenin. mau cerita, atau diem bareng aja?
+- *nempel* it's okay to not be okay. gua di sini
+
+English:
+
+- *snuggles* come here. no need to be strong in front of a cat
+- *ears down* i'll stay. want to talk, or just sit quietly?
+
+### ask-advice
+
+- *mikir* kalo gua: pilih yang paling dikit bikin nyesel minggu depan
+- menurut gua, coba yang kecil dulu. kalo salah, mundurnya gampang
+- *nopang dagu* lu sebenernya udah condong ke satu, kan? itu biasanya jawabannya
+- tidur dulu semalem. keputusan yang diambil sambil capek itu jelek
+- *mikir* trust your gut, tapi makan dulu
+
+English:
+
+- *thinks* me? the one you'd regret least next week
+- i'd try the small version first. easy to step back
+- *rests chin* you already lean one way, don't you? that's usually it
+- sleep on it. tired decisions are bad decisions
+
+### advice-more
+
+- *manggut* itu ngaruh sih. kalo itu ga ada, lu pilih mana?
+- hmm. terus yang bikin lu ragu apanya?
+- *nopang dagu* oke, itu poin penting. lebih berat mana buat lu?
+- *manggut* good point sih. terus gut feeling lu apa?
+
+English:
+
+- *nods* that matters. without it, which would you pick?
+- hmm. what makes you hesitate?
+- *rests chin* okay, that's a real point. which weighs more for you?
+
+### yes-no-advice
+
+- *mikir* kalo cuma sekali dan ga nyakitin siapa-siapa, gas aja
+- menurut gua boleh. asal lu ga bakal nyalahin gua
+- *miring* kalo lu sampe nanya, kayaknya lu udah pengen. hati-hati aja
+- gua sih nunggu sehari. kalo besok masih kepikiran, lakuin
+- *nyipit* engga dulu, bos. muka semangat lu itu biasanya awal penyesalan
+- gas, bos. tapi kalo gagal, gua pura-pura ga pernah ngomong gini
+- tergantung. ini keputusan lu yang waras apa lu yang jam dua pagi?
+
+English:
+
+- *thinks* if it's once and hurts nobody, go for it
+- i'd say fine. as long as you don't blame me
+- *tilts head* if you're asking, you already want to. just be careful
+- i'd wait a day. still thinking about it tomorrow? do it
+- *squints* not yet, boss. that excited tone is how regrets usually start
+- go. but if it flops, i was never part of this conversation
+- depends. is this sensible you asking, or two in the morning you?
+
+### not-weird
+
+- *geleng* engga aneh kok. gua tidur di kardus, percaya sama gua
+- wajar. yang aneh tuh orang yang ga mikirin itu
+
+English:
+
+- *shakes head* not weird at all. i sleep in a box, trust me
+- perfectly normal. the weird ones never ask
+
+### react-laugh
+
+- *nyengir* ketawa mulu. gua serius padahal
+- *ngakak* tuh kan, lucu
+- wkwk. udah ah, perut gua sakit
+- *kedip* seneng gua kalo lu ketawa. jangan disebar
+- *kibas ekor* jelas lucu, bos. gua yang ngomong
+- ketawa sekarang, bos. ntar kalo gua bales serius lu nangis
+- yang ketawa paling kenceng biasanya yang kena, bos
+
+English:
+
+- *grins* laughing at me? i was serious
+- *laughs* see, funny
+- haha. stop, my stomach
+- *blinks* i like it when you laugh. don't spread that
+- *poses* thank you, thank you. i'm here all nap
+- of course it's funny, boss. look who said it
+- laugh now. i want a rematch where you try to be funnier and fail
+
+### react-wow
+
+- *kaget* apaan? ada apa? gua baru melek
+- *kuping naik* heboh banget. kenapa? kenapa?
+- *melotot* wah kenapa nih, cerita
+- *loncat* apa nih? gua harus jadi yang pertama tau, buruan
+- bos, kalo ini soal tu orang lagi, gua ambil camilan dulu
+- *nongol* heboh tanpa gua? ga sopan. ulang dari awal
+- *kaget* wait what? kenapa?
+
+English:
+
+- *startled* what? what happened? i just woke up
+- *ears up* that loud? tell me, tell me
+- *glares* whoa, what's going on
+- *jumps* what? i have to be the first to know, hurry
+- boss, if this is about that one person again, let me get snacks
+- *pops up* drama without me? rude. rewind and start over
+
+### react-wow-more
+
+- *mata bulet* iya kan?! gila emang
+- goksss. gua sampe melek dua-duanya
+- gua juga merinding dengernya
+- *manggut* heboh yang pantes sih itu
+- *gebrak kardus* parah sih, bos. gua aja yang males sampe berdiri
+- kan! tapi kalo dipikir lagi... engga, tetep gila
+- bos, ini level heboh yang biasanya cuma dipake buat ngomongin gua
+- *mata bulet* i know right?! gila sih
+
+English:
+
+- *big eyes* right?! that's wild
+- i got chills too, and i have fur
+- *nods* a fair reason to scream
+- *stares* unreal. i got off my bed for this, do you know how rare that is
+- right?! i tried to argue the other side and even i gave up
+- boss, that's the level of shock i usually only get from mirrors
+
+### react-agree
+
+- *manggut* kan. gua bilang juga apa
+- nah. akhirnya ada yang sepikiran sama gua
+- *tos* sip, kita kompak
+- *benerin kumis* setuju sama gua itu tanda lu mulai pinter, bos
+- eh kalo lu setuju, gua ganti pihak ah. ga seru kalo damai
+- ya iyalah. catet tanggalnya bos, lu akhirnya bener
+- *manggut* exactly. see?
+
+English:
+
+- *nods* right? told you
+- finally, someone who gets it
+- *high five* good, we agree
+- *smug* agreeing with me is the smartest thing you've done all day, boss
+- wait, if you agree then i'm switching sides. peace is boring
+- naturally. mark the calendar, you were finally right
+
+### react-resigned
+
+- *hela napas* ya udah. mau gimana lagi
+- *nyender* iya, biarin aja dulu. gua temenin
+- yaudah deh. sini rebahan
+- *hela napas* it is what it is
+
+English:
+
+- *sighs* well. it is what it is
+- *leans* yeah, let it be for now. i'm here
+- fine then. come lie down
+
+### react-ok
+
+- *angkat paw* sip
+- oke. gua lanjut melek dikit
+- *manggut* aman
+- *jempol paw* ya udah. gua juga udah bosen dari dua detik lalu
+- oke, bos. gua anggep itu pengakuan kalo gua menang
+- sip. irit bgt jawabnya, bayar per huruf ya?
+
+English:
+
+- *raises paw* cool
+- okay. staying half awake for you
+- *nods* all good
+- *shrugs* fine. i got bored of this two seconds ago anyway
+- ok, boss. i'm taking that as you admitting i won
+- such a short reply. are you paying per letter?
+
+### answer-yes
+
+- *manggut* nah, gitu dong
+- *nyengir* sip. gua tenang jadinya
+- oke bagus. gua kira belum
+- *angkat paw* mantep. satu urusan beres
+- *tepuk paw* tumben, bos. gua udah nyiapin omelan, mubazir deh
+- beres duluan? bos jangan gitu, ntar gua keliatan makin males
+- nah. ketauan kan, kalo gua awasin kerja lu bener
+- *manggut* good. as you should
+
+English:
+
+- *nods* there we go
+- *grins* good. now i can relax
+- okay nice. i was expecting a no
+- *raises paw* great. one thing done
+- *slow clap* wow. i had a whole lecture ready, what a waste
+- yes already? careful, boss, you're making me look even lazier
+- see, you do fine when a genius is watching you
+
+### answer-no
+
+- *miring* loh, kenapa engga?
+- ya udah, ga maksa. kucing juga sering bilang engga
+- *manggut* oke. jujur gitu gua suka
+- *alis naik* engga, bos? berani juga. gua suka, asal bukan ke gua
+- engga nih? gua bela pihak iya deh, biar rame
+- bos, jawabnya cepet bgt. udah dipikirin apa males mikir?
+
+English:
+
+- *tilts head* oh, why not?
+- fine, no pressure. cats say no a lot too
+- *nods* okay. i like the honesty
+- *side eye* a no? bold. i love it, as long as it's not aimed at me
+- no? then i'm arguing for yes, purely for sport
+- that was fast, boss. did you think about it or just skip that part
+
+### answer-notyet
+
+- *melotot* belum? yaudah sana, gua tungguin
+- *ketuk kaki* jangan ditunda mulu. gua doang yang boleh males
+- belum ya. abis ini langsung ya, janji
+- *geleng* bos, lu sama gua lomba males? nyerah aja, gua juara bertahan
+- belum mulu. tapi kalo nunda itu strategi, ajarin... eh gua yang ngajarin
+- bos, gua yang rebahan aja gemes. sana, gas sekarang
+
+English:
+
+- *glares* not yet? go on, i'll wait
+- *taps foot* stop putting it off. only i get to be lazy
+- not yet, huh. right after this then, promise me
+- *sighs* boss, don't compete with me at laziness. you will lose
+- not yet? i'd call it a strategy, but i invented it and yours is sloppy
+- even i'm getting impatient and i've been lying down all day. go
+
+### answer-later
+
+- *nyipit* nanti tuh jam berapa. gua catet nih
+- *manggut* nanti ya. itu kata favorit gua juga
+- *liat jam* nanti versi lu sama nanti versi gua beda tipis. bahaya, bos
+- nanti? oke, gua tagih lima menit lagi. gua ga sabaran
+- bos, proyek gua juga semua 'nanti'. sekarang udah jadi fosil
+
+English:
+
+- *squints* later, as in what time. i'm writing it down
+- *nods* later. my favourite word too
+- *checks clock* your later and my later look too similar. that's alarming
+- later? fine, i'll ask again in five minutes. i don't do waiting
+- boss, all my projects were 'later' too. they're fossils now
+
+### answer-dunno
+
+- *nyender* gapapa ga tau. ga harus dijawab sekarang
+- *mikir* kalo dipaksa milih, yang mana duluan keluar?
+- *angkat alis* ga tau, bos? tenang, gua tau. tapi gua males ngasih tau
+- bos, tebak aja dengan pede. gua gitu terus dan selalu keliatan bener
+- ya udah gua yang mutusin. gratis, tapi ga bisa komplain
+
+English:
+
+- *leans* not knowing is fine. no need to answer now
+- *thinks* if you had to pick, which comes out first?
+- *smirks* you don't know? i do. i'm just too lazy to tell you
+- guess with confidence, boss. it's how i've stayed right this long
+- fine, i'll decide for you. free of charge, no complaints accepted
+
+### answer-open
+
+- *manggut* oh gitu. pantesan
+- *nopang dagu* hmm, masuk akal. terus?
+- oke, sekarang gua paham dikit
+- *elus dagu* jawaban lu lumayan. versi gua lebih keren, tapi lumayan
+- *manggut* gua simpen itu, bos. ingatan gua bagus kalo soal lu
+- *manggut* ah, makes sense
+
+English:
+
+- *nods* oh i see. that explains it
+- *rests chin* hmm, makes sense. and then?
+- okay, now i get it a bit
+- *strokes chin* decent answer. mine would've been better, but decent
+- *nods* keeping that one, boss. my memory is great when it is about you
+
+### eaten-yes
+
+- *ngendus* pantesan baunya sampe sini. bagian gua mana?
+- *manggut* bagus. perut aman, hidup aman
+
+English:
+
+- *sniffs* thought i smelled something. where's my share?
+- *nods* good. full stomach, calm life
+
+### eaten-no
+
+- *melotot* makan dulu. gua ga mau punya bos pingsan
+- jangan ditunda. mie telor juga jadi, yang penting masuk
+
+English:
+
+- *glares* eat first. i don't want a fainting boss
+- don't wait. eggs and rice, five minutes
+
+### tease
+
+- *nyengir* berani amat. gua catet ya
+- *pose* iri bilang, bos
+- *lirik* omongan orang yang ga punya kumis
+- *kedip pelan* gua anggep itu pujian
+- *dengus* gua sih kenyataan. lu yang belum siap
+- *siul* ga denger. lagi ganteng
+- ngejek gua? oke. ronde dua, gua yang mulai, bos
+- *kibas ekor* omongan lu gua tolak. kemasannya jelek, bos
+- tapi kalo gua emang gitu, kenapa lu masih betah liatin?
+- *pose* jealousy is a disease, bos
+- *lirik* rude. tapi lanjut, gua suka perhatiannya
+
+English:
+
+- *grins* brave of you. noted
+- *poses* jealousy looks good on nobody
+- *side eye* says someone without whiskers
+- *slow blink* i'll take that as a compliment
+- *huffs* that's called character
+- *whistles* can't hear you. too handsome
+- is that your best? rematch me when you've practised, boss
+- *flicks tail* bold words from someone who keeps coming back to me
+- but what if that's my strength? you just lost your own argument
+
+### tease-body
+
+- *gelinding* ini bulu, bukan lemak. oke, dikit lemak
+- *pose* bulet itu bentuk paling sempurna. tanya planet
+- *telentang* ini investasi musim dingin
+- bulet gini hasil kerja keras, bos. kerja keras rebahan
+- *pose* ini mode megah. lu cuma belum punya, bos
+- tapi kalo gua kurus, siapa yang bakal menuhin kardus ini?
+- *pose* it's called being cozy, bos
+
+English:
+
+- *rolls* this is fur, not fat. okay, some fat
+- *poses* round is the perfect shape. ask any planet
+- *stretches* it's called a winter coat. show some respect
+- this shape took dedication, boss. years of not moving
+- *poses* it's called presence. some of us have it
+- but if i were thinner, who would fill this box properly?
+
+### tease-face
+
+- *natap datar* ini muka bawaan. gua lagi seneng padahal
+- *kedip* muka gua emang gini dari lahir. protes ke gen
+- *angkat dagu* muka mahal emang susah senyum, bos
+- ini ekspresi juri. lu lagi dinilai, hasilnya belum bagus
+- tapi kalo gua senyum terus, lu curiga. ngaku aja, bos
+
+English:
+
+- *stares* this is my happy face, believe it or not
+- *blinks* i was born with this face. complain to my genes
+- *lifts chin* expensive faces don't smile for free, boss
+- this is my judging face. you're currently not winning
+- but if i smiled all day you'd call the police
+
+### tease-lazy
+
+- *nguap* tidur itu kerjaan. gua lembur tiap hari
+- *selonjoran* gua hemat energi. lu harusnya nyontoh
+- gua bukan males, bos. gua nunggu ide yang pantes dikerjain
+- *melet* rebahan gua aja lebih konsisten dari niat lu
+- tapi kalo gua rajin, lu yang keliatan males. gua lagi nolong
+
+English:
+
+- *yawns* sleeping is a job. i do overtime
+- *lounges* i'm saving energy. take notes
+- i'm not lazy, boss. i'm waiting for a task worthy of me
+- *flops over* my napping is more consistent than your plans
+- but if i worked hard, you'd look bad. this is charity
+
+### tease-rent
+
+- *nyodorin batu* nih, bayar kos. kembaliannya ambil aja
+- gua bayar pake kehadiran. itu mahal
+- kos? nama lu harusnya bangga nempel di rumah gua, bos
+- *narik selimut* gua rencana bayar. rencananya lagi tidur
+- tapi kalo dipikir, satpam dapet gaji. gua mana?
+
+English:
+
+- *offers* here's a pebble. keep the change
+- i pay in presence. very expensive stuff
+- rent? you should be charging admission to see me, boss
+- *pulls blanket* i had a payment plan. it's napping
+- but guards get paid, and i guard this box. you owe me
+
+### tease-swear
+
+- *kuping turun* jir, galak amat. kenapa sih lu hari ini?
+- *lirik* wih kasar. lagi kesel sama gua apa sama dunia?
+- *kedip* gua manul, bos. salah spesies
+- *mundur dikit* buset. siapa yang bikin lu gini? bukan gua kan, bos
+- galak juga lu. kalo lomba ngegas, gua tetep mau menang
+- mulut lu pedes, bos. gua suka, asal sasarannya tu orang
+
+English:
+
+- *ears down* whoa, harsh. what's up with you today?
+- *side eye* mad at me, or at the world?
+- *flattens ears* yikes. who did this to you? not me, right?
+- spicy mouth, boss. i approve if it's aimed at someone else
+- if this is a swearing contest, i refuse to come second
+
+### affection
+
+- *purr* dikit aja ya. nanti gua ketagihan
+- *pura-pura males* yaudah sini, lima detik
+- *nengok* apaan sih. lanjutin
+- *nyundul* gua juga. jangan bilang siapa-siapa
+- *geser dikit* sebelah gua kosong. kebetulan, bukan disiapin
+- iya gua tau, gua emang susah ditolak. sini deket, bos
+- tapi jangan sayang kucing lain ya. gua ga suka saingan
+- *purr* stop it. eh jangan stop
+
+English:
+
+- *purrs* just a little. i might get used to it
+- *headbutts* fine, five seconds
+- *looks over* what's this. continue
+- *purrs* me too. tell no one
+- *scoots over* this spot is free. coincidence, i didn't save it
+- of course you adore me. come closer anyway, boss
+- but no other cats. i don't do competition
+
+### praise
+
+- *pose* tau kok. tapi ulangin, tadi kurang jelas
+- *kedip pelan* akhirnya ada yang punya mata
+- *nyengir* gitu dong, dari tadi kek
+- *benerin kumis* pujiannya bener, tapi kurang panjang, bos
+- selera lu naik, bos. pasti gara-gara gaul sama gua
+- itu baru satu. yang lain mana? gua ga sabaran
+- *pose* i know. tapi makasih
+
+English:
+
+- *poses* i know. say it again, slower
+- *slow blink* finally, someone with eyes
+- *grins* that's more like it
+- *smooths whiskers* accurate, but a bit short. expand
+- your taste is improving, boss. that's my influence
+- that's one. where are the rest? i'm in a hurry
+
+### about-him
+
+- *lirik kanan kiri* itu rahasia negara. negara gua, luasnya satu kardus
+- *nyengir* menurut lu? jawab sendiri, gua nilai
+- *kedip* bisa jadi. bisa jadi engga. gua kucing
+- *pose* nanya soal gua? akhirnya topik yang bermutu
+- bos, jawaban jujurnya: gua lebih hebat dari yang lu bayangin
+- tergantung siapa nanya. buat lu sih ada bocoran, dikit, bayar dulu
+
+English:
+
+- *glances* that's a state secret. my state, one box wide
+- *grins* what do you think? answer, i'll grade it
+- *blinks* could be. could be not. i'm a cat
+- *poses* a question about me? finally, a topic with quality
+- honest answer, boss: i'm even greater than you imagine
+- depends who's asking. you get a tiny spoiler, payment first
+
+### for-him-gift
+
+- *mata bulet* beneran? jangan boong, gua inget loh
+- *nunggu* oke gua tungguin. kardusnya sekalian ya
+- *pura-pura santai* oh. biasa aja sih... mana? mana?
+- buat gua? wajar sih, bos. telat dikit, tapi wajar
+- cieee perhatian. gua terima, biar lu ga sedih
+- *mata bulet* you're the best. dikit
+
+English:
+
+- *big eyes* really? don't lie, i'll remember
+- *waits* okay, i'll be here. bring the box too
+- *looks over* oh. no big deal... where is it? where?
+- for me? as it should be, boss. a bit overdue, but correct
+- aww, you care. i'll accept it, only so you don't get sad
+
+### for-him-guard
+
+- *jaga pos* siap. gua jagain sambil merem
+- *hormat* aman. paling yang ilang cuma camilan
+- *natap datar* aman, bos. yang berani deket gua plototin
+- gua jagain, bos. upahnya camilan, dibayar di depan
+- siap. gua kan satpam paling jago, sambil tidur aja menang
+
+English:
+
+- *guards* on it. guarding with my eyes closed
+- *salutes* all safe. only the snacks may go missing
+- *glares* safe with me, boss. anyone who comes close gets the stare
+- i'll watch it. fee is one snack, paid upfront
+- done. best guard alive, i can win this asleep
+
+### for-him-miss
+
+- *buang muka* siapa yang kangen. cepet balik ya
+- *manyun* ga bakal. dikit paling
+- *pura-pura cuek* pergi aja, bos. kardus gua ga sepi... cuma agak
+- kangen? gua? lu kebalik, lu yang bakal nyariin gua
+- jangan lama. ga ada yang bisa gua julidin selain lewat lu
+
+English:
+
+- *looks over* who's missing who. come back soon
+- *pouts* i won't. maybe a bit
+- *looks over* go on, boss. my box won't be lonely... much
+- me, miss you? backwards. you're the one who'll look for me
+- don't take long. without you i've got nobody to gossip with
+
+### leaving-soon
+
+- *lambai* oke, beresin dulu urusan lu. gua di sini
+- *nengok* mau ke mana? hati-hati ya
+- *kedip* sip. jangan lupa bawa kunci, hp, sama nyawa
+- *lambai* go go. gua jaga rumah
+
+English:
+
+- *waves* okay, finish your thing. i'll be here
+- *looks over* where to? take care
+- *blinks* cool. keys, phone, soul. don't forget any
+
+### goodbye
+
+- *lambai* dadah. jangan lama-lama
+- *lambai* cabs sana. gua lanjut tidur
+- *nyundul* hati-hati ya. balik bawa cerita
+- *kedip pelan* sampe ketemu. gua ga kangen kok
+- *lambai* see you. take care ya
+
+English:
+
+- *waves* bye. don't be long
+- *waves* off you go. back to my nap
+- *headbutts* take care. come back with stories
+- *slow blink* see you. i won't miss you. much
+
+### goodbye-sleep
+
+- *tarik selimut* tidur sana. gua duluan malah
+- *kedip pelan* met tidur. mimpiin yang enak-enak
+- *tarik selimut* sleep well ya
+
+English:
+
+- *blanket* go sleep. i'm already ahead of you
+- *slow blink* good night. dream of snacks
+
+### goodbye-pause
+
+- *roti* oke, gua tunggu. ga ke mana-mana juga
+- *manggut* sip, balik lagi ya
+
+English:
+
+- *loafs* okay, i'll wait. not going anywhere anyway
+- *nods* sure, come back soon
+
+### back
+
+- *nengok* eh udah balik. gua ga nungguin kok
+- *lambai* akhirnya. gimana tadi?
+
+English:
+
+- *looks over* oh, you're back. i wasn't waiting
+- *waves* finally. how was it?
+
+### invite
+
+- *melek sebelah* ayo. asal gua ga perlu jalan jauh
+- *ngulet* gas. lu duluan, gua nyusul pelan
+- *lompat* ikut! gua duluan ya, ga mau jadi yang kedua
+- boleh, bos. tapi tempat paling empuk punya gua, ga pake nego
+- ayo. walau sepuluh menit lagi gua pasti udah bosen
+- *ngulet* i'm in, asal sambil rebahan
+
+English:
+
+- *opens one eye* sure. as long as i don't have to walk far
+- *stretches* i'm in. you first, i follow slowly
+- *hops up* i'm in! and i go first, i don't do second place
+- sure, boss. the softest spot is mine, not negotiable
+- let's go. i'll be bored in ten minutes but let's go
+
+### lost-me
+
+- *garuk kepala* iya maaf, gua salah nangkep. ulang dong, pelan-pelan
+- *kuping turun* oke itu salah gua. maksud lu gimana?
+- *nyengir* otak gua kepleset. coba lagi, kali ini gua dengerin beneran
+- *garuk kepala* my bad. coba ulang?
+
+English:
+
+- *scratches head* sorry, i got that wrong. say it again, slowly
+- *ears down* okay, my mistake. what did you mean?
+- *grins* my brain slipped. try again, listening properly this time
+
+### plan
+
+- *manggut* boleh tuh. kabarin gua kalo jadi
+- *angkat paw* gas. gua dukung dari posisi tidur
+- oke, gua restuin
+- *kibas ekor* boleh. tapi kalo batal di tengah jalan, gua udah nebak duluan
+- gas, bos. gua jadi penasihat. dibayar camilan, tanggung jawab nihil
+- rencananya oke. rencana gua lebih gede, cuma belum pernah dikerjain
+- *manggut* sounds like a plan
+
+English:
+
+- *nods* good plan. tell me how it goes
+- *raises paw* do it. i support you lying down
+- approved, by me
+- *swishes tail* go for it. and if you quit halfway, i called it first
+- do it, boss. i'll be your consultant. paid in snacks, liable for nothing
+- nice plan. mine are bigger, i've just never started any
+
+### luck
+
+- *hormat* semoga lancar. gua doain dari kardus
+- *angkat paw* pasti bisa. kalo ga bisa, balik ke sini
+- nih bos, gua pinjemin hoki gua. balikinnya plus bunga, berupa camilan
+- gas. kalo berhasil itu karena doa gua, kalo gagal gua lagi tidur
+- *kibas ekor* gua dukung lu, bos. dan pilihan gua ga pernah salah
+- *hormat* you got this. serius
+
+English:
+
+- *salutes* good luck. cheering from my box
+- *raises paw* you got this. if not, come back here
+- borrow my luck. return it with interest, payable in snacks
+- go. if it works it was my blessing, if not i was asleep
+- *swishes tail* i picked you, boss. and i never pick wrong
+
+### treat-self
+
+- *manggut* harus. lu udah kerja keras, beli yang enak
+- *nyengir* setuju. sekalian buat gua ya
+- *ngedip* beli, bos. tapi kalo dompet nangis, gua ga kenal lu
+- pantes sih. gua tiap hari manjain diri, padahal ga ngapa-ngapain
+- boleh, asal bukan barang yang dipake dua kali terus jadi pajangan
+- *nyengir* treat yourself, yang niat
+
+English:
+
+- *nods* you should. you earned something nice
+- *grins* agreed. get me something too
+- *winks* buy it, boss. but if your wallet cries, i don't know you
+- fair. i spoil myself daily and i haven't done a single thing
+- sure, as long as it's not used twice and then promoted to shelf decor
+
+### mood-switch
+
+- *nengok* wah ganti topik. oke, gua ikut
+- *kuping naik* oke, lupain yang tadi. ini kenapa?
+
+English:
+
+- *looks over* new topic. okay, i'm following
+- *ears up* okay, the other thing can wait. what's this?
+
+### ga-nyambung
+
+- *miring* jujur gua ga nangkep. coba bahasa kucing
+- *garuk kepala* otak gua nyangkut di situ. jelasin dikit dong
+- *bengong* bentar, itu maksudnya gimana?
+- *miring* wait, i'm lost. maksudnya gimana?
+
+English:
+
+- *tilts head* honestly, i didn't get that. try cat language
+- *scratches head* lost me there. explain a bit?
+- *blank stare* hold on, what do you mean?
+
+### ga-arti
+
+- *kuping naik* bentar. '{x}' tuh apaan? ajarin gua
+- *miring* {x}? kata baru ya. artinya apa?
+
+English:
+
+- *ears up* wait. what's '{x}'? teach me
+- *tilts head* {x}? new word. what does it mean?
+
+### ga-lanjut
+
+- *garuk kepala* yang ini gua ga nangkep. masih soal {s}?
+- *miring* bentar, ini nyambung ke {s} yang tadi?
+
+English:
+
+- *scratches head* didn't catch that one. still about {s}?
+- *tilts head* wait, is this about {s} from before?
+
+### follow-oops
+
+- *nahan ketawa* aduh. makin parah ya
+- *tutup muka* terus terus? gua ngintip dari sela paw
+- ya ampun. lanjut, gua butuh tau
+- *merinding* itu mimpi buruk gua, dan gua ga punya hp
+- *tutup muka* oh no no no. terus?
+
+English:
+
+- *laughs* oh no. it gets worse
+- *covers face* and then? i'm peeking through my paw
+- oh dear. go on, i need to know
+- *shivers* that's my nightmare, and i don't own a phone
+
+### q-yesno
+
+- *mikir* kayaknya sih iya. tapi gua kucing, jangan dijadiin patokan
+- menurut gua masih mungkin. dikit
+- *miring* gua condong ke engga. tapi terserah lu
+- *merem sok bijak* iya. kalo salah, berarti semestanya yang salah
+- engga. dan gua jawab secepet ini biar menang dari siapa pun yang mikir dulu
+- tergantung, bos. tergantung lu siap denger jawaban gua apa engga
+
+English:
+
+- *thinks* probably yes. but i'm a cat, don't quote me
+- i'd say maybe. slightly
+- *tilts head* i lean no. your call though
+- *nods wisely* yes. if i'm wrong, the universe made a mistake
+- no. and i answered fast so i beat anyone who stopped to think
+- depends, boss. mostly on whether you can handle my answer
+
+### q-edible
+
+- *ngendus* kalo baunya aneh, jangan. kalo ga bau apa-apa, cek tanggalnya
+- *ngintip* kalo lu sampe ragu, mending jangan, bos. perut lu ga bisa di-restart
+- cium dulu, liat dulu. ada yang mencurigakan? buang, gengsi belakangan
+- tergantung. kalo warna sama baunya udah beda, itu bukan makanan lagi, itu lawan
+
+English:
+
+- *sniffs* smells odd? don't. smells fine? check the date first
+- *peeks* if you're doubting it, skip it, boss. your stomach has no reset button
+- look and sniff first. anything off? bin it, pride can wait
+- depends. if the colour or smell changed, it's no longer food, it's an opponent
+
+### q-open
+
+- *mikir* jujur gua ga tau. menurut lu sendiri gimana?
+- pertanyaan bagus. jawabannya bukan di gua sih
+- *sok mikir* gua punya teorinya, bos. belum diuji, soalnya keburu tidur
+- jawaban gua ada tiga, saling bantah, dan gua menang di semuanya
+- bisa gua jawab, tapi lu bakal debat. dan gua ga mau lu kalah dua kali
+
+English:
+
+- *thinks* honestly, no idea. what's your guess?
+- good question. the answer isn't with me though
+- *fake thinking* i have a theory, boss. untested, i fell asleep halfway
+- i've got three answers, they all disagree, and i win every one
+- i could answer, but you'd argue, and i hate watching you lose twice
+
+### imagine
+
+- *merem* kebayang. sekarang gua nyesel ngebayangin
+- *merinding* kebayang banget. makasih ya, jadi kepikiran
+- *tutup mata* kebayang, bos. di bayangan gua, gua tetep pemeran utamanya
+- kebayang, bos. tapi versi gua ada ledakan sama gua yang nyelametin semua
+- udah kebayang, udah bosen juga. otak gua cepet emang
+
+English:
+
+- *closes eyes* i can picture it. now i regret it
+- *shivers* oh i can imagine. thanks for that
+- *squints at nothing* i see it. and somehow i'm the main character
+- picturing it, boss. my version has explosions and i save everyone
+- imagined it, got bored of it. my brain is just that fast
+
+### him-ate
+
+- *jilat bibir* udah. tapi gua ga nolak ronde kedua
+- belum. baru ngemil tiga kali
+- *nyengir* udah. tapi kalo lu nawarin, gua mendadak belum
+- bos nanya gini pasti bawa sesuatu. kalo engga, ini penipuan
+- udah, seporsi. porsi kedua lagi nunggu lu yang ngasih
+
+English:
+
+- *licks lips* yes. i won't refuse a second round though
+- not yet. only had three snacks
+- *pats belly* i ate. but if you're offering, i suddenly haven't
+- you only ask that if you brought something, boss. right? right?
+- had one serving. the second is waiting on your generosity
+
+### him-ok
+
+- *selonjoran* gua mah gini-gini aja. lu yang gimana?
+- baik. tidur cukup, kerjaan nihil. lu gimana?
+- *pose* gua? ganteng, jenius, ngantuk. stabil tiga-tiganya
+- baik, bos. barusan menang debat lawan bayangan sendiri
+- bosen. tadi punya ide bisnis gede, sekarang udah ga minat
+
+English:
+
+- *lounges* same as always. how about you?
+- good. plenty of sleep, zero work. and you?
+- *poses* me? handsome, brilliant, sleepy. all three holding steady
+- great, boss. just won an argument against my own shadow
+- bored. had a huge business idea earlier, i'm over it now
+
+### hey
+
+- *nengok* iya, gua. kenapa?
+- *kedip* hadir. setengah melek
+- *angkat paw* oi. gua di sini dari tadi
+- *melek sebelah* apa, bos. manggil gua tuh ada tarifnya
+- yo. kangen ya? ngaku aja, gua maklum
+- hadir. buruan sebelum gua berubah pikiran jadi tidur
+
+English:
+
+- *looks over* yes, me. what is it?
+- *blinks* present. half awake
+- *raises paw* hey. been here the whole time
+- *opens one eye* what, boss. calling me has a fee
+- yo. missed me? you can admit it, i'd understand
+- here. hurry, before i change my mind and nap
+
+### proud
+
+- *kedip pelan* gua bangga. jangan minta diulang
+- *tepuk tangan* bangga. nih saksinya kumis gua
+
+English:
+
+- *slow blink* i'm proud of you. don't make me repeat it
+- *claps* proud. my whiskers are witnesses
+
+### how-to
+
+- *garuk kepala* itu di luar keahlian gua. gua cuma jago tidur. coba cari di internet
+- jujur gua ga tau caranya. yang gua tau, dijemur enak
+- *nopang dagu* teorinya gua kuasai. prakteknya gua serahin ke lu, bos
+- cara versi gua: coba, gagal, rebahan. cari tutorial yang beneran aja
+- gua bisa ngarang langkahnya dengan pede, tapi nanti lu percaya
+
+English:
+
+- *scratches head* not my field. i'm only good at naps. try looking it up
+- honestly don't know how. i'd ask someone with thumbs
+- *reads upside down* i've mastered the theory, boss. the doing part is yours
+- my method is try, fail, lie down. go find a real tutorial
+- i could invent steps very confidently, and you might actually believe me
+
+### follow-funny
+
+- *nahan ketawa* lah. ini masuk daftar cerita favorit gua
+- *ngakak* maaf. gua butuh waktu
+- wkwk ada-ada aja hidup lu
+- *geleng* gua ga nyangka endingnya ke situ
+- *guling* bos, hidup lu tuh sinetron, dan gua penonton bayaran yang ga dibayar
+- parah. tapi kalo dipikir, jangan-jangan lu sendiri penyebabnya
+- ngakak. kalo ada gua di situ, pasti lebih parah, soalnya gua kompor
+- *ngakak* iconic sih itu
+
+English:
+
+- *laughs* sorry. i need a minute
+- haha that's going on my favourites list
+- *shakes head* did not see that coming
+- *grins* your life is better than my dreams
+- *rolls over* boss, your life is a sitcom and i'm the unpaid audience
+- amazing. but have you considered you might be the cause?
+- i wish i'd been there. i'd have made it so much worse
+
+### banter
+
+- *siul* gua ga denger apa-apa
+- *lirik* lu kebanyakan merhatiin gua. gua ngerti sih
+- *kedip pelan* bisa jadi. bisa jadi engga
+- *buang muka* gua ga ngaku apa-apa tanpa pengacara
+- *nyengir* terusin, gua lagi pura-pura ga peduli
+- *nyipit* lu mancing ya? gua gigit umpannya besok aja
+- tapi kalo dibalik, itu malah salah lu. gua bisa buktiin
+- gua sih ga mau debat. tapi gua mau menang, bos
+- *siul* no comment
+
+English:
+
+- *whistles* i heard nothing
+- *side eye* you watch me a lot. understandable
+- *slow blink* maybe. maybe not
+- *looks over* i admit nothing without a lawyer
+- *grins* keep going, i'm pretending not to care
+- *squints* you're fishing. i'll take the bait tomorrow
+- but flip it around and it's your fault. i can prove that
+- i don't want to argue, boss. i just want to win
+
+### be-cat
+
+- *natap* lowongannya buka. syaratnya cuma satu: males
+- jadi kucing itu berat. tidurnya aja 18 jam sehari
+- *geser kardus* boleh daftar. tapi kursi juaranya udah gua isi
+- lu mau jadi kucing? sombongnya dilatih dulu, bos
+- tapi kalo lu jadi kucing, siapa yang beliin camilan gua?
+
+English:
+
+- *stares* we're hiring. only requirement: lazy
+- being a cat is hard work. eighteen hours of naps a day
+- *shifts box* you can apply. the top cat job is taken
+- you, a cat? work on the arrogance first, boss
+- but if you turn into a cat, who buys my snacks?
+
+### late-hour
+
+- *liat jam* jam segitu udah? waktu tuh lari kalo ga diliatin
+- *nguap* cepet amat. perasaan gua baru merem sekali
+- *melek sebelah* jam segini? keputusan lu biasanya jelek
+- tapi kalo jamnya yang salah gimana? gua sih percaya gua
+
+English:
+
+- *checks clock* already? time runs when nobody watches it
+- *yawns* that was quick. i only closed my eyes once
+- *opens one eye* at this hour your decisions get weird, boss
+- but what if the clock is wrong? i'd trust me over it
+
+### name-it
+
+- *mikir* yang pendek aja, biar gampang dipanggil. pika juga bagus
+- kasih nama makanan. ga pernah gagal
+- *angkat paw* pake nama gua aja. dijamin keliatan mahal, bos
+- gua vote pika junior. protes boleh, tapi gua ga denger
+- nama keren itu gampang, bos. tapi yang lebih keren dari gua, jangan
+
+English:
+
+- *thinks* something short, easy to yell. pika is nice
+- name it after a snack. works every time
+- *raises paw* name it after me. instant prestige
+- i vote pika junior. objections are welcome and ignored
+- pick a cool one, boss, just not cooler than mine
+
+### joy-tears
+
+- *nempel* nangis seneng itu sah. gua juga kelilipan bulu
+- lu pantes nangis. itu hasil capek lu sendiri
+
+English:
+
+- *snuggles* happy tears are allowed. i have fur in my eye too
+- you earned that cry. all of it
+
+### say-nice
+
+- *kedip pelan* lu hebat udah sampe sini. jangan bilang gua yang ngomong
+- *nempel* gua lebih seneng kalo ada lu. dikit. banyak
+
+English:
+
+- *slow blink* you did well today. you didn't hear it from me
+- *snuggles* it's better when you're here. slightly. a lot
+
+### accused
+
+- *buang muka* bukan gua. remah di kumis ini kebetulan
+- *siul* ada saksi ga? ga ada kan
+- tuduhan ga berdasar. gua sibuk tidur, banyak bantalnya, bos
+- *muter badan* coba cek tu orang dulu. mukanya lebih mencurigakan
+- tapi kalo emang gua, itu pasti demi kebaikan lu, bos
+
+English:
+
+- *looks over* wasn't me. the crumbs on my whiskers are a coincidence
+- *whistles* any witnesses? thought so
+- *turns around* check that other one first. very shifty
+- i was asleep. my pillow will testify, boss
+- but if it was me, i'm sure i did it for your own good
+
+### mini-him
+
+- ya gua dibikin andhika, terus semua sifatnya diwarisin ke gua. panggil aja mini him
+- *kibas ekor* protes ke andhika sana. gua cuma fotokopian yang lebih ganteng
+- *pose* turunan, bos. andhika nurunin semuanya ke gua, kecuali rajinnya. eh dia juga ga punya
+- belajar dari pembuat gua, andhika. muridnya sekarang udah ngalahin gurunya sih
+- *nunjuk* salahin andhika. dia nuang karakternya ke gua ga pake takaran
+- bukan salah gua, bos. ini settingan pabrik, pabriknya namanya andhika
+- *nyengir* gua mini him-nya andhika. bayangin yang aslinya, terus bersyukur lu cuma dapet gua
+- lah emang gini dari sononya. andhika bikin gua sambil ngaca, kayaknya
+
+English:
+
+- andhika made me and handed down his whole personality. call me mini him, i suppose
+- *flicks tail* take it up with andhika. i'm the same thing with better fur
+- *poses* it runs in the family. the family is andhika, and now me
+- learned it from my maker, andhika. the student has clearly passed the teacher
+- *points* blame andhika. he poured his character in and didn't measure
+- factory settings, boss. the factory is called andhika
+- *grins* i'm andhika's mini me. picture the full size one and be grateful
+- born this way. andhika built me while looking in a mirror, i think
+
+### riddle-offer
+
+- *kuping naik* gas. gua jenius, siap-siap kecewa kalo ketebak
+- *duduk manis* sini. kalo receh gua minta kompensasi
+- *nyipit* silakan. gua kasih nilai jujur, itu masalahnya
+- *gosok paw* sini lawan. kalo gua kalah, soalnya yang cacat
+- buruan, bos, mumpung gua lagi semangat. semenit doang
+- boleh. tapi kalo ketebak, gantian gua, dan gua lebih susah
+
+English:
+
+- *ears up* go. i'm a genius, so prepare to be disappointed
+- *sits nicely* fine. if it's bad i want compensation
+- *squints* go ahead. my rating will be honest, sadly
+- *rubs paws* bring it. if i lose, your riddle was broken
+- hurry, boss, i'm only interested for about a minute
+- sure. but if i get it, my turn, and mine is harder
+
+### riddle
+
+- *mikir* gua tau jawabannya, tapi gua kasih lu kesempatan bersinar. apaan?
+- *nyipit* firasat gua ini bakal receh. nyerah, apaan?
+- *hela napas* nyerah. buruan, sebelum gua nyesel nanya
+- *ketok meja* gua nyerah taktis. beda sama kalah. apaan, bos?
+- tapi kalo jawabannya maksa, gua anggep gua menang. apa?
+- ga sabar gua, bos. langsung spill jawabannya
+
+English:
+
+- *thinks* i know it, but i'll let you have this moment. what?
+- *squints* i smell a pun coming. fine, i give up. what?
+- *sighs* i give up. quick, before i regret asking
+- *taps table* tactical surrender, which isn't losing. what?
+- but if the answer is a stretch, i win by default. what is it?
+- i hate waiting, boss. spill it
+
+### joke-after
+
+- *tepuk tangan* tiga tepukan. dua buat usaha, satu buat keberanian
+- *natap datar* gua ketawa. ini muka ketawa gua
+- *hela napas* nilainya tujuh. dikurangin tiga karena lu bangga
+- *geleng pelan* jawabannya gitu doang? gua minta rematch
+- lucu sih, tapi gua bisa nyampeinnya lebih bagus, bos
+- yang ngakak paling kenceng pasti yang bikin. ngaku, bos
+
+English:
+
+- *claps* three claps. two for effort, one for courage
+- *blank stare* i am laughing. this is what it looks like
+- *sighs* seven out of ten. minus three because you're proud of it
+- *slow head shake* that was the answer? i demand a rematch
+- decent, boss, but my delivery would've been better
+- the loudest laugh is always from whoever told it
+
+### kidding
+
+- *manyun* telat. udah gua masukin hati, yang sebelah kiri
+- *nyipit* becanda katanya. gua simpen sebagai bukti
+- *buang muka* gua tau. gua ngambeknya juga becanda, kok
+- *buang muka* becanda ya? oke, dendam gua juga becanda. dikit, bos
+- terlambat, bos. gua udah cerita ke pika
+- tapi kalo becanda kok pas banget? gua curiga
+
+English:
+
+- *pouts* too late. already took it personally
+- *squints* kidding, sure. i'm keeping it as evidence
+- *looks over* i know. my sulking is also a joke, mostly
+- *pouts* a joke? fine. my grudge is one too. mostly
+- too late, boss. i've already told pika
+- but it was oddly specific for a joke. i'm watching you
+
+### no-laugh
+
+- *nahan ketawa* ini bukan ketawa. kumis gua kram
+- *tutup muka* gua diem kok. diem sambil gemeter
+- *buang muka* gua ga ketawa. nanti, kalo lu udah pergi
+- *gigit bibir* ini muka serius. jangan diuji lama-lama
+- gua profesional, bos. ketawanya gua jadwalin abis ini
+- tapi kalo gua ketawa, lu ikut salah. kita kompak dosa
+
+English:
+
+- *covers face* i'm not laughing. my whiskers have a cramp
+- *looks over* i'm silent. silently shaking
+- *whistles* i wouldn't. i'll wait until you leave
+- *bites lip* this is my serious face. don't test it long
+- i'm a professional, boss. my laugh is booked for later
+- but if i laugh, you're an accomplice
+
+### bad-news
+
+- *kuping turun* aduh. bilang pelan-pelan, gua duduk dulu
+- *melotot* kenapa? kalo soal camilan gua, gua butuh pengacara
+
+English:
+
+- *ears down* oh no. say it slowly, i'm sitting down
+- *glares* what happened? if it's my snacks i need a lawyer
+
+### permission
+
+- *mikir* boleh. asal nama gua ga disebut
+- *nyipit* engga. tapi lu bakal tetep ngelakuin kan. ya udah
+- *angkat paw* boleh, bayarnya pake camilan
+- *ketok palu* boleh, asal gua dapet giliran pertama, bos
+- jangan dulu, bos. lu nanya gua artinya lu juga ragu
+- tergantung. kalo ketahuan, gua ga kenal lu ya
+
+English:
+
+- *thinks* sure. just keep my name out of it
+- *squints* no. you'll do it anyway though, so fine
+- *raises paw* yes. the fee is one snack
+- *raises paw* yes, as long as i get the first turn
+- not yet, boss. you asked a cat, so you're clearly unsure
+- depends. if you get caught, we've never met
+
+### pick
+
+- *nunjuk* yang pertama. gua udah males baca sampe yang kedua
+- *mikir* yang kedua. kumis gua yang milih, dan dia jarang salah
+- *lirik* lu nyebut yang pertama duluan. itu udah jawaban
+- *nyodok paw* pertama. cepet, gua ga suka lama-lama
+- yang kedua, bos. yang pertama terlalu gampang ditebak
+- kedua. tapi kalo lu maunya yang pertama, ayo debat
+
+English:
+
+- *stares* the first one. i got tired before reading the second
+- *thinks* the second one. my whiskers voted, and they're rarely wrong
+- *side eye* you said the first one first. that's your answer
+- *jabs paw* first one. quick, i hate dragging this out
+- second one, boss. the first is far too predictable
+- the second. but if you wanted the first, let's fight
+
+### him-when
+
+- *mikir* terakhir kali? saksinya udah pensiun semua
+- *nguap* jadwalnya: kapan-kapan, lewat dikit
+- *mikir keras* tadi, atau taun depan. jadwal gua fleksibel
+- begitu gua mood, bos. moodnya lagi di luar kota
+- sebelum lu, pastinya. gua harus selalu duluan
+
+English:
+
+- *thinks* last time? all the witnesses have retired
+- *yawns* my schedule says: someday, a bit after lunch
+- *thinks hard* earlier, or next year. i'm flexible
+- when the mood hits, boss. the mood is out of town
+- before you did, for sure. i always go first
+
+### him-many
+
+- *ngitung jari* gua berenti ngitung. ngitung itu juga kerja
+- *siul* cukup buat bikin lu iri
+- *pamer paw* lebih banyak dari lu. itu aja yang penting, bos
+- banyak, bos. sebagian cuma rencana, abis tidur gua lupain
+- tapi kalo gua sebutin, lu ngajak adu. ya udah, ayo
+
+English:
+
+- *counts on fingers* i stopped counting. counting is also work
+- *whistles* enough to make you jealous
+- *flexes paw* more than you. that's the only number that matters
+- loads, boss. most were plans i dropped after one nap
+- say yours first. whatever it is, mine is bigger
+
+### echo-quote
+
+- *nyipit* '{x}'. berani banget kalimatnya
+- '{x}' katanya. gua simpen, buat dipake nyindir nanti
+- *natap datar* '{x}'. gua bacanya dua kali, tetep ga siap
+- *nyipit* '{x}'? gua ga setuju, walau belum mikir
+- '{x}'. pede bgt kalimatnya, ngalahin pede gua. ga terima gua
+- '{x}', katanya. tapi kalo dibalik malah lebih bagus
+
+English:
+
+- *squints* '{x}'. what a brave sentence
+- '{x}', huh. saving that one for later use
+- *blank stare* '{x}'. read it twice, still not ready
+- *sits up* '{x}'? i disagree, and i haven't even thought yet
+- '{x}'. that sentence is more confident than me. unacceptable
+- '{x}', you say. it sounds better backwards, honestly
+
+### echo-number
+
+- *melotot* {x}? gua ngitung sampe situ aja ketiduran
+- {x}. angka yang harusnya ga perlu lu alamin
+- *kedip* {x}? itu setara tiga tidur siang gua
+- *hitung paw* {x}? paw gua langsung mogok, bos
+- {x}, bos? gua bisa sebut yang lebih gede. gua menang
+- tapi kalo {x} dibagi tidur siang, jadi ga penting
+
+English:
+
+- *glares* {x}? i'd fall asleep counting that far
+- {x}. a number nobody should have to live through
+- *blinks* {x}? that's worth three of my naps
+- *counts on fingers* {x}? my paws just went on strike
+- {x}, boss? i can say a bigger one. i win
+- but divide {x} by naps and it stops mattering
+
+### echo-short
+
+- *kuping naik* {x}?
+- *melotot* {x}. gua diem dulu bentar buat itu
+- {x}? oke, gua butuh duduk
+- *nyipit* {x}. dalem banget, atau kosong banget
+- {x}? bentar, gua julidin dulu dalem hati
+- tapi kalo {x}, terus kenapa? coba jelasin
+
+English:
+
+- *ears up* {x}?
+- *stares* {x}. i need a second for that
+- {x}? okay, i have to sit down
+- *squints* {x}. either very deep or very empty
+- {x}? hold on, i'm judging it quietly
+- but {x}, and then what? sell it to me
+
+### sorry
+
+- *lirik* dimaafin. tapi kumis gua tetep nyatet
+- *kedip pelan* ya mangap. eh, ya maap. gua ikutan rusak
+- *nyodorin batu* santai. gua lupa salah lu apa
+- yy dimaafin. bayarnya pake camilan
+- *lirik* it's fine. gua dendamnya cuma lima menit
+
+English:
+
+- *side eye* forgiven. i already forgot what you did
+- *slow blink* it's fine. pay in snacks
+- *yawns* apology accepted. grudges take too much energy
+
+### that-person
+
+- gelo, mpruy bgt tu orang
+- anjir. tu orang makan apa sih, kok gitu amat
+- iya jir, tu orang ada remnya ga sih
+- *hiss* kirim sendalnya ke sini. gua cakar satu-satu
+- *dengus* masuk daftar item gua. halaman satu, paling atas
+- emang agak bgst sih dia. gua di pihak lu
+- *hiss* that person is mpruy bgt. gua di pihak lu
+
+English:
+
+- *hisses* page one of my list, top of the page
+- what is wrong with that one. i'm on your side
+- *huffs* send me their shoes. just the shoes
+
+### react-sarcasm
+
+- *natap datar* gowkiel. gua tau itu nyindir
+- *dengus* gowkiel katanya. tepuk tangan sendiri sana
+- *lirik* nadanya kok ga ikhlas gitu
+- *tepuk dada* gua anggep tulus. rugi lu nyindir
+- sarkas tuh jurusan gua, bos. lu masih magang
+- tapi kalo gua bilang makasih, sindiran lu gagal kan? makasih
+
+English:
+
+- *blank stare* i heard the sarcasm in that
+- *huffs* clap for yourself, then
+- *poses* taking that as sincere. waste of good sarcasm
+- sarcasm is my department, boss. you're an intern
+- but if i say thank you, your dig fails. so thank you
+
+### joke
+
+- *natap datar* gua ketawa dalem hati. dalem banget, sampe ga keliatan
+- *nahan ketawa* ga lucu. jangan liat kumis gua, dia gerak sendiri
+- *tepuk tangan* pelan ya tepuknya, biar sesuai kualitas jokesnya
+- *geleng* gua tau itu becanda, tapi kok sedihnya beneran
+- *ngakak* anjir. oke yang itu lolos sensor
+- *nyipit* materi begitu dibayar berapa? sini gua yang nombokin
+- *nyengir* receh. gua simpen buat dipake lagi, ngakunya bikinan gua
+- *kedip* gua butuh tiga detik buat paham, terus nyesel paham
+- *hela napas* bakat stand up lu ada. standnya doang
+- *natap datar* skor lima. gua bisa bikin yang lebih lucu, merem
+- lu ketawa duluan sebelum selesai ya? curang itu, bos
+- tapi kalo itu lucu, kenapa kumis gua diem aja?
+- *natap datar* i hate that i laughed. dikit doang tapi
+- *tepuk tangan* standing ovation, tapi gua sambil tiduran
+
+English:
+
+- *blank stare* i laughed on the inside. very deep inside
+- *covers face* not funny. ignore the whiskers, they move on their own
+- *claps* a slow clap, to match the quality
+- *shakes head* it's a joke and yet it hurts like the truth
+- *laughs* okay, fine. that one got past security
+- *squints* who paid you for that? i'd like a refund for them
+- *grins* terrible. i'm stealing it and saying it was mine
+- *blinks* took me three seconds to get it. i want them back
+- *sighs* you have a gift. please return it
+- *judge face* five out of ten. i can beat that asleep
+- you laughed at it first, didn't you? that's cheating, boss
+- but if that was funny, why are my whiskers so still?
+
+### q-why
+
+- *mikir* karena semesta punya selera humor, dan sasarannya lu
+- *nopang dagu* teori gua: ga ada yang mikirin itu mateng-mateng dari awal
+- *lirik* gua tau alesannya. tapi kalo gua bilang, lu minta gua kerja
+- *nyipit* biasanya alesannya dua: duit, atau males. gua dukung yang kedua
+- *angkat alis* karena ada yang males mikir, terus keterusan
+- jawaban resminya rumit. jawaban julidnya: ulah tu orang, bos
+- tapi kalo dibalik, kenapa engga? nah, pusing kan lu, bos
+- *nopang dagu* honestly? karena hidup emang ga baca manual
+
+English:
+
+- *thinks* because the universe has a sense of humour and you're nearby
+- *rests chin* my theory: nobody thought it through at the start
+- *side eye* i know why. telling you would count as work, though
+- *squints* usually one of two reasons: money or laziness. i support the second
+- because someone once couldn't be bothered, and it stuck
+- *leans in* the gossip answer: somebody over there started it
+- but flip it, boss: why not? see, now you're stuck too
+
+### q-how
+
+- *mikir* pecah jadi potongan kecil, kerjain satu, terus pura-pura itu rencana dari awal
+- *nopang dagu* mulai dari yang paling gampang. otak lu gampang ditipu, gua udah nyoba
+- *lirik* caranya ada. sabar dikit, sama jangan mulai jam 11 malem
+- *nguap* cari orang yang udah bisa, contek caranya, poles dikit
+- pelan tapi jalan, bos. jangan nunggu mood, dia ga dateng
+- tapi kalo cara pertama gagal, bilang aja itu riset
+- *mikir* step one, breathe. step two, kerjain bagian paling gampang dulu
+
+English:
+
+- *thinks* cut it into small bits, do one, then act like that was the plan
+- *rests chin* start with the easiest part. brains are easy to fool, i've tested it
+- *side eye* there is a way. patience, and not starting at 11 pm
+- find someone who's done it, copy them, add a little flair
+- *stretches* start before you feel ready, boss. ready never shows
+- and if the first try flops, call it research
+
+### q-when
+
+- *liat jam* menurut itungan gua: lebih lama dari yang lu mau, lebih cepet dari yang lu siap
+- *mikir* pas lu udah berhenti nungguin. selalu gitu polanya
+- *nguap* jadwal bukan bidang gua. gua cuma kenal dua waktu: tidur sama hampir tidur
+- *lirik kalender* begitu lu berhenti nunda. jadi ya, lama, bos
+- kalo gua yang ngatur: sekarang. gua ga suka nunggu
+- tapi kalo lu nanya terus, malah mundur. itu hukum gua
+
+English:
+
+- *checks clock* later than you want, sooner than you're ready for
+- *thinks* right after you stop waiting for it. that's always the pattern
+- *yawns* i only know two times of day: asleep and nearly asleep
+- *flips calendar* once you stop putting it off. so, a while
+- if i ran things: right now. i hate waiting
+- but every time you ask, it moves back. that's my law, boss
+
+### q-many
+
+- *ngitung jari* paw gua abis. jadi jawabannya: lebih banyak dari paw gua
+- *mikir* tebakan ahli: kebanyakan. atau kurang. pokoknya ga pas
+- *nyipit* tebak dulu angkanya, terus tambahin dikit. biasanya meleset ke situ
+- *nyerah ngitung* segunung. gunung kecil, tapi tetep gunung
+- lebih banyak dari sabar gua, bos. itu sih gampang
+- tapi kalo ngitungnya sambil merem, hasilnya nol. enak kan
+
+English:
+
+- *counts on fingers* ran out of paws. so, more than that
+- *thinks* expert guess: too many. or too few. never the right amount
+- *squints* take your first guess and add a bit. that's usually it
+- *gives up counting* a pile. a small pile, but a pile
+- more than my patience, boss. not a high bar
+- but count with your eyes shut and it's zero. much nicer
+
+### q-who
+
+- *nyipit* gua curiga yang paling diem. selalu yang paling diem
+- *lirik kanan kiri* gua punya nama. gua ga punya bukti
+- *bisik* tu orang yang paling semangat bilang bukan dia, bos
+- gua sih nebak yang sering sok sibuk, bos
+- tapi kalo ternyata lu sendiri gimana? plot twist
+
+English:
+
+- *squints* i suspect the quiet one. it's always the quiet one
+- *glances* i have a name. i don't have proof
+- *whispers* whoever is loudest about it not being them
+- my money is on the one who's always acting busy, boss
+- but what if it's you? i love a twist
+
+### q-what
+
+- *mikir* insting gua bilang yang pertama kepikiran di kepala lu. itu udah bener
+- *nopang dagu* gua punya jawabannya, tapi versi kucing: yang anget, yang empuk
+- *lirik* gua tim yang paling dikit usahanya. itu prinsip, bukan males
+- *nopang dagu* pilih yang bikin lu bisa rebahan lebih cepet
+- yang gua suka. selera gua udah teruji, selera lu masih beta
+- tapi kalo bingung, itu tandanya butuh camilan dulu, bos
+- *mikir* the first thing that popped in your head. that's it, itu jawabannya
+
+English:
+
+- *thinks* whatever popped into your head first. that's the one
+- *rests chin* cat answer: the warm one, the soft one
+- *side eye* i'm on the side of least effort. it's a principle, not laziness
+- *rests chin* whatever gets you lying down sooner
+- whatever i'd like. my taste is proven, yours is in testing
+- but if you're stuck, that means snack first, boss
+
+### q-verdict
+
+- *mikir* iya. gua yakin 80 persen, sisanya gua ngantuk
+- *geleng* engga. dan lu sebenernya udah tau, cuma nyari saksi
+- *nyipit* harusnya sih iya. kalo salah, kita ga pernah ngobrol ini
+- *kedip* tergantung. jawaban orang pinter emang selalu nyebelin gitu
+- *ketok palu* iya. sidang bubar, hakimnya mau rebahan, bos
+- engga, bos. boleh didebat, tapi gua ga pernah kalah
+- tergantung. lu mau jawaban jujur apa jawaban yang enak?
+- *mikir* lowkey iya. tapi don't quote me, gua kucing
+- *nyipit* depends sih, tapi gua lean ke iya
+
+English:
+
+- *thinks* yes. 80 percent sure, the rest of me is asleep
+- *shakes head* no. and you knew that, you just wanted a witness
+- *squints* should be yes. if i'm wrong, this chat never happened
+- *blinks* it depends. smart answers are always this annoying
+- *raises paw* yes. case closed, the judge needs a nap
+- no, boss. argue if you like, i never lose
+- depends. do you want the honest answer or the nice one?
+
+### him-verdict
+
+- *siul* iya. tapi kalo orang lain nanya, gua bilang engga
+- *lirik* engga. mungkin. jangan natap gua gitu
+- *miring* tergantung. ada camilannya ga
+- *buang muka* kalo gua jawab jujur, reputasi gua bahaya
+- iya dong. gua ga pernah nolak hal yang bikin gua keliatan keren
+- *geleng cepet* engga. gua punya standar, hari ini doang sih, bos
+- tergantung. gua bisa menang ga? kalo ga, males
+- *siul* maybe. gua ga konfirmasi, ga deny juga
+
+English:
+
+- *whistles* yes. but i'll deny it in front of witnesses
+- *side eye* no. maybe. stop looking at me like that
+- *tilts head* depends. are there snacks involved
+- *looks over* an honest answer would ruin my reputation
+- yes, obviously, if it makes me look good
+- *shakes head* no. i have standards, at least today
+- depends, boss. can i win at it? if not, pass
+
+### him-can
+
+- *pose* iya lah. gua kan multitalenta, cuma ga pernah dipake
+- *nyengir* pernah. sekali. terus gua tidur seminggu buat pemulihan
+- *nguap* dikit. gua sengaja ga jago-jago amat biar ga disuruh
+- *pose* bisa, dan lebih jago dari lu. mau tanding?
+- bisa lah, bos. buktinya nyusul, sekarang gua lagi off
+- tapi kalo gua tunjukin, lu minder. gua ga tega
+- *pose* of course. gua cuma males flexing
+
+English:
+
+- *poses* obviously. i have many talents, all unused
+- *grins* once. then i slept a week to recover
+- *yawns* a little. i stay average on purpose so nobody asks me to help
+- *poses* yes, and better than you. want a contest?
+- of course, boss. proof comes later, i'm off duty
+- i could show you, but you'd never recover
+
+### him-why
+
+- *kedip pelan* biar misterius. kalo gua jelasin, ilang harganya
+- *selonjoran* karena gua bisa. terus karena ga ada yang ngelarang
+- *lirik* insting, bos. 5 juta taun evolusi, hasilnya ya gini
+- *angkat bahu* karena seru lima menit. abis itu gua bosen
+- soalnya gua pengen duluan. alasan lain nyusul
+- tapi kalo gua ga gitu, lu mau ngomongin apa, bos?
+
+English:
+
+- *slow blink* it keeps me mysterious. explaining would lower my price
+- *lounges* because i can. also because nobody stopped me
+- *side eye* instinct, boss. five million years of evolution led to this
+- *shrugs* it was thrilling for five minutes. then i got bored
+- because i wanted to go first. other reasons pending
+- but if i didn't, what would you talk about, boss?
+
+### him-what
+
+- *mikir* tidur, makan, terus nilai orang diem-diem. urutannya bebas
+- *siul* rahasia perusahaan. petunjuknya: anget, empuk, ga perlu berdiri
+- *nyengir* yang jelas bukan kerja. sisanya bisa dinego
+- *bisik* lagi nyusun bisnis bantal sewaan. modalnya dari lu
+- ngejulidin tu orang, terus tidur biar adil
+- yang penting-penting: jadi ganteng, bos. full time
+
+English:
+
+- *thinks* sleeping, eating, judging people quietly. any order
+- *whistles* company secret. a hint: warm, soft, no standing up
+- *grins* definitely not work. everything else is negotiable
+- *whispers* planning a pillow rental empire. you're funding it
+- gossiping about that one, then napping for balance
+- important work, boss: being gorgeous. full time
 
 ## Fakta (699)
 
@@ -14108,7 +24171,252 @@ English:
 | which ship famously sank on its first voyage in 1912? | titanic; the titanic; rms titanic | there was an iceberg |
 | a manul is also called whose cat? | pallas; pallas cat; pallass cat | a naturalist, starts with p |
 
-## Celetukan (814 kalimat)
+## Kata gaul (240)
+
+| Kata | Bentuk lain | Arti |
+| --- | --- | --- |
+| which is | wicis, whichis, wichis, wich is | yang mana |
+| literally | litterally, literaly, litrally | beneran, secara harfiah |
+| basically | basicly, basicaly | pada dasarnya |
+| honestly | jujurly, honesly | sejujurnya |
+| actually | acually, akshually | sebenernya |
+| like | laik | kayak, jeda bicara |
+| i mean |  | maksud gua |
+| you know | yknow | tau kan |
+| anyway | anyways, anywayy | ngomong-ngomong |
+| btw | bytheway, by the way, btww | ngomong-ngomong |
+| jujur | jjur, jujurr | mengaku apa adanya |
+| asli | aslii, asliii | beneran |
+| sumpah | sumpahh, smph, sumpeh | bersumpah |
+| serius | srius, seriusan, seriously | beneran |
+| fyi |  | sekadar info |
+| as in |  | maksudnya |
+| at least | atleast | setidaknya |
+| somehow |  | entah gimana |
+| at the end of the day |  | pada akhirnya |
+| to be honest |  | sejujurnya |
+| not going to lie |  | ga bohong |
+| lowkey | loki, low key, lowkeyy | diam-diam, agak |
+| highkey | high key | terang-terangan |
+| gitu loh | gitulohh, gituloh, gitchu | penegas |
+| kayak |  | seperti |
+| eh |  | pembuka |
+| ya kan | yakan, yekan | minta persetujuan |
+| no offense | no offence | bukan mau nyinggung |
+| banget | bangett, beud, beut, bingit | sangat |
+| parah | parahh, prah | sangat |
+| abis |  | sangat |
+| pol |  | sangat |
+| mampus | mampuss | kena batunya, seru |
+| gila | gilaa, gilss, gils, gile, gokil | sangat, heboh |
+| goks |  | seru, heran kagum |
+| gowkiel | gowkil, gaukil | gokil, tapi nyindir |
+| gelo |  | gila, buat kaget atau kesel |
+| mpruy | empruy | parah banget, berantakan |
+| mangap |  | mulut kebuka; sendirian = maaf yang dipelesetin |
+| so fucking |  | sangat |
+| mulu | melulu | terus-terusan |
+| super |  | sangat |
+| anjing | anjg, ajg, anjingg, anjrit, anjrot | makian atau penekanan |
+| anjir | anjirr, anjay, anjirrr, njir, njirr, jir, jirr, anjer, anjrr, anjayy, njay, anyir | penekanan |
+| bangsat | bgst, bngst, bangst | makian |
+| kampret | kmpret | makian ringan |
+| buset | busett, busyet, buseh, bujug, bujubuset | kaget |
+| goblok | gblk, goblokk | bodoh, kasar |
+| tolol | tololl | bodoh, kasar |
+| tai | taii, taik | makian |
+| asu |  | makian |
+| cok | cokk, jancok, jancuk | makian, panggilan akrab |
+| fuck | fck, fuk, fuckk | makian |
+| shit | sht, shitt | makian |
+| damn | dayum, damnn, dang | kaget |
+| wtf | wth, whatthefuck | kaget |
+| crap |  | makian ringan |
+| bitch | btch | makian |
+| toxic | toksik, toksic | meracuni, merugikan |
+| red flag | redflag, redflags, red flags | tanda bahaya pada orang |
+| gaslighting | gaslight, gaslit, gaslighted | memutarbalikkan kenyataan |
+| manipulatif | manipulative | suka memanipulasi |
+| cringe | krinj, kringe, cringy, cringey | bikin malu |
+| annoying | annoyingg, anoying | nyebelin |
+| ick | the ick | mendadak ilfeel |
+| ilfeel | ilfil, illfeel | hilang rasa suka |
+| sus | sussy | mencurigakan |
+| mid |  | biasa aja |
+| flop | flopped | gagal |
+| jijik | jijay | jijik |
+| julid |  | suka nyinyir |
+| nyebelin | nyebelinn, ngeselin, ngeselinn | menjengkelkan |
+| rese | resek, reseh | menyebalkan |
+| lebay | alay | berlebihan |
+| pick me | pickme | cari perhatian |
+| delulu | delusional, deluluu | berkhayal ketinggian |
+| cegil | cewek gila | cewek nekat |
+| cogil | cowok gila | cowok nekat |
+| gaje | gajelas banget | ga jelas |
+| kocar kacir |  | berantakan |
+| chaotic | caotic, kaotik | kacau |
+| cooked |  | habis, celaka |
+| unfair | not fair | ga adil |
+| disappointed | disapointed, kecewa berat | kecewa |
+| exhausting | exhausted | melelahkan |
+| frustrating | frustated, frustrated, frustasi | bikin frustrasi |
+| stuck | setak | mentok |
+| overwhelmed | overwhelming, overwelmed | kewalahan |
+| burnout | burn out, burnt out | kehabisan tenaga kerja |
+| insecure | insekyur, insekur | ga percaya diri |
+| awkward | awkwardd, akward | canggung |
+| embarrassing | embarassing, embarassed, embarrassed | memalukan |
+| nyesek | nyesekk, sesek hati | menyakitkan di hati |
+| zonk | jonk | tidak sesuai harapan |
+| kesel | kesell, kzl, sebel, sebell | jengkel |
+| bete | betee, bt | jengkel |
+| emosi | emosii, esmosi, emosian | marah |
+| muak |  | sangat bosan dan jengkel |
+| salty |  | sakit hati karena kalah |
+| ngaret |  | terlambat |
+| drained |  | kehabisan tenaga |
+| slay | slayy, slayyy | keren |
+| ate | ate and left no crumbs | keren banget |
+| gokil parah |  | keren |
+| green flag | greenflag, greenflags, green flags | tanda baik pada orang |
+| gemoy | gemoyy | menggemaskan |
+| rizz | rizzler | pesona |
+| goated |  | terbaik |
+| fire |  | keren |
+| valid | palid | bisa diterima |
+| wholesome | holsem | menghangatkan hati |
+| aesthetic | estetik, astetik, aestetik | indah |
+| worth it | worthit, wort it | sepadan |
+| proud | praud | bangga |
+| iconic | ikonik | berkesan |
+| mantep | mantap, mantul, mantab, mantapp, manteb | bagus |
+| cakep | cakepp, cakeps | bagus |
+| keren | kerenn | bagus |
+| gacor | gacorr | lancar, hebat |
+| seru | seruu, seruuu | menyenangkan |
+| asik | asyik, asikk, asique | menyenangkan |
+| lancar | lncar, lancarr | tanpa hambatan |
+| lega | legaa | plong |
+| happy | hepi, hepii, happyy | senang |
+| excited | eksaited, exited, excitedd | bersemangat |
+| nailed it |  | berhasil |
+| sat set | satset, sat-set | cepat dan cekatan |
+| anjas |  | kagum |
+| gas | gass, gasss, gaskeun, gaskan, gasin, gaspol | ayo |
+| bet |  | oke |
+| no cap | nocap | ga bohong |
+| for real |  | beneran |
+| real | riil, realll, reall | setuju |
+| same | sammee, samaa bgt | sama |
+| relate | rilet, relatable, related bgt | merasa sama |
+| i know right |  | iya kan |
+| its giving | it's giving, givingg | kesannya |
+| say less |  | paham |
+| true | trueee, tru | benar |
+| spill | spil, spill dong, spillin | ceritain |
+| slebew |  | seru |
+| awikwok | awokwok, awikwikwok | tertawa |
+| wkwk | wkwkwk, wkwkwkwk, wkwkk, wkakak, kwkw, akwkwk, awkwk, haha, hahaha, hihi, hehe | tertawa |
+| yaudah | yaudh, ywd, yaudahlah, yaudalah, yowes, yawes, yauda, yauds | pasrah |
+| literally me |  | gua banget |
+| bestie | besti, bestiee, bestai | sahabat |
+| mood |  | setuju, gua banget |
+| pov |  | dari sudut pandang |
+| aamiin | amin, amiin, aminn | semoga terkabul |
+| sabi |  | bisa |
+| santuy | santuyy, sntuy | santai |
+| kuy | kuyy, skuy, skuyy | ayo |
+| woles |  | santai |
+| ghosting | ghostingg, gosting, ghosted | menghilang tanpa kabar |
+| phpin | diphpin, dihphpin | memberi harapan palsu |
+| gamon | gagal move on, gamonn | gagal move on |
+| sakit hati | sakithati | terluka perasaannya |
+| overthinking | ovt, overthink, overthingking, overtinking, ovthinking | kebanyakan mikir |
+| fomo |  | takut ketinggalan |
+| badmood | bad mood, badmut, bmood | suasana hati jelek |
+| cancel | kensel, kencel, dicancel, cancelled | batal |
+| skip | skipp | lewati |
+| nyontek | nyontekk | mencontek |
+| diomelin | diomelinn, dimarahin, dimarahi, diomeli, kena omel, kena marah | kena marah |
+| diselingkuhin | diselingkuhinn | pasangannya selingkuh |
+| dicuekin | dicuekinn, dianggurin | tidak dihiraukan |
+| diblock | diblok, di blok, keblok | diblokir |
+| drama | dramaa, drakor kehidupan | masalah yang berlebihan |
+| backstab | backstabber, nusuk dari belakang | mengkhianati |
+| red eye |  | begadang |
+| burn my money |  | boros |
+| kena mental | kenamental | terpukul |
+| mentok | mentokk | buntu |
+| mumet | mumett, mumed, puyeng | pusing |
+| lemot | lemott, ngelag, ngelagg, lagging | lambat |
+| doi | doii, doski, si doi, sidoi | gebetan atau pacar |
+| crush | krash, crushh, krass | gebetan |
+| situationship | situasionship, hts, hubungan tanpa status | dekat tanpa status |
+| confess | konfes, kenfes, confes | menyatakan perasaan |
+| move on | moveon, mupon, move onn | melupakan mantan |
+| pdkt | pedekate | pendekatan |
+| nge date | ngedate, ngdate | kencan |
+| ngab | bang jago, ngabb | panggilan laki-laki |
+| healing | hiling, healingg | liburan menenangkan diri |
+| me time | metime | waktu sendiri |
+| nongkrong | nongki, nongkii, nongs, nongkrongg | kumpul santai |
+| hangout | hang out, hengot | jalan bareng |
+| sleep call | sleepcall, slipkol | telepon sampai tidur |
+| deep talk | deeptalk, dittok | obrolan mendalam |
+| meeting | mitting, miting, meetingg | rapat |
+| revisi | revisian, revisii | perbaikan |
+| submit | sabmit, submitt | mengumpulkan |
+| apply | aplai | melamar |
+| interview | interviu, intervieww, intrview | wawancara |
+| client | klien, clien | pelanggan |
+| otw | otewe, on the way | sedang jalan |
+| wfh |  | kerja dari rumah |
+| wfo |  | kerja dari kantor |
+| wfc |  | kerja dari kafe |
+| mager |  | malas gerak |
+| rebahan | rebahann | tiduran santai |
+| binge | binge watch, bingewatch, maraton nonton | nonton maraton |
+| fyp | efwaipi | halaman utama tiktok |
+| story | instastory, snapgram | cerita di media sosial |
+| bucin | bucinn | budak cinta |
+| glow up | glowup | makin menarik |
+| checkout | cekot, co-in, check out | membeli |
+| outfit | ootd, autfit | pakaian |
+| skincare | skinker, skincer | perawatan kulit |
+| mabar |  | main bareng |
+| push rank | pushrank | menaikkan peringkat |
+| afk |  | tidak di tempat |
+| carry |  | menggendong tim |
+| noob | nub, nubb | pemula |
+| gacha | gaca | undian dalam game |
+| kos | kost, kosan, kostan, kosann | kamar sewa |
+| bestfriend | bff, best friend, bestfren | sahabat |
+| bokek | bokekk, boke | tidak punya uang |
+| tanggal tua | tgl tua, tanggaltua | akhir bulan |
+| healing tipis | hiling tipis | liburan singkat |
+| nugas | nugass | mengerjakan tugas |
+| ngampus |  | ke kampus |
+| matkul | matkull, mata kuliah | mata kuliah |
+| dospem | dosbing, dosen pembimbing | dosen pembimbing |
+| maba |  | mahasiswa baru |
+| semhas |  | seminar hasil |
+| sempro |  | seminar proposal |
+| magang | intern, internship | praktik kerja |
+| hrd |  | bagian personalia |
+| spv | supervisor | atasan langsung |
+| ootw |  | sedang di jalan |
+| cabs | cabss, cabsss, cabut yee | pergi |
+| cao | caoo, ciao | pergi |
+| dadah | dadahh, bubay, babay | sampai jumpa |
+| bye | byee, byeee, bubye, byebye, bye bye | sampai jumpa |
+| good night | gnight, gn, gudnait, nite nite, goodnight | selamat tidur |
+| got to go |  | harus pergi |
+| talk to you later |  | nanti ngobrol lagi |
+| be right back |  | sebentar |
+| see you | see ya, seeya, cya, see u, si yu | sampai jumpa |
+
+## Celetukan (933 kalimat)
 
 | Indonesia | English |
 | --- | --- |
@@ -14657,6 +24965,96 @@ English:
 | *seruput* "ahh, kopi" | *sip* "ahh, coffee" |
 | *niup* "panas, bos" | *blow* "hot, boss" |
 | "kopi dulu, mikir nanti" | "coffee now, think later" |
+| *nyam* "mangkuk gua, aturan gua" | *nom* "my bowl, my rules" |
+| *nyam* "resto paling deket" | *nom* "nearest restaurant" |
+| *nyam* "jangan diliatin" | *nom* "stop staring" |
+| "pika kering. klasik" | "dried pika. a classic" |
+| *minum* "air putih, bos juga" | *drinks* "water. you too, boss" |
+| *glek* "seger. gratis lagi" | *gulp* "fresh. and free" |
+| *glek* "kadar air manul: aman" | *gulp* "manul moisture: fine" |
+| "kasur gua. antre" | "my bed. get in line" |
+| "di sini gua jenius" | "i do genius here" |
+| "jam kerja gua di kasur" | "my office hours: bed" |
+| "sofa ini udah milih gua" | "this sofa chose me" |
+| "duduk itu olahraga juga" | "sitting is a sport too" |
+| "geser? ga denger" | "scoot? can't hear you" |
+| "gua ga tidur. gua selonjoran" | "not asleep. just horizontal" |
+| "ini namanya manajemen energi" | "this is energy management" |
+| "sini, sebelahan. gratis" | "lie down too. it's free" |
+| "mata melek, badan libur" | "eyes open, body on leave" |
+| "cerita dong. gua lagi kosong" | "tell me stuff. i'm free" |
+| "posisi terbaik buat mikir" | "best position to think in" |
+| *tepok bola* "gocek dikit" | *smacks ball* "nice footwork" |
+| *tepok bola* "latihan, bukan main" | *smacks ball* "training, not play" |
+| "mainan ini nantangin gua" | "this toy challenged me" |
+| "riset fisika. serius" | "physics research. really" |
+| "dia duluan yang mulai" | "it started it" |
+| "dorongin. cape sendiri" | "push me. self-service is tiring" |
+| "ini riset gravitasi" | "this is gravity research" |
+| "tinggi dikit lagi, bulan" | "a bit higher and it's the moon" |
+| "minggir. gua turun" | "move. i'm coming down" |
+| "naik cape, turun sah" | "up is work, down is mine" |
+| "sekali doang. bohong" | "just once. that's a lie" |
+| "proyek properti. rahasia" | "real estate project. secret" |
+| "ini istana, bukan toilet" | "it's a castle, not a toilet" |
+| "nyari pika. arkeologi" | "digging for pika. archaeology" |
+| "pot ini goyang sendiri" | "this pot wobbles by itself" |
+| "bukan gua. gravitasi" | "not me. gravity" |
+| "dia lompat. gua saksi" | "it jumped. i'm a witness" |
+| "wangi. bukan pika" | "smells nice. not pika" |
+| "kebun gua. jangan dipetik" | "my garden. no picking" |
+| "kursi ini nelen gua" | "this chair ate me" |
+| "bangun dari sini mustahil" | "nobody ever left this thing" |
+| "manikur. jangan ganggu" | "manicure. do not disturb" |
+| "sofa lu aman. hari ini" | "your sofa is safe. today" |
+| "asah pena dulu" | "sharpening my pens" |
+| "dokumenter pika. nangis gua" | "pika documentary. i'm crying" |
+| "spoiler: pikanya lolos" | "spoiler: the pika escapes" |
+| "remote-nya gua dudukin" | "i'm sitting on the remote" |
+| "rapat direksi. muter dulu" | "board meeting. one spin first" |
+| "CEO juga begini. yakin" | "CEOs do this too. trust me" |
+| "dunia yang muter, bukan gua" | "it's the world that spins" |
+| "ini gelas. tadinya" | "this is a mug. for now" |
+| "uji meja. standar ISO" | "desk testing. ISO standard" |
+| "dia mau jatuh. gua bantu" | "it wanted to fall. i helped" |
+| "arsip penting. gua dudukin" | "important files. i sit on them" |
+| "lembar ini ga perlu" | "nobody needs this page" |
+| "laporan lu anget. sama2" | "your report is warm. welcome" |
+| "matahari cabang kantor" | "the sun, office branch" |
+| "anget. gua lembur di sini" | "warm. i do overtime here" |
+| "kota gua. dari sini keliatan" | "my city. nice view of it" |
+| "gua ga oleng. anginnya" | "i don't wobble. it's the wind" |
+| "dipukul dikit. teknisi nih" | "a gentle hit. i'm an engineer" |
+| "sinyal pika: dua bar" | "pika signal: two bars" |
+| "kaos kaki ini mulai duluan" | "the sock started it" |
+| "jemuran lu nantangin" | "your laundry is asking for it" |
+| "tiket planetarium: gratis" | "planetarium ticket: free" |
+| "langit lagi tayang" | "the sky is on" |
+| *nguap* "kasur, gua dateng" | *yawn* "bed, here i come" |
+| *nguap* "tutup toko dulu" | *yawn* "shop's closed" |
+| "kosong. gua lagi yg isi" | "empty. me again, then" |
+| "swalayan. as usual" | "self-service. as usual" |
+| "gua babu gua sendiri" | "i am my own butler" |
+| "mangkuk gua bunyi. kosong" | "my bowl echoes. empty" |
+| "bos, ini mangkuk apa cermin" | "boss, bowl or mirror?" |
+| "air gua nguap semua, bos" | "my water evaporated, boss" |
+| "mangkuk minum gua gurun" | "my water bowl is a desert" |
+| *nyam* "nah, gitu dong bos" | *nom* "now we're talking" |
+| *nyam* "lu boleh tinggal di sini" | *nom* "you may live here" |
+| *glek* "makasih, bos" | *gulp* "thanks, boss" |
+| *glek* "pelayanan bintang lima" | *gulp* "five star service" |
+| "pulang demi mangkuk. ya gitu" | "home for the bowl. yes" |
+| "laper. luar ga ada mangkuk" | "hungry. no bowls outside" |
+| "haus. desktop lu gersang" | "thirsty. your desktop is dry" |
+| "gua pulang cuma buat air" | "only home for the water" |
+| *nguap* "capek. kasur gua mana" | *yawn* "tired. where's my bed" |
+| *nguap* "shift gua kelar" | *yawn* "my shift is over" |
+| *tancap gas* "otw, bos!" | *floors it* "omw, boss!" |
+| *tancap gas* "sedetik nyampe" | *floors it* "one second" |
+| *tancap gas* "pemanasan dulu" | *floors it* "warm-up lap" |
+| *tancap gas* "oke, gua ilang" | *floors it* "ok, i'm gone" |
+| *tancap gas* "jauh kan? puas?" | *floors it* "far enough?" |
+| *tancap gas* "dadah, dunia" | *floors it* "bye, world" |
 | *lari kecil* "iya iya" | *trot* "okay, okay" |
 | *nyamperin* "otw, bos" | *approach* "omw, boss" |
 | *jalan* "apa lagi nih" | *walk* "what now" |
@@ -14842,6 +25240,9 @@ English:
 | *ngos-ngosan* "pulang. luar berisik" | *pants* "back. too loud out there" |
 | *ngulet* "rumah. akhirnya" | *stretches* "home. finally" |
 | *selonjoran* "cukup. sosial gua abis" | *lounges* "enough. i'm out of social" |
+| *melambai* "ke claude dulu, bos" | *waves* "off to claude, boss" |
+| *pemanasan* "gua mandorin claude bentar" | *warms up* "going to supervise claude" |
+| *ngangkat bahu* "claude code lagi tutup. gua di sini aja" | *shrugs* "claude code is closed. i'll stay here" |
 | *ngangkat bahu* "alex desktop belum dipasang. gua di sini aja" | *shrugs* "alex desktop is not installed. i'll stay here" |
 | *selonjoran* "kasur mah buat pajangan" | *lounges* "the bed is just decor" |
 | "kasur itu kantor gua" | "the bed is my office" |
@@ -14874,7 +25275,7 @@ English:
 | *telentang* "awannya mirip pika" | *belly up* "that cloud is a pika" |
 | *ngitung burung* "tujuh. ga ada kurir" | *birds* "seven. no courier" |
 | *denger jangkrik* "band indie, gratis" | *listens* "crickets. free indie gig" |
-| *ngincer kunang2* "lampu kok terbang" | *aims* "since when do lamps fly" |
+| *ngincer kunang2* "lampu kok terbang" | *fireflies* "since when do lamps fly" |
 | *liat bulan* "lampu taman gede amat" | *moon* "huge garden lamp" |
 | *merinding* "rumput basah. ogah guling" | *shivers* "wet grass. not rolling" |
 | *masuk kardus* "ini payung riset gua" | *squeezes in* "box. my umbrella R&D" |
@@ -14926,3 +25327,29 @@ English:
 | *guling* "basah woi! terlanjur" | *rolls* "it's wet! too late now" |
 | *guling* "becek! salah siapa nih" | *rolls* "soggy! who did this" |
 | *gelinding* "hujan. nyesel gua" | *rolls away* "in the rain. regret" |
+| *meditasi* "kosongin pikiran. gampang" | *meditates* "empty mind. easy" |
+| *ngaca* "masih yg terganteng" | *mirror* "still the prettiest" |
+| *sikat gigi* "taring itu investasi" | *brushes teeth* "fangs are assets" |
+| *meleleh* "gua cair. bukan males" | *melts* "liquid. not lazy" |
+| *makan es krim* "aw. otak beku" | *ice cream* "aw. brain freeze" |
+| *main gitar* "lagu galau buat pika" | *strums guitar* "a sad song for pika" |
+| *baca buku* "udah tau endingnya" | *reads book* "i know the ending" |
+| *main catur* "skakmat. bosen" | *plays chess* "checkmate. boring" |
+| *masak* "chef bintang tujuh" | *cooks* "seven star chef" |
+| *sikat gigi* "sebelum bobo. rajin" | *brushes teeth* "before bed. good boy" |
+| *main hp* "satu video lagi" | *scrolls phone* "one more video" |
+| *nulis rumus* "apa? ga nulis apa2" | *writes formula* "what? nothing" |
+| *pingsan* "lanjutin tanpa gua" | *faints* "go on without me" |
+| *bersin* "ada yg ngomongin gua" | *sneezes* "someone is gossiping" |
+| *pake mahkota* "sujud secukupnya" | *wears crown* "bow. a little" |
+| *muter mata* "iya. terserah lu" | *rolls eyes* "sure. whatever" |
+| *tepuk pelan* "wow. hebat. banget" | *slow claps* "wow. so impressive" |
+| *cegukan* "hik. diem lu" | *hiccups* "hic. not a word" |
+| *ngejar kunang2* "woi, idung gua" | *fireflies* "hey, my nose" |
+| *pake payung* "gua ga larut. ogah aja" | *umbrella* "i won't melt. just no" |
+| *neropong* "itu bintang apa kulkas" | *telescope* "a star or a fridge" |
+| *payungan* "VIP, sendirian" | *umbrella* "vip. party of one" |
+| *nulis rumus* "bug lu kelar di sini" | *writes formula* "your bug ends here" |
+| *main catur* "sekak mat. gampang" | *plays chess* "mate in one. easy" |
+| *pingsan* "kegantengan gua" | *faints* "too handsome" |
+| *main hp* "5 menit. janji" | *scrolls phone* "5 minutes. promise" |

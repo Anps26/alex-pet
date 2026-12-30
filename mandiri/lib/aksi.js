@@ -1,9 +1,31 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LOKOMOSI = exports.ambilAksi = void 0;
+exports.LOKOMOSI = exports.ambilAksi = exports.nearest = void 0;
 exports.cocokkan = cocokkan;
 exports.lakonUntuk = lakonUntuk;
 const KAMUS = {
+    // acts.ts
+    melt: { id: 'meleleh, mencair', en: 'melt, melts, melting, puddle' },
+    faint: { id: 'pingsan, semaput', en: 'faint, faints, swoon, swoons, play dead, plays dead' },
+    chess: { id: 'catur, main catur, sekak, skakmat', en: 'chess, play chess, plays chess, checkmate' },
+    formula: { id: 'rumus, nulis rumus, nulis, tulis rumus', en: 'formula, write formula, writes formula, equation, write, writes' },
+    readBook: { id: 'baca buku, baca, buku', en: 'read book, reads book, read, reads, book' },
+    phone: { id: 'main hp, hp, mainin hp', en: 'scroll phone, scrolls phone, phone, scroll, scrolls, scrolling' },
+    fireflies: { id: 'kunang, ngejar kunang, ngincer kunang', en: 'firefly, fireflies, stalks fireflies' },
+    sneeze: { id: 'bersin, hatchi, hacim, hacih, haciw', en: 'sneeze, sneezes, achoo' },
+    hiccup: { id: 'cegukan, hik', en: 'hiccup, hiccups, hic' },
+    mirror: { id: 'ngaca, bercermin, cermin', en: 'mirror' },
+    crown: { id: 'mahkota, pake mahkota', en: 'crown, wears crown, wear crown, royal wave' },
+    umbrella: { id: 'payung, pake payung, payungan', en: 'umbrella' },
+    brushTeeth: { id: 'sikat gigi, gosok gigi', en: 'brush teeth, brushes teeth' },
+    telescope: { id: 'neropong, teropong, teleskop', en: 'telescope' },
+    meditate: { id: 'meditasi, semedi, bertapa', en: 'meditate, meditates, meditating' },
+    iceCream: { id: 'es krim, makan es krim, makan es', en: 'ice cream, brain freeze' },
+    guitar: { id: 'gitar, main gitar', en: 'guitar, strums guitar, plays guitar, strum, strums' },
+    slowClap: { id: 'tepuk pelan, tepuk tangan pelan, tepok pelan', en: 'slow clap, slow claps' },
+    eyeRoll: { id: 'muter mata, putar mata', en: 'roll eyes, rolls eyes, eye roll, eyeroll' },
+    cook: { id: 'masak, goreng ikan, memasak', en: 'cook, cooks, fry fish, cooking' },
+    dash: { id: 'tancap gas', en: 'floor it, floors it' },
     // makan dan minum
     makan: { id: 'nyam, lahap, makan, nyaplok', en: 'nom, eat, eats, eating, munch, devour, gobble' },
     kunyah: { id: 'kunyah, ngunyah, mengunyah', en: 'chew, chews, nibble' },
@@ -16,7 +38,7 @@ const KAMUS = {
     sodorPika: { id: 'nyodorin, sodorin, nyodorin pika, bawain, ~bawa, bawa pika, ~kasih, ~ngasih', en: 'offer, offers, hand over, ~give, ~gives, ~bring, ~brings' },
     sodorKopi: { id: 'nyodorin kopi, bawa kopi, bawain kopi', en: 'offer coffee, offers coffee, brings coffee, hand coffee, hands coffee' },
     sodorBantal: { id: 'nyodorin bantal, bawa bantal, bantal', en: 'pillow' },
-    sodorSurat: { id: 'bawa surat, surat, koran, baca', en: 'letter, newspaper, read, reads' },
+    sodorSurat: { id: 'bawa surat, surat, koran, baca surat, baca koran', en: 'letter, newspaper, read letter, reads letter' },
     sodorGelas: { id: 'bawa gelas, nyodorin gelas, nyodorin minum', en: 'brings glass, brings water' },
     sodorBatu: { id: 'nunjukin, tunjukin, nunjuk, batu', en: 'show, shows, point, points' },
     simpan: { id: 'nahan sesuatu, umpetin, ngumpetin, sembunyiin, simpen', en: 'hide something, hides something, clutch, hoard' },
@@ -194,6 +216,36 @@ function cari(aksi) {
     const kata = pecah(aksi).map(ragam);
     return semuaAturan().find(a => a.kata.every(p => kata.some(r => r.some(k => kena(k, p)))))?.nama ?? null;
 }
+// Actions with a prop or a role ("puts on lab coat") have no movement of their own: the closest one. Only for his own lines, never for a request.
+const PROPS = [
+    ['tutupKuping', /nutup kuping|earplugs/],
+    ['gedebuk', /pingsan|faints|pura-pura mati|plays dead/],
+    ['ngos', /wheezes/],
+    ['gelinding', /gulung jadi donat|tangled|ketempelan|stuck to the glue/],
+    ['kardus', /ngumpet|masuk |climbs|zips himself|crawls|nyelip|moves into|buries|kegencet|squashed|nangkring|pindahin kotak/],
+    ['gepeng', /lies on|lies like|parks butt|plants butt|didudukin|nimpa|tiarap|gelimpangan|melar|halangin|blocks|does not move|fake floats|ngambang/],
+    ['nempel', /sticks to|presses in|stays|keeps you|right here|pats your|tucks you|kneads/],
+    ['simpan', /nyolong|steals|nyimpen|pockets?$|ngerogoh|digs in|tarik hp|drags phone|swipes/],
+    ['makan', /cicip|serbet|wearing a napkin/],
+    ['sodorGelas', /slides|shoves|hands you|holds an empty cup|keluarin|lempar/],
+    ['kudaKuda', /jab |jabs|cracks knuckles|asah kuku|stance/],
+    ['kaget', /bulu berdiri|puffs up|fluffs up to|mengkeret|backs away|kegencet/],
+    ['jaga', /galak|on alert|ears alert|berdiri tegak|berdiri gagah|stands tall|jadi pengawas|ngawasin|drills|holds the door/],
+    ['nyipit', /detective|detektif|kaca pembesar|magnifying|inspects|cek paket|tatapan|narrows|eyes the|measures|ukur|nilai|judging|checks under|nyari|search|ear to the/],
+    ['bisik', /julid|gossip|plots|grudge|dosa/],
+    ['mikir', /papan tulis|whiteboard|denah|floor plan|peta|map|business plan|napkin plan|jadwal|schedule|buku|scrolls|chat/],
+    ['merem', /eyes shut|shuts eyes|hypnotised/],
+    ['usapBenjol', /nepok jidat|facepaws|pegang pipi/],
+    ['ngulet', /lifts|elus perut|flexes/],
+    ['joget', /headbangs|bobs head|air guitar|angklung|bayangan|shadow/],
+    ['siul', /mik|mic\b|voice|suara|clears throat|accent/],
+    ['kepentok', /bored|indikator|ketok|tepok|bats the cube|slaps|nepok|drops|nyemplung|tumpah|steps in/],
+    ['lariKecil', /inches forward|cuts the line|antre|speeds|calls shotgun|relocates|ngungsi|turun dari|gelantung/],
+    ['buangMuka', /unbothered|lipet tangan/],
+    ['pose', /(?:kacamata|glasses|coat|jas|kerah|collar|dasi|tie|syal|scarf|kalung|chain|topi|hat|toga|dada|dramati|imajiner|imaginary|atasan|manager|dean|twigs|chopstick|sumpit|penonton|salim|gerakan|copies|leg|capit|controller|kartu|mat\b|tikar|tas |keranjang|timer|taruhan|benang|telapak|paw|desk|meja)/],
+];
+const nearest = (action) => PROPS.find(([, r]) => r.test(action))?.[0] ?? null;
+exports.nearest = nearest;
 // Petunjuk di balon: yang di antara dua bintang, boleh di depan atau di belakang omongannya.
 const ambilAksi = (teks) => [...teks.matchAll(/\*([^*"]{1,60})\*/g)].map(m => m[1]);
 exports.ambilAksi = ambilAksi;
@@ -209,6 +261,6 @@ function lakonUntuk(teks, gaya = 'duduk') {
     const aksi = (0, exports.ambilAksi)(teks);
     if (!aksi.length)
         return null;
-    const nama = aksi.map(cocokkan).find(n => n !== null) ?? 'ngomong';
+    const nama = aksi.map(cocokkan).find(n => n !== null) ?? aksi.map(exports.nearest).find(n => n !== null) ?? 'ngomong';
     return KONTEKS[gaya]?.[nama] ?? nama;
 }

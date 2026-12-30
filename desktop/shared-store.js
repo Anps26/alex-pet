@@ -9,8 +9,8 @@ const LISTS = {
   tanggal: json, // dates
   'ingatan.isi': n => String(n.t), // remembered stories
 }
-// These only ever grow, so the larger one is the newer one.
-const GROWING = { dekat: 'poin', kebiasaan: 'terakhir' }
+// These only ever grow (in `needs` it is the time), so the larger one is the newer one.
+const GROWING = { dekat: 'poin', kebiasaan: 'terakhir', needs: 't' }
 
 const flatten = ({ ingatan, ...rest }) => (ingatan && typeof ingatan === 'object' ? { ...rest, ...Object.fromEntries(Object.entries(ingatan).map(([k, v]) => [`ingatan.${k}`, v])) } : rest)
 function unflatten(flat) {
